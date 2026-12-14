@@ -4,7 +4,8 @@
 // difficulty: 1–10, see data/levels.js.
 // wrong: 3 wrong answers per plausibility level (1 = absurd, 2 = sensible, 3 = tricky).
 // tags: English photo-search tags taken from the question, never from the answer.
-const QUESTIONS = window.QUESTIONS ?? (window.QUESTIONS = {});
+// Each category file adds itself to the shared global QUESTIONS object.
+window.QUESTIONS = window.QUESTIONS || {};
 
 QUESTIONS.history = [
   // Difficulty 1

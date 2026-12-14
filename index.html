@@ -7,18 +7,18 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main id="app">
-    <h1>Squiz</h1>
-
-    <form id="search-form" class="search">
-      <input id="query" type="search" placeholder="Слова на английском, например: cat" autocomplete="off" required>
-      <button type="submit">Найти</button>
-    </form>
-
-    <p id="status" class="status"></p>
-    <img id="result" class="result" alt="" hidden>
+  <main id="app" class="game">
+    <p id="level" class="level"></p>
+    <div class="picture">
+      <img id="picture" alt="">
+    </div>
+    <h2 id="question" class="question"></h2>
+    <div id="answers" class="answers"></div>
+    <button id="next" class="next" type="button" hidden>Дальше</button>
   </main>
+
   <script src="data/levels.js"></script>
+  <script src="data/questions/history.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
