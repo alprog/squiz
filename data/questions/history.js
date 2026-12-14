@@ -34,7 +34,7 @@ QUESTIONS.history = [
   {
     difficulty: 1,
     question: 'В каком году началась Великая Отечественная война?',
-    tags: ['war', 'soldiers'],
+    tags: ['war memorial'],
     correct: '1941',
     wrong: {
       1: ['1612', '1812', '2041'],

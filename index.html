@@ -15,10 +15,13 @@
 
     <section class="enemy">
       <img id="enemy-image" class="enemy-image" alt="">
-      <div class="enemy-info">
-        <div id="enemy-name" class="enemy-name"></div>
-        <div id="enemy-title" class="enemy-title"></div>
-        <div class="bar enemy-bar"><div id="enemy-progress" class="bar-fill"></div></div>
+      <div class="enemy-side">
+        <div id="enemy-speech" class="speech" aria-live="polite"></div>
+        <div class="enemy-info">
+          <div id="enemy-name" class="enemy-name"></div>
+          <div id="enemy-title" class="enemy-title"></div>
+          <div class="bar enemy-bar"><div id="enemy-progress" class="bar-fill"></div></div>
+        </div>
       </div>
     </section>
 
@@ -31,7 +34,8 @@
     <h2 id="question" class="question"></h2>
     <div id="answers" class="answers"></div>
 
-    <nav class="abilities" aria-label="Способности">
+    <!-- Hidden for now; remove the hidden attribute to bring the panel back. -->
+    <nav class="abilities" aria-label="Способности" hidden>
       <button type="button" class="ability" data-ability="half">½<span class="ability-name">50/50</span><span class="ability-count">2</span></button>
       <button type="button" class="ability" data-ability="time">⏱<span class="ability-name">+10 с</span><span class="ability-count">1</span></button>
       <button type="button" class="ability" data-ability="skip">⏭<span class="ability-name">Пропуск</span><span class="ability-count">1</span></button>

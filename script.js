@@ -13,6 +13,14 @@ const NEXT_DELAY_CORRECT_MS = 1200;
 const NEXT_DELAY_WRONG_MS = 2200;
 const START_ABILITIES = { half: 2, time: 1, skip: 1, hint: 1 };
 
+// Placeholder enemy lines; later they can be per character.
+const PHRASES = {
+  ask: ['Ну-ка, ответь!', 'Посмотрим, что ты знаешь.', 'Этот вопрос тебе не по зубам!', 'Думай быстрее!'],
+  correct: ['Хм, повезло.', 'Неплохо…', 'Ладно, засчитано.', 'Ты что, подглядывал?'],
+  wrong: ['Ха! Мимо!', 'Я так и знал!', 'Подучи историю!', 'Не угадал!'],
+  timeout: ['Время вышло!', 'Тик-так, опоздал!'],
+};
+
 // Number of answer options, 2–8. Can be overridden for testing: ?answers=8
 const ANSWER_COUNT = Math.min(8, Math.max(2,
   Number(new URLSearchParams(location.search).get('answers')) || 4));
@@ -24,6 +32,7 @@ const el = {
   enemyName: document.getElementById('enemy-name'),
   enemyTitle: document.getElementById('enemy-title'),
   enemyProgress: document.getElementById('enemy-progress'),
+  enemySpeech: document.getElementById('enemy-speech'),
   picture: document.getElementById('picture'),
   timer: document.getElementById('timer'),
   question: document.getElementById('question'),
@@ -90,7 +99,9 @@ async function searchPhoto(query) {
     throw new Error(`Pixabay HTTP ${response.status}`);
   }
   const data = await response.json();
-  return data.hits.length ? randomItem(data.hits).webformatURL : null;
+  if (!data.hits.length) return null;
+  // webformatURL is up to 640px; the _340 variant is 340px tall, enough for the small picture.
+  return randomItem(data.hits).webformatURL.replace('_640', '_340');
 }
 
 // Searches by all tags first, then falls back to the first tag alone.
@@ -126,6 +137,13 @@ function renderEnemy() {
   el.enemyName.textContent = level.character;
   el.enemyTitle.textContent = `${level.name} · этаж ${state.floor} · ${state.progress}/${QUESTIONS_PER_FLOOR}`;
   el.enemyProgress.style.width = `${(state.progress / QUESTIONS_PER_FLOOR) * 100}%`;
+}
+
+function say(kind) {
+  el.enemySpeech.textContent = randomItem(PHRASES[kind]);
+  el.enemySpeech.classList.remove('pop');
+  void el.enemySpeech.offsetWidth; // restart the animation
+  el.enemySpeech.classList.add('pop');
 }
 
 function renderAbilities() {
@@ -190,6 +208,7 @@ function nextQuestion() {
   renderHud();
   renderEnemy();
   renderAbilities();
+  say('ask');
   tick();
 }
 
@@ -211,6 +230,8 @@ function finishRound(button) {
   if (button && !isCorrect) {
     button.classList.add('wrong');
   }
+
+  say(isCorrect ? 'correct' : button ? 'wrong' : 'timeout');
 
   if (isCorrect) {
     state.gold += state.floor;

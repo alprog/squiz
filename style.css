@@ -67,25 +67,85 @@ button {
   color: var(--gold);
 }
 
-/* Enemy */
-.enemy {
-  display: flex;
-  align-items: center;
+/* Enemy: compact strip at the top */
+/* Two columns that never overlap: the character on the left, speech and info on the right. */.enemy {
+  flex: none;
+  height: clamp(96px, 17vh, 150px);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: 100%;
   gap: 0.75rem;
 }
 
 .enemy-image {
-  flex: none;
-  width: 56px;
-  height: 56px;
+  height: 100%;
+  width: auto;
+  max-width: 40vw;
   object-fit: contain;
-  border-radius: 50%;
-  background: #fdf3e7;
+  object-position: center bottom;
+}
+
+.enemy-side {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.75rem;
 }
 
 .enemy-info {
-  flex: 1;
   min-width: 0;
+}
+
+/* Comic speech bubble with a tail pointing at the enemy */
+.speech {
+  position: relative;
+  align-self: flex-start;
+  max-width: 100%;
+  margin: 0.5rem 0 0 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--text);
+  border-radius: 14px;
+  background: var(--surface);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.speech:empty {
+  visibility: hidden;
+}
+
+.speech::before,
+.speech::after {
+  content: "";
+  position: absolute;
+  top: 60%;
+  border-style: solid;
+}
+
+.speech::before {
+  left: -14px;
+  border-width: 7px 14px 7px 0;
+  border-color: transparent var(--text) transparent transparent;
+}
+
+.speech::after {
+  left: -10px;
+  margin-top: 2px;
+  border-width: 5px 10px 5px 0;
+  border-color: transparent var(--surface) transparent transparent;
+}
+
+.speech.pop {
+  animation: pop 0.25s ease-out;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
 }
 
 .enemy-name {
@@ -136,10 +196,10 @@ button {
   background: var(--bad);
 }
 
-/* Picture takes whatever height is left */
+/* Question picture takes whatever height is left */
 .picture {
   flex: 1 1 0;
-  min-height: 72px;
+  min-height: 100px;
   background: #eef0f3;
   border-radius: 10px;
   overflow: hidden;
@@ -225,6 +285,10 @@ button {
   gap: var(--gap);
 }
 
+.abilities[hidden] {
+  display: none;
+}
+
 .ability {
   position: relative;
   display: flex;
@@ -305,9 +369,9 @@ button {
     --gap: 0.375rem;
   }
 
-  .enemy-image {
-    width: 44px;
-    height: 44px;
+  .speech {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.875rem;
   }
 
   .question {
