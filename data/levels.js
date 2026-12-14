@@ -1,0 +1,86 @@
+'use strict';
+
+// Difficulty levels 1–10.
+// knownBy: approximate share of adults (in %) who should know the answer.
+const LEVELS = [
+  {
+    level: 1,
+    name: 'Балбес',
+    character: 'Дурковатый пёс',
+    description: 'То, что знают все: хватит бытового опыта.',
+    knownBy: 99,
+    image: 'characters/01.png',
+  },
+  {
+    level: 2,
+    name: 'Новичок',
+    character: 'Любознательный котёнок',
+    description: 'Факты на слуху, знакомые по новостям, фильмам и разговорам.',
+    knownBy: 90,
+    image: 'characters/02.png',
+  },
+  {
+    level: 3,
+    name: 'Любитель',
+    character: 'Смышлёная свинка',
+    description: 'Школьная база, которую помнят почти все.',
+    knownBy: 80,
+    image: 'characters/03.png',
+  },
+  {
+    level: 4,
+    name: 'Бывалый',
+    character: 'Находчивый барсук',
+    description: 'Знания, которые есть у большинства, но не всегда лежат на поверхности.',
+    knownBy: 65,
+    image: 'characters/04.png',
+  },
+  {
+    level: 5,
+    name: 'Знаток',
+    character: 'Хитрая лиса',
+    description: 'Детали, которые многие успели забыть.',
+    knownBy: 50,
+    image: 'characters/05.png',
+  },
+  {
+    level: 6,
+    name: 'Эксперт',
+    character: 'Проницательный енот',
+    description: 'Широкий кругозор: выручает привычка читать и замечать детали.',
+    knownBy: 35,
+    image: 'characters/06.png',
+  },
+  {
+    level: 7,
+    name: 'Мастер',
+    character: 'Искусный ворон',
+    description: 'Для тех, кто интересуется темой больше обычного.',
+    knownBy: 25,
+    image: 'characters/07.png',
+  },
+  {
+    level: 8,
+    name: 'Академик',
+    character: 'Учёная сова',
+    description: 'Нужно по-настоящему увлекаться темой.',
+    knownBy: 15,
+    image: 'characters/08.png',
+  },
+  {
+    level: 9,
+    name: 'Профессор',
+    character: 'Мудрый осьминог',
+    description: 'Для тех, кто глубоко в теме: второстепенные имена, точные даты, внутреннее устройство вещей.',
+    knownBy: 5,
+    image: 'characters/09.png',
+  },
+  {
+    level: 10,
+    name: 'Гений',
+    character: 'Всезнающий слон',
+    description: 'Редкие факты, известные очень немногим.',
+    knownBy: 1,
+    image: 'characters/10.png',
+  },
+];
