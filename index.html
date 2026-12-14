@@ -2,19 +2,49 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Squiz — викторина</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main id="app" class="game">
-    <p id="level" class="level"></p>
+  <main class="game">
+    <header class="hud">
+      <div id="lives" class="lives" aria-label="Жизни"></div>
+      <div class="gold" aria-label="Золото">🪙 <span id="gold">0</span></div>
+    </header>
+
+    <section class="enemy">
+      <img id="enemy-image" class="enemy-image" alt="">
+      <div class="enemy-info">
+        <div id="enemy-name" class="enemy-name"></div>
+        <div id="enemy-title" class="enemy-title"></div>
+        <div class="bar enemy-bar"><div id="enemy-progress" class="bar-fill"></div></div>
+      </div>
+    </section>
+
     <div class="picture">
       <img id="picture" alt="">
     </div>
+
+    <div class="bar timer-bar"><div id="timer" class="bar-fill"></div></div>
+
     <h2 id="question" class="question"></h2>
     <div id="answers" class="answers"></div>
-    <button id="next" class="next" type="button" hidden>Дальше</button>
+
+    <nav class="abilities" aria-label="Способности">
+      <button type="button" class="ability" data-ability="half">½<span class="ability-name">50/50</span><span class="ability-count">2</span></button>
+      <button type="button" class="ability" data-ability="time">⏱<span class="ability-name">+10 с</span><span class="ability-count">1</span></button>
+      <button type="button" class="ability" data-ability="skip">⏭<span class="ability-name">Пропуск</span><span class="ability-count">1</span></button>
+      <button type="button" class="ability" data-ability="hint">💡<span class="ability-name">Подсказка</span><span class="ability-count">1</span></button>
+    </nav>
+
+    <div id="game-over" class="overlay" hidden>
+      <div class="overlay-box">
+        <h2>Игра окончена</h2>
+        <p id="game-over-text"></p>
+        <button id="restart" type="button" class="primary">Заново</button>
+      </div>
+    </div>
   </main>
 
   <script src="data/levels.js"></script>
