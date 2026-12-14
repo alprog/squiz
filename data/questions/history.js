@@ -3,7 +3,7 @@
 // History questions.
 // difficulty: 1–10, see data/levels.js.
 // wrong: 3 wrong answers per plausibility level (1 = absurd, 2 = sensible, 3 = tricky).
-// image: English keywords for the photo search.
+// tags: English photo-search tags taken from the question, never from the answer.
 const QUESTIONS = window.QUESTIONS ?? (window.QUESTIONS = {});
 
 QUESTIONS.history = [
@@ -11,7 +11,7 @@ QUESTIONS.history = [
   {
     difficulty: 1,
     question: 'Кто первым в мире полетел в космос?',
-    image: 'astronaut',
+    tags: ['astronaut', 'space'],
     correct: 'Гагарин',
     wrong: {
       1: ['Пушкин', 'Ломоносов', 'Чебурашка'],
@@ -22,7 +22,7 @@ QUESTIONS.history = [
   {
     difficulty: 1,
     question: 'Какой праздник отмечают в России 9 мая?',
-    image: 'fireworks',
+    tags: ['fireworks', 'celebration'],
     correct: 'День Победы',
     wrong: {
       1: ['Новый год', 'Хэллоуин', 'День кота'],
@@ -33,7 +33,7 @@ QUESTIONS.history = [
   {
     difficulty: 1,
     question: 'В каком году началась Великая Отечественная война?',
-    image: 'war memorial',
+    tags: ['war', 'soldiers'],
     correct: '1941',
     wrong: {
       1: ['1612', '1812', '2041'],
@@ -44,7 +44,7 @@ QUESTIONS.history = [
   {
     difficulty: 1,
     question: 'Кто открыл Америку в 1492 году?',
-    image: 'caravel ship',
+    tags: ['caravel', 'ship'],
     correct: 'Колумб',
     wrong: {
       1: ['Гагарин', 'Наполеон', 'Робинзон Крузо'],
@@ -55,7 +55,7 @@ QUESTIONS.history = [
   {
     difficulty: 1,
     question: 'В какой стране находятся пирамиды Гизы?',
-    image: 'pyramids giza',
+    tags: ['pyramids'],
     correct: 'Египет',
     wrong: {
       1: ['Франция', 'Норвегия', 'Антарктида'],
@@ -66,7 +66,7 @@ QUESTIONS.history = [
   {
     difficulty: 1,
     question: 'Кто был первым президентом России?',
-    image: 'kremlin',
+    tags: ['kremlin', 'russia'],
     correct: 'Ельцин',
     wrong: {
       1: ['Иван Грозный', 'Наполеон', 'Дед Мороз'],
@@ -77,7 +77,7 @@ QUESTIONS.history = [
   {
     difficulty: 1,
     question: 'Кто основал Санкт-Петербург?',
-    image: 'peter and paul fortress',
+    tags: ['saint petersburg'],
     correct: 'Пётр I',
     wrong: {
       1: ['Наполеон', 'Гагарин', 'Илья Муромец'],
@@ -88,7 +88,7 @@ QUESTIONS.history = [
   {
     difficulty: 1,
     question: 'Какой корабль затонул в 1912 году после столкновения с айсбергом?',
-    image: 'iceberg',
+    tags: ['iceberg', 'ocean'],
     correct: 'Титаник',
     wrong: {
       1: ['Ноев ковчег', 'Чёрная жемчужина', 'Надувной матрас'],
@@ -99,7 +99,7 @@ QUESTIONS.history = [
   {
     difficulty: 1,
     question: 'Знамя какой страны водрузили над Рейхстагом в 1945 году?',
-    image: 'berlin reichstag',
+    tags: ['reichstag', 'berlin'],
     correct: 'СССР',
     wrong: {
       1: ['Германия', 'Япония', 'Атлантида'],
@@ -110,7 +110,7 @@ QUESTIONS.history = [
   {
     difficulty: 1,
     question: 'Кто был последним российским императором?',
-    image: 'imperial crown',
+    tags: ['imperial', 'crown'],
     correct: 'Николай II',
     wrong: {
       1: ['Наполеон', 'Рюрик', 'Кощей'],
@@ -123,7 +123,7 @@ QUESTIONS.history = [
   {
     difficulty: 2,
     question: 'Как звали первую женщину-космонавта?',
-    image: 'space rocket',
+    tags: ['woman', 'astronaut'],
     correct: 'Терешкова',
     wrong: {
       1: ['Пугачёва', 'Гагарина', 'Золушка'],
@@ -134,7 +134,7 @@ QUESTIONS.history = [
   {
     difficulty: 2,
     question: 'В каком году распался СССР?',
-    image: 'soviet flag',
+    tags: ['soviet', 'flag'],
     correct: '1991',
     wrong: {
       1: ['1703', '1812', '2077'],
@@ -145,7 +145,7 @@ QUESTIONS.history = [
   {
     difficulty: 2,
     question: 'Кто командовал русской армией в Бородинском сражении?',
-    image: 'cannon',
+    tags: ['cannon', 'battle'],
     correct: 'Кутузов',
     wrong: {
       1: ['Чапаев', 'Илья Муромец', 'Гулливер'],
@@ -156,7 +156,7 @@ QUESTIONS.history = [
   {
     difficulty: 2,
     question: 'С какой страной Россия воевала в Отечественной войне 1812 года?',
-    image: 'napoleon',
+    tags: ['cannon', 'fortress'],
     correct: 'Франция',
     wrong: {
       1: ['Бразилия', 'Япония', 'Атлантида'],
@@ -167,7 +167,7 @@ QUESTIONS.history = [
   {
     difficulty: 2,
     question: 'Кто был вождём Октябрьской революции 1917 года?',
-    image: 'lenin monument',
+    tags: ['revolution'],
     correct: 'Ленин',
     wrong: {
       1: ['Пушкин', 'Гагарин', 'Колобок'],
@@ -178,7 +178,7 @@ QUESTIONS.history = [
   {
     difficulty: 2,
     question: 'В какой стране зародились Олимпийские игры?',
-    image: 'ancient greek temple',
+    tags: ['olympic', 'flame'],
     correct: 'Греция',
     wrong: {
       1: ['Австралия', 'Ямайка', 'Антарктида'],
@@ -189,7 +189,7 @@ QUESTIONS.history = [
   {
     difficulty: 2,
     question: 'Какой город пережил блокаду длиной 872 дня?',
-    image: 'saint petersburg',
+    tags: ['winter', 'ruins'],
     correct: 'Ленинград',
     wrong: {
       1: ['Париж', 'Сочи', 'Простоквашино'],
@@ -200,7 +200,7 @@ QUESTIONS.history = [
   {
     difficulty: 2,
     question: 'Как называется эпоха, когда люди пользовались только каменными орудиями?',
-    image: 'stone tools',
+    tags: ['stone', 'tools'],
     correct: 'Каменный век',
     wrong: {
       1: ['Цифровой век', 'Мезозой', 'Век джаза'],
@@ -211,7 +211,7 @@ QUESTIONS.history = [
   {
     difficulty: 2,
     question: 'Какое государство построило Колизей?',
-    image: 'colosseum',
+    tags: ['colosseum'],
     correct: 'Древний Рим',
     wrong: {
       1: ['Англия', 'Монголия', 'Атлантида'],
@@ -222,7 +222,7 @@ QUESTIONS.history = [
   {
     difficulty: 2,
     question: 'Как называли правителей Древнего Египта?',
-    image: 'pharaoh',
+    tags: ['egypt', 'hieroglyphs'],
     correct: 'Фараоны',
     wrong: {
       1: ['Президенты', 'Мэры', 'Дворецкие'],
@@ -235,7 +235,7 @@ QUESTIONS.history = [
   {
     difficulty: 3,
     question: 'В каком году человек впервые ступил на Луну?',
-    image: 'moon astronaut',
+    tags: ['moon'],
     correct: '1969',
     wrong: {
       1: ['988', '1230', '2077'],
@@ -246,7 +246,7 @@ QUESTIONS.history = [
   {
     difficulty: 3,
     question: 'Какая страна подарила США Статую Свободы?',
-    image: 'statue of liberty',
+    tags: ['statue of liberty'],
     correct: 'Франция',
     wrong: {
       1: ['Китай', 'Ямайка', 'Австралия'],
@@ -257,7 +257,7 @@ QUESTIONS.history = [
   {
     difficulty: 3,
     question: 'Кто руководил СССР во время Великой Отечественной войны?',
-    image: 'red square',
+    tags: ['soviet', 'soldier'],
     correct: 'Сталин',
     wrong: {
       1: ['Николай II', 'Наполеон', 'Пётр I'],
@@ -268,7 +268,7 @@ QUESTIONS.history = [
   {
     difficulty: 3,
     question: 'Как назывался Волгоград во время Великой Отечественной войны?',
-    image: 'volgograd motherland statue',
+    tags: ['volgograd'],
     correct: 'Сталинград',
     wrong: {
       1: ['Москва', 'Париж', 'Изумрудный город'],
@@ -279,7 +279,7 @@ QUESTIONS.history = [
   {
     difficulty: 3,
     question: 'Какая династия правила Россией 300 лет до 1917 года?',
-    image: 'russian palace',
+    tags: ['russia', 'palace'],
     correct: 'Романовы',
     wrong: {
       1: ['Ивановы', 'Карамазовы', 'Смешарики'],
@@ -290,7 +290,7 @@ QUESTIONS.history = [
   {
     difficulty: 3,
     question: 'Какой народ возглавлял Чингисхан?',
-    image: 'mongolian horseman',
+    tags: ['genghis khan', 'statue'],
     correct: 'Монголы',
     wrong: {
       1: ['Викинги', 'Индейцы', 'Эльфы'],
@@ -301,7 +301,7 @@ QUESTIONS.history = [
   {
     difficulty: 3,
     question: 'Кто был первым российским императором?',
-    image: 'bronze horseman',
+    tags: ['throne'],
     correct: 'Пётр I',
     wrong: {
       1: ['Наполеон', 'Цезарь', 'Буратино'],
@@ -312,7 +312,7 @@ QUESTIONS.history = [
   {
     difficulty: 3,
     question: 'Какое сражение произошло на Чудском озере в 1242 году?',
-    image: 'frozen lake',
+    tags: ['lake', 'ice'],
     correct: 'Ледовое побоище',
     wrong: {
       1: ['Битва экстрасенсов', 'Перл-Харбор', 'Взятие Бастилии'],
@@ -323,7 +323,7 @@ QUESTIONS.history = [
   {
     difficulty: 3,
     question: 'В каком году закончилась Вторая мировая война?',
-    image: 'victory monument',
+    tags: ['war', 'memorial'],
     correct: '1945',
     wrong: {
       1: ['1613', '1812', '2045'],
@@ -334,7 +334,7 @@ QUESTIONS.history = [
   {
     difficulty: 3,
     question: 'Кто руководил СССР в годы перестройки?',
-    image: 'moscow kremlin',
+    tags: ['kremlin'],
     correct: 'Горбачёв',
     wrong: {
       1: ['Пётр I', 'Наполеон', 'Карлсон'],
@@ -347,7 +347,7 @@ QUESTIONS.history = [
   {
     difficulty: 4,
     question: 'Кто первым ступил на Луну?',
-    image: 'astronaut moon',
+    tags: ['moon', 'astronaut'],
     correct: 'Армстронг',
     wrong: {
       1: ['Незнайка', 'Колумб', 'Луноход'],
@@ -358,7 +358,7 @@ QUESTIONS.history = [
   {
     difficulty: 4,
     question: 'Какой царь отменил крепостное право в России?',
-    image: 'russian village',
+    tags: ['peasants', 'village'],
     correct: 'Александр II',
     wrong: {
       1: ['Ленин', 'Наполеон', 'Царь Горох'],
@@ -369,7 +369,7 @@ QUESTIONS.history = [
   {
     difficulty: 4,
     question: 'Какое событие началось со взятия Бастилии в 1789 году?',
-    image: 'paris',
+    tags: ['paris', 'bastille'],
     correct: 'Французская революция',
     wrong: {
       1: ['Крещение Руси', 'Великая депрессия', 'Карнавал'],
@@ -380,7 +380,7 @@ QUESTIONS.history = [
   {
     difficulty: 4,
     question: 'В каком году произошло Крещение Руси?',
-    image: 'orthodox church',
+    tags: ['orthodox church'],
     correct: '988',
     wrong: {
       1: ['1917', '1961', '2000'],
@@ -391,7 +391,7 @@ QUESTIONS.history = [
   {
     difficulty: 4,
     question: 'Какой полководец перешёл с армией через Альпы в 1799 году?',
-    image: 'alps mountains',
+    tags: ['alps'],
     correct: 'Суворов',
     wrong: {
       1: ['Гагарин', 'Колумб', 'Санта-Клаус'],
@@ -402,7 +402,7 @@ QUESTIONS.history = [
   {
     difficulty: 4,
     question: 'Как называется древнейшая сохранившаяся русская летопись?',
-    image: 'old book',
+    tags: ['old book', 'manuscript'],
     correct: 'Повесть временных лет',
     wrong: {
       1: ['Война и мир', 'Капитал', 'Букварь'],
@@ -413,7 +413,7 @@ QUESTIONS.history = [
   {
     difficulty: 4,
     question: 'На какой город впервые сбросили атомную бомбу в 1945 году?',
-    image: 'japan',
+    tags: ['nuclear explosion'],
     correct: 'Хиросима',
     wrong: {
       1: ['Пекин', 'Сидней', 'Москва'],
@@ -424,7 +424,7 @@ QUESTIONS.history = [
   {
     difficulty: 4,
     question: 'Кто был первым царём всея Руси?',
-    image: 'moscow kremlin',
+    tags: ['crown'],
     correct: 'Иван Грозный',
     wrong: {
       1: ['Наполеон', 'Николай II', 'Царь Салтан'],
@@ -435,7 +435,7 @@ QUESTIONS.history = [
   {
     difficulty: 4,
     question: 'Чья экспедиция первой совершила кругосветное плавание?',
-    image: 'old world map',
+    tags: ['globe', 'ship'],
     correct: 'Магеллан',
     wrong: {
       1: ['Синдбад', 'Гагарин', 'Ной'],
@@ -446,7 +446,7 @@ QUESTIONS.history = [
   {
     difficulty: 4,
     question: 'В каком году началась Первая мировая война?',
-    image: 'trench',
+    tags: ['trench', 'war'],
     correct: '1914',
     wrong: {
       1: ['1612', '1812', '2014'],
@@ -459,7 +459,7 @@ QUESTIONS.history = [
   {
     difficulty: 5,
     question: 'Какая древняя цивилизация построила Мачу-Пикчу?',
-    image: 'machu picchu',
+    tags: ['machu picchu'],
     correct: 'Инки',
     wrong: {
       1: ['Викинги', 'Римляне', 'Гномы'],
@@ -470,7 +470,7 @@ QUESTIONS.history = [
   {
     difficulty: 5,
     question: 'Где в феврале 1945 года встретились Сталин, Рузвельт и Черчилль?',
-    image: 'crimea coast',
+    tags: ['churchill', 'statue'],
     correct: 'Ялта',
     wrong: {
       1: ['Лас-Вегас', 'Рио-де-Жанейро', 'Бобруйск'],
@@ -481,7 +481,7 @@ QUESTIONS.history = [
   {
     difficulty: 5,
     question: 'Где союзники высадились в июне 1944 года, открыв второй фронт?',
-    image: 'normandy beach',
+    tags: ['soldiers', 'beach'],
     correct: 'Нормандия',
     wrong: {
       1: ['Мальдивы', 'Камчатка', 'Антарктида'],
@@ -492,7 +492,7 @@ QUESTIONS.history = [
   {
     difficulty: 5,
     question: 'В каком году произошла Куликовская битва?',
-    image: 'medieval battle',
+    tags: ['medieval', 'battle'],
     correct: '1380',
     wrong: {
       1: ['1917', '1945', '1991'],
@@ -503,7 +503,7 @@ QUESTIONS.history = [
   {
     difficulty: 5,
     question: 'В каком году ополчение Минина и Пожарского освободило Москву?',
-    image: 'red square monument',
+    tags: ['red square', 'monument'],
     correct: '1612',
     wrong: {
       1: ['1812', '1941', '1991'],
@@ -514,7 +514,7 @@ QUESTIONS.history = [
   {
     difficulty: 5,
     question: 'Кто начал присоединение Сибири к России в XVI веке?',
-    image: 'siberia taiga',
+    tags: ['siberia'],
     correct: 'Ермак',
     wrong: {
       1: ['Колумб', 'Гагарин', 'Дед Мороз'],
@@ -525,7 +525,7 @@ QUESTIONS.history = [
   {
     difficulty: 5,
     question: 'Какой царь Македонии завоевал Персидскую империю?',
-    image: 'ancient greek statue',
+    tags: ['persepolis'],
     correct: 'Александр Македонский',
     wrong: {
       1: ['Пётр I', 'Наполеон', 'Гулливер'],
@@ -536,7 +536,7 @@ QUESTIONS.history = [
   {
     difficulty: 5,
     question: 'Против какой императрицы поднял восстание Емельян Пугачёв?',
-    image: 'cossack',
+    tags: ['cossack'],
     correct: 'Екатерина II',
     wrong: {
       1: ['Клеопатра', 'Снежная королева', 'Маргарет Тэтчер'],
@@ -547,7 +547,7 @@ QUESTIONS.history = [
   {
     difficulty: 5,
     question: 'В каком году запустили первый искусственный спутник Земли?',
-    image: 'satellite',
+    tags: ['satellite', 'space'],
     correct: '1957',
     wrong: {
       1: ['1812', '1905', '1999'],
@@ -558,7 +558,7 @@ QUESTIONS.history = [
   {
     difficulty: 5,
     question: 'Кто был первым президентом США?',
-    image: 'washington monument',
+    tags: ['white house'],
     correct: 'Вашингтон',
     wrong: {
       1: ['Наполеон', 'Колумб', 'Микки Маус'],
@@ -571,7 +571,7 @@ QUESTIONS.history = [
   {
     difficulty: 6,
     question: 'Как назывался флагман Колумба в экспедиции 1492 года?',
-    image: 'old sailing ship',
+    tags: ['sailing ship', 'caravel'],
     correct: 'Санта-Мария',
     wrong: {
       1: ['Титаник', 'Чёрная жемчужина', 'Надувной матрас'],
@@ -582,7 +582,7 @@ QUESTIONS.history = [
   {
     difficulty: 6,
     question: 'На каком острове умер Наполеон?',
-    image: 'island ocean',
+    tags: ['island', 'ocean'],
     correct: 'Святой Елены',
     wrong: {
       1: ['Ямайка', 'Сахалин', 'Остров сокровищ'],
@@ -593,7 +593,7 @@ QUESTIONS.history = [
   {
     difficulty: 6,
     question: 'Какого императора убили в Михайловском замке?',
-    image: 'castle',
+    tags: ['castle', 'saint petersburg'],
     correct: 'Павел I',
     wrong: {
       1: ['Цезарь', 'Наполеон', 'Кощей'],
@@ -604,7 +604,7 @@ QUESTIONS.history = [
   {
     difficulty: 6,
     question: 'В каком году произошла Полтавская битва?',
-    image: 'cannons',
+    tags: ['cannons'],
     correct: '1709',
     wrong: {
       1: ['1380', '1812', '1941'],
@@ -615,7 +615,7 @@ QUESTIONS.history = [
   {
     difficulty: 6,
     question: 'Какой хан начал нашествие на Русь в 1237 году?',
-    image: 'steppe horse',
+    tags: ['horsemen', 'steppe'],
     correct: 'Батый',
     wrong: {
       1: ['Хан Соло', 'Наполеон', 'Ганнибал'],
@@ -626,7 +626,7 @@ QUESTIONS.history = [
   {
     difficulty: 6,
     question: 'Кто был последней правительницей Древнего Египта?',
-    image: 'egypt temple',
+    tags: ['ancient egypt'],
     correct: 'Клеопатра',
     wrong: {
       1: ['Шахерезада', 'Мата Хари', 'Мэри Поппинс'],
@@ -637,7 +637,7 @@ QUESTIONS.history = [
   {
     difficulty: 6,
     question: 'Как назывался план нападения Германии на СССР?',
-    image: 'tank',
+    tags: ['tanks'],
     correct: 'Барбаросса',
     wrong: {
       1: ['Ы', 'Буря в пустыне', 'Красная шапочка'],
@@ -648,7 +648,7 @@ QUESTIONS.history = [
   {
     difficulty: 6,
     question: 'Какой князь, по летописи, основал Москву?',
-    image: 'moscow',
+    tags: ['moscow', 'kremlin'],
     correct: 'Юрий Долгорукий',
     wrong: {
       1: ['Пётр I', 'Илья Муромец', 'Наполеон'],
@@ -659,7 +659,7 @@ QUESTIONS.history = [
   {
     difficulty: 6,
     question: 'Как звали жену Николая II?',
-    image: 'palace',
+    tags: ['palace', 'russia'],
     correct: 'Александра Фёдоровна',
     wrong: {
       1: ['Клеопатра', 'Пугачёва', 'Василиса Премудрая'],
@@ -670,7 +670,7 @@ QUESTIONS.history = [
   {
     difficulty: 6,
     question: 'В каком году основан Санкт-Петербург?',
-    image: 'neva river',
+    tags: ['saint petersburg'],
     correct: '1703',
     wrong: {
       1: ['1147', '1917', '1991'],
@@ -683,7 +683,7 @@ QUESTIONS.history = [
   {
     difficulty: 7,
     question: 'Как звали первого царя из династии Романовых?',
-    image: 'kremlin',
+    tags: ['kremlin'],
     correct: 'Михаил Фёдорович',
     wrong: {
       1: ['Николай II', 'Царь Горох', 'Ленин'],
@@ -694,7 +694,7 @@ QUESTIONS.history = [
   {
     difficulty: 7,
     question: 'Кто стал первым президентом Пятой республики во Франции?',
-    image: 'paris',
+    tags: ['france', 'flag'],
     correct: 'Шарль де Голль',
     wrong: {
       1: ['Депардьё', 'Эйфель', 'Д’Артаньян'],
@@ -705,7 +705,7 @@ QUESTIONS.history = [
   {
     difficulty: 7,
     question: 'Как назывался договор, по которому Россия вышла из Первой мировой войны?',
-    image: 'old document',
+    tags: ['old document'],
     correct: 'Брестский мир',
     wrong: {
       1: ['Брачный контракт', 'Ипотека', 'Олимпийская хартия'],
@@ -716,7 +716,7 @@ QUESTIONS.history = [
   {
     difficulty: 7,
     question: 'Какой римский император построил вал поперёк Британии?',
-    image: 'hadrian wall',
+    tags: ['roman wall'],
     correct: 'Адриан',
     wrong: {
       1: ['Наполеон', 'Карл Великий', 'Король Артур'],
@@ -727,7 +727,7 @@ QUESTIONS.history = [
   {
     difficulty: 7,
     question: 'В каком году произошло Цусимское сражение?',
-    image: 'battleship',
+    tags: ['battleship'],
     correct: '1905',
     wrong: {
       1: ['1612', '1812', '1945'],
@@ -738,7 +738,7 @@ QUESTIONS.history = [
   {
     difficulty: 7,
     question: 'Кто написал трактат «Государь»?',
-    image: 'florence',
+    tags: ['old book'],
     correct: 'Макиавелли',
     wrong: {
       1: ['Наполеон', 'Агата Кристи', 'Карлсон'],
@@ -749,7 +749,7 @@ QUESTIONS.history = [
   {
     difficulty: 7,
     question: 'В каком году Наполеон потерпел поражение при Ватерлоо?',
-    image: 'waterloo',
+    tags: ['waterloo'],
     correct: '1815',
     wrong: {
       1: ['1612', '1917', '1945'],
@@ -760,7 +760,7 @@ QUESTIONS.history = [
   {
     difficulty: 7,
     question: 'Какая княгиня отомстила древлянам за смерть мужа?',
-    image: 'wooden church',
+    tags: ['medieval', 'village'],
     correct: 'Ольга',
     wrong: {
       1: ['Клеопатра', 'Золушка', 'Мата Хари'],
@@ -771,7 +771,7 @@ QUESTIONS.history = [
   {
     difficulty: 7,
     question: 'При каком императоре Россия продала Аляску?',
-    image: 'alaska',
+    tags: ['alaska'],
     correct: 'Александр II',
     wrong: {
       1: ['Ленин', 'Наполеон', 'Царь Салтан'],
@@ -782,7 +782,7 @@ QUESTIONS.history = [
   {
     difficulty: 7,
     question: 'Какой народ создал алфавит, ставший основой греческого?',
-    image: 'ancient ruins',
+    tags: ['greek alphabet'],
     correct: 'Финикийцы',
     wrong: {
       1: ['Викинги', 'Ацтеки', 'Хоббиты'],
@@ -795,7 +795,7 @@ QUESTIONS.history = [
   {
     difficulty: 8,
     question: 'В каком году произошло Стояние на реке Угре?',
-    image: 'river',
+    tags: ['river'],
     correct: '1480',
     wrong: {
       1: ['1812', '1917', '1961'],
@@ -806,7 +806,7 @@ QUESTIONS.history = [
   {
     difficulty: 8,
     question: 'Как звали византийскую принцессу, ставшую женой Ивана III?',
-    image: 'byzantine',
+    tags: ['byzantine'],
     correct: 'Софья Палеолог',
     wrong: {
       1: ['Клеопатра', 'Елена Прекрасная', 'Царевна-лягушка'],
@@ -817,7 +817,7 @@ QUESTIONS.history = [
   {
     difficulty: 8,
     question: 'Кто напечатал первую точно датированную книгу в Москве?',
-    image: 'printing press',
+    tags: ['printing press'],
     correct: 'Иван Фёдоров',
     wrong: {
       1: ['Пушкин', 'Буратино', 'Стив Джобс'],
@@ -828,7 +828,7 @@ QUESTIONS.history = [
   {
     difficulty: 8,
     question: 'Как назывался день, когда крестьяне могли уйти от одного помещика к другому?',
-    image: 'russian village autumn',
+    tags: ['peasant', 'village'],
     correct: 'Юрьев день',
     wrong: {
       1: ['День Победы', 'Новый год', 'День сурка'],
@@ -839,7 +839,7 @@ QUESTIONS.history = [
   {
     difficulty: 8,
     question: 'В каком году Москва впервые упоминается в летописи?',
-    image: 'moscow kremlin',
+    tags: ['moscow'],
     correct: '1147',
     wrong: {
       1: ['1703', '1812', '1917'],
@@ -850,7 +850,7 @@ QUESTIONS.history = [
   {
     difficulty: 8,
     question: 'Какой документ 1215 года ограничил власть английского короля?',
-    image: 'old manuscript',
+    tags: ['england', 'castle'],
     correct: 'Великая хартия вольностей',
     wrong: {
       1: ['Гарантийный талон', 'Книга рекордов', 'Конституция РФ'],
@@ -861,7 +861,7 @@ QUESTIONS.history = [
   {
     difficulty: 8,
     question: 'Кто командовал русским флотом в Синопском сражении?',
-    image: 'sailing warship',
+    tags: ['sailing warship'],
     correct: 'Нахимов',
     wrong: {
       1: ['Колумб', 'Джек Воробей', 'Гагарин'],
@@ -872,7 +872,7 @@ QUESTIONS.history = [
   {
     difficulty: 8,
     question: 'Какой год считается годом падения Западной Римской империи?',
-    image: 'roman ruins',
+    tags: ['roman ruins'],
     correct: '476',
     wrong: {
       1: ['1812', '1917', '2000'],
@@ -883,7 +883,7 @@ QUESTIONS.history = [
   {
     difficulty: 8,
     question: 'Какой фараон был мужем Нефертити?',
-    image: 'egyptian statue',
+    tags: ['nefertiti'],
     correct: 'Эхнатон',
     wrong: {
       1: ['Наполеон', 'Цезарь', 'Аладдин'],
@@ -894,7 +894,7 @@ QUESTIONS.history = [
   {
     difficulty: 8,
     question: 'В каком году был заключён Ништадтский мир со Швецией?',
-    image: 'baltic sea',
+    tags: ['sweden'],
     correct: '1721',
     wrong: {
       1: ['1380', '1812', '1945'],
@@ -907,7 +907,7 @@ QUESTIONS.history = [
   {
     difficulty: 9,
     question: 'Как звали последнего императора Византии?',
-    image: 'constantinople walls',
+    tags: ['constantinople'],
     correct: 'Константин XI',
     wrong: {
       1: ['Николай II', 'Карл Великий', 'Наполеон'],
@@ -918,7 +918,7 @@ QUESTIONS.history = [
   {
     difficulty: 9,
     question: 'Как звали коня Александра Македонского?',
-    image: 'horse statue',
+    tags: ['horse', 'statue'],
     correct: 'Буцефал',
     wrong: {
       1: ['Иго-го', 'Юлий', 'Сивка-Бурка'],
@@ -929,7 +929,7 @@ QUESTIONS.history = [
   {
     difficulty: 9,
     question: 'Как назывался первый тайный союз будущих декабристов?',
-    image: 'senate square',
+    tags: ['conspiracy'],
     correct: 'Союз спасения',
     wrong: {
       1: ['Союзмультфильм', 'Клуб знатоков', 'Тимуровцы'],
@@ -940,7 +940,7 @@ QUESTIONS.history = [
   {
     difficulty: 9,
     question: 'Где в 1949 году испытали первую советскую атомную бомбу?',
-    image: 'steppe',
+    tags: ['nuclear test'],
     correct: 'Семипалатинск',
     wrong: {
       1: ['Сочи', 'Лас-Вегас', 'Простоквашино'],
@@ -951,7 +951,7 @@ QUESTIONS.history = [
   {
     difficulty: 9,
     question: 'Кто был первым патриархом Московским?',
-    image: 'orthodox monastery',
+    tags: ['orthodox church'],
     correct: 'Иов',
     wrong: {
       1: ['Распутин', 'Дед Мороз', 'Гэндальф'],
@@ -962,7 +962,7 @@ QUESTIONS.history = [
   {
     difficulty: 9,
     question: 'Как называлась столица Золотой Орды?',
-    image: 'desert steppe',
+    tags: ['steppe', 'nomads'],
     correct: 'Сарай',
     wrong: {
       1: ['Берлин', 'Лас-Вегас', 'Изумрудный город'],
@@ -973,7 +973,7 @@ QUESTIONS.history = [
   {
     difficulty: 9,
     question: 'Какой римский полководец разбил Ганнибала при Заме?',
-    image: 'roman soldier',
+    tags: ['war elephant'],
     correct: 'Сципион',
     wrong: {
       1: ['Наполеон', 'Суворов', 'Гладиатор'],
@@ -984,7 +984,7 @@ QUESTIONS.history = [
   {
     difficulty: 9,
     question: 'Как назывался свод законов Русского государства 1649 года?',
-    image: 'old manuscript',
+    tags: ['law', 'old book'],
     correct: 'Соборное уложение',
     wrong: {
       1: ['Кодекс самурая', 'ПДД', 'Устав ООН'],
@@ -995,7 +995,7 @@ QUESTIONS.history = [
   {
     difficulty: 9,
     question: 'При каком императоре построили собор Святой Софии в Константинополе?',
-    image: 'hagia sophia',
+    tags: ['hagia sophia'],
     correct: 'Юстиниан',
     wrong: {
       1: ['Наполеон', 'Пётр I', 'Зевс'],
@@ -1006,7 +1006,7 @@ QUESTIONS.history = [
   {
     difficulty: 9,
     question: 'Какой орден Пётр I учредил первым?',
-    image: 'medal',
+    tags: ['medal'],
     correct: 'Андрея Первозванного',
     wrong: {
       1: ['Орден джедаев', 'Орден тамплиеров', 'Орден Феникса'],
@@ -1019,7 +1019,7 @@ QUESTIONS.history = [
   {
     difficulty: 10,
     question: 'Как называлась столица государства Чиму?',
-    image: 'peru desert ruins',
+    tags: ['peru', 'ruins'],
     correct: 'Чан-Чан',
     wrong: {
       1: ['Мадрид', 'Рио-де-Жанейро', 'Эльдорадо'],
@@ -1030,7 +1030,7 @@ QUESTIONS.history = [
   {
     difficulty: 10,
     question: 'В каком году основан Гарвардский университет?',
-    image: 'harvard',
+    tags: ['harvard'],
     correct: '1636',
     wrong: {
       1: ['1147', '1917', '2001'],
@@ -1041,7 +1041,7 @@ QUESTIONS.history = [
   {
     difficulty: 10,
     question: 'Какой полководец Юстиниана отвоевал Италию у остготов?',
-    image: 'byzantine mosaic',
+    tags: ['byzantine mosaic'],
     correct: 'Велизарий',
     wrong: {
       1: ['Суворов', 'Наполеон', 'Конан'],
@@ -1052,7 +1052,7 @@ QUESTIONS.history = [
   {
     difficulty: 10,
     question: 'Как звали жену Ярослава Мудрого?',
-    image: 'medieval fresco',
+    tags: ['medieval', 'princess'],
     correct: 'Ингигерда',
     wrong: {
       1: ['Клеопатра', 'Василиса', 'Брунгильда'],
@@ -1063,7 +1063,7 @@ QUESTIONS.history = [
   {
     difficulty: 10,
     question: 'В каком году произошла битва на Калке?',
-    image: 'steppe river',
+    tags: ['steppe', 'river'],
     correct: '1223',
     wrong: {
       1: ['1812', '1945', '2023'],
@@ -1074,7 +1074,7 @@ QUESTIONS.history = [
   {
     difficulty: 10,
     question: 'Как называлось первое постоянное английское поселение в Америке?',
-    image: 'colonial village',
+    tags: ['colonial village'],
     correct: 'Джеймстаун',
     wrong: {
       1: ['Лондон', 'Голливуд', 'Простоквашино'],
@@ -1085,7 +1085,7 @@ QUESTIONS.history = [
   {
     difficulty: 10,
     question: 'Как звали коня, которого Калигула хотел сделать консулом?',
-    image: 'roman emperor bust',
+    tags: ['horse', 'roman'],
     correct: 'Инцитат',
     wrong: {
       1: ['Конёк-Горбунок', 'Плотва', 'Пржевальский'],
@@ -1096,7 +1096,7 @@ QUESTIONS.history = [
   {
     difficulty: 10,
     question: 'При какой династии построили Запретный город в Пекине?',
-    image: 'forbidden city',
+    tags: ['forbidden city'],
     correct: 'Мин',
     wrong: {
       1: ['Романовы', 'Тюдоры', 'Самураи'],
@@ -1107,7 +1107,7 @@ QUESTIONS.history = [
   {
     difficulty: 10,
     question: 'Кто стал первым королём из династии Каролингов?',
-    image: 'medieval crown',
+    tags: ['medieval', 'crown'],
     correct: 'Пипин Короткий',
     wrong: {
       1: ['Наполеон', 'Король Артур', 'Пиноккио'],
@@ -1118,7 +1118,7 @@ QUESTIONS.history = [
   {
     difficulty: 10,
     question: 'Какой договор 1494 года разделил мир между Испанией и Португалией?',
-    image: 'old world map',
+    tags: ['old map'],
     correct: 'Тордесильясский',
     wrong: {
       1: ['Договор аренды', 'Кодекс пирата', 'Устав ООН'],
