@@ -9,7 +9,14 @@
 <body>
   <main id="app">
     <h1>Squiz</h1>
-    <p>Викторина скоро будет здесь.</p>
+
+    <form id="search-form" class="search">
+      <input id="query" type="search" placeholder="Слова на английском, например: cat" autocomplete="off" required>
+      <button type="submit">Найти</button>
+    </form>
+
+    <p id="status" class="status"></p>
+    <img id="result" class="result" alt="" hidden>
   </main>
   <script src="script.js"></script>
 </body>
