@@ -305,6 +305,16 @@ button {
   min-width: 0;
 }
 
+/* Without the speech and the info (the default): just the character, in the middle */
+.game.quiet .enemy {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+.game.quiet .enemy-side {
+  display: none;
+}
+
 /* Comic speech bubble with a tail pointing at the enemy */
 .speech {
   position: relative;

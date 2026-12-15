@@ -29,6 +29,8 @@ const ANSWER_COUNT = clamp(Number(params.get('answers')) || 4, MIN_ANSWERS, MAX_
 // Effects granted at the start of a run, for testing: ?effects=rich:2:3,visitor:4,topic:history:5
 // (id:power:duration; missing numbers are random within the ranges in data/effects.js).
 const START_EFFECTS = params.get('effects');
+// In-game speech bubble, name and title of the character; hidden by default: ?speech
+const SHOW_ENEMY_SPEECH = params.has('speech');
 // Debug panel in the menu to start a run from any floor: ?debug
 const DEBUG = params.has('debug');
 
@@ -1242,6 +1244,8 @@ for (const button of el.abilities) {
 }
 
 el.play.addEventListener('click', () => startRun());
+
+el.screens.game.classList.toggle('quiet', !SHOW_ENEMY_SPEECH);
 
 if (DEBUG) {
   el.debugFloor.replaceChildren(...LEVELS.map((level) => new Option(`${level.level}. ${level.character}`, level.level)));
