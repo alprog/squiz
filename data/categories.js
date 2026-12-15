@@ -79,7 +79,7 @@ const CATEGORIES = [
   {
     id: 'space',
     name: 'Космос',
-    description: 'Планеты, звёзды, ракеты и космонавты.',
+    description: 'Планеты, звёзды, галактики, Вселенная и полёты в космос.',
     icon: 'categories/space.png',
   },
   {
@@ -87,6 +87,12 @@ const CATEGORIES = [
     name: 'Транспорт',
     description: 'Машины, поезда, корабли и самолёты.',
     icon: 'categories/transport.png',
+  },
+  {
+    id: 'celebrities',
+    name: 'Знаменитости',
+    description: 'Звёзды, их настоящие имена, семьи, прозвища и истории.',
+    icon: 'categories/celebrities.png',
   },
   {
     id: 'food',
