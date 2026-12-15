@@ -21,6 +21,11 @@
       </div>
       <button id="play" type="button" class="primary big">Играть</button>
       <button id="open-stats" type="button" class="secondary">Статистика</button>
+      <!-- Debug: start from any floor. Shown only with ?debug in the address. -->
+      <div id="debug" class="debug" hidden>
+        <select id="debug-floor" aria-label="Этаж"></select>
+        <button id="debug-start" type="button" class="secondary">Старт с этажа</button>
+      </div>
     </section>
 
     <section id="screen-stats" class="screen stats" hidden>

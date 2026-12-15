@@ -114,9 +114,9 @@ const CATEGORY_TYPES = [
       },
       {
         id: 'arts',
+        icon: 'categories/art.png',
         name: 'Изобразительное искусство',
         description: 'Живопись, скульптура и архитектура.',
-        icon: 'categories/arts.png',
         members: ['painting', 'sculpture', 'architecture'],
       },
       {
@@ -233,9 +233,9 @@ const CATEGORY_TYPES = [
       },
       {
         id: 'computers',
+        icon: 'categories/technology.png',
         name: 'Компьютеры и интернет',
         description: 'Устройства, программы, языки программирования, сеть, соцсети и кибербезопасность.',
-        icon: 'categories/computers.png',
       },
       {
         id: 'cosmonautics',
@@ -257,31 +257,37 @@ const CATEGORY_TYPES = [
     categories: [
       {
         id: 'ancient',
+        icon: 'categories/ancient.png',
         name: 'Древний мир',
         description: 'До падения Рима: древние цивилизации и античность.',
       },
       {
         id: 'medieval',
+        icon: 'categories/medieval.png',
         name: 'Средневековье',
         description: 'Примерно с V по XV век.',
       },
       {
         id: 'modernAge',
+        icon: 'categories/modernAge.png',
         name: 'Новое время',
         description: 'Примерно с XVI по XIX век.',
       },
       {
         id: 'century20',
+        icon: 'categories/century20.png',
         name: 'XX век',
         description: '1901–2000 годы.',
       },
       {
         id: 'century21',
+        icon: 'categories/present.png',
         name: 'XXI век',
         description: 'С 2001 года до наших дней.',
       },
       {
         id: 'future',
+        icon: 'categories/future.png',
         name: 'Будущее',
         description: 'Прогнозы, фантастика и то, чего ещё не было.',
       },
@@ -293,37 +299,44 @@ const CATEGORY_TYPES = [
     categories: [
       {
         id: 'cis',
+        icon: 'categories/cis.png',
         name: 'СНГ',
         description: 'Россия и другие страны бывшего СССР.',
       },
       {
         id: 'foreign',
+        icon: 'categories/foreign.png',
         name: 'Зарубежье',
         description: 'Всё, кроме стран СНГ.',
         members: ['europe', 'asia', 'africa', 'americas', 'oceania'],
       },
       {
         id: 'europe',
+        icon: 'categories/europe.png',
         name: 'Европа',
         description: 'Европа, кроме стран СНГ.',
       },
       {
         id: 'asia',
+        icon: 'categories/asia.png',
         name: 'Азия',
         description: 'Азия, кроме стран СНГ.',
       },
       {
         id: 'africa',
+        icon: 'categories/africa.png',
         name: 'Африка',
         description: 'Страны и народы Африки.',
       },
       {
         id: 'americas',
+        icon: 'categories/americas.png',
         name: 'Америка',
         description: 'Северная, Центральная и Южная Америка.',
       },
       {
         id: 'oceania',
+        icon: 'categories/oceania.png',
         name: 'Океания и Антарктида',
         description: 'Австралия, острова Тихого океана и Антарктида.',
       },
@@ -335,16 +348,19 @@ const CATEGORY_TYPES = [
     categories: [
       {
         id: 'real',
+        icon: 'categories/real.png',
         name: 'Реальный',
         description: 'То, что есть или было на самом деле.',
       },
       {
         id: 'fiction',
+        icon: 'categories/fiction.png',
         name: 'Художественный',
         description: 'Книги, фильмы, мифы и игры: выдуманные миры и герои.',
       },
       {
         id: 'abstract',
+        icon: 'categories/abstract.png',
         name: 'Абстрактный',
         description: 'Числа, понятия, правила и законы.',
       },
@@ -356,21 +372,25 @@ const CATEGORY_TYPES = [
     categories: [
       {
         id: 'high',
+        icon: 'categories/culture2.png',
         name: 'Высокая',
         description: 'Классика и наука: то, что изучают в школе и вузе и хранят в музеях.',
       },
       {
         id: 'folk',
+        icon: 'categories/folk.png',
         name: 'Народная',
         description: 'Фольклор: сказки, былины, обряды, поверья и традиции.',
       },
       {
         id: 'mass',
+        icon: 'categories/mass.png',
         name: 'Массовая',
         description: 'То, что знают все: эстрада, популярное кино, спорт, быт.',
       },
       {
         id: 'geek',
+        icon: 'categories/geek.png',
         name: 'Гиковская',
         description: 'Игры, фантастика, супергерои, аниме, интернет и молодёжная культура.',
       },

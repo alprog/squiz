@@ -29,6 +29,8 @@ const ANSWER_COUNT = clamp(Number(params.get('answers')) || 4, MIN_ANSWERS, MAX_
 // Effects granted at the start of a run, for testing: ?effects=rich:2:3,visitor:4,topic:history:5
 // (id:power:duration; missing numbers are random within the ranges in data/effects.js).
 const START_EFFECTS = params.get('effects');
+// Debug panel in the menu to start a run from any floor: ?debug
+const DEBUG = params.has('debug');
 
 const el = {
   screens: {
@@ -50,6 +52,9 @@ const el = {
   eventOptions: document.getElementById('event-options'),
   record: document.getElementById('record'),
   play: document.getElementById('play'),
+  debug: document.getElementById('debug'),
+  debugFloor: document.getElementById('debug-floor'),
+  debugStart: document.getElementById('debug-start'),
   talkFloor: document.getElementById('talk-floor'),
   talkImage: document.getElementById('talk-image'),
   talkName: document.getElementById('talk-name'),
@@ -824,11 +829,13 @@ function stopTimer() {
 
 // ---------- Game flow ----------
 
-function startRun() {
+// floor: where the run begins; above 1 only from the debug panel (the prologue is skipped then).
+function startRun(floor = 1) {
   state = {
     lives: START_LIVES,
     gold: 0,
-    floor: 1,
+    floor,
+    startFloor: floor, // for «Заново»
     progress: 0,
     results: [], // true / false for each answered question of the floor
     abilities: { ...START_ABILITIES },
@@ -849,7 +856,11 @@ function startRun() {
     addEffect(id, value, duration ? Number(duration) : undefined);
   }
   el.gameOver.hidden = true;
-  playScene('runStart', 1, showTalk);
+  if (floor === 1) {
+    playScene('runStart', 1, showTalk);
+  } else {
+    showTalk();
+  }
 }
 
 // Shows the prepared question once its photo is loaded (or after PHOTO_WAIT_MS),
@@ -1230,7 +1241,13 @@ for (const button of el.abilities) {
   });
 }
 
-el.play.addEventListener('click', startRun);
+el.play.addEventListener('click', () => startRun());
+
+if (DEBUG) {
+  el.debugFloor.replaceChildren(...LEVELS.map((level) => new Option(`${level.level}. ${level.character}`, level.level)));
+  el.debugStart.addEventListener('click', () => startRun(Number(el.debugFloor.value)));
+  el.debug.hidden = false;
+}
 el.openStats.addEventListener('click', showStats);
 el.statsBack.addEventListener('click', showMenu);
 el.statsReset.addEventListener('click', () => {
@@ -1244,7 +1261,7 @@ el.resetYes.addEventListener('click', () => {
   resetProgress();
   showStats();
 });
-el.restart.addEventListener('click', startRun);
+el.restart.addEventListener('click', () => startRun(state.startFloor));
 el.toMenu.addEventListener('click', () => {
   el.gameOver.hidden = true;
   showMenu();

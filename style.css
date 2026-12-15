@@ -986,3 +986,35 @@ button {
 .stats-name.group {
   font-weight: 700;
 }
+
+/* Debug panel in the menu (?debug) */
+.debug {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.debug select {
+  flex: 1 1 60%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.debug select option {
+  color: #000;
+}
+
+.debug button {
+  flex: 0 0 auto;
+  width: auto;
+  padding-inline: 16px;
+}
+
+.debug[hidden] {
+  display: none;
+}
