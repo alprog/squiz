@@ -12,6 +12,7 @@ const EXTRA_TIME_MS = 10000;
 const NEXT_DELAY_CORRECT_MS = 1200;
 const NEXT_DELAY_WRONG_MS = 2200;
 const START_ABILITIES = { half: 2, time: 1, skip: 1, hint: 1 };
+const RECORD_KEY = 'squiz.record';
 
 // Placeholder enemy lines; later they can be per character.
 const PHRASES = {
@@ -26,8 +27,20 @@ const ANSWER_COUNT = Math.min(8, Math.max(2,
   Number(new URLSearchParams(location.search).get('answers')) || 4));
 
 const el = {
-  lives: document.getElementById('lives'),
-  gold: document.getElementById('gold'),
+  screens: {
+    menu: document.getElementById('screen-menu'),
+    talk: document.getElementById('screen-talk'),
+    game: document.getElementById('screen-game'),
+  },
+  record: document.getElementById('record'),
+  play: document.getElementById('play'),
+  talkFloor: document.getElementById('talk-floor'),
+  talkImage: document.getElementById('talk-image'),
+  talkName: document.getElementById('talk-name'),
+  talkSpeech: document.getElementById('talk-speech'),
+  talkReplies: document.getElementById('talk-replies'),
+  lives: document.querySelectorAll('.lives'),
+  gold: document.querySelectorAll('#gold, .talk-gold'),
   enemyImage: document.getElementById('enemy-image'),
   enemyName: document.getElementById('enemy-name'),
   enemyTitle: document.getElementById('enemy-title'),
@@ -40,7 +53,9 @@ const el = {
   abilities: document.querySelectorAll('.ability'),
   gameOver: document.getElementById('game-over'),
   gameOverText: document.getElementById('game-over-text'),
+  newRecord: document.getElementById('new-record'),
   restart: document.getElementById('restart'),
+  toMenu: document.getElementById('to-menu'),
 };
 
 const allQuestions = Object.values(window.QUESTIONS).flat();
@@ -82,6 +97,82 @@ function pickQuestion(floor) {
   const question = randomItem(pool);
   state.used.add(question);
   return question;
+}
+
+// ---------- Record ----------
+
+// The best run is kept in the browser: { gold, floor, won }.
+function loadRecord() {
+  try {
+    return JSON.parse(localStorage.getItem(RECORD_KEY));
+  } catch {
+    return null;
+  }
+}
+
+// Saves the run if it beats the record (more gold wins). Returns true for a new record.
+function saveRecord(run) {
+  const record = loadRecord();
+  if (record && record.gold >= run.gold) return false;
+  try {
+    localStorage.setItem(RECORD_KEY, JSON.stringify(run));
+  } catch (error) {
+    console.error(error);
+  }
+  return true;
+}
+
+function describeRecord(record) {
+  if (!record) return 'Пока нет';
+  const where = record.won ? 'все этажи пройдены' : `этаж ${record.floor}`;
+  return `🪙 ${record.gold} · ${where}`;
+}
+
+// ---------- Screens ----------
+
+function showScreen(name) {
+  for (const [key, screen] of Object.entries(el.screens)) {
+    screen.hidden = key !== name;
+  }
+}
+
+// Stops everything that belongs to the current question.
+function leaveRound() {
+  clearTimeout(nextTimeout);
+  stopTimer();
+  roundId++;
+  current = null;
+}
+
+function showMenu() {
+  leaveRound();
+  el.record.textContent = describeRecord(loadRecord());
+  showScreen('menu');
+}
+
+// Meeting with the floor's character before the fight.
+function showTalk() {
+  leaveRound();
+  const level = LEVELS[state.floor - 1];
+  el.talkFloor.textContent = `Этаж ${state.floor} · ${level.name}`;
+  el.talkImage.src = level.image;
+  el.talkImage.alt = level.character;
+  el.talkName.textContent = level.character;
+  el.talkSpeech.textContent = level.greeting;
+  el.talkReplies.replaceChildren(...level.replies.map((text) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = text;
+    button.addEventListener('click', startFloor);
+    return button;
+  }));
+  renderHud();
+  showScreen('talk');
+}
+
+function startFloor() {
+  showScreen('game');
+  nextQuestion();
 }
 
 // ---------- Photo ----------
@@ -127,8 +218,9 @@ async function showPhoto(tags, id) {
 // ---------- Rendering ----------
 
 function renderHud() {
-  el.lives.textContent = '❤️'.repeat(state.lives) + '🖤'.repeat(START_LIVES - state.lives);
-  el.gold.textContent = state.gold;
+  const hearts = '❤️'.repeat(state.lives) + '🖤'.repeat(START_LIVES - state.lives);
+  el.lives.forEach((node) => { node.textContent = hearts; });
+  el.gold.forEach((node) => { node.textContent = state.gold; });
 }
 
 function renderEnemy() {
@@ -183,7 +275,7 @@ function startRun() {
     used: new Set(),
   };
   el.gameOver.hidden = true;
-  nextQuestion();
+  showTalk();
 }
 
 function nextQuestion() {
@@ -259,12 +351,16 @@ function afterRound() {
     }
     state.floor++;
     state.progress = 0;
+    showTalk();
+    return;
   }
   nextQuestion();
 }
 
 function endRun(won) {
+  leaveRound();
   const level = LEVELS[state.floor - 1];
+  el.newRecord.hidden = !saveRecord({ gold: state.gold, floor: state.floor, won });
   el.gameOver.querySelector('h2').textContent = won ? 'Победа!' : 'Игра окончена';
   el.gameOverText.textContent = won
     ? `Вы прошли все этажи и собрали ${state.gold} 🪙`
@@ -308,6 +404,11 @@ for (const button of el.abilities) {
   });
 }
 
+el.play.addEventListener('click', startRun);
 el.restart.addEventListener('click', startRun);
+el.toMenu.addEventListener('click', () => {
+  el.gameOver.hidden = true;
+  showMenu();
+});
 
-startRun();
+showMenu();

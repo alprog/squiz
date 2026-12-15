@@ -2,6 +2,7 @@
 
 // Difficulty levels 1–10.
 // knownBy: approximate share of adults (in %) who should know the answer.
+// greeting: what the character says when the player meets it; replies: the player's answers.
 const LEVELS = [
   {
     level: 1,
@@ -10,6 +11,8 @@ const LEVELS = [
     description: 'То, что знают все: хватит бытового опыта.',
     knownBy: 99,
     image: 'characters/01.png',
+    greeting: 'Гав! Я Пёс, сторожу этот этаж. Или не этот? Неважно — давай вопросы!',
+    replies: ['Давай!', 'Хороший пёс'],
   },
   {
     level: 2,
@@ -18,6 +21,8 @@ const LEVELS = [
     description: 'Факты на слуху, знакомые по новостям, фильмам и разговорам.',
     knownBy: 90,
     image: 'characters/02.png',
+    greeting: 'Мур? Я Котёнок, обошёл полмира. А ты много знаешь? Сейчас проверим, мур!',
+    replies: ['Проверим', 'Кис-кис'],
   },
   {
     level: 3,
@@ -26,6 +31,8 @@ const LEVELS = [
     description: 'Школьная база, которую помнят почти все.',
     knownBy: 80,
     image: 'characters/03.png',
+    greeting: 'Так-так, записываю: новый участник. Я Свинка, круглая отличница. Готовы к опросу?',
+    replies: ['Готов', 'Можно списать?'],
   },
   {
     level: 4,
@@ -34,6 +41,8 @@ const LEVELS = [
     description: 'Знания, которые есть у большинства, но не всегда лежат на поверхности.',
     knownBy: 65,
     image: 'characters/04.png',
+    greeting: 'Ну-ну. Я Барсук. Копаю глубоко, и вопросы у меня с подвохом. Копнём?',
+    replies: ['Копнём', 'Только неглубоко'],
   },
   {
     level: 5,
@@ -42,6 +51,8 @@ const LEVELS = [
     description: 'Детали, которые многие успели забыть.',
     knownBy: 50,
     image: 'characters/05.png',
+    greeting: 'Ах, дорогуша, какая встреча! Я Лиса. Не переживай, я буду почти честной.',
+    replies: ['Посмотрим', 'Не заговаривай зубы'],
   },
   {
     level: 6,
@@ -50,6 +61,8 @@ const LEVELS = [
     description: 'Широкий кругозор: выручает привычка читать и замечать детали.',
     knownBy: 35,
     image: 'characters/06.png',
+    greeting: 'Енот, частный детектив. Улики говорят, что ты пришёл за ответами. Начнём допрос.',
+    replies: ['Начнём', 'Я ни при чём'],
   },
   {
     level: 7,
@@ -58,6 +71,8 @@ const LEVELS = [
     description: 'Для тех, кто интересуется темой больше обычного.',
     knownBy: 25,
     image: 'characters/07.png',
+    greeting: 'Кар. Я Ворон. Слов мало. Вопросов много. Кар.',
+    replies: ['Кар', 'Начинай'],
   },
   {
     level: 8,
@@ -66,6 +81,8 @@ const LEVELS = [
     description: 'Нужно по-настоящему увлекаться темой.',
     knownBy: 15,
     image: 'characters/08.png',
+    greeting: 'Коллега, присаживайтесь. Профессор Сова. Экзамен строгий, пересдач не бывает.',
+    replies: ['Я готов', 'Можно билет полегче?'],
   },
   {
     level: 9,
@@ -74,6 +91,8 @@ const LEVELS = [
     description: 'Для тех, кто глубоко в теме: второстепенные имена, точные даты, внутреннее устройство вещей.',
     knownBy: 5,
     image: 'characters/09.png',
+    greeting: 'Эй, юнга! Старый Осьминог повидал все моря. Посмотрим, что повидал ты.',
+    replies: ['Есть, капитан!', 'Полный вперёд'],
   },
   {
     level: 10,
@@ -82,5 +101,7 @@ const LEVELS = [
     description: 'Редкие факты, известные очень немногим.',
     knownBy: 1,
     image: 'characters/10.png',
+    greeting: 'Смертный, ты дошёл до вершины. Я Слон, и я знаю всё. Докажи, что достоин.',
+    replies: ['Докажу', 'Я готов'],
   },
 ];

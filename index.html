@@ -7,48 +7,80 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="game">
-    <header class="hud">
-      <div id="lives" class="lives" aria-label="Жизни"></div>
-      <div class="gold" aria-label="Золото">🪙 <span id="gold">0</span></div>
-    </header>
+  <!-- One page, several screens: only one .screen is visible at a time. -->
+  <main class="app">
+    <section id="screen-menu" class="screen menu">
+      <div class="menu-head">
+        <h1 class="logo">Squiz</h1>
+        <p class="tagline">Десять этажей. Десять хранителей. Три жизни.</p>
+      </div>
+      <img class="menu-image" src="characters/10.png" alt="">
+      <div class="record">
+        <div class="record-label">Ваш рекорд</div>
+        <div id="record" class="record-value"></div>
+      </div>
+      <button id="play" type="button" class="primary big">Играть</button>
+    </section>
 
-    <section class="enemy">
-      <img id="enemy-image" class="enemy-image" alt="">
-      <div class="enemy-side">
-        <div id="enemy-speech" class="speech" aria-live="polite"></div>
-        <div class="enemy-info">
-          <div id="enemy-name" class="enemy-name"></div>
-          <div id="enemy-title" class="enemy-title"></div>
-          <div class="bar enemy-bar"><div id="enemy-progress" class="bar-fill"></div></div>
+    <section id="screen-talk" class="screen talk" hidden>
+      <header class="hud">
+        <div class="lives talk-lives" aria-label="Жизни"></div>
+        <div class="gold" aria-label="Золото">🪙 <span class="talk-gold">0</span></div>
+      </header>
+      <div id="talk-floor" class="talk-floor"></div>
+      <img id="talk-image" class="talk-image" alt="">
+      <div id="talk-name" class="talk-name"></div>
+      <div id="talk-speech" class="speech speech-up"></div>
+      <div id="talk-replies" class="talk-replies"></div>
+    </section>
+
+    <section id="screen-game" class="screen game" hidden>
+      <header class="hud">
+        <div id="lives" class="lives" aria-label="Жизни"></div>
+        <div class="gold" aria-label="Золото">🪙 <span id="gold">0</span></div>
+      </header>
+
+      <section class="enemy">
+        <img id="enemy-image" class="enemy-image" alt="">
+        <div class="enemy-side">
+          <div id="enemy-speech" class="speech" aria-live="polite"></div>
+          <div class="enemy-info">
+            <div id="enemy-name" class="enemy-name"></div>
+            <div id="enemy-title" class="enemy-title"></div>
+            <div class="bar enemy-bar"><div id="enemy-progress" class="bar-fill"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="picture">
+        <img id="picture" alt="">
+      </div>
+
+      <div class="bar timer-bar"><div id="timer" class="bar-fill"></div></div>
+
+      <h2 id="question" class="question"></h2>
+      <div id="answers" class="answers"></div>
+
+      <!-- Hidden for now; remove the hidden attribute to bring the panel back. -->
+      <nav class="abilities" aria-label="Способности" hidden>
+        <button type="button" class="ability" data-ability="half">½<span class="ability-name">50/50</span><span class="ability-count">2</span></button>
+        <button type="button" class="ability" data-ability="time">⏱<span class="ability-name">+10 с</span><span class="ability-count">1</span></button>
+        <button type="button" class="ability" data-ability="skip">⏭<span class="ability-name">Пропуск</span><span class="ability-count">1</span></button>
+        <button type="button" class="ability" data-ability="hint">💡<span class="ability-name">Подсказка</span><span class="ability-count">1</span></button>
+      </nav>
+
+      <div id="game-over" class="overlay" hidden>
+        <div class="overlay-box">
+          <h2>Игра окончена</h2>
+          <p id="game-over-text"></p>
+          <p id="new-record" class="new-record" hidden>Новый рекорд!</p>
+          <div class="overlay-buttons">
+            <button id="restart" type="button" class="primary">Заново</button>
+            <button id="to-menu" type="button" class="secondary">В меню</button>
+          </div>
         </div>
       </div>
     </section>
-
-    <div class="picture">
-      <img id="picture" alt="">
-    </div>
-
-    <div class="bar timer-bar"><div id="timer" class="bar-fill"></div></div>
-
-    <h2 id="question" class="question"></h2>
-    <div id="answers" class="answers"></div>
-
-    <!-- Hidden for now; remove the hidden attribute to bring the panel back. -->
-    <nav class="abilities" aria-label="Способности" hidden>
-      <button type="button" class="ability" data-ability="half">½<span class="ability-name">50/50</span><span class="ability-count">2</span></button>
-      <button type="button" class="ability" data-ability="time">⏱<span class="ability-name">+10 с</span><span class="ability-count">1</span></button>
-      <button type="button" class="ability" data-ability="skip">⏭<span class="ability-name">Пропуск</span><span class="ability-count">1</span></button>
-      <button type="button" class="ability" data-ability="hint">💡<span class="ability-name">Подсказка</span><span class="ability-count">1</span></button>
-    </nav>
-
-    <div id="game-over" class="overlay" hidden>
-      <div class="overlay-box">
-        <h2>Игра окончена</h2>
-        <p id="game-over-text"></p>
-        <button id="restart" type="button" class="primary">Заново</button>
-      </div>
-    </div>
   </main>
 
   <script src="data/levels.js"></script>
