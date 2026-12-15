@@ -133,9 +133,12 @@ function pickAnswers(question, count, bias) {
 }
 
 // category: only questions of this category, if it has any of that level.
-function pickQuestion(level, category) {
+// avoid: no questions of these categories, if that leaves any.
+function pickQuestion(level, category, avoid = []) {
   const ofLevel = allQuestions.filter((q) => q.difficulty === level);
-  const ofCategory = ofLevel.filter((q) => q.categories.includes(category));
+  const allowed = ofLevel.filter((q) => !q.categories.some((id) => avoid.includes(id)));
+  const ofCategory = (allowed.length ? allowed : ofLevel)
+    .filter((q) => category === undefined || q.categories.includes(category));
   const candidates = ofCategory.length ? ofCategory : ofLevel;
   const fresh = candidates.filter((q) => !state.used.has(q));
   const pool = fresh.length ? fresh : candidates;
@@ -400,11 +403,17 @@ function prepareQuestion(ahead = 0) {
   pending = makePending(ahead, activeEffect('topic', ahead)?.power);
 }
 
-// Picks a question (of the category, if given) and starts downloading its photo.
-function makePending(ahead, category) {
+// Picks a question (of the category, if given; none of the avoided ones, if possible)
+// and starts downloading its photo.
+function makePending(ahead, category, avoid) {
   const speakerAt = speakerLevel(ahead);
-  const question = pickQuestion(randomQuestionLevel(speakerAt), category);
+  const question = pickQuestion(randomQuestionLevel(speakerAt), category, avoid);
   return { speaker: speakerAt, category, question, photo: preloadPhoto(question.tags) };
+}
+
+// The main topic of a question: its first topic category.
+function mainTopic(question) {
+  return question.categories.find((id) => CATEGORY_BY_ID[id].type === 'topic');
 }
 
 // Forgets the prepared question and returns it to the pool.
@@ -709,11 +718,6 @@ function showEvent(kind) {
   el.eventTitle.textContent = title;
   el.eventText.textContent = text;
   const offers = eventOffers(kind);
-  // For a topic choice, the first question of each category starts loading now,
-  // so whichever the player picks is ready at once.
-  if (kind === 'topic') {
-    for (const offer of offers) offer.prepared = makePending(0, offer.power);
-  }
   el.eventOptions.replaceChildren(...offers.map((offer) => renderOffer(offer, offers)));
   renderHud();
   renderEffects();
@@ -789,15 +793,29 @@ function drawEventKind() {
   return kind;
 }
 
-// The effects an event offers to choose from: [{ id, power, duration }].
+// The effects an event offers to choose from: [{ id, power, duration, prepared? }].
 function eventOffers(kind) {
   if (kind === 'topic') {
     // Categories differ only in the subject, so both last the same number of questions,
     // and never past the end of the current round.
     const duration = Math.min(randomInt(EFFECT_BY_ID.topic.duration), questionsLeftInRound());
-    return shuffle(QUESTION_TOPICS)
-      .slice(0, OFFERS_PER_EVENT)
-      .map((category) => rollEffect('topic', category, duration));
+    // First the next questions are rolled, each without the topics of the ones before,
+    // then their main topics are offered. The chosen question is asked next
+    // (its photo is already loading), the others go back to the pool.
+    const offers = [];
+    const taken = [];
+    for (let i = 0; i < OFFERS_PER_EVENT; i++) {
+      const prepared = makePending(0, undefined, taken);
+      const topic = mainTopic(prepared.question);
+      if (taken.includes(topic)) {
+        releasePending(prepared); // no question of another topic at this level
+        continue;
+      }
+      taken.push(topic);
+      prepared.category = topic;
+      offers.push({ ...rollEffect('topic', topic, duration), prepared });
+    }
+    return offers;
   }
   const wanted = kind === 'curse' ? 'debuff' : 'buff';
   return shuffle(EFFECTS.filter((effect) => effect.kind === wanted && effect.powerUnit !== 'category'))
