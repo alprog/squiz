@@ -425,26 +425,30 @@ function renderEnemy() {
   el.enemyImage.src = level.image;
   el.enemyName.textContent = level.character;
   const where = speaker === state.floor ? `этаж ${state.floor}` : `гость на этаже ${state.floor}`;
-  const total = LEVELS[state.floor - 1].questions;
+  const total = state.layout.questions;
   el.enemyTitle.textContent = `${level.name} · ${where} · ${state.progress}/${total}`;
   renderFloorBar();
 }
 
 // One segment per question of the floor, green for a right answer and red for a wrong one,
-// with a small square between segments where an event happens: "?" ahead, plain grey once passed.
+// with a small square between segments where an event happens, coloured by its kind
+// (a yellow "?" for a hidden one); once passed it turns plain grey.
 function renderFloorBar() {
-  const floor = LEVELS[state.floor - 1];
-  if (el.enemyProgress.dataset.floor !== String(state.floor)) {
-    el.enemyProgress.dataset.floor = state.floor;
+  const { layout } = state;
+  if (el.enemyProgress.dataset.layout !== String(layout.id)) {
+    el.enemyProgress.dataset.layout = layout.id;
     const parts = [];
-    for (let i = 0; i < floor.questions; i++) {
+    for (let i = 1; i <= layout.questions; i++) {
       const segment = document.createElement('span');
       segment.className = 'segment';
       parts.push(segment);
-      if (floor.events.includes(i + 1) && i + 1 < floor.questions) {
+      const event = layout.events.find((e) => e.after === i);
+      if (event) {
         const mark = document.createElement('span');
-        mark.className = 'event-mark';
-        mark.dataset.after = i + 1;
+        mark.className = `event-mark ${event.hidden ? 'hidden-kind' : event.kind}`;
+        mark.dataset.after = i;
+        mark.textContent = event.hidden ? '?' : '';
+        mark.title = event.hidden ? 'Неизвестное событие' : EVENT_KINDS[event.kind].title;
         parts.push(mark);
       }
     }
@@ -455,9 +459,7 @@ function renderFloorBar() {
     segment.classList.toggle('wrong', state.results[i] === false);
   });
   el.enemyProgress.querySelectorAll('.event-mark').forEach((mark) => {
-    const passed = state.progress >= Number(mark.dataset.after);
-    mark.classList.toggle('passed', passed);
-    mark.textContent = passed ? '' : '?';
+    mark.classList.toggle('passed', state.progress >= Number(mark.dataset.after));
   });
 }
 
@@ -524,8 +526,12 @@ function startRun() {
     abilities: { ...START_ABILITIES },
     effects: [],
     eventCount: 0,
+    eventBag: [], // kinds of the events still to come in the current bag
+    lastKinds: [], // kinds of the events laid out so far
+    lengthDebt: 0, // how many questions the floors so far were longer than their average
     used: new Set(),
   };
+  state.layout = makeFloorLayout();
   pending = null;
   for (const entry of START_EFFECTS ? START_EFFECTS.split(',') : []) {
     const [id, power, duration] = entry.split(':');
@@ -663,8 +669,8 @@ function afterRound() {
     endRun(false);
     return;
   }
-  const floor = LEVELS[state.floor - 1];
-  if (state.progress >= floor.questions) {
+  const { layout } = state;
+  if (state.progress >= layout.questions) {
     if (state.floor === LEVELS.length) {
       endRun(true);
       return;
@@ -672,11 +678,13 @@ function afterRound() {
     state.floor++;
     state.progress = 0;
     state.results = [];
+    state.layout = makeFloorLayout();
     showTalk();
     return;
   }
-  if (floor.events.includes(state.progress)) {
-    showEvent();
+  const event = layout.events.find((e) => e.after === state.progress);
+  if (event) {
+    showEvent(event.kind);
     return;
   }
   nextQuestion();
@@ -684,9 +692,9 @@ function afterRound() {
 
 // An event in the middle of a floor. For now a placeholder that only lets the player go on;
 // the prepared question is kept, so the floor continues without a wait.
-function showEvent() {
+function showEvent(kind) {
   leaveRound();
-  const kind = nextEventKind();
+  state.eventCount++;
   const { title, text } = EVENT_KINDS[kind];
   el.eventTitle.textContent = title;
   el.eventText.textContent = text;
@@ -703,7 +711,8 @@ function showEvent() {
 }
 
 // ---------- Events ----------
-// Events go in a fixed cycle: topic, curse, gift, curse, then again from the start.
+// Each floor is laid out when it starts: its length and where the events go are random,
+// and the kind of each event is drawn from a bag (see makeFloorLayout).
 
 const EVENT_KINDS = {
   curse: { title: 'Подлянка', text: 'Хранитель готовит гадость. Выбери меньшее из зол.' },
@@ -714,15 +723,60 @@ const OFFERS_PER_EVENT = 2; // a left and a right card
 
 // Questions until the next event or the end of the floor.
 function questionsLeftInRound() {
-  const floor = LEVELS[state.floor - 1];
-  const roundEnd = floor.events.find((after) => after > state.progress) ?? floor.questions;
+  const { layout } = state;
+  const roundEnd = layout.events.find((e) => e.after > state.progress)?.after ?? layout.questions;
   return roundEnd - state.progress;
 }
 
-const EVENT_CYCLE = ['topic', 'curse', 'gift', 'curse'];
+// Floor layout.
+const ROUND_LENGTH = [2, 5]; // questions between events (and the floor's start or end)
+const QUESTIONS_PER_ROUND = 3.5; // on average, so 1–3 events per floor
+const EVENT_BAG = ['topic', 'gift', 'curse', 'curse']; // each bag is used up before the next one
+const MAX_CURSES_IN_ROW = 2;
+const HIDDEN_EVENT_CHANCE = 0.25; // shown as a yellow "?" until it happens
+let layoutId = 0;
 
-function nextEventKind() {
-  return EVENT_CYCLE[state.eventCount++ % EVENT_CYCLE.length];
+// { id, questions, events: [{ after, kind, hidden }] } for the current floor.
+function makeFloorLayout() {
+  const [min, max] = LEVELS[state.floor - 1].questions;
+  // A floor longer than average makes the next one lean short, and the other way round,
+  // so the whole run keeps about the same length.
+  const rolls = [randomInt([min, max]), randomInt([min, max])];
+  const questions = state.lengthDebt > 0 ? Math.min(...rolls)
+    : state.lengthDebt < 0 ? Math.max(...rolls) : rolls[0];
+  state.lengthDebt += questions - (min + max) / 2;
+
+  // Cut the floor into rounds of 2–5 questions, at least two of them, so there is an event.
+  const [shortest, longest] = ROUND_LENGTH;
+  const fewest = Math.max(2, Math.ceil(questions / longest));
+  const most = Math.floor(questions / shortest);
+  const count = clamp(Math.round(questions / QUESTIONS_PER_ROUND + Math.random() - 0.5), fewest, most);
+  const rounds = Array(count).fill(shortest);
+  for (let extra = questions - shortest * count; extra > 0; extra--) {
+    const i = randomItem(rounds.map((length, i) => i).filter((i) => rounds[i] < longest));
+    rounds[i]++;
+  }
+
+  const events = [];
+  let after = 0;
+  for (const length of rounds.slice(0, -1)) {
+    after += length;
+    events.push({ after, kind: drawEventKind(), hidden: Math.random() < HIDDEN_EVENT_CHANCE });
+  }
+  return { id: ++layoutId, questions, events };
+}
+
+// The next event kind from the bag: the run never starts with a curse,
+// and there are never more than two curses in a row.
+function drawEventKind() {
+  if (!state.eventBag.length) state.eventBag = shuffle([...EVENT_BAG]);
+  const tooManyCurses = state.lastKinds.length === 0
+    || state.lastKinds.slice(-MAX_CURSES_IN_ROW).filter((k) => k === 'curse').length === MAX_CURSES_IN_ROW;
+  let index = tooManyCurses ? state.eventBag.findIndex((k) => k !== 'curse') : 0;
+  if (index < 0) index = 0;
+  const [kind] = state.eventBag.splice(index, 1);
+  state.lastKinds.push(kind);
+  return kind;
 }
 
 // The effects an event offers to choose from: [{ id, power, duration }].

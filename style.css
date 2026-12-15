@@ -425,8 +425,21 @@ button {
   text-align: center;
 }
 
+.enemy-bar .event-mark.topic {
+  background: var(--topic);
+}
+
+.enemy-bar .event-mark.gift {
+  background: var(--good);
+}
+
+.enemy-bar .event-mark.curse {
+  background: var(--bad);
+}
+
 .enemy-bar .event-mark.passed {
   background: rgba(255, 255, 255, 0.25);
+  color: transparent;
 }
 
 .enemy-bar .segment::before {

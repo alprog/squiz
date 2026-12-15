@@ -76,4 +76,22 @@ const CATEGORIES = [
     description: 'Валюты, компании, биржи и экономика.',
     icon: 'categories/money.png',
   },
+  {
+    id: 'space',
+    name: 'Космос',
+    description: 'Планеты, звёзды, ракеты и космонавты.',
+    icon: 'categories/space.png',
+  },
+  {
+    id: 'transport',
+    name: 'Транспорт',
+    description: 'Машины, поезда, корабли и самолёты.',
+    icon: 'categories/transport.png',
+  },
+  {
+    id: 'food',
+    name: 'Еда и кухня',
+    description: 'Блюда разных стран, продукты и рецепты.',
+    icon: 'categories/food.png',
+  },
 ];
