@@ -427,13 +427,37 @@ function renderEnemy() {
   const where = speaker === state.floor ? `этаж ${state.floor}` : `гость на этаже ${state.floor}`;
   const total = LEVELS[state.floor - 1].questions;
   el.enemyTitle.textContent = `${level.name} · ${where} · ${state.progress}/${total}`;
-  // One segment per question of the floor, green for a right answer and red for a wrong one.
-  if (el.enemyProgress.children.length !== total) {
-    el.enemyProgress.replaceChildren(...Array.from({ length: total }, () => document.createElement('span')));
+  renderFloorBar();
+}
+
+// One segment per question of the floor, green for a right answer and red for a wrong one,
+// with a small square between segments where an event happens: "?" ahead, plain grey once passed.
+function renderFloorBar() {
+  const floor = LEVELS[state.floor - 1];
+  if (el.enemyProgress.dataset.floor !== String(state.floor)) {
+    el.enemyProgress.dataset.floor = state.floor;
+    const parts = [];
+    for (let i = 0; i < floor.questions; i++) {
+      const segment = document.createElement('span');
+      segment.className = 'segment';
+      parts.push(segment);
+      if (floor.events.includes(i + 1) && i + 1 < floor.questions) {
+        const mark = document.createElement('span');
+        mark.className = 'event-mark';
+        mark.dataset.after = i + 1;
+        parts.push(mark);
+      }
+    }
+    el.enemyProgress.replaceChildren(...parts);
   }
-  [...el.enemyProgress.children].forEach((segment, i) => {
+  el.enemyProgress.querySelectorAll('.segment').forEach((segment, i) => {
     segment.classList.toggle('right', state.results[i] === true);
     segment.classList.toggle('wrong', state.results[i] === false);
+  });
+  el.enemyProgress.querySelectorAll('.event-mark').forEach((mark) => {
+    const passed = state.progress >= Number(mark.dataset.after);
+    mark.classList.toggle('passed', passed);
+    mark.textContent = passed ? '' : '?';
   });
 }
 

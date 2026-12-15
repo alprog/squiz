@@ -396,20 +396,40 @@ button {
 .enemy-bar {
   flex: none;
   display: flex;
+  align-items: center;
   gap: 3px;
-  height: 6px;
+  height: 14px;
   margin-top: auto;
 }
 
 /* One segment per question; an answered one fills up from left to right, green or red */
-.enemy-bar span {
+.enemy-bar .segment {
   flex: 1;
+  height: 9px;
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: 4px;
   background: rgba(255, 255, 255, 0.1);
 }
 
-.enemy-bar span::before {
+/* An event between two questions: "?" ahead, a plain grey square once passed */
+.enemy-bar .event-mark {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 0.625rem;
+  font-weight: 800;
+  line-height: 14px;
+  text-align: center;
+}
+
+.enemy-bar .event-mark.passed {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.enemy-bar .segment::before {
   content: '';
   display: block;
   height: 100%;
@@ -418,16 +438,16 @@ button {
   transition: transform 0.3s;
 }
 
-.enemy-bar span.right::before,
-.enemy-bar span.wrong::before {
+.enemy-bar .segment.right::before,
+.enemy-bar .segment.wrong::before {
   transform: scaleX(1);
 }
 
-.enemy-bar span.right::before {
+.enemy-bar .segment.right::before {
   background: var(--good);
 }
 
-.enemy-bar span.wrong::before {
+.enemy-bar .segment.wrong::before {
   background: var(--bad);
 }
 
@@ -442,10 +462,11 @@ button {
   background: var(--good);
 }
 
-/* Question picture: moderate fixed height; spare screen height goes around it evenly */
+/* Question picture: the elastic part of the screen. It takes the height the rest leaves,
+   up to 250px, and shrinks on short screens or with many answers so everything fits. */
 .picture {
-  flex: none;
-  height: clamp(130px, 30vh, 250px);
+  flex: 0 1 250px;
+  min-height: 70px;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -713,6 +734,15 @@ button {
   .ability-name {
     display: none;
   }
+
+  .enemy {
+    height: 80px;
+  }
+
+  .ability {
+    padding: 0.25rem;
+    font-size: 1.0625rem;
+  }
 }
 
 /* Event in the middle of a floor */
@@ -814,5 +844,17 @@ button {
 @media (hover: hover) {
   .event-option:hover {
     background: var(--panel-hover);
+  }
+}
+
+/* Very short screens: a smaller picture and tighter answers */
+@media (max-height: 520px) {
+  .picture {
+    min-height: 40px;
+  }
+
+  .answers.many button {
+    min-height: 2rem;
+    padding: 0.25rem 0.375rem;
   }
 }
