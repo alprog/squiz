@@ -14,7 +14,7 @@
         <h1 class="logo">Squiz</h1>
         <p class="tagline">Десять этажей. Десять хранителей. Три жизни.</p>
       </div>
-      <img class="menu-image" src="characters/10.png" alt="">
+      <img class="menu-cover" src="cover.jpg" alt="Десять хранителей этажей">
       <div class="record">
         <div class="record-label">Ваш рекорд</div>
         <div id="record" class="record-value"></div>
@@ -25,6 +25,7 @@
     <section id="screen-talk" class="screen talk" hidden>
       <header class="hud">
         <div class="lives talk-lives" aria-label="Жизни"></div>
+        <div class="effects" aria-label="Эффекты"></div>
         <div class="gold" aria-label="Золото">🪙 <span class="talk-gold">0</span></div>
       </header>
       <div id="talk-floor" class="talk-floor"></div>
@@ -34,9 +35,23 @@
       <div id="talk-replies" class="talk-replies"></div>
     </section>
 
+    <section id="screen-event" class="screen event" hidden>
+      <header class="hud">
+        <div class="lives" aria-label="Жизни"></div>
+        <div class="effects" aria-label="Эффекты"></div>
+        <div class="gold" aria-label="Золото">🪙 <span class="event-gold">0</span></div>
+      </header>
+      <div class="event-body">
+        <h2 id="event-title" class="event-title"></h2>
+        <p id="event-text" class="event-text"></p>
+      </div>
+      <div id="event-options" class="event-options"></div>
+    </section>
+
     <section id="screen-game" class="screen game" hidden>
       <header class="hud">
         <div id="lives" class="lives" aria-label="Жизни"></div>
+        <div class="effects" aria-label="Эффекты"></div>
         <div class="gold" aria-label="Золото">🪙 <span id="gold">0</span></div>
       </header>
 
@@ -47,10 +62,11 @@
           <div class="enemy-info">
             <div id="enemy-name" class="enemy-name"></div>
             <div id="enemy-title" class="enemy-title"></div>
-            <div class="bar enemy-bar"><div id="enemy-progress" class="bar-fill"></div></div>
           </div>
         </div>
       </section>
+
+      <div id="enemy-progress" class="enemy-bar" aria-label="Вопросы этажа"></div>
 
       <div class="picture">
         <img id="picture" alt="">
@@ -61,12 +77,12 @@
       <h2 id="question" class="question"></h2>
       <div id="answers" class="answers"></div>
 
-      <!-- Hidden for now; remove the hidden attribute to bring the panel back. -->
-      <nav class="abilities" aria-label="Способности" hidden>
+      <!-- Hints, at the very bottom of the screen -->
+      <nav class="abilities" aria-label="Способности">
         <button type="button" class="ability" data-ability="half">½<span class="ability-name">50/50</span><span class="ability-count">2</span></button>
         <button type="button" class="ability" data-ability="time">⏱<span class="ability-name">+10 с</span><span class="ability-count">1</span></button>
-        <button type="button" class="ability" data-ability="skip">⏭<span class="ability-name">Пропуск</span><span class="ability-count">1</span></button>
-        <button type="button" class="ability" data-ability="hint">💡<span class="ability-name">Подсказка</span><span class="ability-count">1</span></button>
+        <button type="button" class="ability" data-ability="swap">🔄<span class="ability-name">Сменить</span><span class="ability-count">1</span></button>
+        <button type="button" class="ability" data-ability="torch"><img class="ability-icon" src="icons/torch.png" alt=""><span class="ability-name">Факел</span><span class="ability-count">1</span></button>
       </nav>
 
       <div id="game-over" class="overlay" hidden>
@@ -84,6 +100,9 @@
   </main>
 
   <script src="data/levels.js"></script>
+  <script src="data/categories.js"></script>
+  <script src="data/effects.js"></script>
+  <script src="data/answer-mix.js"></script>
   <script src="data/questions/history.js"></script>
   <script src="data/questions/geography.js"></script>
   <script src="data/questions/literature.js"></script>

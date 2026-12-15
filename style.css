@@ -4,18 +4,25 @@
   box-sizing: border-box;
 }
 
+/* Palette taken from the cover art: dark plum, warm gold, cream text, parchment bubbles. */
 :root {
-  --bg: #f4f5f7;
-  --surface: #fff;
-  --text: #1f2328;
-  --muted: #59636e;
-  --border: #d0d7de;
-  --accent: #2563eb;
-  --good: #16a34a;
-  --good-bg: #dcfce7;
-  --bad: #dc2626;
-  --bad-bg: #fee2e2;
-  --gold: #b45309;
+  --bg: #120a14;
+  --surface: #1e1220;
+  --panel: #2c1b30;
+  --panel-hover: #3a2440;
+  --text: #f6ead6;
+  --muted: #b9a68f;
+  --border: #5a3d4c;
+  --accent: #f0a92e;
+  --gold: #ffd27a;
+  --gold-dark: #8a4b12;
+  --ink: #3a1d08;
+  --parchment: #f8ebcd;
+  --good: #7bd88f;
+  --good-bg: rgba(123, 216, 143, 0.2);
+  --bad: #ff7a6b;
+  --bad-bg: rgba(255, 122, 107, 0.2);
+  --topic: #6fb3ff;
   --gap: 0.5rem;
 }
 
@@ -69,27 +76,32 @@ button {
   }
 }
 
-/* Menu */
+/* Menu: dark backdrop; the cover art is shown whole between the title and the controls */
 .menu {
   align-items: center;
   gap: 1rem;
   padding-top: calc(1.5rem + env(safe-area-inset-top));
   padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  background: var(--surface);
   text-align: center;
 }
 
 .logo {
   margin: 0;
-  font-size: 3rem;
+  font-size: 3.5rem;
   letter-spacing: 0.02em;
+  color: #ffd27a;
+  text-shadow: 0 2px 0 #7a3b10, 0 4px 12px rgba(0, 0, 0, 0.6);
 }
 
 .tagline {
   margin: 0.25rem 0 0;
-  color: var(--muted);
+  font-size: 0.875rem;
+  color: #f3e6d0;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
 }
 
-.menu-image {
+.menu-cover {
   flex: 1 1 0;
   min-height: 0;
   width: 100%;
@@ -99,13 +111,15 @@ button {
 .record {
   width: 100%;
   padding: 0.75rem;
-  border: 2px solid var(--border);
+  border: 1px solid rgba(255, 210, 122, 0.5);
   border-radius: 12px;
+  background: rgba(20, 10, 25, 0.6);
+  backdrop-filter: blur(4px);
 }
 
 .record-label {
   font-size: 0.8125rem;
-  color: var(--muted);
+  color: #e0cfb4;
 }
 
 .record-value {
@@ -113,10 +127,11 @@ button {
   font-weight: 700;
 }
 
-/* Talk: the floor's character is shown large before the fight */
+/* Talk: the floor's character is shown large before the fight, lit by a warm glow */
 .talk {
   align-items: center;
   text-align: center;
+  background: radial-gradient(circle at 50% 42%, rgba(240, 169, 46, 0.22), transparent 62%), var(--surface);
 }
 
 .talk .hud {
@@ -150,6 +165,8 @@ button {
 .talk-name {
   font-size: 1.375rem;
   font-weight: 700;
+  color: var(--gold);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
 }
 
 .talk-replies {
@@ -165,15 +182,17 @@ button {
   padding: 0.5rem;
   border: 2px solid var(--accent);
   border-radius: 10px;
-  background: var(--surface);
-  color: var(--accent);
+  background: var(--panel);
+  color: var(--gold);
   font-weight: 600;
   cursor: pointer;
 }
 
 .talk-replies button:first-child {
-  background: var(--accent);
-  color: #fff;
+  border: none;
+  background: linear-gradient(#ffcf6b, #e89a2c);
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--gold-dark);
 }
 
 /* HUD: lives and gold */
@@ -191,6 +210,68 @@ button {
 
 .gold {
   color: var(--gold);
+}
+
+/* Active buffs and debuffs: an icon with the number of questions left */
+.effects {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.375rem;
+  min-width: 0;
+  margin: 0 0.5rem;
+}
+
+.effect {
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid;
+  border-radius: 50%;
+  background: var(--panel);
+}
+
+.effect.buff {
+  border-color: var(--good);
+  box-shadow: 0 0 8px var(--good);
+}
+
+.effect.debuff {
+  border-color: var(--bad);
+  box-shadow: 0 0 8px var(--bad);
+}
+
+.effect.topic {
+  border-color: var(--topic);
+  box-shadow: 0 0 8px var(--topic);
+}
+
+.effect img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.effect-left {
+  position: absolute;
+  right: -0.375rem;
+  bottom: -0.375rem;
+  min-width: 1.1rem;
+  padding: 0 0.2rem;
+  border-radius: 0.55rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.7rem;
+  line-height: 1rem;
+  text-align: center;
+}
+
+/* Game: a faint glow at the top behind the enemy */
+.game {
+  background: radial-gradient(ellipse at 20% 0, rgba(240, 169, 46, 0.14), transparent 45%), var(--surface);
 }
 
 /* Enemy: compact strip at the top */
@@ -231,9 +312,11 @@ button {
   max-width: 100%;
   margin: 0.5rem 0 0 0.5rem;
   padding: 0.5rem 0.75rem;
-  border: 2px solid var(--text);
+  border: 2px solid var(--ink);
   border-radius: 14px;
-  background: var(--surface);
+  background: var(--parchment);
+  color: var(--ink);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
   font-weight: 600;
   line-height: 1.25;
 }
@@ -242,52 +325,32 @@ button {
   visibility: hidden;
 }
 
-.speech::before,
-.speech::after {
+/* Tail: a square turned by 45° with two bordered sides. Its corner sticks out of the bubble,
+   and its fill covers the bubble border where they overlap, so the outline stays continuous. */
+.speech::before {
   content: "";
   position: absolute;
-  top: 60%;
-  border-style: solid;
-}
-
-.speech::before {
-  left: -14px;
-  border-width: 7px 14px 7px 0;
-  border-color: transparent var(--text) transparent transparent;
-}
-
-.speech::after {
-  left: -10px;
-  margin-top: 2px;
-  border-width: 5px 10px 5px 0;
-  border-color: transparent var(--surface) transparent transparent;
+  top: calc(50% - 6px);
+  left: -8px;
+  width: 12px;
+  height: 12px;
+  border: solid var(--ink);
+  border-width: 0 0 2px 2px;
+  background: var(--parchment);
+  transform: rotate(45deg);
 }
 
 /* Variant with the tail on top, for a speaker shown above the bubble */
 .speech-up {
   align-self: center;
-  margin: 14px 0 0;
+  margin: 10px 0 0;
   font-size: 1.0625rem;
 }
 
-.speech-up::before,
-.speech-up::after {
-  top: auto;
-  left: 50%;
-}
-
 .speech-up::before {
-  top: -14px;
-  margin-left: -8px;
-  border-width: 0 8px 14px;
-  border-color: transparent transparent var(--text);
-}
-
-.speech-up::after {
-  top: -10px;
-  margin: 0 0 0 -6px;
-  border-width: 0 6px 11px;
-  border-color: transparent transparent var(--surface);
+  top: -8px;
+  left: calc(50% - 6px);
+  border-width: 2px 0 0 2px;
 }
 
 .speech.pop {
@@ -303,6 +366,7 @@ button {
 
 .enemy-name {
   font-weight: 700;
+  color: var(--gold);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -316,7 +380,7 @@ button {
 /* Progress bars */
 .bar {
   height: 8px;
-  background: #e5e7eb;
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 4px;
   overflow: hidden;
 }
@@ -324,16 +388,47 @@ button {
 .bar-fill {
   height: 100%;
   width: 0;
-  background: var(--accent);
+  background: linear-gradient(90deg, #e89a2c, #ffd27a);
   border-radius: inherit;
 }
 
+/* Floor progress: above the picture, mirroring the timer below it; fills from left to right */
 .enemy-bar {
-  margin-top: 0.25rem;
+  flex: none;
+  display: flex;
+  gap: 3px;
+  height: 6px;
+  margin-top: auto;
 }
 
-.enemy-bar .bar-fill {
-  transition: width 0.3s;
+/* One segment per question; an answered one fills up from left to right, green or red */
+.enemy-bar span {
+  flex: 1;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.enemy-bar span::before {
+  content: '';
+  display: block;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+
+.enemy-bar span.right::before,
+.enemy-bar span.wrong::before {
+  transform: scaleX(1);
+}
+
+.enemy-bar span.right::before {
+  background: var(--good);
+}
+
+.enemy-bar span.wrong::before {
+  background: var(--bad);
 }
 
 .timer-bar {
@@ -341,19 +436,18 @@ button {
   height: 6px;
 }
 
+/* Time left: melts from both ends towards the centre; the colour is set by script.js */
 .timer-bar .bar-fill {
+  margin: 0 auto;
   background: var(--good);
 }
 
-.timer-bar .bar-fill.low {
-  background: var(--bad);
-}
-
-/* Question picture takes whatever height is left */
+/* Question picture: moderate fixed height; spare screen height goes around it evenly */
 .picture {
-  flex: 1 1 0;
-  min-height: 100px;
-  background: #eef0f3;
+  flex: none;
+  height: clamp(130px, 30vh, 250px);
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: 10px;
   overflow: hidden;
 }
@@ -369,17 +463,49 @@ button {
   visibility: hidden;
 }
 
+/* While the photo is loading: the question is laid out but invisible, the frame shimmers */
+.question,
+.answers {
+  transition: opacity 0.2s;
+}
+
+.game.waiting .question,
+.game.waiting .answers {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.game.waiting .picture {
+  background: linear-gradient(100deg, var(--panel) 30%, var(--panel-hover) 50%, var(--panel) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
 /* Question */
+/* Question: right under the picture and the timer, centred */
 .question {
   flex: none;
   margin: 0;
   font-size: 1.125rem;
   line-height: 1.3;
+  text-align: center;
 }
 
 /* Answers: two columns, an odd last answer spans the full row */
+/* Centred in the space between the question and the hints panel */
 .answers {
   flex: none;
+  margin: auto 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--gap);
@@ -390,7 +516,7 @@ button {
   padding: 0.5rem 0.625rem;
   border: 2px solid var(--border);
   border-radius: 10px;
-  background: var(--surface);
+  background: var(--panel);
   line-height: 1.2;
   cursor: pointer;
   overflow-wrap: anywhere;
@@ -398,6 +524,12 @@ button {
 
 .answers button:last-child:nth-child(odd) {
   grid-column: span 2;
+}
+
+/* Подвох: "no correct answer" takes a whole row */
+.answers button.no-correct {
+  grid-column: span 2;
+  font-style: italic;
 }
 
 .answers.many button {
@@ -413,11 +545,13 @@ button {
 .answers button.correct {
   border-color: var(--good);
   background: var(--good-bg);
+  color: var(--good);
 }
 
 .answers button.wrong {
   border-color: var(--bad);
   background: var(--bad-bg);
+  color: var(--bad);
 }
 
 .answers button.removed {
@@ -427,6 +561,7 @@ button {
 @media (hover: hover) {
   .answers button:hover:not(:disabled) {
     border-color: var(--accent);
+    background: var(--panel-hover);
   }
 }
 
@@ -450,7 +585,7 @@ button {
   padding: 0.375rem 0.25rem;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: #f6f8fa;
+  background: var(--panel);
   font-size: 1.25rem;
   line-height: 1.1;
   cursor: pointer;
@@ -459,6 +594,13 @@ button {
 .ability:disabled {
   opacity: 0.4;
   cursor: default;
+}
+
+/* An image icon instead of an emoji, at the emoji's size */
+.ability-icon {
+  width: 1.375rem;
+  height: 1.375rem;
+  object-fit: contain;
 }
 
 .ability-name {
@@ -474,7 +616,7 @@ button {
   padding: 0 0.25rem;
   border-radius: 999px;
   background: var(--accent);
-  color: #fff;
+  color: var(--ink);
   font-size: 0.6875rem;
   line-height: 1.25rem;
 }
@@ -487,7 +629,7 @@ button {
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(10, 5, 12, 0.75);
 }
 
 .overlay[hidden] {
@@ -497,13 +639,17 @@ button {
 .overlay-box {
   width: 100%;
   padding: 1.5rem;
+  border: 1px solid rgba(255, 210, 122, 0.5);
   border-radius: 12px;
-  background: var(--surface);
+  background: var(--panel);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
   text-align: center;
 }
 
 .overlay-box h2 {
   margin-top: 0;
+  color: var(--gold);
+  text-shadow: 0 2px 0 var(--gold-dark);
 }
 
 .new-record {
@@ -524,15 +670,19 @@ button {
   cursor: pointer;
 }
 
+/* Warm gold button, as on the cover */
 .primary {
   border: none;
-  background: var(--accent);
-  color: #fff;
+  background: linear-gradient(#ffcf6b, #e89a2c);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--gold-dark), 0 6px 16px rgba(0, 0, 0, 0.5);
 }
 
 .secondary {
   border: 2px solid var(--border);
-  background: var(--surface);
+  background: transparent;
+  color: var(--text);
 }
 
 .primary.big {
@@ -562,5 +712,107 @@ button {
 
   .ability-name {
     display: none;
+  }
+}
+
+/* Event in the middle of a floor */
+.event {
+  background: radial-gradient(circle at 50% 40%, rgba(240, 169, 46, 0.18), transparent 60%), var(--surface);
+}
+
+/* Title, text and cards stay together in the middle of the screen */
+.event-body {
+  flex: none;
+  margin-top: auto;
+  padding-bottom: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.event-title {
+  margin: 0 0 0.5rem;
+  color: var(--gold);
+  font-size: 1.75rem;
+}
+
+.event-text {
+  margin: 0;
+  color: var(--muted);
+}
+
+.event-options {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  margin-bottom: auto;
+}
+
+/* A tall choice card: icon on top, then the name and the details */
+.event-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 15rem;
+  padding: 1rem 0.625rem;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+  text-align: center;
+  cursor: pointer;
+}
+
+.event-option.buff {
+  border-color: var(--good);
+  box-shadow: 0 0 12px rgba(123, 216, 143, 0.25);
+}
+
+.event-option.debuff {
+  border-color: var(--bad);
+  box-shadow: 0 0 12px rgba(255, 122, 107, 0.25);
+}
+
+.event-option.topic {
+  border-color: var(--topic);
+  box-shadow: 0 0 12px rgba(111, 179, 255, 0.25);
+}
+
+.event-option img {
+  width: 5.5rem;
+  height: 5.5rem;
+  object-fit: contain;
+}
+
+.event-option-name {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.event-option-details {
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+/* Duration sits at the bottom of the card */
+.event-option-duration {
+  margin-top: auto;
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+@media (hover: hover) {
+  .event-option:hover {
+    background: var(--panel-hover);
   }
 }

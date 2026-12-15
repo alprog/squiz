@@ -5,33 +5,40 @@ const PIXABAY_KEY = '59180638-467b747d807c9e1e31d1c5dbb';
 const PIXABAY_URL = 'https://pixabay.com/api/';
 
 const START_LIVES = 3;
-const QUESTIONS_PER_FLOOR = 5;
 const ANSWER_TIME_MS = 20000;
-const LOW_TIME_MS = 5000;
+// The timer bar stays green until this share of the time is left,
+// then turns yellow, orange and finally red.
+const TIMER_WARN_SHARE = 0.5;
 const EXTRA_TIME_MS = 10000;
 const NEXT_DELAY_CORRECT_MS = 1200;
 const NEXT_DELAY_WRONG_MS = 2200;
-const START_ABILITIES = { half: 2, time: 1, skip: 1, hint: 1 };
+const START_ABILITIES = { half: 2, time: 1, swap: 1, torch: 1 };
 const RECORD_KEY = 'squiz.record';
+// How long a question waits for its photo before it is shown without it.
+const PHOTO_WAIT_MS = 2500;
+// A character sometimes asks a question one level above or below its own.
+const LEVEL_UP_CHANCE = 0.25;
+const LEVEL_DOWN_CHANCE = 0.15;
 
-// Placeholder enemy lines; later they can be per character.
-const PHRASES = {
-  ask: ['Ну-ка, ответь!', 'Посмотрим, что ты знаешь.', 'Этот вопрос тебе не по зубам!', 'Думай быстрее!'],
-  correct: ['Хм, повезло.', 'Неплохо…', 'Ладно, засчитано.', 'Ты что, подглядывал?'],
-  wrong: ['Ха! Мимо!', 'Я так и знал!', 'Подучи историю!', 'Не угадал!'],
-  timeout: ['Время вышло!', 'Тик-так, опоздал!'],
-};
-
+const MIN_ANSWERS = 2;
+const MAX_ANSWERS = 8;
+const params = new URLSearchParams(location.search);
 // Number of answer options, 2–8. Can be overridden for testing: ?answers=8
-const ANSWER_COUNT = Math.min(8, Math.max(2,
-  Number(new URLSearchParams(location.search).get('answers')) || 4));
+const ANSWER_COUNT = clamp(Number(params.get('answers')) || 4, MIN_ANSWERS, MAX_ANSWERS);
+// Effects granted at the start of a run, for testing: ?effects=rich:2:3,visitor:4,topic:history:5
+// (id:power:duration; missing numbers are random within the ranges in data/effects.js).
+const START_EFFECTS = params.get('effects');
 
 const el = {
   screens: {
     menu: document.getElementById('screen-menu'),
     talk: document.getElementById('screen-talk'),
     game: document.getElementById('screen-game'),
+    event: document.getElementById('screen-event'),
   },
+  eventTitle: document.getElementById('event-title'),
+  eventText: document.getElementById('event-text'),
+  eventOptions: document.getElementById('event-options'),
   record: document.getElementById('record'),
   play: document.getElementById('play'),
   talkFloor: document.getElementById('talk-floor'),
@@ -40,7 +47,7 @@ const el = {
   talkSpeech: document.getElementById('talk-speech'),
   talkReplies: document.getElementById('talk-replies'),
   lives: document.querySelectorAll('.lives'),
-  gold: document.querySelectorAll('#gold, .talk-gold'),
+  gold: document.querySelectorAll('#gold, .talk-gold, .event-gold'),
   enemyImage: document.getElementById('enemy-image'),
   enemyName: document.getElementById('enemy-name'),
   enemyTitle: document.getElementById('enemy-title'),
@@ -51,6 +58,7 @@ const el = {
   question: document.getElementById('question'),
   answers: document.getElementById('answers'),
   abilities: document.querySelectorAll('.ability'),
+  effects: document.querySelectorAll('.effects'),
   gameOver: document.getElementById('game-over'),
   gameOverText: document.getElementById('game-over-text'),
   newRecord: document.getElementById('new-record'),
@@ -58,15 +66,33 @@ const el = {
   toMenu: document.getElementById('to-menu'),
 };
 
-const allQuestions = Object.values(window.QUESTIONS).flat();
+// Every question, tagged with the id of its category.
+const allQuestions = Object.entries(window.QUESTIONS)
+  .flatMap(([category, questions]) => questions.map((q) => ({ ...q, category })));
+const CATEGORY_BY_ID = Object.fromEntries(CATEGORIES.map((category) => [category.id, category]));
 
 let state;
 let current = null; // { question, answered, deadline, roundId }
 let roundId = 0;
 let timerFrame = 0;
 let nextTimeout = 0;
+let lastPhrase = '';
+// The next question, picked ahead so its photo downloads in the background:
+// { speaker: level of the asking character, category: locked category or undefined,
+//   question, photo: Promise of a loaded image URL or null }.
+let pending = null;
+// Level of the character on screen: the floor's own one, or a visitor from above.
+let speaker = 1;
 
 // ---------- Helpers ----------
+
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
+}
+
+function randomInt([min, max]) {
+  return min + Math.floor(Math.random() * (max - min + 1));
+}
 
 function randomItem(items) {
   return items[Math.floor(Math.random() * items.length)];
@@ -81,22 +107,148 @@ function shuffle(items) {
   return result;
 }
 
-// With 4 answers: one wrong answer from each plausibility level.
-// Otherwise: random wrong answers from all levels.
-function pickAnswers(question) {
-  const wrongCount = ANSWER_COUNT - 1;
-  const wrong = wrongCount === 3
-    ? [1, 2, 3].map((level) => randomItem(question.wrong[level]))
-    : shuffle(Object.values(question.wrong).flat()).slice(0, wrongCount);
+// ---------- Wrong answers ----------
+// Levels of the wrong answers come from the table in data/answer-mix.js.
+
+// bias: -2 as absurd as possible … 0 no effect … 2 as tricky as possible.
+function answerMix(count, bias) {
+  return [...ANSWER_MIX[count][bias + 2]].map(Number);
+}
+
+function pickAnswers(question, count, bias) {
+  const levels = answerMix(count, bias);
+  const wrong = [1, 2, 3].flatMap((level) =>
+    shuffle(question.wrong[level]).slice(0, levels.filter((l) => l === level).length));
   return shuffle([question.correct, ...wrong]);
 }
 
-function pickQuestion(floor) {
-  const fresh = allQuestions.filter((q) => q.difficulty === floor && !state.used.has(q));
-  const pool = fresh.length ? fresh : allQuestions.filter((q) => q.difficulty === floor);
+// category: only questions of this category, if it has any of that level.
+function pickQuestion(level, category) {
+  const ofLevel = allQuestions.filter((q) => q.difficulty === level);
+  const ofCategory = ofLevel.filter((q) => q.category === category);
+  const candidates = ofCategory.length ? ofCategory : ofLevel;
+  const fresh = candidates.filter((q) => !state.used.has(q));
+  const pool = fresh.length ? fresh : candidates;
   const question = randomItem(pool);
   state.used.add(question);
   return question;
+}
+
+// ---------- Effects ----------
+// Active buffs and debuffs (data/effects.js) live in state.effects as
+// { id, power, left }, where left is the number of questions still affected.
+
+const EFFECT_BY_ID = Object.fromEntries(EFFECTS.map((effect) => [effect.id, effect]));
+
+// Adds an effect; power and duration default to random values within its ranges
+// (a random category with questions for a category effect).
+// The same effect again replaces the old one.
+function addEffect(id, power, duration) {
+  const rolled = rollEffect(id, power, duration);
+  state.effects = state.effects.filter((active) => active.id !== id);
+  state.effects.push({ id, power: rolled.power, left: rolled.duration });
+  renderEffects();
+}
+
+// Picks the strength and duration of an effect without applying it: { id, power, duration }.
+function rollEffect(id, power, duration) {
+  const effect = EFFECT_BY_ID[id];
+  if (!effect) throw new Error(`Unknown effect: ${id}`);
+  if (effect.powerUnit === 'category') {
+    power ??= randomItem(Object.keys(window.QUESTIONS));
+    if (!window.QUESTIONS[power]) throw new Error(`No questions in category: ${power}`);
+  } else if (effect.power) {
+    const [min, max] = effect.power;
+    const step = effect.powerStep ?? 1;
+    power ??= min + step * randomInt([0, Math.floor((max - min) / step)]);
+  } else {
+    power = undefined;
+  }
+  return { id, power, duration: duration ?? randomInt(effect.duration) };
+}
+
+// The active effect with this id, if it still covers the question `ahead` questions from now.
+function activeEffect(id, ahead = 0) {
+  return state.effects.find((active) => active.id === id && active.left > ahead);
+}
+
+function effectPower(id, ahead = 0) {
+  return activeEffect(id, ahead)?.power ?? 0;
+}
+
+// One question has passed: shorten every effect and drop the finished ones.
+function tickEffects() {
+  for (const active of state.effects) active.left--;
+  state.effects = state.effects.filter((active) => active.left > 0);
+}
+
+// Level of the character asking: the floor, or higher while a visitor is here.
+function speakerLevel(ahead = 0) {
+  return clamp(state.floor + effectPower('visitor', ahead), 1, LEVELS.length);
+}
+
+// Difficulty of a question: usually the speaker's level, sometimes one above or below.
+function randomQuestionLevel(base) {
+  const roll = Math.random();
+  const shift = roll < LEVEL_UP_CHANCE ? 1 : roll < LEVEL_UP_CHANCE + LEVEL_DOWN_CHANCE ? -1 : 0;
+  return clamp(base + shift, 1, LEVELS.length);
+}
+
+function answerCount() {
+  return clamp(ANSWER_COUNT + effectPower('thimblerig') - effectPower('zoom'), MIN_ANSWERS, MAX_ANSWERS);
+}
+
+function answerBias() {
+  const bias = (activeEffect('verySmart') ? 2 : 0) + (activeEffect('smart') ? 1 : 0)
+    - (activeEffect('veryDump') ? 2 : 0) - (activeEffect('dump') ? 1 : 0);
+  return clamp(bias, -2, 2);
+}
+
+function answerTime() {
+  return ANSWER_TIME_MS + (effectPower('moreTime') - effectPower('lessTime')) * 1000;
+}
+
+function goldReward() {
+  const gold = state.floor * Math.max(1, effectPower('rich'));
+  return Math.floor(gold / Math.max(1, effectPower('poor')));
+}
+
+function describePower(effect, power) {
+  switch (effect.powerUnit) {
+    case 'multiplier': return `×${power}`;
+    case 'divisor': return `÷${power}`;
+    case 'seconds': return `${effect.kind === 'buff' ? '+' : '−'}${power} с`;
+    case 'options': return `${effect.kind === 'buff' ? '−' : '+'}${power} вар.`;
+    case 'floors': return `+${power} эт.`;
+    case 'percent': return `${power}%`;
+    case 'category': return CATEGORY_BY_ID[power]?.name ?? power;
+    default: return '';
+  }
+}
+
+// CSS class for the outline colour: buff (green), debuff (red) or topic (blue).
+function effectStyle(effect) {
+  return effect.powerUnit === 'category' ? 'topic' : effect.kind;
+}
+
+function renderEffects() {
+  const items = state.effects.map((active) => {
+    const effect = EFFECT_BY_ID[active.id];
+    const power = active.power ? describePower(effect, active.power) : '';
+    const item = document.createElement('div');
+    item.className = `effect ${effectStyle(effect)}`;
+    item.title = `${effect.name}${power ? ` (${power})` : ''}: ${effect.description} Осталось вопросов: ${active.left}`;
+    const icon = document.createElement('img');
+    // A category effect shows the icon of its category.
+    icon.src = effect.powerUnit === 'category' ? CATEGORY_BY_ID[active.power]?.icon ?? effect.icon : effect.icon;
+    icon.alt = effect.name;
+    const left = document.createElement('span');
+    left.className = 'effect-left';
+    left.textContent = active.left;
+    item.append(icon, left);
+    return item;
+  });
+  el.effects.forEach((node) => node.replaceChildren(...items.map((item) => item.cloneNode(true))));
 }
 
 // ---------- Record ----------
@@ -113,7 +265,7 @@ function loadRecord() {
 // Saves the run if it beats the record (more gold wins). Returns true for a new record.
 function saveRecord(run) {
   const record = loadRecord();
-  if (record && record.gold >= run.gold) return false;
+  if (run.gold === 0 || (record && record.gold >= run.gold)) return false;
   try {
     localStorage.setItem(RECORD_KEY, JSON.stringify(run));
   } catch (error) {
@@ -153,6 +305,9 @@ function showMenu() {
 // Meeting with the floor's character before the fight.
 function showTalk() {
   leaveRound();
+  dropPending();
+  prepareQuestion();
+  speaker = state.floor;
   const level = LEVELS[state.floor - 1];
   el.talkFloor.textContent = `Этаж ${state.floor} · ${level.name}`;
   el.talkImage.src = level.image;
@@ -167,6 +322,7 @@ function showTalk() {
     return button;
   }));
   renderHud();
+  renderEffects();
   showScreen('talk');
 }
 
@@ -191,8 +347,7 @@ async function searchPhoto(query) {
   }
   const data = await response.json();
   if (!data.hits.length) return null;
-  // webformatURL is up to 640px; the _340 variant is 340px tall, enough for the small picture.
-  return randomItem(data.hits).webformatURL.replace('_640', '_340');
+  return randomItem(data.hits).webformatURL;
 }
 
 // Searches by all tags first, then falls back to the first tag alone.
@@ -202,17 +357,59 @@ async function findPhotoByTags(tags) {
   return searchPhoto(tags[0]);
 }
 
-async function showPhoto(tags, id) {
-  el.picture.removeAttribute('src');
-  el.picture.alt = tags.join(', ');
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(src);
+    image.onerror = reject;
+    image.src = src;
+  });
+}
+
+// Finds a photo for the tags and downloads it into the browser cache.
+// Resolves to the URL of the loaded image, or null if there is none.
+async function preloadPhoto(tags) {
   try {
     const url = await findPhotoByTags(tags);
-    if (url && id === roundId) {
-      el.picture.src = url;
+    if (!url) return null;
+    // webformatURL is up to 640px wide; the _480 variant is 480px tall and sharper for our picture.
+    // If that size is missing, fall back to the original URL.
+    try {
+      return await loadImage(url.replace('_640', '_480'));
+    } catch {
+      return await loadImage(url);
     }
   } catch (error) {
     console.error(error);
+    return null;
   }
+}
+
+// Picks a question `ahead` questions from now and starts downloading its photo.
+function prepareQuestion(ahead = 0) {
+  pending = makePending(ahead, activeEffect('topic', ahead)?.power);
+}
+
+// Picks a question (of the category, if given) and starts downloading its photo.
+function makePending(ahead, category) {
+  const speakerAt = speakerLevel(ahead);
+  const question = pickQuestion(randomQuestionLevel(speakerAt), category);
+  return { speaker: speakerAt, category, question, photo: preloadPhoto(question.tags) };
+}
+
+// Forgets the prepared question and returns it to the pool.
+function dropPending() {
+  if (!pending) return;
+  releasePending(pending);
+  pending = null;
+}
+
+function releasePending(prepared) {
+  state.used.delete(prepared.question);
+}
+
+function delay(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 // ---------- Rendering ----------
@@ -224,15 +421,28 @@ function renderHud() {
 }
 
 function renderEnemy() {
-  const level = LEVELS[state.floor - 1];
+  const level = LEVELS[speaker - 1];
   el.enemyImage.src = level.image;
   el.enemyName.textContent = level.character;
-  el.enemyTitle.textContent = `${level.name} · этаж ${state.floor} · ${state.progress}/${QUESTIONS_PER_FLOOR}`;
-  el.enemyProgress.style.width = `${(state.progress / QUESTIONS_PER_FLOOR) * 100}%`;
+  const where = speaker === state.floor ? `этаж ${state.floor}` : `гость на этаже ${state.floor}`;
+  const total = LEVELS[state.floor - 1].questions;
+  el.enemyTitle.textContent = `${level.name} · ${where} · ${state.progress}/${total}`;
+  // One segment per question of the floor, green for a right answer and red for a wrong one.
+  if (el.enemyProgress.children.length !== total) {
+    el.enemyProgress.replaceChildren(...Array.from({ length: total }, () => document.createElement('span')));
+  }
+  [...el.enemyProgress.children].forEach((segment, i) => {
+    segment.classList.toggle('right', state.results[i] === true);
+    segment.classList.toggle('wrong', state.results[i] === false);
+  });
 }
 
+// Shows a line of the floor's character (see phrases in data/levels.js), never the same line twice in a row.
 function say(kind) {
-  el.enemySpeech.textContent = randomItem(PHRASES[kind]);
+  const lines = LEVELS[speaker - 1].phrases[kind];
+  const fresh = lines.filter((line) => line !== lastPhrase);
+  lastPhrase = randomItem(fresh.length ? fresh : lines);
+  el.enemySpeech.textContent = lastPhrase;
   el.enemySpeech.classList.remove('pop');
   void el.enemySpeech.offsetWidth; // restart the animation
   el.enemySpeech.classList.add('pop');
@@ -240,23 +450,38 @@ function say(kind) {
 
 function renderAbilities() {
   for (const button of el.abilities) {
-    const count = state.abilities[button.dataset.ability];
+    const name = button.dataset.ability;
+    const count = state.abilities[name];
     button.querySelector('.ability-count').textContent = count;
-    button.disabled = !current || current.answered || count === 0;
+    // The torch is useless without a debuff to lift.
+    const useless = name === 'torch' && !strongestDebuff();
+    button.disabled = !current || current.answered || count === 0 || useless;
   }
+}
+
+function strongestDebuff() {
+  return state.effects
+    .filter((active) => EFFECT_BY_ID[active.id].kind === 'debuff')
+    .sort((a, b) => b.left - a.left)[0];
 }
 
 // ---------- Timer ----------
 
 function tick() {
   const left = current.deadline - Date.now();
-  el.timer.style.width = `${Math.max(0, left / ANSWER_TIME_MS) * 100}%`;
-  el.timer.classList.toggle('low', left < LOW_TIME_MS);
+  renderTimer(clamp(left / current.time, 0, 1));
   if (left <= 0) {
     finishRound(null);
     return;
   }
   timerFrame = requestAnimationFrame(tick);
+}
+
+// share: part of the time left, 1 … 0. The bar shrinks from both ends towards the centre.
+function renderTimer(share) {
+  el.timer.style.width = `${share * 100}%`;
+  const hue = 130 * Math.min(1, share / TIMER_WARN_SHARE); // 130 green … 60 yellow … 30 orange … 0 red
+  el.timer.style.background = `hsl(${hue}, 75%, 60%)`;
 }
 
 function stopTimer() {
@@ -271,51 +496,115 @@ function startRun() {
     gold: 0,
     floor: 1,
     progress: 0,
+    results: [], // true / false for each answered question of the floor
     abilities: { ...START_ABILITIES },
+    effects: [],
+    eventCount: 0,
     used: new Set(),
   };
+  pending = null;
+  for (const entry of START_EFFECTS ? START_EFFECTS.split(',') : []) {
+    const [id, power, duration] = entry.split(':');
+    const value = power === '' || power === undefined ? undefined : isNaN(power) ? power : Number(power);
+    addEffect(id, value, duration ? Number(duration) : undefined);
+  }
   el.gameOver.hidden = true;
   showTalk();
 }
 
-function nextQuestion() {
+// Shows the prepared question once its photo is loaded (or after PHOTO_WAIT_MS),
+// then prepares the next one in the background.
+async function nextQuestion() {
   clearTimeout(nextTimeout);
   stopTimer();
-  roundId++;
+  const id = ++roundId;
+  current = null;
 
-  const question = pickQuestion(state.floor);
-  current = { question, answered: false, deadline: Date.now() + ANSWER_TIME_MS, roundId };
+  if (!pending || pending.speaker !== speakerLevel() || pending.category !== activeEffect('topic')?.power) {
+    dropPending();
+    prepareQuestion();
+  }
+  const { question, photo } = pending;
+  speaker = pending.speaker;
+  pending = null;
 
+  // Lay the question out hidden, so nothing jumps when it appears.
   el.question.textContent = question.question;
-  el.answers.classList.toggle('many', ANSWER_COUNT > 4);
-  el.answers.replaceChildren(...pickAnswers(question).map((text) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = text;
-    button.addEventListener('click', () => finishRound(button));
-    return button;
-  }));
-
-  showPhoto(question.tags, roundId);
+  const count = answerCount();
+  let texts = pickAnswers(question, count, answerBias());
+  // Подвох: an extra "no correct answer" option; sometimes the correct answer is swapped
+  // for one more wrong one, and then that option is the right choice.
+  const trick = activeEffect('noAnswer');
+  const noCorrect = Boolean(trick) && Math.random() * 100 < trick.power;
+  if (noCorrect) {
+    const spare = shuffle(Object.values(question.wrong).flat().filter((text) => !texts.includes(text)));
+    texts = texts.map((text) => (text === question.correct ? spare[0] : text));
+  }
+  const buttons = texts.map((text) => answerButton(text, text === question.correct));
+  if (trick) {
+    const none = answerButton(NO_CORRECT_TEXT, noCorrect);
+    none.classList.add('no-correct');
+    buttons.push(none);
+  }
+  el.answers.classList.toggle('many', buttons.length > 4);
+  el.answers.replaceChildren(...buttons);
+  el.picture.removeAttribute('src');
+  el.picture.alt = question.tags.join(', ');
+  renderTimer(1);
+  el.screens.game.classList.add('waiting');
   renderHud();
+  renderEffects();
   renderEnemy();
+  renderAbilities();
+
+  const url = await Promise.race([photo, delay(PHOTO_WAIT_MS)]);
+  if (id !== roundId) return;
+  if (url) {
+    el.picture.src = url;
+  } else {
+    // Too slow: show the question now and the photo whenever it arrives.
+    photo.then((late) => {
+      if (late && id === roundId) el.picture.src = late;
+    });
+  }
+
+  el.screens.game.classList.remove('waiting');
+  const time = answerTime();
+  current = { question, answered: false, time, deadline: Date.now() + time, roundId: id };
+  prepareQuestion(1);
   renderAbilities();
   say('ask');
   tick();
 }
 
 // button is null when time ran out.
+const NO_CORRECT_TEXT = 'Нет правильного ответа';
+
+// right: whether choosing this button is the correct answer.
+function answerButton(text, right) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = text;
+  button.dataset.right = right ? 'yes' : 'no';
+  button.addEventListener('click', () => finishRound(button));
+  return button;
+}
+
+function isRight(button) {
+  return button.dataset.right === 'yes';
+}
+
 function finishRound(button) {
   if (current.answered) return;
   current.answered = true;
   stopTimer();
 
   const { question } = current;
-  const isCorrect = button !== null && button.textContent === question.correct;
+  const isCorrect = button !== null && isRight(button);
 
   for (const other of el.answers.children) {
     other.disabled = true;
-    if (other.textContent === question.correct) {
+    if (isRight(other)) {
       other.classList.add('correct');
     }
   }
@@ -325,14 +614,20 @@ function finishRound(button) {
 
   say(isCorrect ? 'correct' : button ? 'wrong' : 'timeout');
 
+  state.progress++;
+  state.results.push(isCorrect);
   if (isCorrect) {
-    state.gold += state.floor;
-    state.progress++;
+    state.gold += goldReward();
+  } else if (activeEffect('shield')) {
+    // The shield takes the hit and breaks.
+    state.effects = state.effects.filter((active) => active.id !== 'shield');
   } else {
     state.lives--;
   }
+  tickEffects();
 
   renderHud();
+  renderEffects();
   renderEnemy();
   renderAbilities();
 
@@ -344,17 +639,126 @@ function afterRound() {
     endRun(false);
     return;
   }
-  if (state.progress >= QUESTIONS_PER_FLOOR) {
+  const floor = LEVELS[state.floor - 1];
+  if (state.progress >= floor.questions) {
     if (state.floor === LEVELS.length) {
       endRun(true);
       return;
     }
     state.floor++;
     state.progress = 0;
+    state.results = [];
     showTalk();
     return;
   }
+  if (floor.events.includes(state.progress)) {
+    showEvent();
+    return;
+  }
   nextQuestion();
+}
+
+// An event in the middle of a floor. For now a placeholder that only lets the player go on;
+// the prepared question is kept, so the floor continues without a wait.
+function showEvent() {
+  leaveRound();
+  const kind = nextEventKind();
+  const { title, text } = EVENT_KINDS[kind];
+  el.eventTitle.textContent = title;
+  el.eventText.textContent = text;
+  const offers = eventOffers(kind);
+  // For a topic choice, the first question of each category starts loading now,
+  // so whichever the player picks is ready at once.
+  if (kind === 'topic') {
+    for (const offer of offers) offer.prepared = makePending(0, offer.power);
+  }
+  el.eventOptions.replaceChildren(...offers.map((offer) => renderOffer(offer, offers)));
+  renderHud();
+  renderEffects();
+  showScreen('event');
+}
+
+// ---------- Events ----------
+// Events go in a fixed cycle: topic, curse, gift, curse, then again from the start.
+
+const EVENT_KINDS = {
+  curse: { title: 'Подлянка', text: 'Хранитель готовит гадость. Выбери меньшее из зол.' },
+  gift: { title: 'Подарок', text: 'Выбери, что взять с собой.' },
+  topic: { title: 'Своя тема', text: 'Выбери категорию для следующих вопросов.' },
+};
+const OFFERS_PER_EVENT = 2; // a left and a right card
+
+// Questions until the next event or the end of the floor.
+function questionsLeftInRound() {
+  const floor = LEVELS[state.floor - 1];
+  const roundEnd = floor.events.find((after) => after > state.progress) ?? floor.questions;
+  return roundEnd - state.progress;
+}
+
+const EVENT_CYCLE = ['topic', 'curse', 'gift', 'curse'];
+
+function nextEventKind() {
+  return EVENT_CYCLE[state.eventCount++ % EVENT_CYCLE.length];
+}
+
+// The effects an event offers to choose from: [{ id, power, duration }].
+function eventOffers(kind) {
+  if (kind === 'topic') {
+    // Categories differ only in the subject, so both last the same number of questions,
+    // and never past the end of the current round.
+    const duration = Math.min(randomInt(EFFECT_BY_ID.topic.duration), questionsLeftInRound());
+    return shuffle(Object.keys(window.QUESTIONS))
+      .slice(0, OFFERS_PER_EVENT)
+      .map((category) => rollEffect('topic', category, duration));
+  }
+  const wanted = kind === 'curse' ? 'debuff' : 'buff';
+  return shuffle(EFFECTS.filter((effect) => effect.kind === wanted && effect.powerUnit !== 'category'))
+    .slice(0, OFFERS_PER_EVENT)
+    .map((effect) => rollEffect(effect.id));
+}
+
+function renderOffer(offer, offers) {
+  const effect = EFFECT_BY_ID[offer.id];
+  const category = effect.powerUnit === 'category' ? CATEGORY_BY_ID[offer.power] : null;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = `event-option ${effectStyle(effect)}`;
+
+  const icon = document.createElement('img');
+  icon.src = category?.icon ?? effect.icon;
+  icon.alt = '';
+  const name = document.createElement('span');
+  name.className = 'event-option-name';
+  const power = category ? '' : describePower(effect, offer.power);
+  name.textContent = category ? category.name : `${effect.name}${power ? ` ${power}` : ''}`;
+  const details = document.createElement('span');
+  details.className = 'event-option-details';
+  details.textContent = category ? category.description : effect.description;
+  const duration = document.createElement('span');
+  duration.className = 'event-option-duration';
+  duration.textContent = `${offer.duration} ${plural(offer.duration, 'вопрос', 'вопроса', 'вопросов')}`;
+  button.append(icon, name, details, duration);
+
+  button.addEventListener('click', () => {
+    addEffect(offer.id, offer.power, offer.duration);
+    if (offer.prepared) {
+      dropPending();
+      pending = offer.prepared;
+      for (const other of offers) {
+        if (other !== offer && other.prepared) releasePending(other.prepared);
+      }
+    }
+    startFloor();
+  });
+  return button;
+}
+
+function plural(n, one, few, many) {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return one;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+  return many;
 }
 
 function endRun(won) {
@@ -371,8 +775,7 @@ function endRun(won) {
 // ---------- Abilities ----------
 
 function wrongButtons() {
-  return [...el.answers.children].filter(
-    (b) => b.textContent !== current.question.correct && !b.classList.contains('removed'));
+  return [...el.answers.children].filter((b) => !isRight(b) && !b.classList.contains('removed'));
 }
 
 const ABILITIES = {
@@ -383,14 +786,26 @@ const ABILITIES = {
   },
   time() {
     current.deadline += EXTRA_TIME_MS;
+    current.time += EXTRA_TIME_MS;
   },
-  skip() {
+  // Replaces the question with another one; the floor does not move on.
+  swap() {
     nextQuestion();
   },
-  // Removes one wrong answer.
-  hint() {
-    const wrong = wrongButtons();
-    if (wrong.length) randomItem(wrong).classList.add('removed');
+  // Lifts the debuff with the most questions left. What it already did to the current
+  // question is undone where possible: lost seconds come back, extra options disappear.
+  torch() {
+    const debuff = strongestDebuff();
+    if (!debuff) return;
+    state.effects = state.effects.filter((active) => active !== debuff);
+    if (debuff.id === 'lessTime') {
+      current.deadline += debuff.power * 1000;
+      current.time += debuff.power * 1000;
+    }
+    if (debuff.id === 'thimblerig') {
+      shuffle(wrongButtons()).slice(0, debuff.power).forEach((b) => b.classList.add('removed'));
+    }
+    renderEffects();
   },
 };
 
