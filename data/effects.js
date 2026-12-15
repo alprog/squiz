@@ -7,7 +7,7 @@
 //   absent when the effect has no strength (strength variants are separate effects,
 //   e.g. smart / very_smart).
 // powerStep: optional; the power is then min, min + step, … up to max.
-//   With powerUnit 'category' the power is a category id (data/categories.js) instead of a number.
+//   With powerUnit 'category' the power is a topic id (data/categories.js) instead of a number.
 // Balance comes from the pair (power, duration): a strong effect for a short time
 // versus a weak one for long.
 const EFFECTS = [

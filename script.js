@@ -66,10 +66,20 @@ const el = {
   toMenu: document.getElementById('to-menu'),
 };
 
-// Every question, tagged with the id of its category.
+// Every question, tagged with the difficulty of its level pack (data/questions/level-NN.js).
 const allQuestions = Object.entries(window.QUESTIONS)
-  .flatMap(([category, questions]) => questions.map((q) => ({ ...q, category })));
+  .flatMap(([level, questions]) => questions.map((q) => ({ ...q, difficulty: Number(level) })));
 const CATEGORY_BY_ID = Object.fromEntries(CATEGORIES.map((category) => [category.id, category]));
+// Ids of the topics (categories of type 'topic') that have questions, in the order of data/categories.js.
+const QUESTION_TOPICS = CATEGORIES.filter((category) => category.type === 'topic').map((category) => category.id)
+  .filter((id) => allQuestions.some((q) => q.categories.includes(id)));
+for (const q of allQuestions) {
+  const unknown = q.categories.find((id) => !CATEGORY_BY_ID[id]);
+  if (unknown) throw new Error(`Unknown category ${unknown} in question: ${q.question}`);
+  const missing = CATEGORY_TYPES.find((type) => type.required
+    && !q.categories.some((id) => CATEGORY_BY_ID[id].type === type.id));
+  if (missing) throw new Error(`No category of type ${missing.id} in question: ${q.question}`);
+}
 
 let state;
 let current = null; // { question, answered, deadline, roundId }
@@ -125,7 +135,7 @@ function pickAnswers(question, count, bias) {
 // category: only questions of this category, if it has any of that level.
 function pickQuestion(level, category) {
   const ofLevel = allQuestions.filter((q) => q.difficulty === level);
-  const ofCategory = ofLevel.filter((q) => q.category === category);
+  const ofCategory = ofLevel.filter((q) => q.categories.includes(category));
   const candidates = ofCategory.length ? ofCategory : ofLevel;
   const fresh = candidates.filter((q) => !state.used.has(q));
   const pool = fresh.length ? fresh : candidates;
@@ -155,8 +165,8 @@ function rollEffect(id, power, duration) {
   const effect = EFFECT_BY_ID[id];
   if (!effect) throw new Error(`Unknown effect: ${id}`);
   if (effect.powerUnit === 'category') {
-    power ??= randomItem(Object.keys(window.QUESTIONS));
-    if (!window.QUESTIONS[power]) throw new Error(`No questions in category: ${power}`);
+    power ??= randomItem(QUESTION_TOPICS);
+    if (!QUESTION_TOPICS.includes(power)) throw new Error(`No questions in category: ${power}`);
   } else if (effect.power) {
     const [min, max] = effect.power;
     const step = effect.powerStep ?? 1;
@@ -785,7 +795,7 @@ function eventOffers(kind) {
     // Categories differ only in the subject, so both last the same number of questions,
     // and never past the end of the current round.
     const duration = Math.min(randomInt(EFFECT_BY_ID.topic.duration), questionsLeftInRound());
-    return shuffle(Object.keys(window.QUESTIONS))
+    return shuffle(QUESTION_TOPICS)
       .slice(0, OFFERS_PER_EVENT)
       .map((category) => rollEffect('topic', category, duration));
   }
