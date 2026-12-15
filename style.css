@@ -824,6 +824,18 @@ button {
   background: var(--good);
 }
 
+.stats-buttons {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--gap);
+}
+
+/* A button that destroys something */
+.secondary.danger {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
 /* Short screens: tighten everything a bit */
 @media (max-height: 640px) {
   :root {

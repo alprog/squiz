@@ -26,7 +26,21 @@
     <section id="screen-stats" class="screen stats" hidden>
       <h2 class="stats-title">Статистика</h2>
       <div id="stats-body" class="stats-body"></div>
-      <button id="stats-back" type="button" class="secondary">В меню</button>
+      <div class="stats-buttons">
+        <button id="stats-reset" type="button" class="secondary danger">Сбросить</button>
+        <button id="stats-back" type="button" class="secondary">В меню</button>
+      </div>
+
+      <div id="reset-confirm" class="overlay" hidden>
+        <div class="overlay-box">
+          <h2>Сбросить прогресс?</h2>
+          <p>Статистика, счётчик забегов и рекорд будут удалены. Отменить это нельзя.</p>
+          <div class="overlay-buttons">
+            <button id="reset-yes" type="button" class="secondary danger">Сбросить</button>
+            <button id="reset-no" type="button" class="primary">Отмена</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="screen-talk" class="screen talk" hidden>

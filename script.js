@@ -41,6 +41,10 @@ const el = {
   openStats: document.getElementById('open-stats'),
   statsBody: document.getElementById('stats-body'),
   statsBack: document.getElementById('stats-back'),
+  statsReset: document.getElementById('stats-reset'),
+  resetConfirm: document.getElementById('reset-confirm'),
+  resetYes: document.getElementById('reset-yes'),
+  resetNo: document.getElementById('reset-no'),
   eventTitle: document.getElementById('event-title'),
   eventText: document.getElementById('event-text'),
   eventOptions: document.getElementById('event-options'),
@@ -311,6 +315,17 @@ function loadStats() {
     // Broken or unavailable storage: start over.
   }
   return { runs: 0, wins: 0, questions: {}, levels: {}, categories: {}, ...saved };
+}
+
+// Forgets all stats and the record.
+function resetProgress() {
+  try {
+    localStorage.removeItem(STATS_KEY);
+    localStorage.removeItem(RECORD_KEY);
+  } catch (error) {
+    console.error(error);
+  }
+  stats = loadStats();
 }
 
 function saveStats() {
@@ -1098,6 +1113,17 @@ for (const button of el.abilities) {
 el.play.addEventListener('click', startRun);
 el.openStats.addEventListener('click', showStats);
 el.statsBack.addEventListener('click', showMenu);
+el.statsReset.addEventListener('click', () => {
+  el.resetConfirm.hidden = false;
+});
+el.resetNo.addEventListener('click', () => {
+  el.resetConfirm.hidden = true;
+});
+el.resetYes.addEventListener('click', () => {
+  el.resetConfirm.hidden = true;
+  resetProgress();
+  showStats();
+});
 el.restart.addEventListener('click', startRun);
 el.toMenu.addEventListener('click', () => {
   el.gameOver.hidden = true;
