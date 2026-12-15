@@ -88,7 +88,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['history', 'ancient', 'europe', 'real'],
+    categories: ['history', 'architecture', 'ancient', 'europe', 'real'],
     question: 'Какое государство построило Колизей?',
     tags: ['colosseum'],
     correct: 'Древний Рим',
@@ -110,7 +110,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['history', 'century20', 'europe', 'real'],
+    categories: ['history', 'architecture', 'century20', 'europe', 'real'],
     question: 'Какая стена пала в 1989 году?',
     tags: ['wall', 'graffiti'],
     correct: 'Берлинская',
@@ -121,7 +121,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['history', 'century20', 'cis', 'real'],
+    categories: ['history', 'transport', 'century20', 'cis', 'real'],
     question: 'Какой крейсер дал сигнал к штурму Зимнего дворца?',
     tags: ['cruiser', 'river'],
     correct: 'Аврора',
@@ -154,7 +154,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['history', 'century20', 'americas', 'real'],
+    categories: ['history', 'inventions', 'transport', 'century20', 'americas', 'real'],
     question: 'Что изобрели братья Райт?',
     tags: ['vintage workshop', 'brothers'],
     correct: 'Самолёт',
@@ -176,7 +176,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['history', 'century20', 'cis', 'real'],
+    categories: ['history', 'holidays', 'century20', 'cis', 'real'],
     question: 'Что праздновали в СССР 7 ноября?',
     tags: ['red flags', 'parade'],
     correct: 'Годовщину революции',
@@ -198,7 +198,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['history', 'modernAge', 'cis', 'real'],
+    categories: ['history', 'sculpture', 'modernAge', 'cis', 'real'],
     question: 'Как называется памятник Петру I на Сенатской площади?',
     tags: ['equestrian statue'],
     correct: 'Медный всадник',
@@ -242,7 +242,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['history', 'cis', 'real'],
+    categories: ['history', 'holidays', 'cis', 'real'],
     question: 'Какой праздник отмечают в России 12 июня?',
     tags: ['russian flag'],
     correct: 'День России',
@@ -253,7 +253,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['history', 'cis', 'real'],
+    categories: ['history', 'holidays', 'cis', 'real'],
     question: 'Какой праздник отмечают в России 4 ноября?',
     tags: ['crowd', 'flags'],
     correct: 'День народного единства',
@@ -286,7 +286,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['history', 'ancient', 'europe', 'fiction'],
+    categories: ['history', 'myths', 'ancient', 'europe', 'fiction'],
     question: 'Какое животное, по легенде, выкормило основателей Рима?',
     tags: ['rome', 'statue'],
     correct: 'Волчица',
@@ -297,7 +297,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['history', 'medieval', 'asia', 'real'],
+    categories: ['history', 'inventions', 'medieval', 'asia', 'real'],
     question: 'Какое взрывчатое вещество изобрели в Древнем Китае?',
     tags: ['ancient china'],
     correct: 'Порох',
@@ -431,7 +431,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['countries', 'europe', 'real'],
+    categories: ['countries', 'food', 'europe', 'real'],
     question: 'Какая страна славится шоколадом и часами?',
     tags: ['chocolate', 'wristwatch'],
     correct: 'Швейцария',
@@ -764,7 +764,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['literature', 'century20', 'cis', 'fiction', 'mass'],
+    categories: ['literature', 'professions', 'century20', 'cis', 'fiction', 'mass'],
     question: 'Кем работал великан Дядя Стёпа?',
     tags: ['giant', 'uniform'],
     correct: 'Милиционером',
@@ -975,7 +975,7 @@ QUESTIONS[2] = [
 
   // Cinema
   {
-    categories: ['cinema', 'century20', 'cis', 'fiction', 'mass'],
+    categories: ['cinema', 'professions', 'century20', 'cis', 'fiction', 'mass'],
     question: 'Кем работал герой Леонова, похожий на бандита Доцента, в «Джентльменах удачи»?',
     tags: ['prison', 'bald man'],
     correct: 'Директор детсада',
@@ -1041,7 +1041,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['cinema', 'century20', 'cis', 'fiction', 'mass'],
+    categories: ['cinema', 'professions', 'century20', 'cis', 'fiction', 'mass'],
     question: 'Кем работал Мимино в одноимённом фильме?',
     tags: ['georgia', 'mountains'],
     correct: 'Лётчиком',
@@ -1151,7 +1151,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['cinema', 'century20', 'cis', 'fiction', 'mass'],
+    categories: ['cinema', 'food', 'century20', 'cis', 'fiction', 'mass'],
     question: 'Какое блюдо в «Иронии судьбы» назвали «гадостью»?',
     tags: ['dinner', 'new year'],
     correct: 'Заливную рыбу',
@@ -1206,7 +1206,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['cinema', 'century20', 'cis', 'fiction', 'mass'],
+    categories: ['cinema', 'medicine', 'professions', 'century20', 'cis', 'fiction', 'mass'],
     question: 'Кем работал Женя Лукашин в «Иронии судьбы»?',
     tags: ['new year'],
     correct: 'Врачом',
@@ -1514,7 +1514,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['cinema', 'century20', 'americas', 'fiction', 'mass'],
+    categories: ['cinema', 'holidays', 'century20', 'americas', 'fiction', 'mass'],
     question: 'Какой фильм о мальчике, которого забыли дома на Рождество?',
     tags: ['christmas', 'boy'],
     correct: '«Один дома»',
@@ -2565,7 +2565,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['sport', 'real', 'mass'],
+    categories: ['sport', 'transport', 'real', 'mass'],
     question: 'На чём гоняются в «Формуле-1»?',
     tags: ['formula 1', 'race'],
     correct: 'На автомобилях',
@@ -2721,7 +2721,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['food', 'cis', 'real', 'mass'],
+    categories: ['food', 'holidays', 'cis', 'real', 'mass'],
     question: 'Какое новогоднее блюдо — застывший мясной бульон?',
     tags: ['new year', 'dinner'],
     correct: 'Холодец',
@@ -3131,7 +3131,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['religion', 'real', 'mass'],
+    categories: ['religion', 'painting', 'real', 'mass'],
     question: 'Кто изображён на иконах с младенцем на руках?',
     tags: ['icon', 'infant'],
     correct: 'Богородица',
@@ -3164,7 +3164,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['religion', 'cis', 'real', 'mass'],
+    categories: ['religion', 'holidays', 'cis', 'real', 'mass'],
     question: 'Какой праздник отмечают купанием в проруби 19 января?',
     tags: ['ice-hole', 'bathing'],
     correct: 'Крещение',
@@ -3242,7 +3242,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['superstitions', 'real', 'folk'],
+    categories: ['superstitions', 'professions', 'real', 'folk'],
     question: 'Как называют человека, который составляет гороскопы?',
     tags: ['horoscope'],
     correct: 'Астролог',
@@ -3466,7 +3466,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['astronomy', 'real'],
+    categories: ['astronomy', 'myths', 'real'],
     question: 'Какая планета названа в честь римского бога моря?',
     tags: ['sea', 'god'],
     correct: 'Нептун',
@@ -3588,7 +3588,7 @@ QUESTIONS[2] = [
   },
   // Celebrities
   {
-    categories: ['celebrities', 'century21', 'americas', 'real', 'mass'],
+    categories: ['celebrities', 'history', 'century21', 'americas', 'real', 'mass'],
     question: 'Какой президент США прежде вёл реалити-шоу «Кандидат»?',
     tags: ['president', 'reality'],
     correct: 'Дональд Трамп',
@@ -3654,7 +3654,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['celebrities', 'century21', 'americas', 'real', 'mass'],
+    categories: ['celebrities', 'money', 'century21', 'americas', 'real', 'mass'],
     question: 'Какая звезда реалити-шоу прославилась пышными формами и брендом SKIMS?',
     tags: ['reality', 'shapewear'],
     correct: 'Ким Кардашьян',
@@ -3731,7 +3731,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['celebrities', 'century21', 'cis', 'europe', 'real', 'mass'],
+    categories: ['celebrities', 'money', 'century21', 'cis', 'europe', 'real', 'mass'],
     question: 'Какой российский бизнесмен владел «Челси» с 2003 по 2022 год?',
     tags: ['chelsea', 'owner'],
     correct: 'Роман Абрамович',
@@ -3841,7 +3841,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['celebrities', 'century21', 'americas', 'real', 'mass'],
+    categories: ['celebrities', 'money', 'century21', 'americas', 'real', 'mass'],
     question: 'Какая певица с Барбадоса создала бренд косметики Fenty?',
     tags: ['barbados', 'cosmetics'],
     correct: 'Рианна',
@@ -3975,7 +3975,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['physics', 'real'],
+    categories: ['physics', 'cis', 'real'],
     question: 'Какое стандартное напряжение в бытовой розетке у нас?',
     tags: ['socket', 'home'],
     correct: '220 В',
@@ -4096,7 +4096,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['physics', 'modernAge', 'cis', 'real'],
+    categories: ['physics', 'inventions', 'modernAge', 'cis', 'real'],
     question: 'Какой русский учёный изобрёл радио?',
     tags: ['radio', 'inventor'],
     correct: 'Попов',
@@ -4107,7 +4107,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['physics', 'modernAge', 'cis', 'real'],
+    categories: ['physics', 'inventions', 'modernAge', 'cis', 'real'],
     question: 'Кто изобрёл электрическую «свечу», освещавшую улицы больших городов?',
     tags: ['candle', 'streets'],
     correct: 'Яблочков',
@@ -4340,7 +4340,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['chemistry', 'real'],
+    categories: ['chemistry', 'sculpture', 'real'],
     question: 'Из какого металла отливали колокола и памятники?',
     tags: ['bells', 'monuments'],
     correct: 'Бронза',
@@ -4428,7 +4428,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['chemistry', 'real'],
+    categories: ['chemistry', 'food', 'real'],
     question: 'Какой процесс превращает сок в вино?',
     tags: ['juice', 'wine'],
     correct: 'Брожение',
@@ -4606,7 +4606,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['biology', 'real'],
+    categories: ['biology', 'medicine', 'real'],
     question: 'Какие тельца крови борются с микробами?',
     tags: ['blood', 'microbes'],
     correct: 'Лейкоциты',
@@ -4617,7 +4617,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['biology', 'real'],
+    categories: ['biology', 'medicine', 'real'],
     question: 'Какие тельца крови содержат гемоглобин?',
     tags: ['blood', 'hemoglobin'],
     correct: 'Эритроциты',
@@ -4628,7 +4628,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['biology', 'real'],
+    categories: ['biology', 'medicine', 'real'],
     question: 'Какие тельца крови помогают ей свернуться при порезе?',
     tags: ['cut', 'clotting'],
     correct: 'Тромбоциты',
@@ -4650,7 +4650,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['biology', 'real'],
+    categories: ['biology', 'medicine', 'real'],
     question: 'Какой орган вырабатывает инсулин?',
     tags: ['insulin', 'organ'],
     correct: 'Поджелудочная железа',
@@ -4661,7 +4661,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['biology', 'real'],
+    categories: ['biology', 'medicine', 'real'],
     question: 'Какая болезнь связана с нехваткой инсулина?',
     tags: ['insulin', 'lack'],
     correct: 'Диабет',
@@ -4705,7 +4705,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['biology', 'century20', 'europe', 'real'],
+    categories: ['biology', 'medicine', 'century20', 'europe', 'real'],
     question: 'Кто открыл пенициллин, заметив плесень в чашке?',
     tags: ['mold', 'dish'],
     correct: 'Флеминг',
@@ -4716,7 +4716,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['biology', 'modernAge', 'europe', 'real'],
+    categories: ['biology', 'medicine', 'modernAge', 'europe', 'real'],
     question: 'Кто создал первую в мире вакцину — от оспы?',
     tags: ['vaccine', 'smallpox'],
     correct: 'Дженнер',
@@ -4727,7 +4727,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['biology', 'modernAge', 'europe', 'real'],
+    categories: ['biology', 'food', 'modernAge', 'europe', 'real'],
     question: 'Чьим именем назван способ обеззараживания напитков щадящим нагревом?',
     tags: ['drinks', 'heating'],
     correct: 'Пастера',
@@ -4804,7 +4804,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['biology', 'real'],
+    categories: ['biology', 'medicine', 'real'],
     question: 'Какая группа крови — универсальный донор?',
     tags: ['donor', 'universal'],
     correct: 'Первая отрицательная',
@@ -4837,7 +4837,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['biology', 'real'],
+    categories: ['biology', 'medicine', 'real'],
     question: 'Сколько литров крови в теле взрослого человека?',
     tags: ['adult', 'blood'],
     correct: 'Около 5',
@@ -4892,7 +4892,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['biology', 'abstract'],
+    categories: ['biology', 'medicine', 'abstract'],
     question: 'Какой витамин связан с каротином и нужен для зрения?',
     tags: ['carotene', 'vision'],
     correct: 'A',
@@ -4903,7 +4903,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['biology', 'real'],
+    categories: ['biology', 'medicine', 'real'],
     question: 'Как называется детская болезнь размягчения костей?',
     tags: ['child', 'bones'],
     correct: 'Рахит',
@@ -4993,7 +4993,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['games', 'century20', 'cis', 'real', 'geek'],
+    categories: ['games', 'inventions', 'century20', 'cis', 'real', 'geek'],
     question: 'Кто придумал «Тетрис»?',
     tags: ['puzzle', 'author'],
     correct: 'Алексей Пажитнов',
@@ -5048,7 +5048,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['games', 'century20', 'americas', 'fiction', 'geek'],
+    categories: ['games', 'computers', 'century20', 'americas', 'fiction', 'geek'],
     question: 'Как называется фэнтезийная онлайн-игра Blizzard с Ордой и Альянсом?',
     tags: ['horde', 'alliance'],
     correct: 'World of Warcraft',
@@ -5092,7 +5092,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['games', 'century21', 'europe', 'fiction', 'geek'],
+    categories: ['games', 'myths', 'century21', 'europe', 'fiction', 'geek'],
     question: 'Как зовут бога войны из Спарты в серии God of War?',
     tags: ['war god', 'sparta'],
     correct: 'Кратос',
@@ -5147,7 +5147,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['games', 'century20', 'americas', 'fiction', 'geek'],
+    categories: ['games', 'inventions', 'century20', 'americas', 'fiction', 'geek'],
     question: 'Какая ранняя игра изображала настольный теннис двумя палками и точкой?',
     tags: ['table tennis', 'dots'],
     correct: 'Pong',
@@ -5202,7 +5202,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['games', 'abstract', 'geek'],
+    categories: ['games', 'computers', 'abstract', 'geek'],
     question: 'Как называется программа для нечестного преимущества в игре?',
     tags: ['unfair', 'advantage'],
     correct: 'Чит',
@@ -5534,7 +5534,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['money', 'europe', 'real'],
+    categories: ['money', 'transport', 'europe', 'real'],
     question: 'Какая немецкая компания выпускает автомобили с эмблемой из трёх лучей в круге?',
     tags: ['three-pointed', 'star'],
     correct: 'Mercedes-Benz',
@@ -5545,7 +5545,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['money', 'asia', 'real'],
+    categories: ['money', 'computers', 'asia', 'real'],
     question: 'Какая южнокорейская компания — крупнейший производитель смартфонов на Android?',
     tags: ['korean', 'android'],
     correct: 'Samsung',
@@ -5556,7 +5556,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['money', 'americas', 'real'],
+    categories: ['money', 'computers', 'americas', 'real'],
     question: 'Какой компании принадлежат YouTube и крупнейший поисковик мира?',
     tags: ['search engine', 'video'],
     correct: 'Google',
@@ -5657,7 +5657,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['transport', 'real'],
+    categories: ['transport', 'europe', 'real'],
     question: 'Какая немецкая марка по названию — «народная машина»?',
     tags: ['people\'s car'],
     correct: 'Volkswagen',
@@ -5833,7 +5833,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['transport', 'abstract'],
+    categories: ['transport', 'europe', 'abstract'],
     question: 'По какой стороне ездят на Британских островах?',
     tags: ['british isles', 'traffic'],
     correct: 'По левой',
@@ -5866,7 +5866,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['transport', 'abstract'],
+    categories: ['transport', 'europe', 'abstract'],
     question: 'Как называется воздушный шар, нагреваемый горелкой?',
     tags: ['hot air', 'burner'],
     correct: 'Монгольфьер',
@@ -5923,7 +5923,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['holidays', 'cis', 'real', 'folk'],
+    categories: ['holidays', 'medieval', 'cis', 'real', 'folk'],
     question: 'В каком месяце начинали отсчёт года на Руси до Петра I?',
     tags: ['peter', 'year start'],
     correct: 'В сентябре',
@@ -6000,7 +6000,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['holidays', 'cis', 'century20', 'real', 'mass'],
+    categories: ['holidays', 'history', 'century20', 'cis', 'real', 'mass'],
     question: 'Какой праздник в СССР отмечали 5 декабря?',
     tags: ['december 5', 'ussr'],
     correct: 'День Конституции',
@@ -6033,7 +6033,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['holidays', 'asia', 'century21', 'real', 'mass'],
+    categories: ['holidays', 'superstitions', 'century21', 'asia', 'real', 'mass'],
     question: 'Какое животное было символом 2024 года по восточному календарю?',
     tags: ['2024', 'eastern calendar'],
     correct: 'Дракон',
@@ -6077,7 +6077,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['holidays', 'real', 'mass'],
+    categories: ['holidays', 'religion', 'real', 'mass'],
     question: 'Какой праздник в честь святого покровителя влюблённых?',
     tags: ['patron', 'lovers'],
     correct: 'День святого Валентина',
@@ -6198,7 +6198,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['holidays', 'real', 'mass'],
+    categories: ['holidays', 'religion', 'asia', 'real', 'mass'],
     question: 'Какой иудейский праздник огней отмечают с девятисвечником?',
     tags: ['eight candles'],
     correct: 'Ханука',
@@ -6464,7 +6464,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['language', 'real', 'abstract'],
+    categories: ['language', 'europe', 'real'],
     question: 'Какой язык — официальный в стране Вены и Зальцбурга?',
     tags: ['austria', 'language'],
     correct: 'Немецкий',
@@ -6475,7 +6475,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['language', 'real', 'abstract'],
+    categories: ['language', 'americas', 'real'],
     question: 'На каком языке говорят в стране танго и пампасов?',
     tags: ['argentina', 'language'],
     correct: 'На испанском',
@@ -6486,7 +6486,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['language', 'real', 'abstract'],
+    categories: ['language', 'africa', 'real'],
     question: 'Какой язык — официальный в Египте?',
     tags: ['egypt', 'language'],
     correct: 'Арабский',
@@ -6653,7 +6653,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['painting', 'medieval', 'europe', 'real', 'high'],
+    categories: ['painting', 'myths', 'medieval', 'europe', 'real', 'high'],
     question: 'Кто написал богиню любви, стоящую на морской раковине?',
     tags: ['goddess', 'seashell'],
     correct: 'Боттичелли',
@@ -6697,7 +6697,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['painting', 'medieval', 'cis', 'real', 'high'],
+    categories: ['painting', 'religion', 'medieval', 'cis', 'real', 'high'],
     question: 'Какой византийский мастер расписал церковь Спаса на Ильине в Новгороде?',
     tags: ['byzantine master', 'novgorod church'],
     correct: 'Феофан Грек',
@@ -6754,7 +6754,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['sculpture', 'ancient', 'europe', 'real', 'high'],
+    categories: ['sculpture', 'myths', 'ancient', 'europe', 'real', 'high'],
     question: 'Как зовут крылатую безголовую богиню победы, найденную на острове в Эгейском море?',
     tags: ['winged goddess', 'victory'],
     correct: 'Ника Самофракийская',
@@ -6765,7 +6765,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['sculpture', 'ancient', 'europe', 'real', 'high'],
+    categories: ['sculpture', 'architecture', 'ancient', 'europe', 'real', 'high'],
     question: 'Как называется статуя-колонна в виде женщины, держащая перекрытие?',
     tags: ['column', 'woman', 'statue'],
     correct: 'Кариатида',
@@ -6853,7 +6853,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['sculpture', 'ancient', 'asia', 'real', 'high'],
+    categories: ['sculpture', 'history', 'ancient', 'asia', 'real', 'high'],
     question: 'Как называется войско из обожжённой глины у гробницы первого императора Поднебесной?',
     tags: ['clay army', 'first emperor'],
     correct: 'Терракотовая армия',
@@ -6897,7 +6897,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['sculpture', 'ancient', 'europe', 'real', 'high'],
+    categories: ['sculpture', 'myths', 'ancient', 'europe', 'real', 'high'],
     question: 'Кто создал статую Зевса — одно из семи чудес света?',
     tags: ['zeus', 'olympia', 'wonder'],
     correct: 'Фидий',
@@ -6976,7 +6976,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['architecture', 'century20', 'cis', 'real', 'high'],
+    categories: ['architecture', 'transport', 'century20', 'cis', 'real', 'high'],
     question: 'Кто построил Ярославский вокзал и особняк Рябушинского?',
     tags: ['yaroslavsky station', 'mansion'],
     correct: 'Шехтель',
@@ -7077,7 +7077,7 @@ QUESTIONS[2] = [
 
   // Computers
   {
-    categories: ['computers', 'century21', 'asia', 'real', 'geek'],
+    categories: ['computers', 'money', 'century21', 'asia', 'real', 'geek'],
     question: 'Какая компания из Поднебесной выпускает компьютеры ThinkPad?',
     tags: ['thinkpad', 'company'],
     correct: 'Lenovo',
@@ -7165,7 +7165,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['computers', 'real', 'geek'],
+    categories: ['computers', 'language', 'real', 'geek'],
     question: 'Что означают буквы «www» в адресах сайтов?',
     tags: ['www', 'website address'],
     correct: 'World Wide Web',
@@ -7176,7 +7176,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['computers', 'century20', 'europe', 'real', 'geek'],
+    categories: ['computers', 'inventions', 'century20', 'europe', 'real', 'geek'],
     question: 'Какой британец в 1989 году в ЦЕРН придумал систему гипертекста для сайтов?',
     tags: ['cern', '1989', 'hypertext'],
     correct: 'Тим Бернерс-Ли',
@@ -7253,7 +7253,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['computers', 'century21', 'real', 'mass'],
+    categories: ['computers', 'language', 'century21', 'real', 'mass'],
     question: 'Как называется слово со значком # в соцсетях?',
     tags: ['hash sign', 'social networks'],
     correct: 'Хештег',
@@ -7420,7 +7420,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'transport', 'real'],
     question: 'Кто проводит корабли через опасные места у берега?',
     tags: ['ships', 'dangerous waters'],
     correct: 'Лоцман',
@@ -7464,7 +7464,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'transport', 'real'],
     question: 'Кто прокладывает курс корабля или лайнера?',
     tags: ['course', 'plotting'],
     correct: 'Штурман',
@@ -7486,7 +7486,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'medicine', 'real'],
     question: 'Кто лечит детей?',
     tags: ['children', 'treatment'],
     correct: 'Педиатр',
@@ -7519,7 +7519,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'medicine', 'real'],
     question: 'Кто делает операции?',
     tags: ['operations'],
     correct: 'Хирург',
@@ -7530,7 +7530,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'medicine', 'real'],
     question: 'Кто погружает пациента в наркоз?',
     tags: ['anesthesia', 'patient'],
     correct: 'Анестезиолог',
@@ -7541,7 +7541,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'medicine', 'real'],
     question: 'Кто отпускает лекарства в аптеке?',
     tags: ['pharmacy', 'medicines'],
     correct: 'Фармацевт',
@@ -7673,7 +7673,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'food', 'real'],
     question: 'Кто держит ульи и собирает мёд?',
     tags: ['beehives', 'honey'],
     correct: 'Пасечник',
@@ -7763,7 +7763,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['medicine', 'modernAge', 'cis', 'real'],
+    categories: ['medicine', 'history', 'modernAge', 'cis', 'real'],
     question: 'Какой медик XIX века первым применил эфирный наркоз на войне?',
     tags: ['ether anesthesia', 'war'],
     correct: 'Пирогов',
@@ -8128,7 +8128,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['inventions', 'modernAge', 'cis', 'real'],
+    categories: ['inventions', 'transport', 'modernAge', 'cis', 'real'],
     question: 'Кто построил первую у нас двухцилиндровую паровую машину?',
     tags: ['two-cylinder steam engine'],
     correct: 'Ползунов',
@@ -8139,7 +8139,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['inventions', 'modernAge', 'europe', 'real'],
+    categories: ['inventions', 'transport', 'modernAge', 'europe', 'real'],
     question: 'Кого называют отцом железных дорог — строителя первых паровозных линий?',
     tags: ['father of railways'],
     correct: 'Стефенсон',
@@ -8249,7 +8249,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['inventions', 'century20', 'real'],
+    categories: ['inventions', 'century20', 'americas', 'real'],
     question: 'Кто создал иконоскоп и считается одним из отцов электронного телевидения?',
     tags: ['iconoscope', 'television'],
     correct: 'Зворыкин',
@@ -8260,7 +8260,7 @@ QUESTIONS[2] = [
     },
   },
   {
-    categories: ['inventions', 'modernAge', 'cis', 'real'],
+    categories: ['inventions', 'history', 'modernAge', 'cis', 'real'],
     question: 'Кто построил для первого императора токарный станок с механическим суппортом?',
     tags: ['lathe', 'first emperor'],
     correct: 'Нартов',

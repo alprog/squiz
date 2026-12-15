@@ -55,7 +55,7 @@ QUESTIONS[9] = [
     },
   },
   {
-    categories: ['history', 'modernAge', 'cis', 'real'],
+    categories: ['history', 'religion', 'modernAge', 'cis', 'real'],
     question: 'Кто был первым патриархом Московским?',
     tags: ['orthodox church'],
     correct: 'Иов',
@@ -99,7 +99,7 @@ QUESTIONS[9] = [
     },
   },
   {
-    categories: ['history', 'medieval', 'europe', 'asia', 'real'],
+    categories: ['history', 'architecture', 'religion', 'medieval', 'europe', 'asia', 'real'],
     question: 'При каком императоре построили собор Святой Софии в Константинополе?',
     tags: ['hagia sophia'],
     correct: 'Юстиниан',
@@ -392,7 +392,7 @@ QUESTIONS[9] = [
     },
   },
   {
-    categories: ['cinema', 'century20', 'cis', 'real', 'high'],
+    categories: ['cinema', 'sculpture', 'century20', 'cis', 'real', 'high'],
     question: 'Чья скульптура стала эмблемой «Мосфильма»?',
     tags: ['statue', 'film studio'],
     correct: 'Мухиной',
@@ -592,7 +592,7 @@ QUESTIONS[9] = [
     },
   },
   {
-    categories: ['music', 'ancient', 'europe', 'fiction', 'mass'],
+    categories: ['music', 'myths', 'ancient', 'europe', 'fiction', 'mass'],
     question: 'Как называется струнный инструмент древнегреческого бога Аполлона?',
     tags: ['apollo', 'strings'],
     correct: 'Кифара',
@@ -603,7 +603,7 @@ QUESTIONS[9] = [
     },
   },
   {
-    categories: ['music', 'modernAge', 'europe', 'real', 'high'],
+    categories: ['music', 'inventions', 'modernAge', 'europe', 'real', 'high'],
     question: 'Кто изобрёл фортепиано?',
     tags: ['piano', 'inventor'],
     correct: 'Бартоломео Кристофори',
@@ -658,7 +658,7 @@ QUESTIONS[9] = [
     },
   },
   {
-    categories: ['music', 'modernAge', 'americas', 'real', 'mass'],
+    categories: ['music', 'inventions', 'modernAge', 'americas', 'real', 'mass'],
     question: 'Кто изобрёл граммофон?',
     tags: ['gramophone', 'invention'],
     correct: 'Эмиль Берлинер',
@@ -961,7 +961,7 @@ QUESTIONS[9] = [
     },
   },
   {
-    categories: ['food', 'real', 'mass'],
+    categories: ['food', 'professions', 'real', 'mass'],
     question: 'Сколько складок по традиции на поварском колпаке?',
     tags: ['chef hat'],
     correct: '100',
@@ -1245,7 +1245,7 @@ QUESTIONS[9] = [
 
   // Celebrities
   {
-    categories: ['celebrities', 'medieval', 'africa', 'real', 'mass'],
+    categories: ['celebrities', 'money', 'history', 'medieval', 'africa', 'real', 'mass'],
     question: 'Как звали правителя Мали, считающегося богатейшим человеком в истории?',
     tags: ['richest', 'mali'],
     correct: 'Манса Муса',
@@ -1379,7 +1379,7 @@ QUESTIONS[9] = [
     },
   },
   {
-    categories: ['physics', 'real'],
+    categories: ['physics', 'century21', 'real'],
     question: 'За открытие чего в КХД дали Нобелевскую премию 2004 года?',
     tags: ['nobel', '2004'],
     correct: 'Асимптотической свободы',
@@ -1423,7 +1423,7 @@ QUESTIONS[9] = [
     },
   },
   {
-    categories: ['physics', 'real'],
+    categories: ['physics', 'century21', 'real'],
     question: 'Какое явление с «призрачными частицами» отметили Нобелевской премией 2015 года?',
     tags: ['ghost', 'particles'],
     correct: 'Нейтринные осцилляции',
@@ -1434,7 +1434,7 @@ QUESTIONS[9] = [
     },
   },
   {
-    categories: ['physics', 'real'],
+    categories: ['physics', 'computers', 'real'],
     question: 'Какая квазичастица — кандидат для топологических квантовых компьютеров?',
     tags: ['topological', 'quantum'],
     correct: 'Майорановский фермион',
@@ -1704,7 +1704,7 @@ QUESTIONS[9] = [
     },
   },
   {
-    categories: ['games', 'century20', 'asia', 'real', 'geek'],
+    categories: ['games', 'inventions', 'century20', 'asia', 'real', 'geek'],
     question: 'Какой инженер Nintendo придумал серию Game & Watch и крестовину?',
     tags: ['engineer', 'd-pad'],
     correct: 'Гумпэй Ёкои',
@@ -1917,7 +1917,7 @@ QUESTIONS[9] = [
 
   // Transport
   {
-    categories: ['transport', 'europe', 'modernAge', 'real'],
+    categories: ['transport', 'inventions', 'modernAge', 'europe', 'real'],
     question: 'Какой изобретатель из Ковентри в 1885 году придумал современный «безопасный» велосипед с цепью?',
     tags: ['safety bicycle', '1885'],
     correct: 'Джон Кемп Старли',
@@ -1928,7 +1928,7 @@ QUESTIONS[9] = [
     },
   },
   {
-    categories: ['transport', 'europe', 'modernAge', 'real'],
+    categories: ['transport', 'inventions', 'modernAge', 'europe', 'real'],
     question: 'Какой немецкий барон изобрёл «беговую машину» без педалей в 1817 году?',
     tags: ['1817', 'running machine'],
     correct: 'Карл Дрез',
@@ -1939,7 +1939,7 @@ QUESTIONS[9] = [
     },
   },
   {
-    categories: ['transport', 'europe', 'modernAge', 'real'],
+    categories: ['transport', 'inventions', 'modernAge', 'europe', 'real'],
     question: 'Кто изобрёл пневматическую шину для велосипеда в 1888 году?',
     tags: ['tyre', '1888'],
     correct: 'Джон Данлоп',
@@ -1950,7 +1950,7 @@ QUESTIONS[9] = [
     },
   },
   {
-    categories: ['transport', 'americas', 'modernAge', 'real'],
+    categories: ['transport', 'inventions', 'modernAge', 'americas', 'real'],
     question: 'Кто придумал обрабатывать каучук серой?',
     tags: ['vulcanization', 'rubber'],
     correct: 'Чарльз Гудьир',
@@ -2062,7 +2062,7 @@ QUESTIONS[9] = [
     },
   },
   {
-    categories: ['holidays', 'americas', 'real', 'mass'],
+    categories: ['holidays', 'history', 'americas', 'real', 'mass'],
     question: 'Как называется праздник 5 мая в честь битвы при Пуэбле?',
     tags: ['may 5', 'puebla'],
     correct: 'Синко де Майо',
@@ -2321,7 +2321,7 @@ QUESTIONS[9] = [
     },
   },
   {
-    categories: ['sculpture', 'modernAge', 'europe', 'real', 'high'],
+    categories: ['sculpture', 'religion', 'modernAge', 'europe', 'real', 'high'],
     question: 'Кто изваял «Христа под плащаницей» в Неаполе?',
     tags: ['veiled christ', 'naples'],
     correct: 'Санмартино',
@@ -2547,7 +2547,7 @@ QUESTIONS[9] = [
     },
   },
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'medicine', 'real'],
     question: 'Кто из медиков со средним образованием работает в сельском медпункте?',
     tags: ['medic', 'rural', 'ambulance'],
     correct: 'Фельдшер',

@@ -11,7 +11,7 @@ window.QUESTIONS = window.QUESTIONS || {};
 QUESTIONS[5] = [
   // History
   {
-    categories: ['history', 'medieval', 'americas', 'real'],
+    categories: ['history', 'architecture', 'medieval', 'americas', 'real'],
     question: 'Какая древняя цивилизация построила Мачу-Пикчу?',
     tags: ['machu picchu'],
     correct: 'Инки',
@@ -1131,7 +1131,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['music', 'modernAge', 'europe', 'real', 'mass'],
+    categories: ['music', 'inventions', 'modernAge', 'europe', 'real', 'mass'],
     question: 'Из какой страны изобретатель саксофона Адольф Сакс?',
     tags: ['saxophone', 'inventor'],
     correct: 'Из Бельгии',
@@ -1186,7 +1186,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['music', 'century20', 'americas', 'real', 'mass'],
+    categories: ['music', 'celebrities', 'century20', 'americas', 'real', 'mass'],
     question: 'Какое прозвище было у Фрэнка Синатры?',
     tags: ['frank', 'nickname'],
     correct: '«Голубоглазый»',
@@ -2488,7 +2488,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['celebrities', 'century21', 'asia', 'real', 'mass'],
+    categories: ['celebrities', 'money', 'century21', 'asia', 'real', 'mass'],
     question: 'Какой китайский бизнесмен, бывший учитель, основал Alibaba?',
     tags: ['china', 'teacher'],
     correct: 'Джек Ма',
@@ -2565,7 +2565,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['celebrities', 'century20', 'europe', 'real', 'mass'],
+    categories: ['celebrities', 'history', 'century20', 'europe', 'real', 'mass'],
     question: 'Как звали младшую сестру королевы, правившей Британией 70 лет?',
     tags: ['sister', 'queen'],
     correct: 'Принцесса Маргарет',
@@ -2954,7 +2954,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['chemistry', 'century20', 'cis', 'real'],
+    categories: ['chemistry', 'inventions', 'century20', 'cis', 'real'],
     question: 'Какой метод разделения веществ изобрёл ботаник Цвет?',
     tags: ['botanist', 'separation'],
     correct: 'Хроматография',
@@ -3132,7 +3132,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['biology', 'century20', 'americas', 'real'],
+    categories: ['biology', 'inventions', 'century20', 'americas', 'real'],
     question: 'Кто изобрёл полимеразную цепную реакцию?',
     tags: ['chain', 'reaction'],
     correct: 'Мюллис',
@@ -3154,7 +3154,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['biology', 'real'],
+    categories: ['biology', 'medicine', 'real'],
     question: 'Какой вирус вызывает СПИД?',
     tags: ['aids', 'virus'],
     correct: 'ВИЧ',
@@ -3198,7 +3198,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['biology', 'modernAge', 'cis', 'real'],
+    categories: ['biology', 'medicine', 'modernAge', 'cis', 'real'],
     question: 'Кто открыл вирусы, изучая мозаичную болезнь табака?',
     tags: ['tobacco', 'mosaic'],
     correct: 'Ивановский',
@@ -3319,7 +3319,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['biology', 'century20', 'cis', 'real'],
+    categories: ['biology', 'history', 'century20', 'cis', 'real'],
     question: 'Какой агроном возглавил гонения на генетику в СССР?',
     tags: ['agronomist', 'persecution'],
     correct: 'Лысенко',
@@ -3420,7 +3420,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['games', 'century21', 'europe', 'fiction', 'geek'],
+    categories: ['games', 'computers', 'century21', 'europe', 'fiction', 'geek'],
     question: 'Как называется космическая онлайн-игра CCP Games с единым огромным сервером?',
     tags: ['single server', 'space'],
     correct: 'EVE Online',
@@ -3908,7 +3908,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['transport', 'cis', 'century20', 'real'],
+    categories: ['transport', 'architecture', 'century20', 'cis', 'real'],
     question: 'Как называется первый советский канал, построенный заключёнными на Севере?',
     tags: ['gulag', 'canal'],
     correct: 'Беломорско-Балтийский',
@@ -4042,7 +4042,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['holidays', 'europe', 'ancient', 'real', 'high'],
+    categories: ['holidays', 'myths', 'ancient', 'europe', 'real', 'high'],
     question: 'Как назывался римский праздник в честь бога посевов в декабре?',
     tags: ['rome', 'saturn'],
     correct: 'Сатурналии',
@@ -4053,7 +4053,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['holidays', 'europe', 'ancient', 'real', 'high'],
+    categories: ['holidays', 'myths', 'ancient', 'europe', 'real', 'high'],
     question: 'Какой древнегреческий праздник в честь бога виноделия дал начало театру?',
     tags: ['dionysus', 'theatre'],
     correct: 'Великие Дионисии',
@@ -4130,7 +4130,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['holidays', 'cis', 'real', 'folk'],
+    categories: ['holidays', 'medieval', 'cis', 'real', 'folk'],
     question: 'Какие уличные артисты веселили народ на ярмарках Древней Руси?',
     tags: ['fairs', 'performers'],
     correct: 'Скоморохи',
@@ -4185,7 +4185,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['holidays', 'asia', 'century21', 'real', 'mass'],
+    categories: ['holidays', 'computers', 'century21', 'asia', 'real', 'mass'],
     question: 'Какой праздник 11 ноября стал днём онлайн-шопинга в Поднебесной?',
     tags: ['november 11', 'china'],
     correct: 'День холостяка',
@@ -4330,7 +4330,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['language', 'abstract'],
+    categories: ['language', 'europe', 'abstract'],
     question: 'Как называются две точки над гласной в немецком?',
     tags: ['german', 'two dots'],
     correct: 'Умлаут',
@@ -4341,7 +4341,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['language', 'asia', 'real', 'abstract'],
+    categories: ['language', 'asia', 'real'],
     question: 'Как называется японская слоговая азбука для исконных слов?',
     tags: ['japanese', 'syllabary'],
     correct: 'Хирагана',
@@ -4352,7 +4352,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['language', 'asia', 'real', 'abstract'],
+    categories: ['language', 'asia', 'real'],
     question: 'Как называется корейский алфавит?',
     tags: ['korean', 'alphabet'],
     correct: 'Хангыль',
@@ -4363,7 +4363,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['language', 'asia', 'real', 'abstract'],
+    categories: ['language', 'asia', 'real'],
     question: 'Как называется запись слов языка Поднебесной латиницей?',
     tags: ['chinese', 'latin script'],
     correct: 'Пиньинь',
@@ -4374,7 +4374,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['language', 'europe', 'ancient', 'real', 'abstract'],
+    categories: ['language', 'ancient', 'europe', 'real'],
     question: 'Какая древняя письменность — прямой предок латиницы и кириллицы?',
     tags: ['ancestor', 'alphabets'],
     correct: 'Греческая',
@@ -4385,7 +4385,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['language', 'asia', 'ancient', 'real', 'abstract'],
+    categories: ['language', 'ancient', 'asia', 'real'],
     question: 'Какая письменность была у древних шумеров?',
     tags: ['sumerians', 'writing'],
     correct: 'Клинопись',
@@ -4407,7 +4407,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['language', 'europe', 'modernAge', 'real', 'abstract'],
+    categories: ['language', 'history', 'modernAge', 'europe', 'real'],
     question: 'Кто расшифровал письменность страны фараонов?',
     tags: ['deciphered', 'hieroglyphs'],
     correct: 'Шампольон',
@@ -4418,7 +4418,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['language', 'europe', 'medieval', 'real', 'abstract'],
+    categories: ['language', 'medieval', 'europe', 'real'],
     question: 'Как называлось древнее письмо скандинавов?',
     tags: ['germanic peoples', 'writing'],
     correct: 'Руны',
@@ -4440,7 +4440,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['language', 'abstract'],
+    categories: ['language', 'cis', 'abstract'],
     question: 'Как в русском обычно называют знак «@»?',
     tags: ['at sign'],
     correct: 'Собака',
@@ -4497,7 +4497,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['painting', 'modernAge', 'cis', 'real', 'high'],
+    categories: ['painting', 'religion', 'modernAge', 'cis', 'real', 'high'],
     question: 'Кто 20 лет писал «Явление Христа народу»?',
     tags: ['appearance of christ'],
     correct: 'Александр Иванов',
@@ -4565,7 +4565,7 @@ QUESTIONS[5] = [
 
   // Sculpture
   {
-    categories: ['sculpture', 'medieval', 'asia', 'real', 'high'],
+    categories: ['sculpture', 'religion', 'medieval', 'asia', 'real', 'high'],
     question: 'Какой каменный Будда высотой 71 м высечен в скале в Сычуани?',
     tags: ['stone buddha', 'sichuan'],
     correct: 'Лэшаньский Будда',
@@ -4576,7 +4576,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['sculpture', 'century21', 'asia', 'real', 'high'],
+    categories: ['sculpture', 'religion', 'century21', 'asia', 'real', 'high'],
     question: 'Какие огромные статуи Будды взорвали талибы в 2001 году?',
     tags: ['buddha statues', 'taliban', '2001'],
     correct: 'Бамиянские',
@@ -4587,7 +4587,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['sculpture', 'ancient', 'africa', 'real', 'high'],
+    categories: ['sculpture', 'architecture', 'ancient', 'africa', 'real', 'high'],
     question: 'Какой скальный храм с четырьмя сидящими каменными гигантами перенесли из-за Асуанской плотины?',
     tags: ['rock temple', 'aswan dam'],
     correct: 'Абу-Симбел',
@@ -4609,7 +4609,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['sculpture', 'ancient', 'europe', 'real', 'high'],
+    categories: ['sculpture', 'myths', 'ancient', 'europe', 'real', 'high'],
     question: 'Какой грек изваял «Афродиту Книдскую» — первую обнажённую богиню?',
     tags: ['aphrodite of knidos'],
     correct: 'Пракситель',
@@ -4743,7 +4743,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['architecture', 'modernAge', 'cis', 'real', 'high'],
+    categories: ['architecture', 'religion', 'modernAge', 'cis', 'real', 'high'],
     question: 'Какая 22-главая церковь в Кижах построена, по легенде, без единого гвоздя?',
     tags: ['kizhi', '22 domes'],
     correct: 'Преображенская',
@@ -4754,7 +4754,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['architecture', 'medieval', 'cis', 'real', 'high'],
+    categories: ['architecture', 'religion', 'medieval', 'cis', 'real', 'high'],
     question: 'Какой белокаменный храм XII века стоит один на заливном лугу под Боголюбовом?',
     tags: ['white stone church', 'meadow'],
     correct: 'Покрова на Нерли',
@@ -4776,7 +4776,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['architecture', 'medieval', 'asia', 'real', 'high'],
+    categories: ['architecture', 'religion', 'medieval', 'asia', 'real', 'high'],
     question: 'Как называется крупнейший буддийский храм на острове Ява?',
     tags: ['buddhist temple', 'java'],
     correct: 'Боробудур',
@@ -4866,7 +4866,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['computers', 'century20', 'real'],
+    categories: ['computers', 'money', 'century20', 'real'],
     question: 'В каком году рухнули акции интернет-компаний после бума 1990-х?',
     tags: ['internet companies', 'crash'],
     correct: '2000',
@@ -4899,7 +4899,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['computers', 'century20', 'real', 'geek'],
+    categories: ['computers', 'century20', 'cis', 'real', 'geek'],
     question: 'Какая любительская сеть BBS была популярна у нас в 1990-х?',
     tags: ['amateur network', '1990s'],
     correct: 'FidoNet',
@@ -5088,7 +5088,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'transport', 'real'],
     question: 'Кто на станциях простукивает колёса вагонов?',
     tags: ['wheels', 'wagons', 'tapping'],
     correct: 'Осмотрщик вагонов',
@@ -5277,7 +5277,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['medicine', 'ancient', 'real'],
+    categories: ['medicine', 'language', 'ancient', 'real'],
     question: 'Какой принцип медиков звучит на латыни как «Primum non nocere»?',
     tags: ['primum non nocere'],
     correct: 'Не навреди',
@@ -5431,7 +5431,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['medicine', 'ancient', 'real'],
+    categories: ['medicine', 'myths', 'ancient', 'europe', 'real'],
     question: 'Как называют средство от всех болезней — по имени греческой богини?',
     tags: ['cure-all', 'greek goddess'],
     correct: 'Панацея',
@@ -5499,7 +5499,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['inventions', 'modernAge', 'cis', 'real'],
+    categories: ['inventions', 'transport', 'modernAge', 'cis', 'real'],
     question: 'Кто построил первый у нас пароход в 1815 году?',
     tags: ['first steamboat', '1815'],
     correct: 'Берд',
@@ -5576,7 +5576,7 @@ QUESTIONS[5] = [
     },
   },
   {
-    categories: ['inventions', 'century20', 'europe', 'real'],
+    categories: ['inventions', 'transport', 'modernAge', 'europe', 'real'],
     question: 'Кто построил первое быстроходное судно с лопаточным паровым двигателем (1894)?',
     tags: ['steam turbine', 'turbinia'],
     correct: 'Парсонс',
