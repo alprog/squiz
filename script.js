@@ -64,6 +64,7 @@ const el = {
   talkReplies: document.getElementById('talk-replies'),
   lives: document.querySelectorAll('.lives'),
   gold: document.querySelectorAll('#gold, .talk-gold, .event-gold'),
+  hudFloor: document.querySelectorAll('.hud-floor'),
   enemyImage: document.getElementById('enemy-image'),
   enemyName: document.getElementById('enemy-name'),
   enemyTitle: document.getElementById('enemy-title'),
@@ -606,7 +607,7 @@ function showSceneLine(scene, index, done) {
   const level = LEVELS[line.who - 1];
   const mood = line.mood ?? 'default';
   const last = index === scene.lines.length - 1;
-  el.talkFloor.textContent = scene.title ?? `Этаж ${state.floor} · ${LEVELS[state.floor - 1].name}`;
+  el.talkFloor.textContent = scene.title ?? LEVELS[state.floor - 1].name;
   el.talkImage.src = mood === 'default' ? level.image : randomItem(moodPictures(level, mood));
   el.talkImage.alt = level.character;
   el.talkName.textContent = level.character;
@@ -719,6 +720,7 @@ function renderHud() {
   const hearts = '❤️'.repeat(state.lives) + '🖤'.repeat(START_LIVES - state.lives);
   el.lives.forEach((node) => { node.textContent = hearts; });
   el.gold.forEach((node) => { node.textContent = state.gold; });
+  el.hudFloor.forEach((node) => { node.textContent = `Этаж ${state.floor}`; });
 }
 
 // Picture for a mood: level.moods lists variants ('win' can have several), otherwise

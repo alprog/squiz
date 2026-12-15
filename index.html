@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- Home Screen web app on iOS: the game background runs under the clock bar -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Squiz — викторина</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -51,9 +54,10 @@
     <section id="screen-talk" class="screen talk" hidden>
       <header class="hud">
         <div class="lives talk-lives" aria-label="Жизни"></div>
-        <div class="effects" aria-label="Эффекты"></div>
+        <div class="hud-floor"></div>
         <div class="gold" aria-label="Золото">🪙 <span class="talk-gold">0</span></div>
       </header>
+      <div class="effects" aria-label="Эффекты"></div>
       <div id="talk-floor" class="talk-floor"></div>
       <img id="talk-image" class="talk-image" alt="">
       <div id="talk-name" class="talk-name"></div>
@@ -64,9 +68,10 @@
     <section id="screen-event" class="screen event" hidden>
       <header class="hud">
         <div class="lives" aria-label="Жизни"></div>
-        <div class="effects" aria-label="Эффекты"></div>
+        <div class="hud-floor"></div>
         <div class="gold" aria-label="Золото">🪙 <span class="event-gold">0</span></div>
       </header>
+      <div class="effects" aria-label="Эффекты"></div>
       <div class="event-body">
         <h2 id="event-title" class="event-title"></h2>
         <p id="event-text" class="event-text"></p>
@@ -77,9 +82,10 @@
     <section id="screen-game" class="screen game" hidden>
       <header class="hud">
         <div id="lives" class="lives" aria-label="Жизни"></div>
-        <div class="effects" aria-label="Эффекты"></div>
+        <div class="hud-floor"></div>
         <div class="gold" aria-label="Золото">🪙 <span id="gold">0</span></div>
       </header>
+      <div class="effects" aria-label="Эффекты"></div>
 
       <section class="enemy">
         <img id="enemy-image" class="enemy-image" alt="">
