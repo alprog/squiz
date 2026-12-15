@@ -14,7 +14,7 @@ const LEVELS = [
     description: 'То, что знают все: хватит бытового опыта.',
     knownBy: 99,
     questions: [4, 6],
-    image: 'characters/01.png',
+    image: 'characters/01_default.png',
     greeting: 'Гав! Я Пёс, сторожу этот этаж. Или не этот? Неважно — давай вопросы!',
     replies: ['Давай!', 'Хороший пёс'],
     phrases: {
@@ -31,7 +31,7 @@ const LEVELS = [
     description: 'Факты на слуху, знакомые по новостям, фильмам и разговорам.',
     knownBy: 90,
     questions: [6, 8],
-    image: 'characters/02.png',
+    image: 'characters/02_default.png',
     greeting: 'Мур? Я Котёнок, обошёл полмира. А ты много знаешь? Сейчас проверим, мур!',
     replies: ['Проверим', 'Кис-кис'],
     phrases: {
@@ -48,7 +48,7 @@ const LEVELS = [
     description: 'Школьная база, которую помнят почти все.',
     knownBy: 80,
     questions: [8, 12],
-    image: 'characters/03.png',
+    image: 'characters/03_default.png',
     greeting: 'Так-так, записываю: новый участник. Я Свинка, круглая отличница. Готовы к опросу?',
     replies: ['Готов', 'Можно списать?'],
     phrases: {
@@ -65,7 +65,7 @@ const LEVELS = [
     description: 'Знания, которые есть у большинства, но не всегда лежат на поверхности.',
     knownBy: 65,
     questions: [8, 12],
-    image: 'characters/04.png',
+    image: 'characters/04_default.png',
     greeting: 'Ну-ну. Я Барсук. Копаю глубоко, и вопросы у меня с подвохом. Копнём?',
     replies: ['Копнём', 'Только неглубоко'],
     phrases: {
@@ -82,7 +82,7 @@ const LEVELS = [
     description: 'Детали, которые многие успели забыть.',
     knownBy: 50,
     questions: [8, 12],
-    image: 'characters/05.png',
+    image: 'characters/05_default.png',
     greeting: 'Ах, дорогуша, какая встреча! Я Лиса. Не переживай, я буду почти честной.',
     replies: ['Посмотрим', 'Не заговаривай зубы'],
     phrases: {
@@ -99,7 +99,7 @@ const LEVELS = [
     description: 'Широкий кругозор: выручает привычка читать и замечать детали.',
     knownBy: 35,
     questions: [8, 12],
-    image: 'characters/06.png',
+    image: 'characters/06_default.png',
     greeting: 'Енот, частный детектив. Улики говорят, что ты пришёл за ответами. Начнём допрос.',
     replies: ['Начнём', 'Я ни при чём'],
     phrases: {
@@ -116,7 +116,7 @@ const LEVELS = [
     description: 'Для тех, кто интересуется темой больше обычного.',
     knownBy: 25,
     questions: [8, 12],
-    image: 'characters/07.png',
+    image: 'characters/07_default.png',
     greeting: 'Кар. Я Ворон. Слов мало. Вопросов много. Кар.',
     replies: ['Кар', 'Начинай'],
     phrases: {
@@ -133,7 +133,7 @@ const LEVELS = [
     description: 'Нужно по-настоящему увлекаться темой.',
     knownBy: 15,
     questions: [7, 10],
-    image: 'characters/08.png',
+    image: 'characters/08_default.png',
     greeting: 'Коллега, присаживайтесь. Профессор Сова. Экзамен строгий, пересдач не бывает.',
     replies: ['Я готов', 'Можно билет полегче?'],
     phrases: {
@@ -150,7 +150,7 @@ const LEVELS = [
     description: 'Для тех, кто глубоко в теме: второстепенные имена, точные даты, внутреннее устройство вещей.',
     knownBy: 5,
     questions: [7, 10],
-    image: 'characters/09.png',
+    image: 'characters/09_default.png',
     greeting: 'Эй, юнга! Старый Осьминог повидал все моря. Посмотрим, что повидал ты.',
     replies: ['Есть, капитан!', 'Полный вперёд'],
     phrases: {
@@ -167,7 +167,7 @@ const LEVELS = [
     description: 'Редкие факты, известные очень немногим.',
     knownBy: 1,
     questions: [7, 10],
-    image: 'characters/10.png',
+    image: 'characters/10_default.png',
     greeting: 'Смертный, ты дошёл до вершины. Я Слон, и я знаю всё. Докажи, что достоин.',
     replies: ['Докажу', 'Я готов'],
     phrases: {
