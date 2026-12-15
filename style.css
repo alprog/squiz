@@ -24,6 +24,7 @@
   --bad-bg: rgba(255, 122, 107, 0.2);
   --topic: #6fb3ff;
   --gap: 0.5rem;
+  --keeper: clamp(88px, 13vh, 116px); /* height of the game's top row with the floor keeper */
 }
 
 html,
@@ -59,7 +60,8 @@ button {
   display: flex;
   flex-direction: column;
   gap: var(--gap);
-  padding: calc(var(--gap) + env(safe-area-inset-top)) 0.75rem calc(var(--gap) + env(safe-area-inset-bottom));
+  /* No room kept for the iPhone clock bar on top: the screens start right at the edge */
+  padding: var(--gap) 0.75rem calc(var(--gap) + env(safe-area-inset-bottom));
 }
 
 .screen[hidden] {
@@ -289,10 +291,119 @@ button {
   background: radial-gradient(ellipse at 20% 0, rgba(240, 169, 46, 0.14), transparent 45%), var(--surface);
 }
 
-/* Enemy: compact strip at the top */
-/* Two columns that never overlap: the character on the left, speech and info on the right. */.enemy {
+/* Game top row: the floor keeper, the player's summary (lives, gold, floor) and active
+   effects pushed to the right. Its height is set by --keeper. */
+.top {
   flex: none;
-  height: clamp(96px, 17vh, 150px);
+  height: var(--keeper);
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  /* A fixed row, so the keeper's height: 100% resolves to the row height */
+  grid-template-rows: 100%;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.summary .hud-floor {
+  font-size: 0.8125rem;
+}
+
+/* Effects beside the summary: big icons with a coloured glow instead of a round frame.
+   They fill the free space on the right: the badge size is worked out from the space
+   (container units) and from how many there are, laid out as
+   1 · 2 in a row · 3–4 in 2×2 · 5–6 in 3×2 · 7–9 in 3×3 · 10+ in 4×3,
+   so the row never grows taller. */
+.top .effects {
+  --fx-gap: 0.375rem;
+  --cols: 1;
+  --rows: 1;
+  --fill: 0.85; /* a lone badge or a pair: a little below the full height */
+  container-type: size;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  align-content: center;
+  gap: var(--fx-gap);
+  height: 100%;
+}
+
+.top .effects:has(> :nth-child(2)) {
+  --cols: 2;
+  --fill: 0.7;
+}
+
+.top .effects:has(> :nth-child(3)) {
+  --rows: 2;
+  --fill: 1;
+}
+
+.top .effects:has(> :nth-child(5)) {
+  --cols: 3;
+}
+
+.top .effects:has(> :nth-child(7)) {
+  --rows: 3;
+}
+
+.top .effects:has(> :nth-child(10)) {
+  --cols: 4;
+}
+
+.top .effect {
+  --size: min(
+    (100cqh - (var(--rows) - 1) * var(--fx-gap)) / var(--rows) * var(--fill),
+    (100cqw - (var(--cols) - 1) * var(--fx-gap)) / var(--cols)
+  );
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.top .effect img {
+  border-radius: 0;
+  filter: drop-shadow(0 0 2px var(--glow)) drop-shadow(0 0 7px var(--glow));
+}
+
+.top .effect.buff {
+  --glow: var(--good);
+}
+
+.top .effect.debuff {
+  --glow: var(--bad);
+}
+
+.top .effect.topic {
+  --glow: var(--topic);
+}
+
+.top .effect-left {
+  right: -0.25rem;
+  bottom: -0.25rem;
+  min-width: 1.25rem;
+  border-color: var(--glow);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.125rem;
+}
+
+/* Keeper: two columns that never overlap, the character on the left, speech and info
+   on the right */
+.enemy {
+  height: 100%;
+  min-width: 0;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-rows: 100%;
@@ -302,9 +413,11 @@ button {
 .enemy-image {
   height: 100%;
   width: auto;
-  max-width: 40vw;
+  /* The portraits are about square, so the width follows the row height; no vw limit,
+     which on a wide window let the keeper grow far past the 480px column */
+  max-width: none;
   object-fit: contain;
-  object-position: center bottom;
+  object-position: left bottom;
 }
 
 .enemy-side {
@@ -424,7 +537,6 @@ button {
   align-items: center;
   gap: 3px;
   height: 14px;
-  margin-top: auto;
 }
 
 /* One segment per question; an answered one fills up from left to right, green or red */
@@ -500,10 +612,10 @@ button {
   background: var(--good);
 }
 
-/* Question picture: the elastic part of the screen. It takes the height the rest leaves,
-   up to 250px, and shrinks on short screens or with many answers so everything fits. */
+/* Question picture: the elastic part of the screen. It takes all the height the rest leaves,
+   and shrinks on short screens or with many answers so everything fits. */
 .picture {
-  flex: 0 1 250px;
+  flex: 1 1 250px;
   min-height: 70px;
   background: var(--panel);
   border: 1px solid var(--border);
@@ -639,8 +751,9 @@ button {
 .ability {
   position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  min-height: 2.75rem; /* an icon alone, still a comfortable tap target */
   padding: 0.375rem 0.25rem;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -655,29 +768,26 @@ button {
   cursor: default;
 }
 
-/* An image icon instead of an emoji, at the emoji's size */
+/* A plain line icon in the text colour */
 .ability-icon {
   width: 1.375rem;
   height: 1.375rem;
-  object-fit: contain;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.ability-name {
-  font-size: 0.6875rem;
-  color: var(--muted);
-}
-
+/* Charges left: a small plain digit in the button's top-right corner, inside the button */
 .ability-count {
   position: absolute;
-  top: -6px;
-  right: -4px;
-  min-width: 1.25rem;
-  padding: 0 0.25rem;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--ink);
+  top: 0.25rem;
+  right: 0.375rem;
   font-size: 0.6875rem;
-  line-height: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--muted);
 }
 
 /* Game over */
@@ -880,12 +990,8 @@ button {
     min-height: 2.5rem;
   }
 
-  .ability-name {
-    display: none;
-  }
-
-  .enemy {
-    height: 80px;
+  .game {
+    --keeper: 80px;
   }
 
   .ability {
@@ -937,7 +1043,7 @@ button {
   align-items: center;
   gap: 0.5rem;
   min-height: 15rem;
-  padding: 1rem 0.625rem;
+  padding: 0.75rem 0.5rem 1rem;
   border: 2px solid var(--border);
   border-radius: 14px;
   background: var(--panel);
@@ -960,10 +1066,14 @@ button {
   box-shadow: 0 0 12px rgba(111, 179, 255, 0.25);
 }
 
+/* The icon is the main thing on the card: nearly the card's full width */
 .event-option img {
-  width: 5.5rem;
-  height: 5.5rem;
+  width: 100%;
+  max-width: 11rem;
+  height: auto;
+  aspect-ratio: 1;
   object-fit: contain;
+  margin-bottom: 0.25rem;
 }
 
 .event-option-name {

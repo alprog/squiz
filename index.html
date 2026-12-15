@@ -80,23 +80,25 @@
     </section>
 
     <section id="screen-game" class="screen game" hidden>
-      <header class="hud">
-        <div id="lives" class="lives" aria-label="Жизни"></div>
-        <div class="hud-floor"></div>
-        <div class="gold" aria-label="Золото">🪙 <span id="gold">0</span></div>
-      </header>
-      <div class="effects" aria-label="Эффекты"></div>
-
-      <section class="enemy">
-        <img id="enemy-image" class="enemy-image" alt="">
-        <div class="enemy-side">
-          <div id="enemy-speech" class="speech" aria-live="polite"></div>
-          <div class="enemy-info">
-            <div id="enemy-name" class="enemy-name"></div>
-            <div id="enemy-title" class="enemy-title"></div>
+      <!-- Top row: the floor keeper, the player's summary, and active effects on the right -->
+      <header class="top">
+        <section class="enemy">
+          <img id="enemy-image" class="enemy-image" alt="">
+          <div class="enemy-side">
+            <div id="enemy-speech" class="speech" aria-live="polite"></div>
+            <div class="enemy-info">
+              <div id="enemy-name" class="enemy-name"></div>
+              <div id="enemy-title" class="enemy-title"></div>
+            </div>
           </div>
+        </section>
+        <div class="summary">
+          <div id="lives" class="lives" aria-label="Жизни"></div>
+          <div class="gold" aria-label="Золото">🪙 <span id="gold">0</span></div>
+          <div class="hud-floor"></div>
         </div>
-      </section>
+        <div class="effects" aria-label="Эффекты"></div>
+      </header>
 
       <div id="enemy-progress" class="enemy-bar" aria-label="Вопросы этажа"></div>
 
@@ -111,10 +113,10 @@
 
       <!-- Hints, at the very bottom of the screen -->
       <nav class="abilities" aria-label="Способности">
-        <button type="button" class="ability" data-ability="half">½<span class="ability-name">50/50</span><span class="ability-count">2</span></button>
-        <button type="button" class="ability" data-ability="time">⏱<span class="ability-name">+10 с</span><span class="ability-count">1</span></button>
-        <button type="button" class="ability" data-ability="swap">🔄<span class="ability-name">Сменить</span><span class="ability-count">1</span></button>
-        <button type="button" class="ability" data-ability="torch"><img class="ability-icon" src="icons/torch.png" alt=""><span class="ability-name">Факел</span><span class="ability-count">1</span></button>
+        <button type="button" class="ability" data-ability="half" aria-label="50/50" title="50/50"><svg class="ability-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span class="ability-count">2</span></button>
+        <button type="button" class="ability" data-ability="time" aria-label="+10 секунд" title="+10 секунд"><svg class="ability-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M10 2h4M12 2v3"/></svg><span class="ability-count">1</span></button>
+        <button type="button" class="ability" data-ability="swap" aria-label="Сменить вопрос" title="Сменить вопрос"><svg class="ability-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="ability-count">1</span></button>
+        <button type="button" class="ability" data-ability="torch" aria-label="Факел" title="Факел"><svg class="ability-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11h6l-1.5 11h-3z"/><path d="M12 2c2.5 2.5 3.5 4.2 3.5 5.8a3.5 3.5 0 0 1-7 0C8.5 6.2 9.5 4.5 12 2z"/></svg><span class="ability-count">1</span></button>
       </nav>
 
       <div id="game-over" class="overlay" hidden>

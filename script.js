@@ -795,7 +795,8 @@ function renderAbilities() {
   for (const button of el.abilities) {
     const name = button.dataset.ability;
     const count = state.abilities[name];
-    button.querySelector('.ability-count').textContent = count;
+    // The number of charges is shown only when there are several.
+    button.querySelector('.ability-count').textContent = count > 1 ? count : '';
     // The torch is useless without a debuff to lift.
     const useless = name === 'torch' && !strongestDebuff();
     button.disabled = !current || current.answered || count === 0 || useless;
