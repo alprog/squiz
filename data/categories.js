@@ -67,7 +67,7 @@ const CATEGORIES = [
   {
     id: 'beliefs',
     name: 'Мифы и религии',
-    description: 'Боги, легенды, священные книги и обряды.',
+    description: 'Боги, легенды, религии, приметы и гороскопы.',
     icon: 'categories/beliefs.png',
   },
   {

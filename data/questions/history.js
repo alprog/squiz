@@ -1383,7 +1383,7 @@ QUESTIONS.history = [
   },
   {
     difficulty: 5,
-    question: 'Где в феврале 1945 года встретились Сталин, Рузвельт и Черчилль?',
+    question: 'Где в феврале 1945 года встретились лидеры СССР, США и Великобритании?',
     tags: ['churchill', 'statue'],
     correct: 'Ялта',
     wrong: {
@@ -1570,7 +1570,7 @@ QUESTIONS.history = [
   },
   {
     difficulty: 5,
-    question: 'Какой город Александр Македонский основал в Египте?',
+    question: 'Какой город завоеватель Персидской империи основал в Египте?',
     tags: ['lighthouse', 'egypt'],
     correct: 'Александрия',
     wrong: {

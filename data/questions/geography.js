@@ -497,8 +497,8 @@ QUESTIONS.geography = [
   },
   {
     difficulty: 2,
-    question: 'На каком материке находится Бразилия?',
-    tags: ['brazil'],
+    question: 'На каком материке находится Аргентина?',
+    tags: ['argentina'],
     correct: 'Южная Америка',
     wrong: {
       1: ['Антарктида', 'Луна', 'Нарния'],
@@ -939,7 +939,7 @@ QUESTIONS.geography = [
   },
   {
     difficulty: 3,
-    question: 'Какая страна, кроме Испании, занимает Пиренейский полуостров?',
+    question: 'Какая страна граничит только с Испанией?',
     tags: ['coast', 'old town'],
     correct: 'Португалия',
     wrong: {
@@ -1238,8 +1238,8 @@ QUESTIONS.geography = [
   },
   {
     difficulty: 4,
-    question: 'Какое море омывает Владивосток?',
-    tags: ['vladivostok', 'bay'],
+    question: 'Какое море омывает Приморский край?',
+    tags: ['coast', 'bay'],
     correct: 'Японское',
     wrong: {
       1: ['Мёртвое', 'Средиземное', 'Море Спокойствия'],
