@@ -44,7 +44,7 @@ QUESTIONS[7] = [
     },
   },
   {
-    categories: ['history', 'ancient', 'europe', 'real'],
+    categories: ['history', 'architecture', 'ancient', 'europe', 'real'],
     question: 'Какой римский император построил вал поперёк Британии?',
     tags: ['roman wall'],
     correct: 'Адриан',
@@ -110,7 +110,7 @@ QUESTIONS[7] = [
     },
   },
   {
-    categories: ['history', 'ancient', 'asia', 'real'],
+    categories: ['history', 'language', 'ancient', 'asia', 'real'],
     question: 'Какой народ создал алфавит, ставший основой греческого?',
     tags: ['greek alphabet'],
     correct: 'Финикийцы',
@@ -121,7 +121,7 @@ QUESTIONS[7] = [
     },
   },
   {
-    categories: ['history', 'century20', 'asia', 'real'],
+    categories: ['history', 'transport', 'century20', 'asia', 'real'],
     question: 'Как назывался самолёт, сбросивший атомную бомбу на Хиросиму?',
     tags: ['bomber aircraft'],
     correct: 'Энола Гэй',
@@ -557,7 +557,7 @@ QUESTIONS[7] = [
     },
   },
   {
-    categories: ['cinema', 'century20', 'future', 'americas', 'fiction', 'geek'],
+    categories: ['cinema', 'computers', 'century20', 'future', 'americas', 'fiction', 'geek'],
     question: 'Как зовут бортовой компьютер из «Космической одиссеи 2001 года»?',
     tags: ['computer', 'spaceship'],
     correct: 'HAL 9000',
@@ -735,7 +735,7 @@ QUESTIONS[7] = [
     },
   },
   {
-    categories: ['music', 'century20', 'americas', 'real', 'mass'],
+    categories: ['music', 'celebrities', 'century20', 'americas', 'real', 'mass'],
     question: 'Как звали американскую певицу по прозвищу «Леди Дэй»?',
     tags: ['lady', 'day'],
     correct: 'Билли Холидей',
@@ -757,7 +757,7 @@ QUESTIONS[7] = [
     },
   },
   {
-    categories: ['music', 'modernAge', 'americas', 'real', 'mass'],
+    categories: ['music', 'inventions', 'modernAge', 'americas', 'real', 'mass'],
     question: 'Кто изобрёл фонограф?',
     tags: ['phonograph', 'invention'],
     correct: 'Томас Эдисон',
@@ -1115,7 +1115,7 @@ QUESTIONS[7] = [
     },
   },
   {
-    categories: ['food', 'europe', 'real', 'mass'],
+    categories: ['food', 'language', 'europe', 'real', 'mass'],
     question: 'Какой итальянский хлеб назван словом «тапочка»?',
     tags: ['italian bread', 'slipper'],
     correct: 'Чиабатта',
@@ -1520,7 +1520,7 @@ QUESTIONS[7] = [
     },
   },
   {
-    categories: ['celebrities', 'century21', 'cis', 'real', 'mass'],
+    categories: ['celebrities', 'money', 'century21', 'cis', 'real', 'mass'],
     question: 'Какой российский миллиардер владеет «Норникелем»?',
     tags: ['nickel', 'billionaire'],
     correct: 'Владимир Потанин',
@@ -1608,7 +1608,7 @@ QUESTIONS[7] = [
     },
   },
   {
-    categories: ['celebrities', 'century20', 'century21', 'americas', 'real', 'mass'],
+    categories: ['celebrities', 'computers', 'century20', 'century21', 'americas', 'real', 'mass'],
     question: 'Как звали сооснователя Microsoft, умершего в 2018 году?',
     tags: ['microsoft', 'cofounder'],
     correct: 'Пол Аллен',
@@ -2144,7 +2144,7 @@ QUESTIONS[7] = [
     },
   },
   {
-    categories: ['games', 'century20', 'cis', 'real', 'geek'],
+    categories: ['games', 'century20', 'century21', 'cis', 'real', 'geek'],
     question: 'Какой отечественный журнал о видеоиграх выходил с 1996 по 2014 год?',
     tags: ['magazine', '1996'],
     correct: '«Страна игр»',
@@ -2201,7 +2201,7 @@ QUESTIONS[7] = [
     },
   },
   {
-    categories: ['money', 'cis', 'century20', 'real'],
+    categories: ['money', 'history', 'century20', 'cis', 'real'],
     question: 'Как называли бумажные деньги Временного правительства 1917 года?',
     tags: ['1917', 'paper money'],
     correct: 'Керенки',
@@ -2291,7 +2291,7 @@ QUESTIONS[7] = [
 
   // Transport
   {
-    categories: ['transport', 'europe', 'modernAge', 'real'],
+    categories: ['transport', 'inventions', 'modernAge', 'europe', 'real'],
     question: 'Как назывался паровоз, победивший на состязании в Рейнхилле в 1829 году?',
     tags: ['rainhill', '1829'],
     correct: '«Ракета»',
@@ -2302,7 +2302,7 @@ QUESTIONS[7] = [
     },
   },
   {
-    categories: ['transport', 'europe', 'modernAge', 'real'],
+    categories: ['transport', 'inventions', 'modernAge', 'europe', 'real'],
     question: 'Кто построил первую паровую «телегу» в 1769 году?',
     tags: ['1769', 'steam'],
     correct: 'Никола Кюньо',
@@ -2469,7 +2469,7 @@ QUESTIONS[7] = [
     },
   },
   {
-    categories: ['holidays', 'cis', 'real', 'folk'],
+    categories: ['holidays', 'religion', 'cis', 'real', 'folk'],
     question: 'Какой святой считался покровителем лошадей в народе?',
     tags: ['horses', 'patron'],
     correct: 'Флор и Лавр',
@@ -2480,7 +2480,7 @@ QUESTIONS[7] = [
     },
   },
   {
-    categories: ['holidays', 'cis', 'real', 'folk'],
+    categories: ['holidays', 'religion', 'cis', 'real', 'folk'],
     question: 'Какой святой считался покровителем пчёл?',
     tags: ['bees', 'patron'],
     correct: 'Зосима и Савватий',
@@ -2559,7 +2559,7 @@ QUESTIONS[7] = [
 
   // Language
   {
-    categories: ['language', 'cis', 'century20', 'real', 'abstract'],
+    categories: ['language', 'century20', 'cis', 'real'],
     question: 'Кто составил самый известный однотомный толковый словарь русского языка?',
     tags: ['dictionary', 'one volume'],
     correct: 'Сергей Ожегов',
@@ -2570,7 +2570,7 @@ QUESTIONS[7] = [
     },
   },
   {
-    categories: ['language', 'cis', 'modernAge', 'real', 'abstract'],
+    categories: ['language', 'modernAge', 'cis', 'real'],
     question: 'Кто составил «Толковый словарь живого великорусского языка»?',
     tags: ['living great russian'],
     correct: 'Владимир Даль',
@@ -2581,7 +2581,7 @@ QUESTIONS[7] = [
     },
   },
   {
-    categories: ['language', 'cis', 'century20', 'real', 'abstract'],
+    categories: ['language', 'century20', 'cis', 'real'],
     question: 'Какой немецкий лингвист составил «Этимологический словарь русского языка»?',
     tags: ['german linguist', 'etymological'],
     correct: 'Макс Фасмер',
@@ -2592,7 +2592,7 @@ QUESTIONS[7] = [
     },
   },
   {
-    categories: ['language', 'cis', 'modernAge', 'real', 'abstract'],
+    categories: ['language', 'modernAge', 'cis', 'real'],
     question: 'Кто написал первую научную грамматику русского языка в 1755 году?',
     tags: ['grammar', '1755'],
     correct: 'Михаил Ломоносов',
@@ -2805,7 +2805,7 @@ QUESTIONS[7] = [
     },
   },
   {
-    categories: ['sculpture', 'ancient', 'europe', 'real', 'high'],
+    categories: ['sculpture', 'myths', 'ancient', 'europe', 'real', 'high'],
     question: 'Кому приписывают оригинал «Аполлона Бельведерского»?',
     tags: ['apollo belvedere'],
     correct: 'Леохару',
@@ -3141,7 +3141,7 @@ QUESTIONS[7] = [
     },
   },
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'money', 'real'],
     question: 'Кто собирает и изучает монеты?',
     tags: ['coins', 'collecting'],
     correct: 'Нумизмат',

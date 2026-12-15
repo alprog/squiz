@@ -154,7 +154,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['history', 'century20', 'cis', 'real'],
+    categories: ['history', 'transport', 'century20', 'cis', 'real'],
     question: 'Как назывался первый в мире атомный ледокол?',
     tags: ['icebreaker'],
     correct: 'Ленин',
@@ -222,7 +222,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['countries', 'africa', 'real'],
+    categories: ['countries', 'food', 'africa', 'real'],
     question: 'Какая страна считается родиной кофе?',
     tags: ['coffee beans'],
     correct: 'Эфиопия',
@@ -1390,7 +1390,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['food', 'real', 'mass'],
+    categories: ['food', 'professions', 'real', 'mass'],
     question: 'Как называется специалист по винам в ресторане?',
     tags: ['wine', 'restaurant'],
     correct: 'Сомелье',
@@ -1592,7 +1592,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['religion', 'ancient', 'real', 'high'],
+    categories: ['religion', 'language', 'ancient', 'real', 'high'],
     question: 'На каком языке изначально написан Новый Завет?',
     tags: ['testament', 'language'],
     correct: 'На греческом',
@@ -1647,7 +1647,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['religion', 'asia', 'real', 'high'],
+    categories: ['religion', 'language', 'asia', 'real', 'high'],
     question: 'Как называется священный язык индуизма?',
     tags: ['hinduism', 'language'],
     correct: 'Санскрит',
@@ -1893,7 +1893,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['celebrities', 'century21', 'americas', 'real', 'geek'],
+    categories: ['celebrities', 'computers', 'century21', 'americas', 'real', 'geek'],
     question: 'Как зовут самого популярного ютубера мира под ником MrBeast?',
     tags: ['youtuber', 'nickname'],
     correct: 'Джимми Дональдсон',
@@ -1926,7 +1926,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['celebrities', 'century20', 'century21', 'americas', 'real', 'mass'],
+    categories: ['celebrities', 'religion', 'century20', 'century21', 'americas', 'real', 'mass'],
     question: 'Какой голливудский актёр — известный буддист и друг Далай-ламы?',
     tags: ['buddhist', 'actor'],
     correct: 'Ричард Гир',
@@ -1992,7 +1992,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['celebrities', 'century20', 'europe', 'real', 'high'],
+    categories: ['celebrities', 'painting', 'century20', 'europe', 'real', 'high'],
     question: 'Какой художник-сюрреалист прославился подкрученными усами?',
     tags: ['surrealist', 'moustache'],
     correct: 'Сальвадор Дали',
@@ -2249,7 +2249,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['chemistry', 'century20', 'cis', 'real'],
+    categories: ['chemistry', 'inventions', 'century20', 'cis', 'real'],
     question: 'Какой русский химик изобрёл угольный противогаз?',
     tags: ['gas', 'mask'],
     correct: 'Зелинский',
@@ -2293,7 +2293,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['chemistry', 'century20', 'europe', 'real'],
+    categories: ['chemistry', 'medicine', 'century20', 'europe', 'real'],
     question: 'Какое лекарство из ивовой коры синтезировал Хоффман в компании Bayer?',
     tags: ['willow', 'bark'],
     correct: 'Аспирин',
@@ -2550,7 +2550,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['games', 'century20', 'europe', 'real', 'geek'],
+    categories: ['games', 'computers', 'century20', 'europe', 'real', 'geek'],
     question: 'Какой британский компьютер 1982 года был очень популярен в СССР в виде клонов?',
     tags: ['british', 'computer'],
     correct: 'ZX Spectrum',
@@ -2561,7 +2561,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['games', 'century20', 'europe', 'real', 'geek'],
+    categories: ['games', 'computers', 'century20', 'europe', 'real', 'geek'],
     question: 'Кто в 1952 году написал крестики-нолики OXO для компьютера EDSAC?',
     tags: ['oxo', '1952'],
     correct: 'Александр Дуглас',
@@ -2572,7 +2572,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['games', 'century20', 'americas', 'real', 'geek'],
+    categories: ['games', 'computers', 'century20', 'americas', 'real', 'geek'],
     question: 'Кого называют «отцом видеоигр», создателем первой домашней приставки?',
     tags: ['father', 'video games'],
     correct: 'Ральфа Баера',
@@ -2594,7 +2594,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['games', 'century20', 'americas', 'real', 'geek'],
+    categories: ['games', 'computers', 'century20', 'americas', 'real', 'geek'],
     question: 'Какая игра 1962 года на компьютере PDP-1 считается одной из первых?',
     tags: ['pdp-1', '1962'],
     correct: 'Spacewar!',
@@ -2605,7 +2605,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['games', 'century20', 'americas', 'real', 'geek'],
+    categories: ['games', 'computers', 'century20', 'americas', 'real', 'geek'],
     question: 'Как назывался кризис индустрии видеоигр 1983 года в США?',
     tags: ['crisis', '1983'],
     correct: 'Обвал видеоигр',
@@ -2884,7 +2884,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['transport', 'abstract'],
+    categories: ['transport', 'inventions', 'abstract'],
     question: 'Как называется роторный двигатель с треугольным поршнем, по фамилии изобретателя?',
     tags: ['triangular', 'rotor'],
     correct: 'Ванкеля',
@@ -2895,7 +2895,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['transport', 'abstract'],
+    categories: ['transport', 'inventions', 'abstract'],
     question: 'Какой цикл бензинового четырёхтактного двигателя назван по фамилии изобретателя?',
     tags: ['four-stroke', 'cycle'],
     correct: 'Отто',
@@ -3106,7 +3106,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['holidays', 'cis', 'real', 'folk'],
+    categories: ['holidays', 'religion', 'cis', 'real', 'folk'],
     question: 'Какого пророка в народе считали повелителем грома?',
     tags: ['thunder', 'prophet'],
     correct: 'Илью',
@@ -3128,7 +3128,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['holidays', 'europe', 'real', 'mass'],
+    categories: ['holidays', 'religion', 'europe', 'real', 'mass'],
     question: 'Какой голландский святой приплывает с подарками на корабле?',
     tags: ['dutch', 'ship', 'december'],
     correct: 'Синтерклас',
@@ -3207,7 +3207,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['language', 'cis', 'medieval', 'real', 'abstract'],
+    categories: ['language', 'medieval', 'cis', 'real'],
     question: 'Как называлась древнейшая славянская азбука, предшествовавшая кириллице?',
     tags: ['oldest slavic'],
     correct: 'Глаголица',
@@ -3218,7 +3218,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['language', 'cis', 'modernAge', 'real', 'abstract'],
+    categories: ['language', 'history', 'modernAge', 'cis', 'real'],
     question: 'Какой царь ввёл гражданский шрифт вместо церковного?',
     tags: ['tsar', 'civil script'],
     correct: 'Пётр I',
@@ -3229,7 +3229,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['language', 'cis', 'century20', 'real', 'abstract'],
+    categories: ['language', 'century20', 'cis', 'real'],
     question: 'В каком году реформа убрала из русской азбуки букву «ять»?',
     tags: ['reform', 'yat'],
     correct: '1918',
@@ -3429,7 +3429,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['painting', 'modernAge', 'europe', 'real', 'high'],
+    categories: ['painting', 'religion', 'modernAge', 'europe', 'real', 'high'],
     question: 'Какой итальянец с резкой светотенью написал «Призвание апостола Матфея»?',
     tags: ['chiaroscuro', 'saint matthew'],
     correct: 'Караваджо',
@@ -3532,7 +3532,7 @@ QUESTIONS[6] = [
 
   // Architecture
   {
-    categories: ['architecture', 'medieval', 'asia', 'real', 'high'],
+    categories: ['architecture', 'religion', 'medieval', 'asia', 'real', 'high'],
     question: 'Какой храмовый комплекс кхмеров изображён на флаге своей страны?',
     tags: ['khmer', 'temple', 'flag'],
     correct: 'Ангкор-Ват',
@@ -3543,7 +3543,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['architecture', 'ancient', 'asia', 'real', 'high'],
+    categories: ['architecture', 'ancient', 'century21', 'asia', 'real', 'high'],
     question: 'Какой древний город с колоннадами в сирийской пустыне разрушили боевики в 2015 году?',
     tags: ['ancient city', 'syrian desert', '2015'],
     correct: 'Пальмира',
@@ -3565,7 +3565,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['architecture', 'century20', 'americas', 'real', 'high'],
+    categories: ['architecture', 'inventions', 'century20', 'americas', 'real', 'high'],
     question: 'Кто придумал геодезический купол из треугольников?',
     tags: ['geodesic dome', 'triangles'],
     correct: 'Бакминстер Фуллер',
@@ -3789,7 +3789,7 @@ QUESTIONS[6] = [
 
   // Professions
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'medicine', 'real'],
     question: 'Какой специалист лечит болезни кожи?',
     tags: ['skin diseases'],
     correct: 'Дерматолог',
@@ -3800,7 +3800,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'medicine', 'real'],
     question: 'Какой специалист лечит гипертонию и аритмию?',
     tags: ['hypertension', 'arrhythmia'],
     correct: 'Кардиолог',
@@ -3811,7 +3811,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'medicine', 'real'],
     question: 'Какой специалист лечит нервную систему?',
     tags: ['nervous system'],
     correct: 'Невролог',
@@ -3822,7 +3822,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'medicine', 'real'],
     question: 'Какой специалист лечит болезни щитовидки и гормональные сбои?',
     tags: ['thyroid', 'hormones'],
     correct: 'Эндокринолог',
@@ -3833,7 +3833,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'medicine', 'real'],
     question: 'Какой специалист лечит болезни крови?',
     tags: ['blood diseases'],
     correct: 'Гематолог',
@@ -4156,7 +4156,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['inventions', 'modernAge', 'europe', 'real'],
+    categories: ['inventions', 'transport', 'modernAge', 'europe', 'real'],
     question: 'Кто в 1620 году испытал на Темзе первую подводную лодку?',
     tags: ['thames', 'submarine', '1620'],
     correct: 'Дреббель',
@@ -4222,7 +4222,7 @@ QUESTIONS[6] = [
     },
   },
   {
-    categories: ['inventions', 'century20', 'real'],
+    categories: ['inventions', 'century20', 'americas', 'real'],
     question: 'Кто запатентовал «застёжку без крючков» с зубчиками — в 1917 году?',
     tags: ['hookless fastener', '1917'],
     correct: 'Гидеон Сандбек',

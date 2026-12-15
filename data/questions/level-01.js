@@ -22,7 +22,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['history', 'century20', 'cis', 'real'],
+    categories: ['history', 'holidays', 'century20', 'cis', 'real'],
     question: 'Какой праздник отмечают в России 9 мая?',
     tags: ['fireworks', 'celebration'],
     correct: 'День Победы',
@@ -55,7 +55,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['history', 'ancient', 'africa', 'real'],
+    categories: ['history', 'architecture', 'ancient', 'africa', 'real'],
     question: 'В какой стране находятся пирамиды Гизы?',
     tags: ['pyramids'],
     correct: 'Египет',
@@ -88,7 +88,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['history', 'century20', 'europe', 'real'],
+    categories: ['history', 'transport', 'century20', 'europe', 'real'],
     question: 'Какой корабль затонул в 1912 году после столкновения с айсбергом?',
     tags: ['iceberg', 'ocean'],
     correct: 'Титаник',
@@ -187,7 +187,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['history', 'ancient', 'asia', 'real'],
+    categories: ['history', 'architecture', 'ancient', 'asia', 'real'],
     question: 'В какой стране построили Великую стену?',
     tags: ['great wall'],
     correct: 'Китай',
@@ -220,7 +220,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['history', 'century20', 'cis', 'real'],
+    categories: ['history', 'money', 'century20', 'cis', 'real'],
     question: 'Как назывались деньги в СССР?',
     tags: ['old coins'],
     correct: 'Рубль',
@@ -330,7 +330,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['history', 'cis', 'real'],
+    categories: ['history', 'architecture', 'cis', 'real'],
     question: 'Как называется старинная крепость в самом центре Москвы?',
     tags: ['fortress walls', 'red brick'],
     correct: 'Кремль',
@@ -363,7 +363,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['history', 'ancient', 'europe', 'real'],
+    categories: ['history', 'architecture', 'ancient', 'europe', 'real'],
     question: 'В какой стране находится Колизей?',
     tags: ['colosseum'],
     correct: 'Италия',
@@ -385,7 +385,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['history', 'cis', 'real'],
+    categories: ['history', 'holidays', 'cis', 'real'],
     question: 'Какой праздник отмечают в России 23 февраля?',
     tags: ['soldier', 'medals'],
     correct: 'День защитника Отечества',
@@ -442,7 +442,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['countries', 'europe', 'real'],
+    categories: ['countries', 'architecture', 'europe', 'real'],
     question: 'В какой стране находится Эйфелева башня?',
     tags: ['eiffel tower'],
     correct: 'Франция',
@@ -508,7 +508,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['countries', 'americas', 'real'],
+    categories: ['countries', 'sculpture', 'americas', 'real'],
     question: 'В какой стране стоит Статуя Свободы?',
     tags: ['statue of liberty'],
     correct: 'США',
@@ -541,7 +541,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['countries', 'ancient', 'europe', 'real'],
+    categories: ['countries', 'architecture', 'ancient', 'europe', 'real'],
     question: 'В какой стране находится Акрополь?',
     tags: ['acropolis'],
     correct: 'Греция',
@@ -696,7 +696,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['nature', 'real', 'abstract'],
+    categories: ['nature', 'real'],
     question: 'Сколько материков на Земле?',
     tags: ['globe'],
     correct: '6',
@@ -740,7 +740,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['nature', 'real', 'abstract'],
+    categories: ['nature', 'real'],
     question: 'Как называется линия, которая делит Землю на Северное и Южное полушария?',
     tags: ['globe'],
     correct: 'Экватор',
@@ -1250,7 +1250,7 @@ QUESTIONS[1] = [
 
   // Cinema
   {
-    categories: ['cinema', 'century20', 'cis', 'fiction', 'mass'],
+    categories: ['cinema', 'holidays', 'century20', 'cis', 'fiction', 'mass'],
     question: 'Какой фильм каждый год показывают по телевизору под Новый год?',
     tags: ['new year', 'christmas tree'],
     correct: 'Ирония судьбы',
@@ -1514,7 +1514,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['cinema', 'century20', 'cis', 'fiction', 'mass'],
+    categories: ['cinema', 'professions', 'century20', 'cis', 'fiction', 'mass'],
     question: 'Кем работал житель Простоквашино, у которого не было велосипеда?',
     tags: ['village', 'mail'],
     correct: 'Почтальоном',
@@ -1558,7 +1558,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['cinema', 'century20', 'cis', 'fiction', 'mass'],
+    categories: ['cinema', 'holidays', 'century20', 'cis', 'fiction', 'mass'],
     question: 'Какой праздник встречают в «Карнавальной ночи»?',
     tags: ['carnival', 'night'],
     correct: 'Новый год',
@@ -1965,7 +1965,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['cinema', 'century21', 'americas', 'fiction', 'geek'],
+    categories: ['cinema', 'myths', 'century21', 'americas', 'fiction', 'geek'],
     question: 'Чем сражается бог грома Тор в фильмах Marvel?',
     tags: ['thunder', 'god'],
     correct: 'Молотом',
@@ -1987,7 +1987,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['cinema', 'real', 'mass'],
+    categories: ['cinema', 'food', 'real', 'mass'],
     question: 'Что едят зрители в кинотеатре из больших вёдер?',
     tags: ['cinema', 'bucket'],
     correct: 'Попкорн',
@@ -2154,7 +2154,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['music', 'real', 'mass'],
+    categories: ['music', 'professions', 'real', 'mass'],
     question: 'Как называется руководитель большого коллектива музыкантов на сцене?',
     tags: ['leader', 'musicians'],
     correct: 'Дирижёр',
@@ -2187,7 +2187,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['music', 'cis', 'real', 'mass'],
+    categories: ['music', 'holidays', 'cis', 'real', 'mass'],
     question: 'Какую песню поют под Новый год о лесной красавице?',
     tags: ['newyear', 'forest'],
     correct: '«В лесу родилась ёлочка»',
@@ -2352,7 +2352,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['music', 'real', 'mass'],
+    categories: ['music', 'americas', 'real', 'mass'],
     question: 'Какую песню на английском поют имениннику?',
     tags: ['birthday', 'english'],
     correct: '«Happy Birthday to You»',
@@ -2706,7 +2706,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['animals', 'real'],
+    categories: ['animals', 'food', 'real'],
     question: 'Чьи яйца мы едим чаще всего?',
     tags: ['breakfast', 'eggs'],
     correct: 'Курицы',
@@ -3148,7 +3148,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['sport', 'real', 'mass'],
+    categories: ['sport', 'professions', 'real', 'mass'],
     question: 'Как называется человек, который следит за правилами в матче?',
     tags: ['referee', 'whistle'],
     correct: 'Судья',
@@ -3546,7 +3546,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['food', 'cis', 'real', 'mass'],
+    categories: ['food', 'holidays', 'cis', 'real', 'mass'],
     question: 'Какой новогодний салат делают с колбасой, горошком и майонезом?',
     tags: ['salad', 'new year'],
     correct: 'Оливье',
@@ -3579,7 +3579,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['food', 'cis', 'real', 'mass'],
+    categories: ['food', 'holidays', 'religion', 'cis', 'real', 'mass'],
     question: 'Какой высокий сладкий хлеб пекут на Пасху?',
     tags: ['easter', 'bread'],
     correct: 'Кулич',
@@ -3623,7 +3623,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['food', 'real', 'mass'],
+    categories: ['food', 'holidays', 'real', 'mass'],
     question: 'Что пекут на день рождения и украшают свечами?',
     tags: ['birthday', 'candles'],
     correct: 'Торт',
@@ -3689,7 +3689,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['food', 'real', 'mass'],
+    categories: ['food', 'holidays', 'real', 'mass'],
     question: 'Какой цитрус чаще всего дарят на Новый год?',
     tags: ['new year', 'citrus'],
     correct: 'Мандарин',
@@ -3868,7 +3868,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['religion', 'europe', 'americas', 'real', 'mass'],
+    categories: ['religion', 'holidays', 'europe', 'americas', 'real', 'mass'],
     question: 'Что празднуют католики 25 декабря?',
     tags: ['december', 'holiday'],
     correct: 'Рождество',
@@ -3879,7 +3879,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['religion', 'real', 'mass'],
+    categories: ['religion', 'food', 'holidays', 'real', 'mass'],
     question: 'Что красят на Пасху?',
     tags: ['easter', 'paint'],
     correct: 'Яйца',
@@ -4012,7 +4012,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['superstitions', 'cis', 'fiction', 'folk'],
+    categories: ['superstitions', 'holidays', 'cis', 'fiction', 'folk'],
     question: 'Как зовут бородатого старика, приносящего подарки на Новый год в России?',
     tags: ['newyear', 'gifts'],
     correct: 'Дед Мороз',
@@ -4023,7 +4023,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['superstitions', 'cis', 'fiction', 'folk'],
+    categories: ['superstitions', 'holidays', 'cis', 'fiction', 'folk'],
     question: 'Как зовут внучку новогоднего волшебника, сделанную из снега?',
     tags: ['granddaughter', 'snow'],
     correct: 'Снегурочка',
@@ -4089,7 +4089,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['superstitions', 'europe', 'americas', 'real', 'folk'],
+    categories: ['superstitions', 'holidays', 'europe', 'americas', 'real', 'folk'],
     question: 'Какой праздник, когда дети в костюмах ходят по домам и просят сладости?',
     tags: ['costumes', 'candy'],
     correct: 'Хэллоуин',
@@ -4190,7 +4190,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['cosmonautics', 'history', 'cis', 'real'],
+    categories: ['cosmonautics', 'history', 'holidays', 'cis', 'real'],
     question: 'Какой праздник отмечают в России 12 апреля?',
     tags: ['april', 'holiday'],
     correct: 'День космонавтики',
@@ -4556,7 +4556,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['celebrities', 'century20', 'century21', 'americas', 'real', 'mass'],
+    categories: ['celebrities', 'computers', 'money', 'century20', 'century21', 'americas', 'real', 'mass'],
     question: 'Как зовут создателя Windows, долго бывшего богатейшим человеком мира?',
     tags: ['windows', 'richest'],
     correct: 'Билл Гейтс',
@@ -4567,7 +4567,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['celebrities', 'cosmonautics', 'century21', 'americas', 'real', 'mass'],
+    categories: ['celebrities', 'cosmonautics', 'money', 'century21', 'americas', 'real', 'mass'],
     question: 'Кто основал компанию SpaceX и мечтает колонизировать Марс?',
     tags: ['mars', 'rocket'],
     correct: 'Илон Маск',
@@ -4589,7 +4589,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['celebrities', 'century20', 'americas', 'real', 'mass'],
+    categories: ['celebrities', 'computers', 'century20', 'americas', 'real', 'mass'],
     question: 'Кто основал Apple вместе со Стивом Возняком?',
     tags: ['apple', 'computer'],
     correct: 'Стив Джобс',
@@ -4611,7 +4611,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['celebrities', 'century21', 'europe', 'real', 'mass'],
+    categories: ['celebrities', 'history', 'century21', 'europe', 'real', 'mass'],
     question: 'Какой король Великобритании взошёл на трон в 2022 году?',
     tags: ['king', 'throne'],
     correct: 'Карл III',
@@ -4721,7 +4721,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['celebrities', 'century21', 'americas', 'real', 'mass'],
+    categories: ['celebrities', 'history', 'century21', 'americas', 'real', 'mass'],
     question: 'Кто стал первым чернокожим президентом США?',
     tags: ['president', 'first'],
     correct: 'Барак Обама',
@@ -4732,7 +4732,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['celebrities', 'century21', 'cis', 'real', 'geek'],
+    categories: ['celebrities', 'computers', 'century21', 'cis', 'real', 'geek'],
     question: 'Какая участница «Дома-2» стала певицей и блогером-миллионником?',
     tags: ['reality', 'blogger'],
     correct: 'Ольга Бузова',
@@ -4809,7 +4809,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['celebrities', 'century20', 'asia', 'real', 'mass'],
+    categories: ['celebrities', 'religion', 'century20', 'asia', 'real', 'mass'],
     question: 'Какая монахиня из Калькутты стала символом милосердия?',
     tags: ['nun', 'calcutta'],
     correct: 'Мать Тереза',
@@ -4886,7 +4886,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['celebrities', 'century20', 'americas', 'real', 'mass'],
+    categories: ['celebrities', 'sculpture', 'century20', 'americas', 'real', 'mass'],
     question: 'Какой иллюзионист «заставил исчезнуть» Статую Свободы?',
     tags: ['illusionist', 'statue'],
     correct: 'Дэвид Копперфильд',
@@ -5075,7 +5075,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['physics', 'real'],
+    categories: ['physics', 'cis', 'real'],
     question: 'Сколько цветов в радуге по русской традиции?',
     tags: ['rainbow', 'colors'],
     correct: 'Семь',
@@ -5086,7 +5086,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['physics', 'real'],
+    categories: ['physics', 'europe', 'real'],
     question: 'Какой фрукт, по легенде, упал на голову великому британскому физику?',
     tags: ['fruit', 'legend'],
     correct: 'Яблоко',
@@ -5196,7 +5196,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['physics', 'abstract'],
+    categories: ['physics', 'transport', 'abstract'],
     question: 'В чём измеряют скорость автомобиля?',
     tags: ['car', 'speed'],
     correct: 'В км/ч',
@@ -5306,7 +5306,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['physics', 'real'],
+    categories: ['physics', 'inventions', 'real'],
     question: 'Что светится внутри старой «лампочки Ильича»?',
     tags: ['lamp', 'bulb'],
     correct: 'Нить накала',
@@ -5396,7 +5396,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['chemistry', 'real'],
+    categories: ['chemistry', 'food', 'real'],
     question: 'Какой газ делает напитки газированными?',
     tags: ['drinks', 'fizzy'],
     correct: 'Углекислый газ',
@@ -5715,7 +5715,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['chemistry', 'real'],
+    categories: ['chemistry', 'transport', 'real'],
     question: 'Какой горючей жидкостью заправляют машины?',
     tags: ['car', 'fuel'],
     correct: 'Бензином',
@@ -5805,7 +5805,7 @@ QUESTIONS[1] = [
 
   // Biology
   {
-    categories: ['biology', 'real'],
+    categories: ['biology', 'medicine', 'real'],
     question: 'Какой орган качает кровь по телу?',
     tags: ['blood', 'body'],
     correct: 'Сердце',
@@ -5882,7 +5882,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['biology', 'real'],
+    categories: ['biology', 'medicine', 'real'],
     question: 'Какой орган очищает кровь и делает мочу?',
     tags: ['blood', 'cleaning'],
     correct: 'Почки',
@@ -5893,7 +5893,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['biology', 'real'],
+    categories: ['biology', 'medicine', 'real'],
     question: 'Сколько зубов у взрослого человека с зубами мудрости?',
     tags: ['adult', 'wisdom'],
     correct: '32',
@@ -5904,7 +5904,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['biology', 'real'],
+    categories: ['biology', 'medicine', 'real'],
     question: 'Сколько молочных зубов у ребёнка?',
     tags: ['child', 'teeth'],
     correct: '20',
@@ -5981,7 +5981,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['biology', 'abstract'],
+    categories: ['biology', 'medicine', 'abstract'],
     question: 'Какой витамин вырабатывается при загаре?',
     tags: ['tan', 'vitamin'],
     correct: 'D',
@@ -5992,7 +5992,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['biology', 'abstract'],
+    categories: ['biology', 'medicine', 'abstract'],
     question: 'Каким витамином славятся цитрусовые?',
     tags: ['citrus', 'vitamin'],
     correct: 'C',
@@ -6080,7 +6080,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['biology', 'real'],
+    categories: ['biology', 'medicine', 'real'],
     question: 'Как называется укол, защищающий от болезни заранее?',
     tags: ['injection', 'disease'],
     correct: 'Прививка',
@@ -6091,7 +6091,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['biology', 'real'],
+    categories: ['biology', 'medicine', 'real'],
     question: 'Кто вызывает простуду и грипп?',
     tags: ['cold', 'flu'],
     correct: 'Вирусы',
@@ -6225,7 +6225,7 @@ QUESTIONS[1] = [
 
   // Games
   {
-    categories: ['games', 'abstract', 'geek'],
+    categories: ['games', 'money', 'abstract', 'geek'],
     question: 'Как называется покупка внутри бесплатной игры за реальные деньги?',
     tags: ['purchase', 'free game'],
     correct: 'Донат',
@@ -6302,7 +6302,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['games', 'century20', 'asia', 'real', 'geek'],
+    categories: ['games', 'money', 'century20', 'asia', 'real', 'geek'],
     question: 'Какая японская компания выпустила PlayStation?',
     tags: ['console', 'japan'],
     correct: 'Sony',
@@ -6313,7 +6313,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['games', 'century21', 'americas', 'real', 'geek'],
+    categories: ['games', 'computers', 'century21', 'americas', 'real', 'geek'],
     question: 'Как называется игровая приставка Microsoft?',
     tags: ['console', 'microsoft'],
     correct: 'Xbox',
@@ -6346,7 +6346,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['games', 'abstract', 'geek'],
+    categories: ['games', 'computers', 'abstract', 'geek'],
     question: 'Как называют профессиональных игроков в компьютерные игры, соревнующихся за призы?',
     tags: ['professional', 'players'],
     correct: 'Киберспортсмены',
@@ -6456,7 +6456,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['games', 'century20', 'americas', 'abstract', 'geek'],
+    categories: ['games', 'computers', 'century20', 'americas', 'abstract', 'geek'],
     question: 'Как называется классическая игра Windows, где ищут мины на поле?',
     tags: ['mines', 'windows'],
     correct: 'Сапёр',
@@ -6489,7 +6489,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['games', 'century21', 'americas', 'real', 'geek'],
+    categories: ['games', 'computers', 'century21', 'americas', 'real', 'geek'],
     question: 'Как называется магазин компьютерных игр компании Valve?',
     tags: ['store', 'games'],
     correct: 'Steam',
@@ -6500,7 +6500,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['games', 'abstract', 'geek'],
+    categories: ['games', 'computers', 'abstract', 'geek'],
     question: 'Как называется поиск и устранение ошибок в программе?',
     tags: ['errors', 'program'],
     correct: 'Отладка',
@@ -6599,7 +6599,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['games', 'abstract', 'geek'],
+    categories: ['games', 'language', 'abstract', 'geek'],
     question: 'Что значит сокращение NPC в играх?',
     tags: ['npc', 'abbreviation'],
     correct: 'Неигровой персонаж',
@@ -6711,7 +6711,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['money', 'real'],
+    categories: ['money', 'cis', 'real'],
     question: 'Как называется сотая часть рубля?',
     tags: ['ruble', 'hundredth'],
     correct: 'Копейка',
@@ -6788,7 +6788,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['money', 'abstract'],
+    categories: ['money', 'professions', 'abstract'],
     question: 'Как называют человека, который начинает и ведёт своё дело?',
     tags: ['own', 'business'],
     correct: 'Предприниматель',
@@ -6898,7 +6898,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['money', 'americas', 'real'],
+    categories: ['money', 'computers', 'americas', 'real'],
     question: 'Какая компания выпускает iPhone?',
     tags: ['iphone', 'company'],
     correct: 'Apple',
@@ -6931,7 +6931,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['money', 'americas', 'real'],
+    categories: ['money', 'food', 'americas', 'real'],
     question: 'Какой напиток в красной банке с белой волной — самый известный в мире?',
     tags: ['red can', 'drink'],
     correct: 'Coca-Cola',
@@ -7164,7 +7164,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['transport', 'real'],
+    categories: ['transport', 'architecture', 'real'],
     question: 'Как называется здание для пассажиров железной дороги?',
     tags: ['railway', 'building'],
     correct: 'Вокзал',
@@ -7197,7 +7197,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['transport', 'abstract'],
+    categories: ['transport', 'architecture', 'abstract'],
     question: 'Какой высокой башней с огнём указывают путь кораблям?',
     tags: ['tower', 'light', 'ships'],
     correct: 'Маяком',
@@ -7285,7 +7285,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['transport', 'abstract'],
+    categories: ['transport', 'medicine', 'abstract'],
     question: 'Какая машина с сиреной везёт больных в больницу?',
     tags: ['siren', 'hospital'],
     correct: 'Скорая помощь',
@@ -7362,7 +7362,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['transport', 'abstract'],
+    categories: ['transport', 'professions', 'abstract'],
     question: 'Как называется водитель воздушного судна?',
     tags: ['aircraft', 'driver'],
     correct: 'Пилот',
@@ -7373,7 +7373,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['transport', 'abstract'],
+    categories: ['transport', 'professions', 'abstract'],
     question: 'Как называется водитель локомотива?',
     tags: ['locomotive', 'driver'],
     correct: 'Машинист',
@@ -7384,7 +7384,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['transport', 'abstract'],
+    categories: ['transport', 'professions', 'abstract'],
     question: 'Как называется работник, который отвечает за пассажиров вагона в пути?',
     tags: ['carriage', 'attendant'],
     correct: 'Проводник',
@@ -7639,7 +7639,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['holidays', 'real', 'mass'],
+    categories: ['holidays', 'americas', 'real', 'mass'],
     question: 'Что надевают на голову на днях рождения в американских фильмах?',
     tags: ['birthday', 'head'],
     correct: 'Колпак',
@@ -7837,7 +7837,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['holidays', 'real', 'mass'],
+    categories: ['holidays', 'professions', 'real', 'mass'],
     question: 'Как называют артиста, развлекающего детей на празднике?',
     tags: ['entertains children'],
     correct: 'Аниматор',
@@ -7848,7 +7848,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['holidays', 'real', 'mass'],
+    categories: ['holidays', 'food', 'real', 'mass'],
     question: 'Что жених и невеста вместе разрезают на свадьбе?',
     tags: ['groom', 'bride', 'cut'],
     correct: 'Торт',
@@ -7859,7 +7859,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['holidays', 'real', 'mass'],
+    categories: ['holidays', 'professions', 'real', 'mass'],
     question: 'Как называется ведущий на свадьбе?',
     tags: ['wedding', 'host'],
     correct: 'Тамада',
@@ -8015,7 +8015,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['language', 'real', 'abstract'],
+    categories: ['language', 'americas', 'real'],
     question: 'На каком языке говорят в Рио-де-Жанейро?',
     tags: ['brazil', 'language'],
     correct: 'На португальском',
@@ -8026,7 +8026,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['language', 'real', 'abstract'],
+    categories: ['language', 'americas', 'real'],
     question: 'Какой язык — родной для большинства жителей Мексики?',
     tags: ['mexico', 'native language'],
     correct: 'Испанский',
@@ -8048,7 +8048,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['language', 'abstract'],
+    categories: ['language', 'professions', 'abstract'],
     question: 'Как называется человек, который переводит с одного языка на другой?',
     tags: ['translates', 'person'],
     correct: 'Переводчик',
@@ -8290,7 +8290,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['language', 'real', 'abstract'],
+    categories: ['language', 'asia', 'real'],
     question: 'Какой язык самый распространённый как родной в мире?',
     tags: ['native speakers', 'most'],
     correct: 'Китайский',
@@ -8301,7 +8301,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['language', 'real', 'abstract'],
+    categories: ['language', 'real'],
     question: 'Какой язык считается главным языком международного общения?',
     tags: ['international communication'],
     correct: 'Английский',
@@ -8602,7 +8602,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['sculpture', 'century20', 'americas', 'real', 'mass'],
+    categories: ['sculpture', 'religion', 'century20', 'americas', 'real', 'mass'],
     question: 'Какая статуя с раскинутыми руками стоит на горе Корковаду?',
     tags: ['statue', 'open arms', 'corcovado'],
     correct: 'Христос-Искупитель',
@@ -8635,7 +8635,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['sculpture', 'ancient', 'europe', 'real', 'high'],
+    categories: ['sculpture', 'myths', 'ancient', 'europe', 'real', 'high'],
     question: 'Какую античную богиню любви без рук нашли на острове Милос?',
     tags: ['goddess', 'armless', 'milos'],
     correct: 'Венера Милосская',
@@ -8824,7 +8824,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['architecture', 'real', 'high'],
+    categories: ['architecture', 'religion', 'real', 'high'],
     question: 'Как называется башня с колоколами при церкви?',
     tags: ['bells', 'tower', 'church'],
     correct: 'Колокольня',
@@ -8835,7 +8835,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['architecture', 'modernAge', 'cis', 'real', 'high'],
+    categories: ['architecture', 'religion', 'modernAge', 'cis', 'real', 'high'],
     question: 'Какой пёстрый многоглавый храм 1561 года назван в честь юродивого?',
     tags: ['colorful domes', '1561'],
     correct: 'Собор Василия Блаженного',
@@ -9024,7 +9024,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['computers', 'real', 'mass'],
+    categories: ['computers', 'cis', 'real', 'mass'],
     question: 'Как у нас в шутку называют значок @?',
     tags: ['at sign', 'symbol'],
     correct: 'Собака',
@@ -9178,7 +9178,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['computers', 'century21', 'real', 'mass'],
+    categories: ['computers', 'professions', 'century21', 'real', 'mass'],
     question: 'Как называют человека, который ведёт свой канал в сети?',
     tags: ['channel', 'online'],
     correct: 'Блогер',
@@ -9255,7 +9255,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['computers', 'century21', 'real', 'mass'],
+    categories: ['computers', 'language', 'century21', 'real', 'mass'],
     question: 'Каким словом говорят «искать в интернете»?',
     tags: ['search', 'internet', 'verb'],
     correct: 'Гуглить',
@@ -9378,7 +9378,7 @@ QUESTIONS[1] = [
 
   // Professions
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'medicine', 'real'],
     question: 'Кто лечит животных?',
     tags: ['animals', 'treatment'],
     correct: 'Ветеринар',
@@ -9411,7 +9411,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'food', 'real'],
     question: 'Кто печёт хлеб?',
     tags: ['bread', 'baking'],
     correct: 'Пекарь',
@@ -9422,7 +9422,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['professions', 'real', 'mass'],
+    categories: ['professions', 'food', 'real', 'mass'],
     question: 'Кто разделывает туши и продаёт мясо?',
     tags: ['carcasses', 'meat'],
     correct: 'Мясник',
@@ -9466,7 +9466,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'medicine', 'real'],
     question: 'Кто лечит зубы?',
     tags: ['teeth', 'treatment'],
     correct: 'Стоматолог',
@@ -9576,7 +9576,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['professions', 'century21', 'real', 'mass'],
+    categories: ['professions', 'computers', 'century21', 'real', 'mass'],
     question: 'Кто доставляет заказы из интернет-магазинов до двери?',
     tags: ['delivery', 'online orders', 'door'],
     correct: 'Курьер',
@@ -9664,7 +9664,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'medicine', 'real'],
     question: 'Кто делает уколы и ставит капельницы в больнице?',
     tags: ['injections', 'hospital'],
     correct: 'Медсестра',
@@ -9730,7 +9730,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['professions', 'century21', 'real'],
+    categories: ['professions', 'food', 'century21', 'real'],
     question: 'Кто готовит кофе в кофейне?',
     tags: ['coffee', 'coffee shop'],
     correct: 'Бариста',
@@ -9752,7 +9752,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'transport', 'real'],
     question: 'Кто возит пассажиров на легковой машине за плату?',
     tags: ['passengers', 'car', 'fare'],
     correct: 'Таксист',
@@ -10328,7 +10328,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['inventions', 'real'],
+    categories: ['inventions', 'transport', 'real'],
     question: 'Как называется движущаяся лестница в метро?',
     tags: ['moving staircase', 'subway'],
     correct: 'Эскалатор',
@@ -10405,7 +10405,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['inventions', 'century20', 'real'],
+    categories: ['inventions', 'food', 'century20', 'real'],
     question: 'Какой прибор поджаривает ломтики хлеба и выбрасывает их?',
     tags: ['toasting bread slices'],
     correct: 'Тостер',
@@ -10427,7 +10427,7 @@ QUESTIONS[1] = [
     },
   },
   {
-    categories: ['inventions', 'real'],
+    categories: ['inventions', 'food', 'real'],
     question: 'Какой прибор с ручкой и решёткой делает фарш?',
     tags: ['crank', 'grid', 'minced meat'],
     correct: 'Мясорубка',

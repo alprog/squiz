@@ -88,7 +88,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['history', 'modernAge', 'real'],
+    categories: ['history', 'modernAge', 'europe', 'real'],
     question: 'Чья экспедиция первой совершила кругосветное плавание?',
     tags: ['globe', 'ship'],
     correct: 'Магеллан',
@@ -132,7 +132,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['history', 'oceania', 'real'],
+    categories: ['history', 'sculpture', 'oceania', 'real'],
     question: 'Как называются каменные статуи острова Пасхи?',
     tags: ['easter island'],
     correct: 'Моаи',
@@ -154,7 +154,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['history', 'century20', 'cis', 'asia', 'real'],
+    categories: ['history', 'transport', 'century20', 'cis', 'asia', 'real'],
     question: 'Какой крейсер в 1904 году принял неравный бой у Чемульпо?',
     tags: ['cruiser', 'sea'],
     correct: 'Варяг',
@@ -731,7 +731,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['literature', 'modernAge', 'europe', 'fiction', 'high'],
+    categories: ['literature', 'professions', 'modernAge', 'europe', 'fiction', 'high'],
     question: 'Кем работал Квазимодо?',
     tags: ['cathedral', 'bell'],
     correct: 'Звонарём',
@@ -1593,7 +1593,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['music', 'century20', 'cis', 'real', 'geek'],
+    categories: ['music', 'computers', 'century20', 'cis', 'real', 'geek'],
     question: 'Кто спел вокализ, ставший мемом «Трололо»?',
     tags: ['vocalise', 'meme'],
     correct: 'Эдуард Хиль',
@@ -1971,7 +1971,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['sport', 'real', 'mass'],
+    categories: ['sport', 'transport', 'real', 'mass'],
     question: 'Как называется остановка гоночной машины в боксах для смены шин?',
     tags: ['racing car', 'tires'],
     correct: 'Пит-стоп',
@@ -2571,7 +2571,7 @@ QUESTIONS[4] = [
 
   // Religion
   {
-    categories: ['religion', 'ancient', 'asia', 'fiction', 'high'],
+    categories: ['religion', 'architecture', 'ancient', 'asia', 'fiction', 'high'],
     question: 'Что, по Библии, смешал Бог при строительстве Вавилонской башни?',
     tags: ['tower', 'babylon'],
     correct: 'Языки',
@@ -2726,7 +2726,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['superstitions', 'cis', 'real', 'folk'],
+    categories: ['superstitions', 'holidays', 'cis', 'real', 'folk'],
     question: 'Как называется славянский праздник летнего солнцестояния?',
     tags: ['solstice', 'slavic'],
     correct: 'Иван Купала',
@@ -3148,7 +3148,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['celebrities', 'century21', 'americas', 'real', 'mass'],
+    categories: ['celebrities', 'computers', 'century21', 'americas', 'real', 'mass'],
     question: 'Кто основал Google вместе с Ларри Пейджем?',
     tags: ['google', 'founder'],
     correct: 'Сергей Брин',
@@ -3236,7 +3236,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['celebrities', 'century20', 'century21', 'europe', 'real', 'mass'],
+    categories: ['celebrities', 'money', 'century20', 'century21', 'europe', 'real', 'mass'],
     question: 'Какой британский миллиардер основал Virgin и летал на воздушных шарах?',
     tags: ['balloon', 'billionaire'],
     correct: 'Ричард Брэнсон',
@@ -3724,7 +3724,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['chemistry', 'real'],
+    categories: ['chemistry', 'food', 'real'],
     question: 'Какая кислота образуется, когда вино скисает?',
     tags: ['wine', 'sour'],
     correct: 'Уксусная',
@@ -3768,7 +3768,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['chemistry', 'century20', 'americas', 'real'],
+    categories: ['chemistry', 'inventions', 'century20', 'americas', 'real'],
     question: 'Какой химик из компании DuPont изобрёл нейлон?',
     tags: ['nylon', 'inventor'],
     correct: 'Карозерс',
@@ -3779,7 +3779,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['chemistry', 'century20', 'americas', 'real'],
+    categories: ['chemistry', 'inventions', 'century20', 'americas', 'real'],
     question: 'Как называется первая полностью синтетическая пластмасса, изобретённая Бакеландом?',
     tags: ['plastic', 'first'],
     correct: 'Бакелит',
@@ -3801,7 +3801,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['chemistry', 'real'],
+    categories: ['chemistry', 'computers', 'real'],
     question: 'Какой элемент — основа компьютерных чипов?',
     tags: ['chips', 'computer'],
     correct: 'Кремний',
@@ -4089,7 +4089,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['biology', 'real'],
+    categories: ['biology', 'language', 'real'],
     question: 'Как переводится Homo sapiens?',
     tags: ['homo', 'sapiens'],
     correct: 'Человек разумный',
@@ -4179,7 +4179,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['games', 'century20', 'americas', 'real', 'geek'],
+    categories: ['games', 'computers', 'century20', 'americas', 'real', 'geek'],
     question: 'Какой программист id Software создал движки первых 3D-шутеров?',
     tags: ['engine', 'shooters'],
     correct: 'Джон Кармак',
@@ -4256,7 +4256,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['games', 'century21', 'americas', 'fiction', 'geek'],
+    categories: ['games', 'computers', 'century21', 'americas', 'fiction', 'geek'],
     question: 'Как зовут искусственный интеллект-тюремщицу из Portal?',
     tags: ['ai', 'portal'],
     correct: 'GLaDOS',
@@ -4423,7 +4423,7 @@ QUESTIONS[4] = [
 
   // Money
   {
-    categories: ['money', 'americas', 'century20', 'real'],
+    categories: ['money', 'celebrities', 'century20', 'americas', 'real'],
     question: 'Кто основал Ford Motor Company и внедрил конвейер?',
     tags: ['conveyor', 'company'],
     correct: 'Генри Форд',
@@ -4434,7 +4434,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['money', 'americas', 'modernAge', 'real'],
+    categories: ['money', 'celebrities', 'modernAge', 'americas', 'real'],
     question: 'Какой нефтяной магнат считается первым долларовым миллиардером?',
     tags: ['oil', 'billionaire'],
     correct: 'Джон Рокфеллер',
@@ -4456,7 +4456,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['money', 'americas', 'century21', 'real'],
+    categories: ['money', 'computers', 'century21', 'americas', 'real'],
     question: 'Какая компания начинала с продажи книг через интернет и стала гигантом торговли?',
     tags: ['books', 'online'],
     correct: 'Amazon',
@@ -4478,7 +4478,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['money', 'cis', 'century21', 'real'],
+    categories: ['money', 'computers', 'century21', 'cis', 'real'],
     question: 'Какая компания создала крупнейший поисковик Рунета?',
     tags: ['search', 'alice'],
     correct: 'Яндекс',
@@ -4555,7 +4555,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['money', 'europe', 'century20', 'real'],
+    categories: ['money', 'transport', 'century20', 'europe', 'real'],
     question: 'Какая итальянская марка автомобилей использует гарцующего коня?',
     tags: ['horse', 'logo'],
     correct: 'Ferrari',
@@ -4654,7 +4654,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['money', 'abstract'],
+    categories: ['money', 'professions', 'abstract'],
     question: 'Как называют биржевого посредника, совершающего сделки для клиентов?',
     tags: ['exchange', 'intermediary'],
     correct: 'Брокер',
@@ -4676,7 +4676,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['money', 'americas', 'century21', 'real'],
+    categories: ['money', 'computers', 'century21', 'americas', 'real'],
     question: 'Какая компания из Купертино в 2018 году первой стоила триллион долларов?',
     tags: ['trillion', 'first'],
     correct: 'Apple',
@@ -4744,7 +4744,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['transport', 'europe', 'century20', 'real'],
+    categories: ['transport', 'celebrities', 'century20', 'europe', 'real'],
     question: 'Кто основал марку суперкаров из Маранелло?',
     tags: ['maranello', 'founder'],
     correct: 'Энцо Феррари',
@@ -5065,7 +5065,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['holidays', 'cis', 'real', 'folk'],
+    categories: ['holidays', 'religion', 'cis', 'real', 'folk'],
     question: 'Как называется первое воскресенье после Пасхи?',
     tags: ['after easter'],
     correct: 'Красная горка',
@@ -5076,7 +5076,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['holidays', 'cis', 'real', 'folk'],
+    categories: ['holidays', 'religion', 'cis', 'real', 'folk'],
     question: 'Как называется день поминовения усопших на второй неделе после Пасхи?',
     tags: ['remembrance', 'after easter'],
     correct: 'Радоница',
@@ -5087,7 +5087,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['holidays', 'real', 'mass'],
+    categories: ['holidays', 'religion', 'real', 'mass'],
     question: 'Какой праздник 25 января назван в честь святой мученицы?',
     tags: ['students', 'january 25'],
     correct: 'Татьянин день',
@@ -5098,7 +5098,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['holidays', 'cis', 'real', 'mass'],
+    categories: ['holidays', 'professions', 'cis', 'real', 'mass'],
     question: 'Какой праздник отмечают учителя 5 октября?',
     tags: ['teachers', 'october 5'],
     correct: 'День учителя',
@@ -5109,7 +5109,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['holidays', 'cis', 'real', 'folk'],
+    categories: ['holidays', 'religion', 'cis', 'real', 'folk'],
     question: 'Как называется праздник посвящения младенца, когда ему дают имя в церкви?',
     tags: ['baby', 'church', 'name'],
     correct: 'Крестины',
@@ -5164,7 +5164,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['holidays', 'asia', 'real', 'mass'],
+    categories: ['holidays', 'religion', 'asia', 'real', 'mass'],
     question: 'Как называется мусульманский праздник жертвоприношения?',
     tags: ['sacrifice', 'muslim'],
     correct: 'Курбан-байрам',
@@ -5175,7 +5175,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['holidays', 'asia', 'real', 'mass'],
+    categories: ['holidays', 'religion', 'asia', 'real', 'mass'],
     question: 'Каким праздником завершается месяц мусульманского поста?',
     tags: ['end of fasting'],
     correct: 'Ураза-байрам',
@@ -5186,7 +5186,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['holidays', 'real', 'mass'],
+    categories: ['holidays', 'religion', 'asia', 'real', 'mass'],
     question: 'Какой иудейский праздник посвящён исходу из Египта?',
     tags: ['exodus', 'egypt'],
     correct: 'Песах',
@@ -5452,7 +5452,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['language', 'real', 'abstract'],
+    categories: ['language', 'real'],
     question: 'Сколько официальных языков в ООН?',
     tags: ['un', 'official languages'],
     correct: 'Шесть',
@@ -5463,7 +5463,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['language', 'real', 'abstract'],
+    categories: ['language', 'cis', 'real'],
     question: 'Какой язык — родной для наибольшего числа людей от Атлантики до Урала?',
     tags: ['europe', 'speakers'],
     correct: 'Русский',
@@ -5474,7 +5474,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['language', 'africa', 'real', 'abstract'],
+    categories: ['language', 'africa', 'real'],
     question: 'В какой стране больше всего говорят на африкаанс?',
     tags: ['afrikaans'],
     correct: 'В ЮАР',
@@ -5485,7 +5485,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['language', 'europe', 'real', 'abstract'],
+    categories: ['language', 'europe', 'real'],
     question: 'Какая страна имеет четыре государственных языка, включая ретороманский?',
     tags: ['four official', 'romansh'],
     correct: 'Швейцария',
@@ -5496,7 +5496,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['language', 'europe', 'real', 'abstract'],
+    categories: ['language', 'europe', 'real'],
     question: 'Сколько государственных языков в Бельгии?',
     tags: ['belgium', 'official languages'],
     correct: 'Три',
@@ -5507,7 +5507,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['language', 'americas', 'real', 'abstract'],
+    categories: ['language', 'americas', 'real'],
     question: 'Какие два языка — официальные в стране кленового листа?',
     tags: ['maple leaf', 'official languages'],
     correct: 'Английский и французский',
@@ -5518,7 +5518,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['language', 'europe', 'real', 'abstract'],
+    categories: ['language', 'europe', 'real'],
     question: 'Какой кельтский язык — государственный в Ирландии?',
     tags: ['ireland', 'besides english'],
     correct: 'Ирландский',
@@ -6032,7 +6032,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['computers', 'americas', 'real', 'geek'],
+    categories: ['computers', 'money', 'americas', 'real', 'geek'],
     question: 'Какой бренд чипов десятилетиями соперничает с Intel?',
     tags: ['chips brand', 'intel rival'],
     correct: 'AMD',
@@ -6043,7 +6043,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['computers', 'americas', 'real', 'geek'],
+    categories: ['computers', 'money', 'americas', 'real', 'geek'],
     question: 'Какая компания выпускает видеокарты GeForce?',
     tags: ['geforce', 'graphics cards'],
     correct: 'Nvidia',
@@ -6098,7 +6098,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['computers', 'century21', 'real', 'geek'],
+    categories: ['computers', 'money', 'century21', 'real', 'geek'],
     question: 'Как называется «добыча» криптовалюты вычислениями?',
     tags: ['cryptocurrency', 'computing'],
     correct: 'Майнинг',
@@ -6109,7 +6109,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['computers', 'century21', 'real', 'geek'],
+    categories: ['computers', 'money', 'century21', 'real', 'geek'],
     question: 'Как называется цепочка блоков, лежащая в основе криптовалют?',
     tags: ['chain of blocks', 'cryptocurrency'],
     correct: 'Блокчейн',
@@ -6265,7 +6265,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'money', 'real'],
     question: 'Кто определяет стоимость квартир и машин?',
     tags: ['value', 'apartments', 'cars'],
     correct: 'Оценщик',
@@ -6408,7 +6408,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['professions', 'modernAge', 'cis', 'real'],
+    categories: ['professions', 'money', 'modernAge', 'cis', 'real'],
     question: 'Кто служил в лавке купца, торгуя товаром?',
     tags: ['merchant shop', 'clerk'],
     correct: 'Приказчик',
@@ -6419,7 +6419,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'money', 'real'],
     question: 'Кто ссужал в долг под большие проценты?',
     tags: ['lending', 'high interest'],
     correct: 'Ростовщик',
@@ -6430,7 +6430,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['professions', 'ancient', 'real'],
+    categories: ['professions', 'religion', 'ancient', 'real'],
     question: 'Кто в древности собирал подати — например, в Евангелии?',
     tags: ['levies', 'gospel'],
     correct: 'Мытарь',
@@ -6586,7 +6586,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['medicine', 'modernAge', 'europe', 'real'],
+    categories: ['medicine', 'inventions', 'modernAge', 'europe', 'real'],
     question: 'Кто изобрёл трубку для выслушивания груди в 1816 году?',
     tags: ['listening tube', '1816'],
     correct: 'Лаэннек',
@@ -6786,7 +6786,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['inventions', 'modernAge', 'real'],
+    categories: ['inventions', 'modernAge', 'cis', 'real'],
     question: 'Чей арифмометр с колесом выпускали у нас массово — «Феликс» его потомок?',
     tags: ['arithmometer', 'felix'],
     correct: 'Однер',
@@ -6819,7 +6819,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['inventions', 'century20', 'europe', 'real'],
+    categories: ['inventions', 'transport', 'century20', 'europe', 'real'],
     question: 'Кто создал трёхточечную систему пристёгивания для автомобилей?',
     tags: ['three-point restraint'],
     correct: 'Нильс Болин',
@@ -6852,7 +6852,7 @@ QUESTIONS[4] = [
     },
   },
   {
-    categories: ['inventions', 'century20', 'americas', 'real'],
+    categories: ['inventions', 'food', 'century20', 'americas', 'real'],
     question: 'Какой инженер заметил, что работающий радар растопил конфету у него в кармане?',
     tags: ['radar', 'melted chocolate'],
     correct: 'Перси Спенсер',

@@ -88,7 +88,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['history', 'medieval', 'asia', 'real'],
+    categories: ['history', 'architecture', 'medieval', 'asia', 'real'],
     question: 'При какой династии построили Запретный город в Пекине?',
     tags: ['forbidden city'],
     correct: 'Мин',
@@ -636,7 +636,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['music', 'medieval', 'cis', 'real', 'mass'],
+    categories: ['music', 'religion', 'medieval', 'cis', 'real', 'mass'],
     question: 'Как называется древнерусская «крюковая» нотация церковного пения?',
     tags: ['church', 'notation'],
     correct: 'Знаменная',
@@ -906,7 +906,7 @@ QUESTIONS[10] = [
 
   // Food
   {
-    categories: ['food', 'ancient', 'asia', 'fiction', 'mass'],
+    categories: ['food', 'myths', 'ancient', 'asia', 'fiction', 'mass'],
     question: 'Как звали шумерскую богиню пива?',
     tags: ['sumer', 'beer'],
     correct: 'Нинкаси',
@@ -939,7 +939,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['food', 'modernAge', 'europe', 'real', 'mass'],
+    categories: ['food', 'inventions', 'modernAge', 'europe', 'real', 'mass'],
     question: 'Кто изобрёл газированную воду?',
     tags: ['soda', 'bubbles'],
     correct: 'Джозеф Пристли',
@@ -950,7 +950,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['food', 'modernAge', 'europe', 'real', 'mass'],
+    categories: ['food', 'inventions', 'modernAge', 'europe', 'real', 'mass'],
     question: 'Кто придумал хранить еду в запаянных банках?',
     tags: ['canned food', 'jar'],
     correct: 'Николя Аппер',
@@ -1714,7 +1714,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['games', 'century20', 'americas', 'real', 'geek'],
+    categories: ['games', 'computers', 'century20', 'americas', 'real', 'geek'],
     question: 'Как называлась приставка Fairchild 1976 года — первая с картриджами на микропроцессоре?',
     tags: ['fairchild', '1976'],
     correct: 'Channel F',
@@ -1815,7 +1815,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['money', 'abstract'],
+    categories: ['money', 'americas', 'abstract'],
     question: 'Как называется парадокс, при котором экспорт США оказался трудоёмким, а не капиталоёмким?',
     tags: ['exports', 'labor'],
     correct: 'Парадокс Леонтьева',
@@ -1960,7 +1960,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['transport', 'europe', 'modernAge', 'real'],
+    categories: ['transport', 'inventions', 'modernAge', 'europe', 'real'],
     question: 'Как назывался первый в мире паровоз Тревитика, проехавший по рельсам в 1804 году?',
     tags: ['1804', 'trevithick'],
     correct: '«Пенидаррен»',
@@ -1982,7 +1982,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['transport', 'americas', 'century20', 'real'],
+    categories: ['transport', 'inventions', 'century20', 'americas', 'real'],
     question: 'Как назывался первый в мире серийный вертолёт 1942 года?',
     tags: ['sikorsky', '1942'],
     correct: 'R-4',
@@ -2050,7 +2050,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['holidays', 'asia', 'real', 'mass'],
+    categories: ['holidays', 'religion', 'asia', 'real', 'mass'],
     question: 'Как называется буддийский праздник рождения и просветления Будды?',
     tags: ['buddha', 'birth'],
     correct: 'Весак',
@@ -2061,7 +2061,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['holidays', 'europe', 'real', 'mass'],
+    categories: ['holidays', 'religion', 'europe', 'real', 'mass'],
     question: 'Какой праздник 30 ноября посвящён небесному покровителю Шотландии?',
     tags: ['patron', 'november 30'],
     correct: 'День святого Андрея',
@@ -2239,7 +2239,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['language', 'cis', 'century20', 'real', 'abstract'],
+    categories: ['language', 'century20', 'cis', 'real'],
     question: 'Как называется «надсмысловой» язык футуристов из придуманных слов?',
     tags: ['futurists', 'invented words'],
     correct: 'Заумь',
@@ -2296,7 +2296,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['painting', 'medieval', 'cis', 'real', 'high'],
+    categories: ['painting', 'religion', 'medieval', 'cis', 'real', 'high'],
     question: 'Как называется тёмная подкладка ликов в древнерусском письме святых?',
     tags: ['dark underlayer', 'faces'],
     correct: 'Санкирь',
@@ -2410,7 +2410,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['architecture', 'real', 'high'],
+    categories: ['architecture', 'religion', 'real', 'high'],
     question: 'Как называется план храма в виде креста с равными концами?',
     tags: ['plan', 'cross', 'equal arms'],
     correct: 'Греческий крест',
@@ -2535,7 +2535,7 @@ QUESTIONS[10] = [
 
   // Professions
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'medicine', 'real'],
     question: 'Какой специалист лечит пожилых людей?',
     tags: ['elderly', 'treatment'],
     correct: 'Гериатр',
@@ -2557,7 +2557,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['professions', 'real'],
+    categories: ['professions', 'medicine', 'real'],
     question: 'Какой специалист лечит нарушения сна?',
     tags: ['sleep disorders'],
     correct: 'Сомнолог',
@@ -2669,7 +2669,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['medicine', 'modernAge', 'europe', 'real'],
+    categories: ['medicine', 'professions', 'modernAge', 'europe', 'real'],
     question: 'Кого называют отцом медицины труда, автора «О болезнях ремесленников» (1700)?',
     tags: ['occupational medicine', '1700'],
     correct: 'Рамаццини',
@@ -2691,7 +2691,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['medicine', 'ancient', 'europe', 'real'],
+    categories: ['medicine', 'history', 'ancient', 'europe', 'real'],
     question: 'Как называют эпидемию 165–180 годов, пришедшую в империю с войсками с Востока при Марке Аврелии?',
     tags: ['epidemic 165', 'marcus aurelius'],
     correct: 'Антонинова чума',
@@ -2702,7 +2702,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['medicine', 'modernAge', 'europe', 'real'],
+    categories: ['medicine', 'modernAge', 'medieval', 'europe', 'real'],
     question: 'Какая загадочная горячка с обильной испариной косила Тюдоров в 1485–1551 годах?',
     tags: ['tudors', 'sweating fever'],
     correct: 'Английский пот',
@@ -2814,7 +2814,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['inventions', 'modernAge', 'europe', 'real'],
+    categories: ['inventions', 'painting', 'modernAge', 'europe', 'real'],
     question: 'Какой художник-изобретатель XVII века создал насос для тушения огня с кожаным рукавом?',
     tags: ['firefighting pump', 'leather hose'],
     correct: 'Ян ван дер Хейден',

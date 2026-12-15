@@ -994,7 +994,7 @@ QUESTIONS[8] = [
     },
   },
   {
-    categories: ['food', 'real', 'mass'],
+    categories: ['food', 'professions', 'real', 'mass'],
     question: 'Как называется помощник шеф-повара?',
     tags: ['chef', 'kitchen'],
     correct: 'Су-шеф',
@@ -1267,7 +1267,7 @@ QUESTIONS[8] = [
     },
   },
   {
-    categories: ['celebrities', 'century20', 'americas', 'real', 'mass'],
+    categories: ['celebrities', 'transport', 'money', 'century20', 'americas', 'real', 'mass'],
     question: 'Какой эксцентричный миллиардер построил гигантский самолёт «Еловый гусь»?',
     tags: ['plane', 'goose'],
     correct: 'Говард Хьюз',
@@ -1311,7 +1311,7 @@ QUESTIONS[8] = [
     },
   },
   {
-    categories: ['celebrities', 'century20', 'americas', 'real', 'mass'],
+    categories: ['celebrities', 'inventions', 'computers', 'century20', 'americas', 'real', 'mass'],
     question: 'Какая кинозвезда 1940-х изобрела технологию, легшую в основу Wi-Fi?',
     tags: ['actress', 'wifi'],
     correct: 'Хеди Ламарр',
@@ -1333,7 +1333,7 @@ QUESTIONS[8] = [
     },
   },
   {
-    categories: ['celebrities', 'century20', 'europe', 'real', 'mass'],
+    categories: ['celebrities', 'history', 'century20', 'europe', 'real', 'mass'],
     question: 'Какой британский король отрёкся от трона ради американки Уоллис Симпсон?',
     tags: ['abdicated', 'king'],
     correct: 'Эдуард VIII',
@@ -1704,7 +1704,7 @@ QUESTIONS[8] = [
     },
   },
   {
-    categories: ['games', 'century20', 'asia', 'real', 'geek'],
+    categories: ['games', 'language', 'century20', 'asia', 'real', 'geek'],
     question: 'От названия какой компании произошло слово SEGA?',
     tags: ['sega', 'name'],
     correct: 'Service Games',
@@ -1792,7 +1792,7 @@ QUESTIONS[8] = [
     },
   },
   {
-    categories: ['games', 'century20', 'cis', 'real', 'geek'],
+    categories: ['games', 'computers', 'century20', 'cis', 'real', 'geek'],
     question: 'На каком компьютере был написан первый «Тетрис» в 1984 году?',
     tags: ['computer', '1984'],
     correct: '«Электроника-60»',
@@ -1994,7 +1994,7 @@ QUESTIONS[8] = [
     },
   },
   {
-    categories: ['transport', 'abstract'],
+    categories: ['transport', 'language', 'abstract'],
     question: 'Какое слово в фонетическом алфавите НАТО обозначает букву A?',
     tags: ['nato', 'alphabet'],
     correct: 'Альфа',
@@ -2196,7 +2196,7 @@ QUESTIONS[8] = [
     },
   },
   {
-    categories: ['language', 'europe', 'modernAge', 'real', 'abstract'],
+    categories: ['language', 'modernAge', 'europe', 'real'],
     question: 'Какой из братьев-сказочников открыл закон передвижения согласных?',
     tags: ['brothers', 'consonants'],
     correct: 'Якоб Гримм',
@@ -2207,7 +2207,7 @@ QUESTIONS[8] = [
     },
   },
   {
-    categories: ['language', 'europe', 'century20', 'real', 'abstract'],
+    categories: ['language', 'century20', 'europe', 'real'],
     question: 'Кто из лингвистов разделил «язык» и «речь» и считается отцом структурализма?',
     tags: ['structuralism', 'father'],
     correct: 'Фердинанд де Соссюр',
@@ -2218,7 +2218,7 @@ QUESTIONS[8] = [
     },
   },
   {
-    categories: ['language', 'americas', 'century20', 'real', 'abstract'],
+    categories: ['language', 'century20', 'americas', 'real'],
     question: 'Какой американский лингвист создал теорию порождающей грамматики?',
     tags: ['generative grammar'],
     correct: 'Ноам Хомский',
@@ -2229,7 +2229,7 @@ QUESTIONS[8] = [
     },
   },
   {
-    categories: ['language', 'cis', 'century20', 'real', 'abstract'],
+    categories: ['language', 'century20', 'cis', 'real'],
     question: 'Кто написал популярную книгу о языке «Слово о словах»?',
     tags: ['word about words'],
     correct: 'Лев Успенский',
@@ -2367,7 +2367,7 @@ QUESTIONS[8] = [
 
   // Architecture
   {
-    categories: ['architecture', 'modernAge', 'cis', 'real', 'high'],
+    categories: ['architecture', 'religion', 'modernAge', 'cis', 'real', 'high'],
     question: 'Какая шатровая церковь стоит в Коломенском с 1532 года?',
     tags: ['tented church', 'kolomenskoye'],
     correct: 'Церковь Вознесения',
@@ -2411,7 +2411,7 @@ QUESTIONS[8] = [
     },
   },
   {
-    categories: ['architecture', 'medieval', 'asia', 'real', 'high'],
+    categories: ['architecture', 'religion', 'medieval', 'asia', 'real', 'high'],
     question: 'Какой храм в Наре считается старейшим деревянным зданием мира?',
     tags: ['oldest wooden building'],
     correct: 'Хорю-дзи',
@@ -2547,7 +2547,7 @@ QUESTIONS[8] = [
     },
   },
   {
-    categories: ['professions', 'medieval', 'cis', 'real'],
+    categories: ['professions', 'religion', 'medieval', 'cis', 'real'],
     question: 'Кто писал образа для храмов Древней Руси?',
     tags: ['holy images', 'churches'],
     correct: 'Иконописец',
