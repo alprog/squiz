@@ -129,6 +129,8 @@ let lastPhrase = '';
 let pending = null;
 // Level of the character on screen: the floor's own one, or a visitor from above.
 let speaker = 1;
+// Portrait of the speaker after an answer ('win' / 'lose' image), or null for the default one.
+let moodImage = null;
 
 // ---------- Helpers ----------
 
@@ -538,26 +540,77 @@ function percent(part, whole) {
 }
 
 // Meeting with the floor's character before the fight.
+// Arriving at a floor: its scene (greeting) plays, then the floor starts.
 function showTalk() {
   leaveRound();
   dropPending();
   prepareQuestion();
   speaker = state.floor;
-  const level = LEVELS[state.floor - 1];
-  el.talkFloor.textContent = `Этаж ${state.floor} · ${level.name}`;
-  el.talkImage.src = level.image;
+  renderHud();
+  renderEffects();
+  playScene('floorStart', state.floor, startFloor);
+  // The rank grows when a floor is reached for the first time (after the scene is chosen,
+  // so the scene still sees the rank the player came with).
+  if (state.floor > playerRank()) {
+    stats.maxFloor = state.floor;
+    saveStats();
+  }
+}
+
+// ---------- Story scenes (see data/scenes.js) ----------
+
+// The player's rank: the highest floor ever reached.
+function playerRank() {
+  return stats.maxFloor ?? 0;
+}
+
+function pickScene(when, floor) {
+  const rank = playerRank();
+  const seen = stats.seenScenes ?? [];
+  const fits = SCENES.filter((scene) => scene.when === when
+    && (scene.floor === undefined || scene.floor === floor)
+    && (scene.minRank === undefined || rank >= scene.minRank)
+    && (scene.maxRank === undefined || rank <= scene.maxRank));
+  const fresh = fits.find((scene) => scene.once && !seen.includes(scene.id));
+  if (fresh) return fresh;
+  const repeatable = fits.filter((scene) => !scene.once);
+  return repeatable.length ? randomItem(repeatable) : null;
+}
+
+// Plays the scene for this moment on the talk screen, line by line, then calls done.
+// With no fitting scene, calls done right away.
+function playScene(when, floor, done) {
+  const scene = pickScene(when, floor);
+  if (!scene) {
+    done();
+    return;
+  }
+  showSceneLine(scene, 0, () => {
+    if (scene.once) {
+      stats.seenScenes = [...(stats.seenScenes ?? []), scene.id];
+      saveStats();
+    }
+    done();
+  });
+}
+
+function showSceneLine(scene, index, done) {
+  const line = scene.lines[index];
+  const level = LEVELS[line.who - 1];
+  const mood = line.mood ?? 'default';
+  const last = index === scene.lines.length - 1;
+  el.talkFloor.textContent = scene.title ?? `Этаж ${state.floor} · ${LEVELS[state.floor - 1].name}`;
+  el.talkImage.src = mood === 'default' ? level.image : randomItem(moodPictures(level, mood));
   el.talkImage.alt = level.character;
   el.talkName.textContent = level.character;
-  el.talkSpeech.textContent = level.greeting;
-  el.talkReplies.replaceChildren(...level.replies.map((text) => {
+  el.talkSpeech.textContent = line.text;
+  el.talkReplies.replaceChildren(...(line.replies ?? ['Дальше']).map((text) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = text;
-    button.addEventListener('click', startFloor);
+    button.addEventListener('click', () => (last ? done() : showSceneLine(scene, index + 1, done)));
     return button;
   }));
-  renderHud();
-  renderEffects();
   showScreen('talk');
 }
 
@@ -661,9 +714,23 @@ function renderHud() {
   el.gold.forEach((node) => { node.textContent = state.gold; });
 }
 
+// Picture for a mood: level.moods lists variants ('win' can have several), otherwise
+// the default picture's name with '_default' swapped for '_win' or '_lose'.
+function moodPictures(level, mood) {
+  return level.moods?.[mood] ?? [level.image.replace('_default', `_${mood}`)];
+}
+
+// Loads the speaker's mood pictures ahead, so the swap after an answer does not flicker.
+function preloadMoods(level) {
+  for (const src of [...moodPictures(level, 'win'), ...moodPictures(level, 'lose')]) {
+    new Image().src = src;
+  }
+}
+
 function renderEnemy() {
   const level = LEVELS[speaker - 1];
-  el.enemyImage.src = level.image;
+  el.enemyImage.src = moodImage ?? level.image;
+  preloadMoods(level);
   el.enemyName.textContent = level.character;
   const where = speaker === state.floor ? `этаж ${state.floor}` : `гость на этаже ${state.floor}`;
   const total = state.layout.questions;
@@ -782,7 +849,7 @@ function startRun() {
     addEffect(id, value, duration ? Number(duration) : undefined);
   }
   el.gameOver.hidden = true;
-  showTalk();
+  playScene('runStart', 1, showTalk);
 }
 
 // Shows the prepared question once its photo is loaded (or after PHOTO_WAIT_MS),
@@ -792,6 +859,7 @@ async function nextQuestion() {
   stopTimer();
   const id = ++roundId;
   current = null;
+  moodImage = null;
 
   if (!pending || pending.speaker !== speakerLevel() || pending.category !== activeEffect('topic')?.power) {
     dropPending();
@@ -886,6 +954,7 @@ function finishRound(button) {
   }
 
   say(isCorrect ? 'correct' : button ? 'wrong' : 'timeout');
+  moodImage = randomItem(moodPictures(LEVELS[speaker - 1], isCorrect ? 'win' : 'lose'));
 
   state.progress++;
   state.results.push(isCorrect);
@@ -919,11 +988,13 @@ function afterRound() {
       endRun(true);
       return;
     }
-    state.floor++;
-    state.progress = 0;
-    state.results = [];
-    state.layout = makeFloorLayout();
-    showTalk();
+    playScene('floorWin', state.floor, () => {
+      state.floor++;
+      state.progress = 0;
+      state.results = [];
+      state.layout = makeFloorLayout();
+      showTalk();
+    });
     return;
   }
   const event = layout.events.find((e) => e.after === state.progress);
@@ -1100,10 +1171,15 @@ function endRun(won) {
     saveStats();
   }
   el.newRecord.hidden = !saveRecord({ gold: state.gold, floor: state.floor, won });
+  playScene(won ? 'runWin' : 'runLose', state.floor, () => showGameOver(won, level));
+}
+
+function showGameOver(won, level) {
+  showScreen('game');
   el.gameOver.querySelector('h2').textContent = won ? 'Победа!' : 'Игра окончена';
   el.gameOverText.textContent = won
     ? `Вы прошли все этажи и собрали ${state.gold} 🪙`
-    : `Вас остановил ${level.character.toLowerCase()} на этаже ${state.floor}. Золото: ${state.gold} 🪙`;
+    : `День окончен на этаже ${state.floor} (${level.character}). Золото: ${state.gold} 🪙`;
   el.gameOver.hidden = false;
 }
 
