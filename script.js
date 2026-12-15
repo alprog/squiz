@@ -14,6 +14,7 @@ const NEXT_DELAY_CORRECT_MS = 1200;
 const NEXT_DELAY_WRONG_MS = 2200;
 const START_ABILITIES = { half: 2, time: 1, swap: 1, torch: 1 };
 const RECORD_KEY = 'squiz.record';
+const STATS_KEY = 'squiz.stats';
 // How long a question waits for its photo before it is shown without it.
 const PHOTO_WAIT_MS = 2500;
 // A character sometimes asks a question one level above or below its own.
@@ -35,7 +36,11 @@ const el = {
     talk: document.getElementById('screen-talk'),
     game: document.getElementById('screen-game'),
     event: document.getElementById('screen-event'),
+    stats: document.getElementById('screen-stats'),
   },
+  openStats: document.getElementById('open-stats'),
+  statsBody: document.getElementById('stats-body'),
+  statsBack: document.getElementById('stats-back'),
   eventTitle: document.getElementById('event-title'),
   eventText: document.getElementById('event-text'),
   eventOptions: document.getElementById('event-options'),
@@ -140,8 +145,10 @@ function pickQuestion(level, category, avoid = []) {
   const ofCategory = (allowed.length ? allowed : ofLevel)
     .filter((q) => category === undefined || q.categories.includes(category));
   const candidates = ofCategory.length ? ofCategory : ofLevel;
+  // Prefer questions not asked in this run, and among them ones never asked before.
   const fresh = candidates.filter((q) => !state.used.has(q));
-  const pool = fresh.length ? fresh : candidates;
+  const unseen = fresh.filter((q) => !wasAsked(q));
+  const pool = unseen.length ? unseen : fresh.length ? fresh : candidates;
   const question = randomItem(pool);
   state.used.add(question);
   return question;
@@ -287,6 +294,63 @@ function saveRecord(run) {
   return true;
 }
 
+// ---------- Stats ----------
+// Kept in the browser across runs:
+// { runs, wins,
+//   questions: { [hash of the question text]: [asked, correct] },
+//   levels: { [difficulty]: [asked, correct] },
+//   categories: { [category id]: [asked, correct] } }.
+
+let stats = loadStats();
+
+function loadStats() {
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(STATS_KEY));
+  } catch {
+    // Broken or unavailable storage: start over.
+  }
+  return { runs: 0, wins: 0, questions: {}, levels: {}, categories: {}, ...saved };
+}
+
+function saveStats() {
+  try {
+    localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// FNV-1a: a short stable id of a question that survives reordering the question files.
+function hashText(text) {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(36);
+}
+
+const QUESTION_HASH = new Map(allQuestions.map((q) => [q, hashText(q.question)]));
+
+// True if the question was asked in any run so far.
+function wasAsked(question) {
+  return Boolean(stats.questions[QUESTION_HASH.get(question)]);
+}
+
+function countAnswer(table, key, isCorrect) {
+  const entry = table[key] ?? (table[key] = [0, 0]);
+  entry[0]++;
+  if (isCorrect) entry[1]++;
+}
+
+function recordAnswer(question, isCorrect) {
+  countAnswer(stats.questions, QUESTION_HASH.get(question), isCorrect);
+  countAnswer(stats.levels, question.difficulty, isCorrect);
+  for (const id of question.categories) countAnswer(stats.categories, id, isCorrect);
+  saveStats();
+}
+
 function describeRecord(record) {
   if (!record) return 'Пока нет';
   const where = record.won ? 'все этажи пройдены' : `этаж ${record.floor}`;
@@ -313,6 +377,105 @@ function showMenu() {
   leaveRound();
   el.record.textContent = describeRecord(loadRecord());
   showScreen('menu');
+}
+
+// ---------- Stats screen ----------
+
+function showStats() {
+  el.statsBody.replaceChildren(...renderStats());
+  el.statsBody.scrollTop = 0;
+  showScreen('stats');
+}
+
+// Summary tiles, then a table for levels and one for each category type.
+function renderStats() {
+  const asked = Object.values(stats.questions);
+  const answers = asked.reduce((sum, [n]) => sum + n, 0);
+  const correct = asked.reduce((sum, [, n]) => sum + n, 0);
+  const summary = document.createElement('div');
+  summary.className = 'stats-summary';
+  summary.append(
+    statTile('Забегов', stats.runs),
+    statTile('Побед', stats.wins),
+    statTile('Вопросов', `${asked.length}/${allQuestions.length}`),
+    statTile('Верно', answers ? `${percent(correct, answers)}%` : '—'),
+  );
+
+  const levelRows = LEVELS.map((level, i) => ({
+    name: `${i + 1}. ${level.character}`,
+    entry: stats.levels[i + 1],
+    questions: allQuestions.filter((q) => q.difficulty === i + 1),
+  }));
+  const typeTables = CATEGORY_TYPES.map((type) => statTable(type.name, type.categories
+    .map((category) => ({
+      name: category.name,
+      icon: category.icon,
+      entry: stats.categories[category.id],
+      questions: allQuestions.filter((q) => q.categories.includes(category.id)),
+    }))
+    .filter((row) => row.questions.length)));
+  const legend = document.createElement('p');
+  legend.className = 'stats-legend';
+  legend.textContent = 'Встречено вопросов из всех и доля верных ответов.';
+  return [summary, legend, statTable('Уровни', levelRows), ...typeTables];
+}
+
+function statTile(label, value) {
+  const tile = document.createElement('div');
+  tile.className = 'stats-tile';
+  const number = document.createElement('div');
+  number.className = 'stats-tile-value';
+  number.textContent = value;
+  const caption = document.createElement('div');
+  caption.className = 'stats-tile-label';
+  caption.textContent = label;
+  tile.append(number, caption);
+  return tile;
+}
+
+// rows: [{ name, icon?, entry: [asked, correct] or undefined, questions }].
+// Each row shows how many of its questions were met, and the share of right answers.
+function statTable(title, rows) {
+  const section = document.createElement('section');
+  section.className = 'stats-section';
+  const heading = document.createElement('h3');
+  heading.textContent = title;
+  section.append(heading);
+  for (const { name, icon, entry, questions } of rows) {
+    const [asked, correct] = entry ?? [0, 0];
+    const seen = questions.filter(wasAsked).length;
+    const row = document.createElement('div');
+    row.className = 'stats-row';
+    const label = document.createElement('div');
+    label.className = 'stats-name';
+    if (icon) {
+      const img = document.createElement('img');
+      img.src = icon;
+      img.alt = '';
+      img.onerror = () => { img.style.visibility = 'hidden'; }; // keep the column aligned
+      label.append(img);
+    }
+    label.append(name);
+    const seenText = document.createElement('div');
+    seenText.className = 'stats-seen';
+    seenText.textContent = `${seen}/${questions.length}`;
+    const bar = document.createElement('div');
+    bar.className = 'stats-bar';
+    const fill = document.createElement('div');
+    fill.style.width = `${asked ? percent(correct, asked) : 0}%`;
+    bar.append(fill);
+    const rate = document.createElement('div');
+    rate.className = 'stats-rate';
+    rate.textContent = asked ? `${percent(correct, asked)}%` : '—';
+    rate.title = `${correct} из ${asked}`;
+    row.append(label, seenText, bar, rate);
+    section.append(row);
+  }
+  return section;
+}
+
+function percent(part, whole) {
+  return Math.round((part / whole) * 100);
 }
 
 // Meeting with the floor's character before the fight.
@@ -552,6 +715,8 @@ function startRun() {
   };
   state.layout = makeFloorLayout();
   pending = null;
+  stats.runs++;
+  saveStats();
   for (const entry of START_EFFECTS ? START_EFFECTS.split(',') : []) {
     const [id, power, duration] = entry.split(':');
     const value = power === '' || power === undefined ? undefined : isNaN(power) ? power : Number(power);
@@ -665,6 +830,7 @@ function finishRound(button) {
 
   state.progress++;
   state.results.push(isCorrect);
+  recordAnswer(question, isCorrect);
   if (isCorrect) {
     state.gold += goldReward();
   } else if (activeEffect('shield')) {
@@ -870,6 +1036,10 @@ function plural(n, one, few, many) {
 function endRun(won) {
   leaveRound();
   const level = LEVELS[state.floor - 1];
+  if (won) {
+    stats.wins++;
+    saveStats();
+  }
   el.newRecord.hidden = !saveRecord({ gold: state.gold, floor: state.floor, won });
   el.gameOver.querySelector('h2').textContent = won ? 'Победа!' : 'Игра окончена';
   el.gameOverText.textContent = won
@@ -926,6 +1096,8 @@ for (const button of el.abilities) {
 }
 
 el.play.addEventListener('click', startRun);
+el.openStats.addEventListener('click', showStats);
+el.statsBack.addEventListener('click', showMenu);
 el.restart.addEventListener('click', startRun);
 el.toMenu.addEventListener('click', () => {
   el.gameOver.hidden = true;

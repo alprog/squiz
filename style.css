@@ -725,6 +725,105 @@ button {
   font-weight: 700;
 }
 
+/* Stats: summary tiles, then one table per level list and category type */
+.stats-title {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  color: var(--gold);
+}
+
+.stats-body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.stats-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+}
+
+.stats-tile {
+  padding: 0.5rem 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  text-align: center;
+}
+
+.stats-tile-value {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.stats-tile-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.stats-legend {
+  margin: 0.5rem 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.stats-section h3 {
+  margin: 1rem 0 0.25rem;
+  font-size: 0.9375rem;
+  color: var(--accent);
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.5rem 4rem 2.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid rgba(90, 61, 76, 0.5);
+  font-size: 0.875rem;
+}
+
+.stats-name {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.stats-name img {
+  width: 1.25rem;
+  height: 1.25rem;
+  object-fit: contain;
+}
+
+.stats-seen,
+.stats-rate {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-seen {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.stats-bar {
+  height: 0.5rem;
+  border-radius: 4px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.stats-bar > div {
+  height: 100%;
+  background: var(--good);
+}
+
 /* Short screens: tighten everything a bit */
 @media (max-height: 640px) {
   :root {

@@ -231,17 +231,6 @@ QUESTIONS[3] = [
     },
   },
   {
-    categories: ['history', 'century20', 'cis', 'real'],
-    question: 'Кто первым вышел в открытый космос?',
-    tags: ['spacewalk'],
-    correct: 'Леонов',
-    wrong: {
-      1: ['Чебурашка', 'Пушкин', 'Карлсон'],
-      2: ['Армстронг', 'Гленн', 'Шепард'],
-      3: ['Гагарин', 'Титов', 'Терешкова'],
-    },
-  },
-  {
     categories: ['history', 'medieval', 'cis', 'real'],
     question: 'Какой город был столицей Древней Руси?',
     tags: ['ancient church', 'golden domes'],

@@ -11,17 +11,6 @@ window.QUESTIONS = window.QUESTIONS || {};
 QUESTIONS[4] = [
   // History
   {
-    categories: ['history', 'century20', 'americas', 'real'],
-    question: 'Кто первым ступил на Луну?',
-    tags: ['moon', 'astronaut'],
-    correct: 'Армстронг',
-    wrong: {
-      1: ['Незнайка', 'Колумб', 'Луноход'],
-      2: ['Леонов', 'Гагарин', 'Королёв'],
-      3: ['Олдрин', 'Коллинз', 'Гленн'],
-    },
-  },
-  {
     categories: ['history', 'modernAge', 'cis', 'real'],
     question: 'Какой царь отменил крепостное право в России?',
     tags: ['peasants', 'village'],
