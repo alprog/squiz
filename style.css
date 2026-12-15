@@ -982,3 +982,7 @@ button {
     padding: 0.25rem 0.375rem;
   }
 }
+
+.stats-name.group {
+  font-weight: 700;
+}

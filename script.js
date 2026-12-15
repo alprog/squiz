@@ -79,12 +79,39 @@ const el = {
 const allQuestions = Object.entries(window.QUESTIONS)
   .flatMap(([level, questions]) => questions.map((q) => ({ ...q, difficulty: Number(level) })));
 const CATEGORY_BY_ID = Object.fromEntries(CATEGORIES.map((category) => [category.id, category]));
-// Ids of the topics (categories of type 'topic') that have questions, in the order of data/categories.js.
-const QUESTION_TOPICS = CATEGORIES.filter((category) => category.type === 'topic').map((category) => category.id)
+
+// For every category id, the ids it stands for: itself and, for a group, all its members at any depth.
+const CATEGORY_MEMBERS = {};
+function collectMembers(id, path = []) {
+  if (CATEGORY_MEMBERS[id]) return CATEGORY_MEMBERS[id];
+  const category = CATEGORY_BY_ID[id];
+  if (path.includes(id)) throw new Error(`Category group cycle: ${[...path, id].join(' > ')}`);
+  const ids = new Set([id]);
+  for (const member of category.members ?? []) {
+    if (CATEGORY_BY_ID[member]?.type !== category.type) {
+      throw new Error(`Group ${id} has a member of another type or unknown: ${member}`);
+    }
+    for (const inner of collectMembers(member, [...path, id])) ids.add(inner);
+  }
+  return (CATEGORY_MEMBERS[id] = ids);
+}
+for (const category of CATEGORIES) collectMembers(category.id);
+
+// True if the question is in the category or, for a group, in any of its members.
+function inCategory(question, id) {
+  return question.categories.some((own) => CATEGORY_MEMBERS[id].has(own));
+}
+
+// Ids of the topics (categories of type 'topic', groups not included) that have questions,
+// in the order of data/categories.js.
+const QUESTION_TOPICS = CATEGORIES.filter((category) => category.type === 'topic' && !category.members)
+  .map((category) => category.id)
   .filter((id) => allQuestions.some((q) => q.categories.includes(id)));
 for (const q of allQuestions) {
   const unknown = q.categories.find((id) => !CATEGORY_BY_ID[id]);
   if (unknown) throw new Error(`Unknown category ${unknown} in question: ${q.question}`);
+  const group = q.categories.find((id) => CATEGORY_BY_ID[id].members);
+  if (group) throw new Error(`A question lists the group ${group}: ${q.question}`);
   const missing = CATEGORY_TYPES.find((type) => type.required
     && !q.categories.some((id) => CATEGORY_BY_ID[id].type === type.id));
   if (missing) throw new Error(`No category of type ${missing.id} in question: ${q.question}`);
@@ -141,13 +168,13 @@ function pickAnswers(question, count, bias) {
   return shuffle([question.correct, ...wrong]);
 }
 
-// category: only questions of this category, if it has any of that level.
+// category: only questions of this category (or group), if it has any of that level.
 // avoid: no questions of these categories, if that leaves any.
 function pickQuestion(level, category, avoid = []) {
   const ofLevel = allQuestions.filter((q) => q.difficulty === level);
-  const allowed = ofLevel.filter((q) => !q.categories.some((id) => avoid.includes(id)));
+  const allowed = ofLevel.filter((q) => !avoid.some((id) => inCategory(q, id)));
   const ofCategory = (allowed.length ? allowed : ofLevel)
-    .filter((q) => category === undefined || q.categories.includes(category));
+    .filter((q) => category === undefined || inCategory(q, category));
   const candidates = ofCategory.length ? ofCategory : ofLevel;
   // Prefer questions not asked in this run, and among them ones never asked before.
   const fresh = candidates.filter((q) => !state.used.has(q));
@@ -180,7 +207,9 @@ function rollEffect(id, power, duration) {
   if (!effect) throw new Error(`Unknown effect: ${id}`);
   if (effect.powerUnit === 'category') {
     power ??= randomItem(QUESTION_TOPICS);
-    if (!QUESTION_TOPICS.includes(power)) throw new Error(`No questions in category: ${power}`);
+    if (!CATEGORY_BY_ID[power] || !allQuestions.some((q) => inCategory(q, power))) {
+      throw new Error(`No questions in category: ${power}`);
+    }
   } else if (effect.power) {
     const [min, max] = effect.power;
     const step = effect.powerStep ?? 1;
@@ -303,7 +332,7 @@ function saveRecord(run) {
 // { runs, wins,
 //   questions: { [hash of the question text]: [asked, correct] },
 //   levels: { [difficulty]: [asked, correct] },
-//   categories: { [category id]: [asked, correct] } }.
+//   categories: { [category or group id]: [asked, correct] } }.
 
 let stats = loadStats();
 
@@ -362,7 +391,9 @@ function countAnswer(table, key, isCorrect) {
 function recordAnswer(question, isCorrect) {
   countAnswer(stats.questions, QUESTION_HASH.get(question), isCorrect);
   countAnswer(stats.levels, question.difficulty, isCorrect);
-  for (const id of question.categories) countAnswer(stats.categories, id, isCorrect);
+  for (const { id } of CATEGORIES) {
+    if (inCategory(question, id)) countAnswer(stats.categories, id, isCorrect);
+  }
   saveStats();
 }
 
@@ -421,18 +452,30 @@ function renderStats() {
     entry: stats.levels[i + 1],
     questions: allQuestions.filter((q) => q.difficulty === i + 1),
   }));
-  const typeTables = CATEGORY_TYPES.map((type) => statTable(type.name, type.categories
-    .map((category) => ({
+  const typeTables = CATEGORY_TYPES.map((type) => statTable(type.name, categoryTree(type)
+    .map(({ category, depth }) => ({
       name: category.name,
       icon: category.icon,
+      depth,
+      group: Boolean(category.members),
       entry: stats.categories[category.id],
-      questions: allQuestions.filter((q) => q.categories.includes(category.id)),
+      questions: allQuestions.filter((q) => inCategory(q, category.id)),
     }))
     .filter((row) => row.questions.length)));
   const legend = document.createElement('p');
   legend.className = 'stats-legend';
   legend.textContent = 'Встречено вопросов из всех и доля верных ответов.';
   return [summary, legend, statTable('Уровни', levelRows), ...typeTables];
+}
+
+// The categories of a type as a tree, flattened: each group is followed by its members,
+// one level deeper. A category that belongs to no group is at depth 0. [{ category, depth }].
+function categoryTree(type) {
+  const grouped = new Set(type.categories.flatMap((category) => category.members ?? []));
+  const visit = (category, depth) => [{ category, depth },
+    ...(category.members ?? []).flatMap((id) => visit(CATEGORY_BY_ID[id], depth + 1))];
+  return type.categories.filter((category) => !grouped.has(category.id))
+    .flatMap((category) => visit(CATEGORY_BY_ID[category.id], 0));
 }
 
 function statTile(label, value) {
@@ -448,7 +491,7 @@ function statTile(label, value) {
   return tile;
 }
 
-// rows: [{ name, icon?, entry: [asked, correct] or undefined, questions }].
+// rows: [{ name, icon?, depth?, group?, entry: [asked, correct] or undefined, questions }].
 // Each row shows how many of its questions were met, and the share of right answers.
 function statTable(title, rows) {
   const section = document.createElement('section');
@@ -456,13 +499,14 @@ function statTable(title, rows) {
   const heading = document.createElement('h3');
   heading.textContent = title;
   section.append(heading);
-  for (const { name, icon, entry, questions } of rows) {
+  for (const { name, icon, depth = 0, group = false, entry, questions } of rows) {
     const [asked, correct] = entry ?? [0, 0];
     const seen = questions.filter(wasAsked).length;
     const row = document.createElement('div');
     row.className = 'stats-row';
     const label = document.createElement('div');
-    label.className = 'stats-name';
+    label.className = group ? 'stats-name group' : 'stats-name';
+    label.style.paddingLeft = `${depth * 1.25}rem`;
     if (icon) {
       const img = document.createElement('img');
       img.src = icon;

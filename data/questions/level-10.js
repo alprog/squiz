@@ -2,7 +2,7 @@
 
 // Questions of difficulty 10 (see data/levels.js).
 // categories: ids from data/categories.js: topics first (the first one is the main topic),
-//   then time, place and world where they apply.
+//   then time, place and world where they apply, then the culture layer where it applies.
 // tags: English photo-search tags taken from the question, never from the answer.
 // wrong: 3 wrong answers per plausibility level (1 = absurd, 2 = sensible, 3 = tricky).
 // Each level pack adds itself to the shared global QUESTIONS object.
@@ -121,9 +121,9 @@ QUESTIONS[10] = [
     },
   },
 
-  // Geography
+  // Countries
   {
-    categories: ['geography', 'asia', 'real'],
+    categories: ['countries', 'asia', 'real'],
     question: 'Какой город — столица Мьянмы?',
     tags: ['pagoda'],
     correct: 'Нейпьидо',
@@ -134,40 +134,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['geography', 'oceania', 'real'],
-    question: 'Какой пролив отделяет Тасманию от Австралии?',
-    tags: ['tasmania'],
-    correct: 'Бассов',
-    wrong: {
-      1: ['Беломорканал', 'Ла-Манш', 'Арык'],
-      2: ['Магелланов', 'Берингов', 'Лаперуза'],
-      3: ['Торресов', 'Кука', 'Фово'],
-    },
-  },
-  {
-    categories: ['geography', 'oceania', 'real'],
-    question: 'Какая гора самая высокая в материковой Австралии?',
-    tags: ['australia', 'mountains'],
-    correct: 'Косцюшко',
-    wrong: {
-      1: ['Монмартр', 'Эверест', 'Песочница'],
-      2: ['Улуру', 'Аораки', 'Килиманджаро'],
-      3: ['Таунсенд', 'Богонг', 'Осса'],
-    },
-  },
-  {
-    categories: ['geography', 'africa', 'real'],
-    question: 'Какое озеро самое глубокое в Африке?',
-    tags: ['african lake'],
-    correct: 'Танганьика',
-    wrong: {
-      1: ['Лужа', 'Нил', 'Сахара'],
-      2: ['Байкал', 'Титикака', 'Чад'],
-      3: ['Малави', 'Виктория', 'Туркана'],
-    },
-  },
-  {
-    categories: ['geography', 'cis', 'real'],
+    categories: ['countries', 'cis', 'real'],
     question: 'Какая азиатская страна отделена от моря двумя странами по любому пути?',
     tags: ['desert', 'caravan'],
     correct: 'Узбекистан',
@@ -178,18 +145,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['geography', 'americas', 'real'],
-    question: 'Как называется самый большой в мире остров в пресноводном озере?',
-    tags: ['island', 'lake'],
-    correct: 'Манитулин',
-    wrong: {
-      1: ['Атлантида', 'Буян', 'Гренландия'],
-      2: ['Мадагаскар', 'Сицилия', 'Кипр'],
-      3: ['Ольхон', 'Валаам', 'Исла-дель-Соль'],
-    },
-  },
-  {
-    categories: ['geography', 'oceania', 'real'],
+    categories: ['countries', 'oceania', 'real'],
     question: 'Какая столица самая южная в мире?',
     tags: ['southern hemisphere'],
     correct: 'Веллингтон',
@@ -200,18 +156,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['geography', 'europe', 'real'],
-    question: 'Какая река самая длинная в Евросоюзе?',
-    tags: ['river', 'castle'],
-    correct: 'Дунай',
-    wrong: {
-      1: ['Нил', 'Амазонка', 'Енисей'],
-      2: ['Волга', 'Днепр', 'Дон'],
-      3: ['Рейн', 'Луара', 'Эльба'],
-    },
-  },
-  {
-    categories: ['geography', 'americas', 'real'],
+    categories: ['countries', 'americas', 'real'],
     question: 'Какой стране принадлежит вторая по величине часть лесов Амазонии?',
     tags: ['amazon rainforest'],
     correct: 'Перу',
@@ -222,7 +167,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['geography', 'asia', 'real'],
+    categories: ['countries', 'asia', 'real'],
     question: 'Какой город — столица Бутана?',
     tags: ['himalaya', 'monastery'],
     correct: 'Тхимпху',
@@ -233,9 +178,65 @@ QUESTIONS[10] = [
     },
   },
 
+  // Nature
+  {
+    categories: ['nature', 'oceania', 'real'],
+    question: 'Какой пролив отделяет Тасманию от Австралии?',
+    tags: ['tasmania'],
+    correct: 'Бассов',
+    wrong: {
+      1: ['Беломорканал', 'Ла-Манш', 'Арык'],
+      2: ['Магелланов', 'Берингов', 'Лаперуза'],
+      3: ['Торресов', 'Кука', 'Фово'],
+    },
+  },
+  {
+    categories: ['nature', 'oceania', 'real'],
+    question: 'Какая гора самая высокая в материковой Австралии?',
+    tags: ['australia', 'mountains'],
+    correct: 'Косцюшко',
+    wrong: {
+      1: ['Монмартр', 'Эверест', 'Песочница'],
+      2: ['Улуру', 'Аораки', 'Килиманджаро'],
+      3: ['Таунсенд', 'Богонг', 'Осса'],
+    },
+  },
+  {
+    categories: ['nature', 'africa', 'real'],
+    question: 'Какое озеро самое глубокое в Африке?',
+    tags: ['african lake'],
+    correct: 'Танганьика',
+    wrong: {
+      1: ['Лужа', 'Нил', 'Сахара'],
+      2: ['Байкал', 'Титикака', 'Чад'],
+      3: ['Малави', 'Виктория', 'Туркана'],
+    },
+  },
+  {
+    categories: ['nature', 'americas', 'real'],
+    question: 'Как называется самый большой в мире остров в пресноводном озере?',
+    tags: ['island', 'lake'],
+    correct: 'Манитулин',
+    wrong: {
+      1: ['Атлантида', 'Буян', 'Гренландия'],
+      2: ['Мадагаскар', 'Сицилия', 'Кипр'],
+      3: ['Ольхон', 'Валаам', 'Исла-дель-Соль'],
+    },
+  },
+  {
+    categories: ['nature', 'europe', 'real'],
+    question: 'Какая река самая длинная в Евросоюзе?',
+    tags: ['river', 'castle'],
+    correct: 'Дунай',
+    wrong: {
+      1: ['Нил', 'Амазонка', 'Енисей'],
+      2: ['Волга', 'Днепр', 'Дон'],
+      3: ['Рейн', 'Луара', 'Эльба'],
+    },
+  },
   // Literature
   {
-    categories: ['literature', 'century20', 'cis', 'real'],
+    categories: ['literature', 'century20', 'cis', 'real', 'high'],
     question: 'Какая настоящая фамилия поэта Андрея Белого?',
     tags: ['vintage typewriter'],
     correct: 'Бугаев',
@@ -246,7 +247,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['literature', 'modernAge', 'cis', 'fiction'],
+    categories: ['literature', 'modernAge', 'cis', 'fiction', 'high'],
     question: 'Как звали Чичикова по имени и отчеству?',
     tags: ['old carriage'],
     correct: 'Павел Иванович',
@@ -257,7 +258,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['literature', 'modernAge', 'cis', 'real'],
+    categories: ['literature', 'modernAge', 'cis', 'real', 'high'],
     question: 'В каком году «Евгений Онегин» впервые вышел отдельной полной книгой?',
     tags: ['old book', 'quill'],
     correct: '1833',
@@ -268,7 +269,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['literature', 'modernAge', 'cis', 'real'],
+    categories: ['literature', 'modernAge', 'cis', 'real', 'high'],
     question: 'Как звали первую жену Достоевского?',
     tags: ['vintage portrait'],
     correct: 'Мария Исаева',
@@ -279,7 +280,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['literature', 'modernAge', 'cis', 'real'],
+    categories: ['literature', 'modernAge', 'cis', 'real', 'high'],
     question: 'Как назывался литературный кружок, в который входили Жуковский и молодой Пушкин?',
     tags: ['candle', 'meeting'],
     correct: 'Арзамас',
@@ -290,7 +291,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['literature', 'century20', 'cis', 'real'],
+    categories: ['literature', 'century20', 'cis', 'real', 'high'],
     question: 'Какая девичья фамилия Анны Ахматовой?',
     tags: ['poetry book'],
     correct: 'Горенко',
@@ -301,7 +302,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['literature', 'modernAge', 'cis', 'fiction'],
+    categories: ['literature', 'modernAge', 'cis', 'fiction', 'high'],
     question: 'Как называется вымышленный город в «Истории одного города» Салтыкова-Щедрина?',
     tags: ['old town'],
     correct: 'Глупов',
@@ -312,7 +313,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['literature', 'modernAge', 'cis', 'real'],
+    categories: ['literature', 'modernAge', 'cis', 'real', 'high'],
     question: 'Кто из писателей участвовал в создании Козьмы Пруткова?',
     tags: ['quill'],
     correct: 'Алексей К. Толстой',
@@ -323,7 +324,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['literature', 'modernAge', 'cis', 'abstract'],
+    categories: ['literature', 'modernAge', 'cis', 'abstract', 'high'],
     question: 'Сколько глав в «Евгении Онегине»?',
     tags: ['old book'],
     correct: '8',
@@ -334,7 +335,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['literature', 'modernAge', 'cis', 'fiction'],
+    categories: ['literature', 'modernAge', 'cis', 'fiction', 'high'],
     question: 'На ком в итоге женился ленивый барин из романа Гончарова?',
     tags: ['sofa', 'home'],
     correct: 'Агафья Пшеницына',
@@ -347,7 +348,7 @@ QUESTIONS[10] = [
 
   // Cinema
   {
-    categories: ['cinema', 'century20', 'cis', 'real'],
+    categories: ['cinema', 'century20', 'cis', 'real', 'mass'],
     question: 'Какой фильм считается первым советским полнометражным мультфильмом?',
     tags: ['puppet', 'animation'],
     correct: 'Новый Гулливер',
@@ -358,7 +359,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['cinema', 'century20', 'cis', 'real'],
+    categories: ['cinema', 'century20', 'cis', 'real', 'mass'],
     question: 'Кто сыграл жену Штирлица в сцене встречи в кафе?',
     tags: ['cafe', 'candle'],
     correct: 'Шашкова',
@@ -369,7 +370,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['cinema', 'century20', 'cis', 'real'],
+    categories: ['cinema', 'century20', 'cis', 'real', 'mass'],
     question: 'Кто был оператором фильма «Летят журавли»?',
     tags: ['film camera', 'cameraman'],
     correct: 'Урусевский',
@@ -380,7 +381,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['cinema', 'century20', 'cis', 'fiction'],
+    categories: ['cinema', 'century20', 'cis', 'fiction', 'mass'],
     question: 'Как зовут жену Сухова, которой он мысленно пишет письма?',
     tags: ['letter', 'desert'],
     correct: 'Катерина Матвеевна',
@@ -391,7 +392,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['cinema', 'century20', 'cis', 'real'],
+    categories: ['cinema', 'century20', 'cis', 'real', 'mass'],
     question: 'Кто сыграл профессора Мориарти в советском «Шерлоке Холмсе»?',
     tags: ['villain', 'victorian'],
     correct: 'Евстигнеев',
@@ -402,7 +403,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['cinema', 'century20', 'cis', 'real'],
+    categories: ['cinema', 'century20', 'cis', 'real', 'mass'],
     question: 'Кто сыграл Чапаева в фильме 1934 года?',
     tags: ['machine gun', 'cart'],
     correct: 'Бабочкин',
@@ -413,7 +414,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['cinema', 'century20', 'cis', 'real'],
+    categories: ['cinema', 'century20', 'cis', 'real', 'mass'],
     question: 'Кто вместе с Данелией написал сценарий «Кин-дза-дза!»?',
     tags: ['desert', 'alien'],
     correct: 'Габриадзе',
@@ -424,7 +425,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['cinema', 'century20', 'cis', 'real'],
+    categories: ['cinema', 'century20', 'cis', 'real', 'mass'],
     question: 'Кто снял «Весёлых ребят»?',
     tags: ['jazz band', 'shepherd'],
     correct: 'Александров',
@@ -435,7 +436,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['cinema', 'century20', 'cis', 'fiction'],
+    categories: ['cinema', 'century20', 'cis', 'fiction', 'mass'],
     question: 'Какой номер у квартиры Лукашина в «Иронии судьбы»?',
     tags: ['apartment door', 'key'],
     correct: '12',
@@ -446,7 +447,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['cinema', 'century20', 'cis', 'real'],
+    categories: ['cinema', 'century20', 'cis', 'real', 'mass'],
     question: 'Кто сыграл Криса Кельвина в «Солярисе»?',
     tags: ['space station', 'ocean'],
     correct: 'Банионис',
@@ -457,7 +458,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['cinema', 'modernAge', 'europe', 'real'],
+    categories: ['cinema', 'modernAge', 'europe', 'real', 'mass'],
     question: 'Как звали первую женщину-режиссёра, снявшую игровой фильм в 1896 году?',
     tags: ['woman', 'director'],
     correct: 'Алис Ги-Блаше',
@@ -468,7 +469,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['cinema', 'modernAge', 'americas', 'real'],
+    categories: ['cinema', 'modernAge', 'americas', 'real', 'mass'],
     question: 'Как звали лошадь, чей галоп Майбридж снял серией фотографий в 1878 году?',
     tags: ['horse', 'gallop'],
     correct: 'Салли Гарднер',
@@ -479,7 +480,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['cinema', 'century20', 'americas', 'real'],
+    categories: ['cinema', 'century20', 'americas', 'real', 'mass'],
     question: 'В каком году прошла первая церемония главной американской кинопремии?',
     tags: ['ceremony', 'award'],
     correct: '1929',
@@ -490,7 +491,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['cinema', 'century20', 'americas', 'real'],
+    categories: ['cinema', 'century20', 'americas', 'real', 'mass'],
     question: 'Кто был оператором фильма «Гражданин Кейн»?',
     tags: ['camera', 'operator'],
     correct: 'Грегг Толанд',
@@ -501,7 +502,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['cinema', 'century20', 'americas', 'real'],
+    categories: ['cinema', 'century20', 'americas', 'real', 'mass'],
     question: 'Какой фильм стал первым полнометражным в трёхцветном «Техниколоре»?',
     tags: ['color', 'technicolor'],
     correct: '«Бекки Шарп»',
@@ -512,7 +513,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['cinema', 'century20', 'oceania', 'real'],
+    categories: ['cinema', 'century20', 'oceania', 'real', 'mass'],
     question: 'Какой австралийский фильм 1906 года считают первым полнометражным игровым фильмом?',
     tags: ['australia', '1906'],
     correct: '«История банды Келли»',
@@ -523,7 +524,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['cinema', 'modernAge', 'americas', 'real'],
+    categories: ['cinema', 'modernAge', 'americas', 'real', 'mass'],
     question: 'Как звали ассистента Эдисона, разработавшего первые киноаппараты?',
     tags: ['edison', 'assistant'],
     correct: 'Уильям Диксон',
@@ -534,7 +535,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['cinema', 'century20', 'americas', 'real'],
+    categories: ['cinema', 'century20', 'americas', 'real', 'mass'],
     question: 'Как назывались первые дешёвые кинотеатры в США начала XX века?',
     tags: ['cinema', 'cheap'],
     correct: '«Никелодеоны»',
@@ -545,7 +546,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['cinema', 'modernAge', 'americas', 'real'],
+    categories: ['cinema', 'modernAge', 'americas', 'real', 'mass'],
     question: 'Как называлась первая в мире киностудия, построенная Эдисоном?',
     tags: ['studio', 'edison'],
     correct: '«Чёрная Мария»',
@@ -556,7 +557,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['cinema', 'modernAge', 'europe', 'real'],
+    categories: ['cinema', 'modernAge', 'europe', 'real', 'mass'],
     question: 'Кто снял «Сцену в саду Раундхэй» в 1888 году?',
     tags: ['garden', '1888'],
     correct: 'Луи Лепренс',
@@ -569,7 +570,7 @@ QUESTIONS[10] = [
 
   // Music
   {
-    categories: ['music', 'century21', 'europe', 'real'],
+    categories: ['music', 'century21', 'europe', 'real', 'mass'],
     question: 'Сколько лет должно длиться исполнение пьесы Кейджа в церкви Хальберштадта?',
     tags: ['organ', 'halberstadt'],
     correct: '639 лет',
@@ -580,7 +581,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['music', 'ancient', 'asia', 'real'],
+    categories: ['music', 'ancient', 'asia', 'real', 'mass'],
     question: 'Как называется древнейшая записанная мелодия (около 1400 года до н. э.)?',
     tags: ['ancient', 'melody'],
     correct: 'Хурритский гимн',
@@ -591,7 +592,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['music', 'modernAge', 'europe', 'real'],
+    categories: ['music', 'modernAge', 'europe', 'real', 'high'],
     question: 'Как звали кремонского мастера, учителя Страдивари?',
     tags: ['violin', 'maker'],
     correct: 'Николо Амати',
@@ -602,7 +603,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['music', 'abstract'],
+    categories: ['music', 'abstract', 'mass'],
     question: 'Как называется лад от ноты «ля» на белых клавишах?',
     tags: ['mode', 'white'],
     correct: 'Эолийский',
@@ -613,7 +614,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['music', 'century20', 'cis', 'real'],
+    categories: ['music', 'century20', 'cis', 'real', 'mass'],
     question: 'Кто написал музыку к мультфильму «Ёжик в тумане»?',
     tags: ['hedgehog', 'fog'],
     correct: 'Михаил Меерович',
@@ -624,7 +625,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['music', 'modernAge', 'europe', 'real'],
+    categories: ['music', 'modernAge', 'europe', 'real', 'mass'],
     question: 'Кто написал знаменитый «Канон ре мажор»?',
     tags: ['canon', 'baroque'],
     correct: 'Иоганн Пахельбель',
@@ -635,7 +636,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['music', 'medieval', 'cis', 'real'],
+    categories: ['music', 'medieval', 'cis', 'real', 'mass'],
     question: 'Как называется древнерусская «крюковая» нотация церковного пения?',
     tags: ['church', 'notation'],
     correct: 'Знаменная',
@@ -646,7 +647,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['music', 'modernAge', 'cis', 'real'],
+    categories: ['music', 'modernAge', 'cis', 'real', 'high'],
     question: 'Кто первым спел партию Ивана Сусанина у Глинки (1836)?',
     tags: ['susanin', 'premiere'],
     correct: 'Осип Петров',
@@ -657,7 +658,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['music', 'modernAge', 'europe', 'abstract'],
+    categories: ['music', 'modernAge', 'europe', 'abstract', 'high'],
     question: 'Сколько симфоний написал «отец симфонии»?',
     tags: ['haydn', 'symphonies'],
     correct: '104',
@@ -668,7 +669,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['music', 'century20', 'europe', 'real'],
+    categories: ['music', 'century20', 'europe', 'real', 'mass'],
     question: 'Какая страна выиграла первый европейский песенный конкурс в 1956 году?',
     tags: ['contest', '1956'],
     correct: 'Швейцария',
@@ -793,7 +794,7 @@ QUESTIONS[10] = [
 
   // Sport
   {
-    categories: ['sport', 'ancient', 'europe', 'real'],
+    categories: ['sport', 'ancient', 'europe', 'real', 'mass'],
     question: 'В каком году прошли первые античные Олимпийские игры?',
     tags: ['ancient greece', 'olympia'],
     correct: '776 до н. э.',
@@ -804,7 +805,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['sport', 'century20', 'europe', 'real'],
+    categories: ['sport', 'century20', 'europe', 'real', 'mass'],
     question: 'Кто первым пробежал милю быстрее 4 минут?',
     tags: ['running', 'mile'],
     correct: 'Роджер Баннистер',
@@ -815,7 +816,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['sport', 'modernAge', 'europe', 'real'],
+    categories: ['sport', 'modernAge', 'europe', 'real', 'mass'],
     question: 'Какой футбольный клуб считается старейшим в мире?',
     tags: ['football club', 'history'],
     correct: '«Шеффилд»',
@@ -826,7 +827,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['sport', 'modernAge', 'europe', 'real'],
+    categories: ['sport', 'modernAge', 'europe', 'real', 'mass'],
     question: 'Кто стал первым олимпийским чемпионом современности в 1896 году?',
     tags: ['olympic games', 'history'],
     correct: 'Джеймс Коннолли',
@@ -837,7 +838,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['sport', 'abstract'],
+    categories: ['sport', 'abstract', 'mass'],
     question: 'На какой высоте висит баскетбольное кольцо?',
     tags: ['basketball', 'hoop'],
     correct: '3,05 м',
@@ -848,7 +849,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['sport', 'century21', 'real'],
+    categories: ['sport', 'century21', 'real', 'mass'],
     question: 'Сколько длился самый долгий теннисный матч в истории?',
     tags: ['tennis', 'match'],
     correct: 'Около 11 часов',
@@ -859,7 +860,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['sport', 'ancient', 'europe', 'real'],
+    categories: ['sport', 'ancient', 'europe', 'real', 'mass'],
     question: 'Как назывался античный бой, соединявший борьбу и кулачный бой?',
     tags: ['ancient greece', 'fight'],
     correct: 'Панкратион',
@@ -870,7 +871,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['sport', 'century20', 'cis', 'real'],
+    categories: ['sport', 'century20', 'cis', 'real', 'mass'],
     question: 'Сколько раз Лариса Латынина становилась олимпийской чемпионкой?',
     tags: ['gymnastics', 'medal'],
     correct: '9',
@@ -881,7 +882,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['sport', 'century20', 'europe', 'real'],
+    categories: ['sport', 'century20', 'europe', 'real', 'mass'],
     question: 'Кто стал первым чемпионом мира «Формулы-1» в 1950 году?',
     tags: ['formula 1', 'champion'],
     correct: 'Джузеппе Фарина',
@@ -892,7 +893,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['sport', 'abstract'],
+    categories: ['sport', 'abstract', 'mass'],
     question: 'Сколько весит теннисный мяч?',
     tags: ['tennis ball'],
     correct: '58 г',
@@ -905,7 +906,7 @@ QUESTIONS[10] = [
 
   // Food
   {
-    categories: ['food', 'ancient', 'asia', 'fiction'],
+    categories: ['food', 'ancient', 'asia', 'fiction', 'mass'],
     question: 'Как звали шумерскую богиню пива?',
     tags: ['sumer', 'beer'],
     correct: 'Нинкаси',
@@ -916,7 +917,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['food', 'asia', 'real'],
+    categories: ['food', 'asia', 'real', 'mass'],
     question: 'Какую пряность называют «вонючей смолой»?',
     tags: ['spices', 'resin'],
     correct: 'Асафетида',
@@ -927,7 +928,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['food', 'ancient', 'europe', 'real'],
+    categories: ['food', 'ancient', 'europe', 'real', 'mass'],
     question: 'Какой суп ели спартанцы?',
     tags: ['sparta', 'soup'],
     correct: 'Чёрную похлёбку',
@@ -938,7 +939,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['food', 'modernAge', 'europe', 'real'],
+    categories: ['food', 'modernAge', 'europe', 'real', 'mass'],
     question: 'Кто изобрёл газированную воду?',
     tags: ['soda', 'bubbles'],
     correct: 'Джозеф Пристли',
@@ -949,7 +950,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['food', 'modernAge', 'europe', 'real'],
+    categories: ['food', 'modernAge', 'europe', 'real', 'mass'],
     question: 'Кто придумал хранить еду в запаянных банках?',
     tags: ['canned food', 'jar'],
     correct: 'Николя Аппер',
@@ -960,7 +961,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['food', 'modernAge', 'cis', 'real'],
+    categories: ['food', 'modernAge', 'cis', 'real', 'mass'],
     question: 'В каком веке чай впервые привезли ко двору русского царя?',
     tags: ['tea', 'tsar'],
     correct: 'В XVII веке',
@@ -971,7 +972,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['food', 'modernAge', 'europe', 'real'],
+    categories: ['food', 'modernAge', 'europe', 'real', 'mass'],
     question: 'Кто написал книгу «Физиология вкуса»?',
     tags: ['taste', 'book'],
     correct: 'Брийя-Саварен',
@@ -982,7 +983,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['food', 'abstract'],
+    categories: ['food', 'abstract', 'mass'],
     question: 'Как называется шкала остроты перца?',
     tags: ['chili pepper', 'scale'],
     correct: 'Шкала Сковилла',
@@ -993,7 +994,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['food', 'real'],
+    categories: ['food', 'real', 'mass'],
     question: 'Как называется самая дорогая икра в мире?',
     tags: ['caviar', 'luxury'],
     correct: '«Алмас»',
@@ -1004,7 +1005,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['food', 'century20', 'europe', 'real'],
+    categories: ['food', 'century20', 'europe', 'real', 'mass'],
     question: 'Сколько сортов сыра во Франции, по знаменитой фразе де Голля?',
     tags: ['france', 'cheese'],
     correct: '246',
@@ -1015,9 +1016,9 @@ QUESTIONS[10] = [
     },
   },
 
-  // Beliefs
+  // Myths
   {
-    categories: ['beliefs', 'ancient', 'asia', 'fiction'],
+    categories: ['myths', 'ancient', 'asia', 'fiction', 'high'],
     question: 'Как называется вавилонский миф о сотворении мира?',
     tags: ['babylon', 'creation'],
     correct: '«Энума элиш»',
@@ -1028,40 +1029,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['beliefs', 'asia', 'abstract'],
-    question: 'Сколько сур в священной книге ислама?',
-    tags: ['islam', 'chapters'],
-    correct: '114',
-    wrong: {
-      1: ['Миллион', 'Две', 'Ноль'],
-      2: ['100', '99', '150'],
-      3: ['113', '120', '110'],
-    },
-  },
-  {
-    categories: ['beliefs', 'asia', 'fiction'],
-    question: 'Как в исламе зовут ангела, передавшего откровение пророку Мухаммаду?',
-    tags: ['revelation', 'prophet'],
-    correct: 'Джибриль',
-    wrong: {
-      1: ['Колобок', 'Чебурашка', 'Карлсон'],
-      2: ['Микаил', 'Исрафил', 'Азраил'],
-      3: ['Иблис', 'Малик', 'Ридван'],
-    },
-  },
-  {
-    categories: ['beliefs', 'ancient', 'asia', 'fiction'],
-    question: 'Как зовут верховного бога добра у зороастрийцев?',
-    tags: ['zoroastrian', 'good'],
-    correct: 'Ахура Мазда',
-    wrong: {
-      1: ['Хонда', 'Тойота', 'Сузуки'],
-      2: ['Митра', 'Варуна', 'Индра'],
-      3: ['Ангра-Майнью', 'Спента-Майнью', 'Зерван'],
-    },
-  },
-  {
-    categories: ['beliefs', 'medieval', 'americas', 'fiction'],
+    categories: ['myths', 'medieval', 'americas', 'fiction', 'high'],
     question: 'Как звали ацтекского бога войны и солнца?',
     tags: ['aztec', 'war'],
     correct: 'Уицилопочтли',
@@ -1072,7 +1040,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['beliefs', 'ancient', 'africa', 'fiction'],
+    categories: ['myths', 'ancient', 'africa', 'fiction', 'high'],
     question: 'Как звали египетского змея хаоса, врага бога солнца?',
     tags: ['serpent', 'chaos'],
     correct: 'Апоп',
@@ -1083,7 +1051,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['beliefs', 'americas', 'fiction'],
+    categories: ['myths', 'americas', 'fiction', 'high'],
     question: 'Как называется священная книга майя-киче?',
     tags: ['maya', 'book'],
     correct: '«Пополь-Вух»',
@@ -1094,7 +1062,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['beliefs', 'europe', 'fiction'],
+    categories: ['myths', 'europe', 'fiction', 'high'],
     question: 'Как звали мудрого песнопевца, героя «Калевалы»?',
     tags: ['kalevala', 'singer'],
     correct: 'Вяйнямёйнен',
@@ -1105,7 +1073,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['beliefs', 'ancient', 'africa', 'fiction'],
+    categories: ['myths', 'ancient', 'africa', 'fiction', 'high'],
     question: 'Какая египетская богиня истины и порядка носила на голове перо?',
     tags: ['feather', 'truth'],
     correct: 'Маат',
@@ -1116,7 +1084,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['beliefs', 'ancient', 'europe', 'fiction'],
+    categories: ['myths', 'ancient', 'europe', 'fiction', 'high'],
     question: 'Как называли у римлян богов-хранителей домашнего очага и семьи?',
     tags: ['rome', 'household'],
     correct: 'Пенаты',
@@ -1127,31 +1095,43 @@ QUESTIONS[10] = [
     },
   },
 
-  // Space
+  // Religion
   {
-    categories: ['space', 'century20', 'real'],
-    question: 'У какой звезды в 1995 году нашли первую планету, обращающуюся вокруг солнцеподобной звезды?',
-    tags: ['1995', 'planet'],
-    correct: '51 Пегаса',
+    categories: ['religion', 'asia', 'abstract', 'high'],
+    question: 'Сколько сур в священной книге ислама?',
+    tags: ['islam', 'chapters'],
+    correct: '114',
     wrong: {
-      1: ['Колобок', 'Чебурашка', 'Буратино'],
-      2: ['Альфа Центавра', 'Тау Кита', 'Эпсилон Эридана'],
-      3: ['47 Большой Медведицы', 'HD 209458', 'Глизе 581'],
+      1: ['Миллион', 'Две', 'Ноль'],
+      2: ['100', '99', '150'],
+      3: ['113', '120', '110'],
     },
   },
   {
-    categories: ['space', 'real'],
-    question: 'Как называется радиоисточник в центре нашей Галактики?',
-    tags: ['galaxy', 'center'],
-    correct: 'Стрелец A*',
+    categories: ['religion', 'asia', 'fiction', 'high'],
+    question: 'Как в исламе зовут ангела, передавшего откровение пророку Мухаммаду?',
+    tags: ['revelation', 'prophet'],
+    correct: 'Джибриль',
     wrong: {
-      1: ['Пельмень Б', 'Колобок-1', 'Радио «Маяк»'],
-      2: ['Лебедь X-1', 'Дева A', 'Центавр A'],
-      3: ['M87*', 'Скорпион X-1', 'Лебедь A'],
+      1: ['Колобок', 'Чебурашка', 'Карлсон'],
+      2: ['Микаил', 'Исрафил', 'Азраил'],
+      3: ['Иблис', 'Малик', 'Ридван'],
     },
   },
   {
-    categories: ['space', 'century20', 'americas', 'real'],
+    categories: ['religion', 'ancient', 'asia', 'fiction', 'high'],
+    question: 'Как зовут верховного бога добра у зороастрийцев?',
+    tags: ['zoroastrian', 'good'],
+    correct: 'Ахура Мазда',
+    wrong: {
+      1: ['Хонда', 'Тойота', 'Сузуки'],
+      2: ['Митра', 'Варуна', 'Индра'],
+      3: ['Ангра-Майнью', 'Спента-Майнью', 'Зерван'],
+    },
+  },
+  // Cosmonautics
+  {
+    categories: ['cosmonautics', 'century20', 'americas', 'real'],
     question: 'Как звали первого шимпанзе, полетевшего в космос (1961)?',
     tags: ['chimp', '1961'],
     correct: 'Хэм',
@@ -1162,7 +1142,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['space', 'century20', 'cis', 'real'],
+    categories: ['cosmonautics', 'century20', 'cis', 'real'],
     question: 'Кто первым погиб во время космического полёта (1967)?',
     tags: ['1967', 'death'],
     correct: 'Владимир Комаров',
@@ -1173,29 +1153,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['space', 'abstract'],
-    question: 'Как называется формула оценки числа цивилизаций в Галактике?',
-    tags: ['civilizations', 'formula'],
-    correct: 'Уравнение Дрейка',
-    wrong: {
-      1: ['Таблица умножения', 'Рецепт борща', 'Закон Мёрфи'],
-      2: ['Закон Хаббла', 'Закон Кеплера', 'Формула Эйнштейна'],
-      3: ['Парадокс Ферми', 'Шкала Кардашёва', 'Принцип Коперника'],
-    },
-  },
-  {
-    categories: ['space', 'real'],
-    question: 'Какая одиночная звезда — вторая по близости к Солнцу система?',
-    tags: ['second', 'nearest'],
-    correct: 'Звезда Барнарда',
-    wrong: {
-      1: ['Звезда шерифа', 'Морская звезда', 'Звезда Кремля'],
-      2: ['Альтаир', 'Процион', 'Денеб'],
-      3: ['Вольф 359', 'Лаланд 21185', 'Росс 154'],
-    },
-  },
-  {
-    categories: ['space', 'century20', 'cis', 'real'],
+    categories: ['cosmonautics', 'century20', 'cis', 'real'],
     question: 'Какой аппарат первым мягко сел на Луну (1966)?',
     tags: ['1966', 'landing'],
     correct: '«Луна-9»',
@@ -1206,7 +1164,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['space', 'century20', 'americas', 'real'],
+    categories: ['cosmonautics', 'century20', 'americas', 'real'],
     question: 'Сколько длился полёт первой лунной экспедиции 1969 года?',
     tags: ['1969', 'expedition'],
     correct: 'Около 8 суток',
@@ -1216,8 +1174,53 @@ QUESTIONS[10] = [
       3: ['12 суток', '6 суток', '10 суток'],
     },
   },
+  // Astronomy
   {
-    categories: ['space', 'real'],
+    categories: ['astronomy', 'century20', 'real'],
+    question: 'У какой звезды в 1995 году нашли первую планету, обращающуюся вокруг солнцеподобной звезды?',
+    tags: ['1995', 'planet'],
+    correct: '51 Пегаса',
+    wrong: {
+      1: ['Колобок', 'Чебурашка', 'Буратино'],
+      2: ['Альфа Центавра', 'Тау Кита', 'Эпсилон Эридана'],
+      3: ['47 Большой Медведицы', 'HD 209458', 'Глизе 581'],
+    },
+  },
+  {
+    categories: ['astronomy', 'real'],
+    question: 'Как называется радиоисточник в центре нашей Галактики?',
+    tags: ['galaxy', 'center'],
+    correct: 'Стрелец A*',
+    wrong: {
+      1: ['Пельмень Б', 'Колобок-1', 'Радио «Маяк»'],
+      2: ['Лебедь X-1', 'Дева A', 'Центавр A'],
+      3: ['M87*', 'Скорпион X-1', 'Лебедь A'],
+    },
+  },
+  {
+    categories: ['astronomy', 'abstract'],
+    question: 'Как называется формула оценки числа цивилизаций в Галактике?',
+    tags: ['civilizations', 'formula'],
+    correct: 'Уравнение Дрейка',
+    wrong: {
+      1: ['Таблица умножения', 'Рецепт борща', 'Закон Мёрфи'],
+      2: ['Закон Хаббла', 'Закон Кеплера', 'Формула Эйнштейна'],
+      3: ['Парадокс Ферми', 'Шкала Кардашёва', 'Принцип Коперника'],
+    },
+  },
+  {
+    categories: ['astronomy', 'real'],
+    question: 'Какая одиночная звезда — вторая по близости к Солнцу система?',
+    tags: ['second', 'nearest'],
+    correct: 'Звезда Барнарда',
+    wrong: {
+      1: ['Звезда шерифа', 'Морская звезда', 'Звезда Кремля'],
+      2: ['Альтаир', 'Процион', 'Денеб'],
+      3: ['Вольф 359', 'Лаланд 21185', 'Росс 154'],
+    },
+  },
+  {
+    categories: ['astronomy', 'real'],
     question: 'Как называется точка на небе, к которой движется Солнце?',
     tags: ['sun', 'motion'],
     correct: 'Апекс',
@@ -1228,7 +1231,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['space', 'modernAge', 'europe', 'real'],
+    categories: ['astronomy', 'modernAge', 'europe', 'real'],
     question: 'Какой учёный первым измерил параллакс звезды (1838)?',
     tags: ['parallax', '1838'],
     correct: 'Фридрих Бессель',
@@ -1241,7 +1244,7 @@ QUESTIONS[10] = [
 
   // Celebrities
   {
-    categories: ['celebrities', 'century21', 'americas', 'real'],
+    categories: ['celebrities', 'century21', 'americas', 'real', 'mass'],
     question: 'Как зовут брата-близнеца Скарлетт Йоханссон?',
     tags: ['twin', 'brother'],
     correct: 'Хантер',
@@ -1252,7 +1255,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['celebrities', 'century20', 'europe', 'real'],
+    categories: ['celebrities', 'century20', 'europe', 'real', 'mass'],
     question: 'Как звали первую собственную корги покойной британской королевы, подаренную на 18-летие?',
     tags: ['corgi', 'birthday'],
     correct: 'Сьюзан',
@@ -1263,7 +1266,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['celebrities', 'century20', 'century21', 'cis', 'americas', 'real'],
+    categories: ['celebrities', 'century20', 'century21', 'cis', 'americas', 'real', 'mass'],
     question: 'Как звали русскую бабушку исполнителя роли Джека в «Титанике»?',
     tags: ['grandmother', 'russian'],
     correct: 'Елена Смирнова',
@@ -1274,7 +1277,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['celebrities', 'century21', 'americas', 'real'],
+    categories: ['celebrities', 'century21', 'americas', 'real', 'mass'],
     question: 'Как звали первую жену основателя SpaceX?',
     tags: ['first wife', 'founder'],
     correct: 'Джастин Уилсон',
@@ -1285,7 +1288,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['celebrities', 'century20', 'americas', 'real'],
+    categories: ['celebrities', 'century20', 'americas', 'real', 'mass'],
     question: 'Как звали шестипалую кошку Эрнеста Хемингуэя?',
     tags: ['cat', 'six toes'],
     correct: 'Белоснежка',
@@ -1296,7 +1299,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['celebrities', 'century20', 'americas', 'real'],
+    categories: ['celebrities', 'century20', 'americas', 'real', 'mass'],
     question: 'Как по-настоящему звали Энди Уорхола?',
     tags: ['real name', 'artist'],
     correct: 'Андрей Вархола',
@@ -1307,7 +1310,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['celebrities', 'century20', 'americas', 'real'],
+    categories: ['celebrities', 'century20', 'americas', 'real', 'mass'],
     question: 'Как по-настоящему звали ведущего Ларри Кинга?',
     tags: ['real name', 'host'],
     correct: 'Лоуренс Цайгер',
@@ -1318,7 +1321,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['celebrities', 'century20', 'americas', 'real'],
+    categories: ['celebrities', 'century20', 'americas', 'real', 'mass'],
     question: 'Какая настоящая фамилия у Чарльза Бронсона?',
     tags: ['real surname', 'actor'],
     correct: 'Бучинский',
@@ -1329,7 +1332,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['celebrities', 'century20', 'century21', 'cis', 'real'],
+    categories: ['celebrities', 'century20', 'century21', 'cis', 'real', 'mass'],
     question: 'Какая настоящая фамилия у Наташи Королёвой?',
     tags: ['real surname', 'singer'],
     correct: 'Порывай',
@@ -1340,7 +1343,7 @@ QUESTIONS[10] = [
     },
   },
   {
-    categories: ['celebrities', 'century20', 'century21', 'americas', 'real'],
+    categories: ['celebrities', 'century20', 'century21', 'americas', 'real', 'mass'],
     question: 'Как по-настоящему зовут рэпера Снуп Догга?',
     tags: ['real name', 'rapper'],
     correct: 'Кэлвин Бродус',
@@ -1348,6 +1351,902 @@ QUESTIONS[10] = [
       1: ['Шарик', 'Тузик', 'Бобик'],
       2: ['Майкл Смит', 'Дэвид Джонс', 'Эрик Браун'],
       3: ['Андре Янг', 'Кертис Джексон', 'Шон Картер'],
+    },
+  },
+
+  // Physics
+  {
+    categories: ['physics', 'real'],
+    question: 'Как называется гипотетическая частица, решающая CP-проблему в КХД?',
+    tags: ['cp', 'problem'],
+    correct: 'Аксион',
+    wrong: {
+      1: ['Пельмень', 'Тапок', 'Фантик'],
+      2: ['Гравитон', 'Тахион', 'Хиггс'],
+      3: ['Стерильное нейтрино', 'Вимп', 'Дилатон'],
+    },
+  },
+  {
+    categories: ['physics', 'real'],
+    question: 'Как называется соответствие между теорией тяготения в объёме и теорией поля на границе?',
+    tags: ['gravity', 'boundary'],
+    correct: 'AdS/CFT',
+    wrong: {
+      1: ['USB/HDMI', 'SOS/OK', 'ABC/DEF'],
+      2: ['ЭПР', 'КХД', 'КЭД'],
+      3: ['ER = EPR', 'ТВО', 'МССМ'],
+    },
+  },
+  {
+    categories: ['physics', 'real'],
+    question: 'Как называется предел информации, которую можно вместить в область, пропорциональный площади её границы?',
+    tags: ['information', 'area'],
+    correct: 'Голографический принцип',
+    wrong: {
+      1: ['Принцип флешки', 'Принцип чемодана', 'Принцип матрёшки'],
+      2: ['Принцип неопределённости', 'Принцип Паули', 'Принцип эквивалентности'],
+      3: ['Принцип Маха', 'Космологический принцип', 'Антропный принцип'],
+    },
+  },
+  {
+    categories: ['physics', 'real'],
+    question: 'Как называется энтропия чёрной дыры, пропорциональная площади её поверхности?',
+    tags: ['black', 'horizon'],
+    correct: 'Энтропия Бекенштейна — Хокинга',
+    wrong: {
+      1: ['Энтропия бардака', 'Энтропия холодильника', 'Энтропия носков'],
+      2: ['Энтропия Шеннона', 'Энтропия Гиббса', 'Энтропия фон Неймана'],
+      3: ['Энтропия Реньи', 'Энтропия Цаллиса', 'Энтропия Колмогорова'],
+    },
+  },
+  {
+    categories: ['physics', 'real'],
+    question: 'Как называется температура, которую видит ускоренный наблюдатель в вакууме?',
+    tags: ['accelerated', 'observer'],
+    correct: 'Эффект Унру',
+    wrong: {
+      1: ['Эффект сауны', 'Эффект батареи', 'Эффект пледа'],
+      2: ['Эффект Казимира', 'Эффект Мейснера', 'Эффект Доплера'],
+      3: ['Эффект Шарнхорста', 'Эффект Швингера', 'Эффект Ааронова — Бома'],
+    },
+  },
+  {
+    categories: ['physics', 'real'],
+    question: 'Как называется парадокс о судьбе информации, упавшей в испаряющуюся чёрную дыру?',
+    tags: ['information', 'paradox'],
+    correct: 'Информационный парадокс',
+    wrong: {
+      1: ['Парадокс пропавшего носка', 'Парадокс забытых паролей', 'Парадокс курьера'],
+      2: ['Парадокс близнецов', 'Парадокс Ферми', 'Парадокс Ольберса'],
+      3: ['Парадокс файервола', 'Парадокс Гиббса', 'Парадокс ЭПР'],
+    },
+  },
+  {
+    categories: ['physics', 'real'],
+    question: 'Какое число измерений пространства-времени требует теория суперструн?',
+    tags: ['superstring', 'dimensions'],
+    correct: '10',
+    wrong: {
+      1: ['3', '4', 'Бесконечно'],
+      2: ['5', '6', '11'],
+      3: ['26', '12', '8'],
+    },
+  },
+  {
+    categories: ['physics', 'real'],
+    question: 'Какое число измерений требует бозонная теория струн?',
+    tags: ['bosonic', 'string'],
+    correct: '26',
+    wrong: {
+      1: ['1', '3', 'Бесконечно'],
+      2: ['4', '10', '11'],
+      3: ['24', '16', '12'],
+    },
+  },
+  {
+    categories: ['physics', 'real'],
+    question: 'Как называется спонтанное рождение пар частиц в сильном электрическом поле?',
+    tags: ['pairs', 'field'],
+    correct: 'Эффект Швингера',
+    wrong: {
+      1: ['Эффект кролика из шляпы', 'Эффект близнецов', 'Эффект почкования'],
+      2: ['Эффект Казимира', 'Эффект Унру', 'Эффект Хокинга'],
+      3: ['Эффект Шарнхорста', 'Эффект Холла', 'Эффект Штарка'],
+    },
+  },
+  {
+    categories: ['physics', 'real'],
+    question: 'Как называется квантовая аномалия, нарушающая сохранение аксиального тока?',
+    tags: ['axial', 'current'],
+    correct: 'Аномалия Адлера — Белла — Джекива',
+    wrong: {
+      1: ['Бермудская аномалия', 'Курская аномалия', 'Аномальная жара'],
+      2: ['Аномалия Ферми', 'Аномалия Дирака', 'Аномалия Паули'],
+      3: ['Аномалия Вейля', 'Конформная аномалия', 'Гравитационная аномалия'],
+    },
+  },
+
+  // Chemistry
+  {
+    categories: ['chemistry', 'century20', 'americas', 'real'],
+    question: 'Какой инертный газ первым образовал соединение, с PtF₆ в 1962 году?',
+    tags: ['inert', 'compound'],
+    correct: 'Ксенон',
+    wrong: {
+      1: ['Смех', 'Сквозняк', 'Пар'],
+      2: ['Гелий', 'Неон', 'Аргон'],
+      3: ['Криптон', 'Радон', 'Оганесон'],
+    },
+  },
+  {
+    categories: ['chemistry', 'century20', 'cis', 'real'],
+    question: 'Какое правило задаёт порядок заполнения подуровней по сумме n + l?',
+    tags: ['sublevels', 'order'],
+    correct: 'Правило Клечковского',
+    wrong: {
+      1: ['Правило трёх секунд', 'Правило правой руки', 'Правило бутерброда'],
+      2: ['Правило Хунда', 'Принцип Паули', 'Правило октета'],
+      3: ['Правило Слейтера', 'Правило Лапорта', 'Правило Райдберга'],
+    },
+  },
+  {
+    categories: ['chemistry', 'century21', 'americas', 'real'],
+    question: 'Какой элемент назван в честь штата, где стоит Ок-Риджская лаборатория?',
+    tags: ['state', 'laboratory'],
+    correct: 'Теннессин',
+    wrong: {
+      1: ['Ковбоий', 'Техасий', 'Голливудий'],
+      2: ['Калифорний', 'Америций', 'Беркелий'],
+      3: ['Московий', 'Нихоний', 'Дубний'],
+    },
+  },
+  {
+    categories: ['chemistry', 'century21', 'asia', 'real'],
+    question: 'За какие материалы дали Нобелевскую премию по химии 2025 года?',
+    tags: ['materials', '2025'],
+    correct: 'Металлорганические каркасы',
+    wrong: {
+      1: ['Каркасы для пиньяты', 'Строительные леса', 'Шалаши'],
+      2: ['Квантовые точки', 'Литий-ионные батареи', 'Органокатализ'],
+      3: ['Ковалентные органические каркасы', 'Цеолиты', 'Аэрогели'],
+    },
+  },
+  {
+    categories: ['chemistry', 'century20', 'europe', 'real'],
+    question: 'Чьё имя носит азид-алкиновое циклоприсоединение — основа клик-химии?',
+    tags: ['azide', 'alkyne'],
+    correct: 'Хьюсгена',
+    wrong: {
+      1: ['Гудини', 'Копперфильда', 'Кио'],
+      2: ['Дильса — Альдера', 'Виттига', 'Михаэля'],
+      3: ['Шарплесса', 'Мелдала', 'Бертоцци'],
+    },
+  },
+  {
+    categories: ['chemistry', 'real'],
+    question: 'Как называется нейтральная частица с двухвалентным атомом C?',
+    tags: ['divalent', 'neutral'],
+    correct: 'Карбен',
+    wrong: {
+      1: ['Пельмень', 'Бублик', 'Вареник'],
+      2: ['Карбокатион', 'Радикал', 'Карбанион'],
+      3: ['Нитрен', 'Силилен', 'Илид'],
+    },
+  },
+  {
+    categories: ['chemistry', 'century20', 'americas', 'real'],
+    question: 'Какой углеводород C₈H₈ с атомами в вершинах многогранника синтезировал Итон в 1964 году?',
+    tags: ['polyhedron', '1964'],
+    correct: 'Кубан',
+    wrong: {
+      1: ['Тетрис', 'Ёжик', 'Пирамидка'],
+      2: ['Бензол', 'Нафталин', 'Адамантан'],
+      3: ['Стирол', 'Циклооктатетраен', 'Призман'],
+    },
+  },
+  {
+    categories: ['chemistry', 'real'],
+    question: 'Какое вещество считается самым горьким из известных?',
+    tags: ['bitter', 'substance'],
+    correct: 'Денатониум',
+    wrong: {
+      1: ['Горькая правда', 'Двойка', 'Хрен'],
+      2: ['Хинин', 'Кофеин', 'Полынь'],
+      3: ['Абсинтин', 'Стрихнин', 'Кверцетин'],
+    },
+  },
+  {
+    categories: ['chemistry', 'century21', 'europe', 'real'],
+    question: 'Что создал Феринга, получив Нобелевскую премию 2016 года?',
+    tags: ['nobel', '2016'],
+    correct: 'Молекулярный мотор',
+    wrong: {
+      1: ['Вечный двигатель', 'Мопед', 'Самокат'],
+      2: ['Катенан', 'Ротаксан', 'Фуллерен'],
+      3: ['Молекулярный лифт', 'Молекулярную мышцу', 'Молекулярный пинцет'],
+    },
+  },
+  {
+    categories: ['chemistry', 'modernAge', 'cis', 'real'],
+    question: 'Какой русский химик составил «вытеснительный ряд» металлов?',
+    tags: ['displacement', 'series'],
+    correct: 'Бекетов',
+    wrong: {
+      1: ['Кощей', 'Финист', 'Горыныч'],
+      2: ['Менделеев', 'Бутлеров', 'Зинин'],
+      3: ['Курнаков', 'Меншуткин', 'Каблуков'],
+    },
+  },
+
+  // Biology
+  {
+    categories: ['biology', 'real'],
+    question: 'Как называется группа архей, ближайших к эукариотам, названная по миру скандинавских богов?',
+    tags: ['archaea', 'norse'],
+    correct: 'Асгард',
+    wrong: {
+      1: ['Хогвартс', 'Нарния', 'Мордор'],
+      2: ['Валгалла', 'Мидгард', 'Йотунхейм'],
+      3: ['TACK', 'DPANN', 'Евриархеоты'],
+    },
+  },
+  {
+    categories: ['biology', 'century20', 'europe', 'real'],
+    question: 'Кто ввёл понятие «многообещающих монстров»?',
+    tags: ['hopeful', 'monsters'],
+    correct: 'Гольдшмидт',
+    wrong: {
+      1: ['Франкенштейн', 'Доктор Моро', 'Шрек'],
+      2: ['Дарвин', 'Ламарк', 'Мендель'],
+      3: ['Северцов', 'Бэтсон', 'Де Фриз'],
+    },
+  },
+  {
+    categories: ['biology', 'century20', 'cis', 'real'],
+    question: 'Какой советский учёный описал стабилизирующий отбор?',
+    tags: ['stabilizing', 'selection'],
+    correct: 'Шмальгаузен',
+    wrong: {
+      1: ['Эквилибрист', 'Канатоходец', 'Балерина'],
+      2: ['Дарвин', 'Вавилов', 'Павлов'],
+      3: ['Северцов', 'Дубинин', 'Филипченко'],
+    },
+  },
+  {
+    categories: ['biology', 'century20', 'cis', 'real'],
+    question: 'Кто основал популяционную генетику, изучая природные популяции дрозофил в СССР?',
+    tags: ['population', 'genetics'],
+    correct: 'Четвериков',
+    wrong: {
+      1: ['Муха-Цокотуха', 'Комар-пискун', 'Паук-крестовик'],
+      2: ['Вавилов', 'Мичурин', 'Тимирязев'],
+      3: ['Тимофеев-Ресовский', 'Дубинин', 'Серебровский'],
+    },
+  },
+  {
+    categories: ['biology', 'century20', 'cis', 'real'],
+    question: 'Кто в 1927 году предложил идею матричного синтеза наследственных молекул?',
+    tags: ['template', '1927'],
+    correct: 'Кольцов',
+    wrong: {
+      1: ['Ксерокс', 'Гутенберг', 'Иван Фёдоров'],
+      2: ['Мичурин', 'Павлов', 'Мечников'],
+      3: ['Тимофеев-Ресовский', 'Серебровский', 'Филипченко'],
+    },
+  },
+  {
+    categories: ['biology', 'real'],
+    question: 'Какая хромосома человека образовалась слиянием двух хромосом предков?',
+    tags: ['fusion', 'chromosome'],
+    correct: 'Вторая',
+    wrong: {
+      1: ['Сорок седьмая', 'Нулевая', 'Последняя'],
+      2: ['Первая', 'X', 'Y'],
+      3: ['Четвёртая', 'Седьмая', 'Двадцать первая'],
+    },
+  },
+  {
+    categories: ['biology', 'real'],
+    question: 'Как называется зависимость работы гена от того, от какого родителя он получен?',
+    tags: ['parent', 'gene'],
+    correct: 'Геномный импринтинг',
+    wrong: {
+      1: ['Наследство', 'Алименты', 'Завещание'],
+      2: ['Доминирование', 'Сцепление', 'Кроссинговер'],
+      3: ['Материнский эффект', 'Пенетрантность', 'Мозаицизм'],
+    },
+  },
+  {
+    categories: ['biology', 'century21', 'americas', 'real'],
+    question: 'Какую бактерию с искусственно собранным наследственным материалом создала команда Вентера в 2010 году?',
+    tags: ['venter', '2010'],
+    correct: 'Микоплазму',
+    wrong: {
+      1: ['Франкенштейна', 'Голема', 'Буратино'],
+      2: ['Кишечную палочку', 'Стафилококк', 'Сальмонеллу'],
+      3: ['Хламидию', 'Риккетсию', 'Бухнеру'],
+    },
+  },
+  {
+    categories: ['biology', 'real'],
+    question: 'Как называется сохранение личиночных черт у взрослых, как у некоторых амфибий?',
+    tags: ['amphibian', 'larval'],
+    correct: 'Неотения',
+    wrong: {
+      1: ['Ботокс', 'Вечная юность', 'Питер Пэн'],
+      2: ['Метаморфоз', 'Регенерация', 'Линька'],
+      3: ['Прогенез', 'Рекапитуляция', 'Гипертелия'],
+    },
+  },
+  {
+    categories: ['biology', 'modernAge', 'europe', 'real'],
+    question: 'Как называется закон Геккеля — Мюллера?',
+    tags: ['haeckel', 'muller'],
+    correct: 'Биогенетический',
+    wrong: {
+      1: ['Закон бумеранга', 'Закон стаи', 'Закон тайги'],
+      2: ['Закон Менделя', 'Закон Вавилова', 'Закон Моргана'],
+      3: ['Закон Бэра', 'Закон Долло', 'Закон Копа'],
+    },
+  },
+
+  // Games
+  {
+    categories: ['games', 'century20', 'americas', 'real', 'geek'],
+    question: 'Как называется рейтинговая организация видеоигр в США, созданная в 1994 году?',
+    tags: ['rating', '1994'],
+    correct: 'ESRB',
+    wrong: {
+      1: ['NASA', 'FBI', 'NBA'],
+      2: ['PEGI', 'CERO', 'USK'],
+      3: ['ACB', 'GRAC', 'ClassInd'],
+    },
+  },
+  {
+    categories: ['games', 'century20', 'europe', 'real', 'geek'],
+    question: 'Как называлась британская компания Клайва Синклера?',
+    tags: ['sinclair', 'company'],
+    correct: 'Sinclair Research',
+    wrong: {
+      1: ['Rolls-Royce', 'BBC', 'Lotus'],
+      2: ['Acorn', 'Amstrad', 'Commodore'],
+      3: ['Dragon Data', 'Oric', 'Psion'],
+    },
+  },
+  {
+    categories: ['games', 'century20', 'americas', 'real', 'geek'],
+    question: 'Как называлась приставка Fairchild 1976 года — первая с картриджами на микропроцессоре?',
+    tags: ['fairchild', '1976'],
+    correct: 'Channel F',
+    wrong: {
+      1: ['Pong', 'Odyssey', 'Telstar'],
+      2: ['Atari 2600', 'Intellivision', 'ColecoVision'],
+      3: ['Studio II', 'Arcadia 2001', 'Bally Astrocade'],
+    },
+  },
+  {
+    categories: ['games', 'century20', 'asia', 'real', 'geek'],
+    question: 'Какая японская компания выпустила аркаду 1978 года о нашествии пришельцев?',
+    tags: ['aliens', 'company'],
+    correct: 'Taito',
+    wrong: {
+      1: ['Toyota', 'Sony', 'Canon'],
+      2: ['Namco', 'Sega', 'Konami'],
+      3: ['Irem', 'Data East', 'SNK'],
+    },
+  },
+  {
+    categories: ['games', 'century20', 'asia', 'real', 'geek'],
+    question: 'Кто создал аркаду 1978 года о нашествии пришельцев?',
+    tags: ['creator', 'aliens'],
+    correct: 'Томохиро Нисикадо',
+    wrong: {
+      1: ['Сигэру Миямото', 'Тору Иватани', 'Хидэо Кодзима'],
+      2: ['Ёсихиса Кисимото', 'Ёдзи Исии', 'Юдзи Нака'],
+      3: ['Кацухиро Харада', 'Ёсики Окамото', 'Хироси Ямаути'],
+    },
+  },
+  {
+    categories: ['games', 'century20', 'asia', 'real', 'geek'],
+    question: 'Кто придумал аркаду о жёлтом поедателе точек?',
+    tags: ['creator', 'dots'],
+    correct: 'Тору Иватани',
+    wrong: {
+      1: ['Сигэру Миямото', 'Хаяо Миядзаки', 'Гумпэй Ёкои'],
+      2: ['Томохиро Нисикадо', 'Сатору Ивата', 'Масая Накамура'],
+      3: ['Сигэки Тойама', 'Юдзи Нака', 'Кэндзи Эно'],
+    },
+  },
+  {
+    categories: ['games', 'century20', 'americas', 'real', 'geek'],
+    question: 'Как назывался иск 1983 года, где киностудия обвиняла Nintendo в копировании Кинг-Конга?',
+    tags: ['lawsuit', 'kong'],
+    correct: 'Universal против Nintendo',
+    wrong: {
+      1: ['Годзилла против Конга', 'Дисней против Пиксара', 'Марио против Луиджи'],
+      2: ['Atari против Nintendo', 'Sega против Accolade', 'Magnavox против Atari'],
+      3: ['Tengen против Nintendo', 'Galoob против Nintendo', 'Sony против Bleem'],
+    },
+  },
+  {
+    categories: ['games', 'century20', 'americas', 'real', 'geek'],
+    question: 'Какой юрист выиграл для Nintendo иск о Кинг-Конге?',
+    tags: ['lawyer', 'kong'],
+    correct: 'Джон Кирби',
+    wrong: {
+      1: ['Перри Мейсон', 'Сол Гудман', 'Аттикус Финч'],
+      2: ['Говард Линкольн', 'Минору Аракава', 'Реджи Фис-Эме'],
+      3: ['Пол Шапиро', 'Ли Фрейман', 'Майк Арена'],
+    },
+  },
+  {
+    categories: ['games', 'century20', 'americas', 'real', 'geek'],
+    question: 'В честь кого назван усатый водопроводчик Nintendo?',
+    tags: ['named', 'plumber'],
+    correct: 'Арендодателя Nintendo в США',
+    wrong: {
+      1: ['Итальянского повара', 'Певца Ланца', 'Римского императора'],
+      2: ['Брата Миямото', 'Сантехника из Киото', 'Футболиста'],
+      3: ['Президента Nintendo', 'Пиццерии', 'Автогонщика Андретти'],
+    },
+  },
+  {
+    categories: ['games', 'century20', 'asia', 'real', 'geek'],
+    question: 'Как называли усатого водопроводчика в его первой игре 1981 года?',
+    tags: ['original', 'name'],
+    correct: 'Джампмен',
+    wrong: {
+      1: ['Пиццамен', 'Плаваман', 'Кирпичмен'],
+      2: ['Луиджи', 'Варио', 'Мистер Видео'],
+      3: ['Санто', 'Джимми', 'Попай'],
+    },
+  },
+
+  // Money
+  {
+    categories: ['money', 'abstract'],
+    question: 'Как называется кривая неравенства доходов в разные периоды роста, похожая на перевёрнутую U?',
+    tags: ['inverted u', 'inequality'],
+    correct: 'Кривая Кузнеца',
+    wrong: {
+      1: ['Кривая Лаффера', 'Кривое зеркало', 'Кривая улыбка'],
+      2: ['Кривая Лоренца', 'Кривая Филлипса', 'Кривая Энгеля'],
+      3: ['Кривая Беверидж', 'Кривая Гэтсби', 'Кривая слона'],
+    },
+  },
+  {
+    categories: ['money', 'abstract'],
+    question: 'Как называется парадокс, при котором экспорт США оказался трудоёмким, а не капиталоёмким?',
+    tags: ['exports', 'labor'],
+    correct: 'Парадокс Леонтьева',
+    wrong: {
+      1: ['Парадокс лжеца', 'Парадокс кота', 'Парадокс близнецов'],
+      2: ['Парадокс Джевонса', 'Парадокс бережливости', 'Парадокс Гиффена'],
+      3: ['Парадокс Солоу', 'Парадокс Эджуорта', 'Парадокс Триффина'],
+    },
+  },
+  {
+    categories: ['money', 'abstract'],
+    question: 'Как называется дилемма резервной валюты, которой нужен постоянный дефицит торговли страны-эмитента?',
+    tags: ['reserve currency'],
+    correct: 'Дилемма Триффина',
+    wrong: {
+      1: ['Дилемма заключённого', 'Дилемма дикобраза', 'Буриданов осёл'],
+      2: ['Невозможная троица', 'Ловушка ликвидности', 'Парадокс Леонтьева'],
+      3: ['Парадокс Солоу', 'Закон Грешема', 'Эффект Фишера'],
+    },
+  },
+  {
+    categories: ['money', 'abstract'],
+    question: 'Как называется невозможность одновременно иметь фиксированный курс, свободный капитал и независимую ставку?',
+    tags: ['fixed rate', 'capital'],
+    correct: 'Невозможная троица',
+    wrong: {
+      1: ['Святая троица', 'Три мушкетёра', 'Три богатыря'],
+      2: ['Дилемма Триффина', 'Ловушка ликвидности', 'Парадокс Леонтьева'],
+      3: ['Квадрат Калдора', 'Треугольник Оукена', 'Пентагон Манделла'],
+    },
+  },
+  {
+    categories: ['money', 'abstract'],
+    question: 'Как называется закон связи роста безработицы и падения ВВП?',
+    tags: ['unemployment', 'gdp'],
+    correct: 'Закон Оукена',
+    wrong: {
+      1: ['Закон Ома', 'Закон Мура', 'Закон Мерфи'],
+      2: ['Закон Сэя', 'Закон Грешема', 'Закон Вагнера'],
+      3: ['Закон Энгеля', 'Закон Гудхарта', 'Закон Тирлуолла'],
+    },
+  },
+  {
+    categories: ['money', 'abstract'],
+    question: 'Как называется закон, что показатель, ставший целью, перестаёт быть хорошим показателем?',
+    tags: ['target', 'indicator'],
+    correct: 'Закон Гудхарта',
+    wrong: {
+      1: ['Закон Мерфи', 'Закон подлости', 'Закон бутерброда'],
+      2: ['Закон Грешема', 'Закон Оукена', 'Закон Сэя'],
+      3: ['Закон Кэмпбелла', 'Закон Паркинсона', 'Закон Вагнера'],
+    },
+  },
+  {
+    categories: ['money', 'europe', 'century20', 'real'],
+    question: 'Как называется модель экономического роста с технологическим прогрессом 1956 года?',
+    tags: ['growth', '1956'],
+    correct: 'Модель Солоу',
+    wrong: {
+      1: ['Модель Барби', 'Модель самолёта', 'Модель атома'],
+      2: ['Модель Харрода — Домара', 'Модель Рамсея', 'Модель Ромера'],
+      3: ['Модель Лукаса', 'Модель Кальдора', 'Модель Узавы'],
+    },
+  },
+  {
+    categories: ['money', 'europe', 'century20', 'real'],
+    question: 'Как называется модель IS-LM, связанная с именем британского экономиста?',
+    tags: ['is-lm', 'model'],
+    correct: 'Модель Хикса',
+    wrong: {
+      1: ['Модель Бэкхема', 'Модель Битлз', 'Модель Ньютона'],
+      2: ['Модель Солоу', 'Модель Манделла — Флеминга', 'Модель Кейнса'],
+      3: ['Модель Харрода', 'Модель Калдора', 'Модель Робинсон'],
+    },
+  },
+  {
+    categories: ['money', 'europe', 'modernAge', 'real'],
+    question: 'Как называется теория сравнительных преимуществ во внешней торговле, по автору?',
+    tags: ['comparative advantage'],
+    correct: 'Теория Рикардо',
+    wrong: {
+      1: ['Теория Дарвина', 'Теория Эйнштейна', 'Теория струн'],
+      2: ['Теория Смита', 'Теория Хекшера — Олина', 'Теория Портера'],
+      3: ['Теория Линдера', 'Теория Вернона', 'Теория Кругмана'],
+    },
+  },
+  {
+    categories: ['money', 'europe', 'modernAge', 'real'],
+    question: 'Какой экономист предсказал, что население обгонит производство пищи?',
+    tags: ['population', 'food'],
+    correct: 'Томас Мальтус',
+    wrong: {
+      1: ['Чарльз Диккенс', 'Шекспир', 'Ньютон'],
+      2: ['Адам Смит', 'Давид Рикардо', 'Джон Милль'],
+      3: ['Уильям Годвин', 'Джеремия Бентам', 'Нассау Сениор'],
+    },
+  },
+
+  // Transport
+  {
+    categories: ['transport', 'abstract'],
+    question: 'Как называется эффект, при котором у самой поверхности подъёмная сила крыла резко растёт?',
+    tags: ['surface', 'lift'],
+    correct: 'Экранный эффект',
+    wrong: {
+      1: ['Эффект бабочки', 'Эффект плацебо', 'Эффект Моцарта'],
+      2: ['Эффект Магнуса', 'Эффект Коанда', 'Эффект Вентури'],
+      3: ['Эффект Доплера', 'Эффект Бернулли', 'Эффект Прандтля'],
+    },
+  },
+  {
+    categories: ['transport', 'abstract'],
+    question: 'Как называется принцип проектирования фюзеляжа с «осиной талией» для снижения сопротивления на трансзвуке?',
+    tags: ['area rule', 'transonic'],
+    correct: 'Правило площадей',
+    wrong: {
+      1: ['Правило буравчика', 'Правило правой руки', 'Правило Буратино'],
+      2: ['Число Маха', 'Закон Бернулли', 'Эффект Коанда'],
+      3: ['Правило Кюхемана', 'Правило Прандтля', 'Правило Глауэрта'],
+    },
+  },
+  {
+    categories: ['transport', 'cis', 'century20', 'real'],
+    question: 'Кто из авиаконструкторов создал МиГ вместе с Гуревичем?',
+    tags: ['mig', 'designer'],
+    correct: 'Артём Микоян',
+    wrong: {
+      1: ['Илья Муромец', 'Икар', 'Карлсон'],
+      2: ['Андрей Туполев', 'Павел Сухой', 'Сергей Ильюшин'],
+      3: ['Ростислав Беляков', 'Семён Лавочкин', 'Николай Поликарпов'],
+    },
+  },
+  {
+    categories: ['transport', 'cis', 'century20', 'real'],
+    question: 'Как называлась первая советская серийная модель троллейбуса 1933 года?',
+    tags: ['first', 'trolleybus'],
+    correct: 'ЛК-1',
+    wrong: {
+      1: ['Чебурашка', 'Колобок', 'Тройка'],
+      2: ['ЗиУ-5', 'ЗиУ-9', 'МТБ-82'],
+      3: ['ЯТБ-1', 'ЛК-2', 'ТБЭС'],
+    },
+  },
+  {
+    categories: ['transport', 'europe', 'modernAge', 'real'],
+    question: 'Как назывался первый в мире паровоз Тревитика, проехавший по рельсам в 1804 году?',
+    tags: ['1804', 'trevithick'],
+    correct: '«Пенидаррен»',
+    wrong: {
+      1: ['«Чайник»', '«Самовар»', '«Утюг»'],
+      2: ['«Ракета»', '«Локомоушн»', '«Пыхтящий Билли»'],
+      3: ['«Кэтч-ми-ху-кэн»', '«Саламанка»', '«Блюхер»'],
+    },
+  },
+  {
+    categories: ['transport', 'cis', 'century20', 'real'],
+    question: 'Какой авиаконструктор создал штурмовик Ил-2?',
+    tags: ['il-2', 'designer'],
+    correct: 'Сергей Ильюшин',
+    wrong: {
+      1: ['Илья Муромец', 'Икар', 'Карлсон'],
+      2: ['Андрей Туполев', 'Павел Сухой', 'Олег Антонов'],
+      3: ['Семён Лавочкин', 'Владимир Петляков', 'Георгий Бериев'],
+    },
+  },
+  {
+    categories: ['transport', 'americas', 'century20', 'real'],
+    question: 'Как назывался первый в мире серийный вертолёт 1942 года?',
+    tags: ['sikorsky', '1942'],
+    correct: 'R-4',
+    wrong: {
+      1: ['Ковёр-летун', 'Ступа', 'Метла'],
+      2: ['VS-300', 'S-55', 'UH-1'],
+      3: ['S-51', 'H-5', 'R-6'],
+    },
+  },
+  {
+    categories: ['transport', 'europe', 'century21', 'real'],
+    question: 'В каком году сверхзвуковой лайнер British Airways совершил последний рейс?',
+    tags: ['supersonic', 'last flight'],
+    correct: '2003',
+    wrong: {
+      1: ['1066', '1812', '2077'],
+      2: ['1976', '1990', '2015'],
+      3: ['2000', '2001', '2005'],
+    },
+  },
+  {
+    categories: ['transport', 'abstract'],
+    question: 'Как называется угол атаки, при котором начинается срыв потока с крыла?',
+    tags: ['stall', 'angle'],
+    correct: 'Критический',
+    wrong: {
+      1: ['Прямой', 'Тупой', 'Острый'],
+      2: ['Нулевой', 'Посадочный', 'Взлётный'],
+      3: ['Балансировочный', 'Установочный', 'Стояночный'],
+    },
+  },
+  {
+    categories: ['transport', 'abstract'],
+    question: 'Как называется самопроизвольное нарастающее колебание крыла от набегающего потока?',
+    tags: ['wing', 'oscillation'],
+    correct: 'Флаттер',
+    wrong: {
+      1: ['Икота', 'Чихание', 'Зевота'],
+      2: ['Бафтинг', 'Штопор', 'Сваливание'],
+      3: ['Шимми', 'Реверс', 'Дивергенция'],
+    },
+  },
+
+  // Holidays
+  {
+    categories: ['holidays', 'europe', 'medieval', 'real', 'folk'],
+    question: 'Как называется ночь на 1 мая, когда, по поверью, слетаются ведьмы?',
+    tags: ['witches', 'may night'],
+    correct: 'Вальпургиева ночь',
+    wrong: {
+      1: ['Ночь музеев', 'Ночь кино', 'Ночь пижам'],
+      2: ['Самайн', 'Бельтайн', 'Купала'],
+      3: ['Йоль', 'Остара', 'Лита'],
+    },
+  },
+  {
+    categories: ['holidays', 'asia', 'real', 'mass'],
+    question: 'Как называется японский праздник любования луной?',
+    tags: ['moon viewing'],
+    correct: 'Цукими',
+    wrong: {
+      1: ['Хэллоуин', 'Масленица', 'Ханука'],
+      2: ['Ханами', 'Обон', 'Танабата'],
+      3: ['Момидзигари', 'Сэцубун', 'Хиган'],
+    },
+  },
+  {
+    categories: ['holidays', 'asia', 'real', 'mass'],
+    question: 'Как называется буддийский праздник рождения и просветления Будды?',
+    tags: ['buddha', 'birth'],
+    correct: 'Весак',
+    wrong: {
+      1: ['Хэллоуин', 'Ханука', 'Холи'],
+      2: ['Дивали', 'Навратри', 'Лойкратонг'],
+      3: ['Магха Пуджа', 'Асалха Пуджа', 'Ок Пханса'],
+    },
+  },
+  {
+    categories: ['holidays', 'europe', 'real', 'mass'],
+    question: 'Какой праздник 30 ноября посвящён небесному покровителю Шотландии?',
+    tags: ['patron', 'november 30'],
+    correct: 'День святого Андрея',
+    wrong: {
+      1: ['День сурка', 'День пиццы', 'День носков'],
+      2: ['День святого Патрика', 'День святого Георгия', 'Ночь Бёрнса'],
+      3: ['День святого Давида', 'День святого Колумбы', 'Хогманай'],
+    },
+  },
+  {
+    categories: ['holidays', 'cis', 'real', 'folk'],
+    question: 'Как называли вечера Святок до Васильева дня?',
+    tags: ['svyatki', 'evenings'],
+    correct: 'Святые вечера',
+    wrong: {
+      1: ['Весёлые старты', 'Голубые огоньки', 'Танцы'],
+      2: ['Страшные вечера', 'Колядки', 'Посиделки'],
+      3: ['Щедрые вечера', 'Ведьмины вечера', 'Гадальные вечера'],
+    },
+  },
+  {
+    categories: ['holidays', 'cis', 'real', 'folk'],
+    question: 'Как называли праздник окончания летних работ 14 сентября — «Семён…»?',
+    tags: ['september 14', 'semyon'],
+    correct: 'Летопроводец',
+    wrong: {
+      1: ['Зимоловец', 'Морозник', 'Снегопад'],
+      2: ['Столпник', 'Пустынник', 'Мученик'],
+      3: ['Пролетник', 'Осенник', 'Ветродуй'],
+    },
+  },
+  {
+    categories: ['holidays', 'europe', 'medieval', 'real', 'high'],
+    question: 'Какой праздник в честь «тела Господня» сопровождался процессиями в средневековой Европе?',
+    tags: ['procession', 'medieval'],
+    correct: 'Корпус Кристи',
+    wrong: {
+      1: ['Ханука', 'Холи', 'Ханами'],
+      2: ['Пасха', 'Троица', 'Вознесение'],
+      3: ['Сретение', 'Благовещение', 'Богоявление'],
+    },
+  },
+  {
+    categories: ['holidays', 'cis', 'real', 'folk'],
+    question: 'Какого числа в народе отмечали Николу Вешнего?',
+    tags: ['nikola', 'spring'],
+    correct: '22 мая',
+    wrong: {
+      1: ['1 апреля', '31 июня', '30 февраля'],
+      2: ['19 декабря', '9 мая', '7 января'],
+      3: ['6 мая', '12 июня', '2 августа'],
+    },
+  },
+  {
+    categories: ['holidays', 'asia', 'real', 'mass'],
+    question: 'Как называется тайский праздник пускания по воде корзинок со свечами?',
+    tags: ['thai', 'floating baskets'],
+    correct: 'Лойкратонг',
+    wrong: {
+      1: ['Холи', 'Ханука', 'Дивали'],
+      2: ['Сонгкран', 'Тет', 'Навруз'],
+      3: ['Йи Пенг', 'Ок Пханса', 'Маха Пуджа'],
+    },
+  },
+  {
+    categories: ['holidays', 'asia', 'real', 'mass'],
+    question: 'Как называется мьянманский праздник огней в октябре?',
+    tags: ['myanmar', 'lights'],
+    correct: 'Тхадингьют',
+    wrong: {
+      1: ['Холи', 'Ханука', 'Тет'],
+      2: ['Тинджан', 'Дивали', 'Лойкратонг'],
+      3: ['Тазаунмон', 'Пи Май', 'Ок Пханса'],
+    },
+  },
+
+  // Language
+  {
+    categories: ['language', 'abstract'],
+    question: 'Как называется слово, обладающее свойством, которое само называет, как «пятисложное»?',
+    tags: ['describes itself'],
+    correct: 'Автологичное',
+    wrong: {
+      1: ['Пушистое', 'Солёное', 'Квадратное'],
+      2: ['Гетерологичное', 'Омонимичное', 'Синонимичное'],
+      3: ['Рекурсивное', 'Тавтологичное', 'Плеонастичное'],
+    },
+  },
+  {
+    categories: ['language', 'abstract'],
+    question: 'Как называется предложение, содержащее все буквы алфавита?',
+    tags: ['all letters', 'sentence'],
+    correct: 'Панграмма',
+    wrong: {
+      1: ['Кочерга', 'Валенок', 'Самокат'],
+      2: ['Анаграмма', 'Палиндром', 'Липограмма'],
+      3: ['Тавтограмма', 'Акростих', 'Логогриф'],
+    },
+  },
+  {
+    categories: ['language', 'abstract'],
+    question: 'Как называется текст без одной из букв алфавита?',
+    tags: ['without a letter'],
+    correct: 'Липограмма',
+    wrong: {
+      1: ['Пельмень', 'Ватрушка', 'Тапок'],
+      2: ['Панграмма', 'Анаграмма', 'Тавтограмма'],
+      3: ['Палиндром', 'Акростих', 'Логогриф'],
+    },
+  },
+  {
+    categories: ['language', 'abstract'],
+    question: 'Как называется текст, где все слова начинаются с одной буквы?',
+    tags: ['same first letter'],
+    correct: 'Тавтограмма',
+    wrong: {
+      1: ['Кочерга', 'Батон', 'Сосулька'],
+      2: ['Панграмма', 'Липограмма', 'Анаграмма'],
+      3: ['Анафора', 'Акростих', 'Палиндром'],
+    },
+  },
+  {
+    categories: ['language', 'abstract'],
+    question: 'Как называется наука о жестах и мимике как средствах общения?',
+    tags: ['gestures', 'science'],
+    correct: 'Кинесика',
+    wrong: {
+      1: ['Кулинария', 'Вязание', 'Шахматы'],
+      2: ['Проксемика', 'Паралингвистика', 'Семиотика'],
+      3: ['Окулесика', 'Гаптика', 'Хронемика'],
+    },
+  },
+  {
+    categories: ['language', 'abstract'],
+    question: 'Как называется наука о знаках и знаковых системах?',
+    tags: ['signs', 'science'],
+    correct: 'Семиотика',
+    wrong: {
+      1: ['Кулинария', 'Вязание', 'Шахматы'],
+      2: ['Семантика', 'Лингвистика', 'Синтаксис'],
+      3: ['Прагматика', 'Герменевтика', 'Логика'],
+    },
+  },
+  {
+    categories: ['language', 'abstract'],
+    question: 'Как называется раздел ономастики о кличках животных?',
+    tags: ['animal names'],
+    correct: 'Зоонимика',
+    wrong: {
+      1: ['Кулинария', 'Вязание', 'Шахматы'],
+      2: ['Топонимика', 'Антропонимика', 'Этнонимика'],
+      3: ['Фитонимика', 'Космонимика', 'Хрематонимика'],
+    },
+  },
+  {
+    categories: ['language', 'abstract'],
+    question: 'Как называется смягчающая замена резкого слова, например «пожилой» вместо «старый»?',
+    tags: ['softening', 'word'],
+    correct: 'Эвфемизм',
+    wrong: {
+      1: ['Кочерга', 'Ватрушка', 'Тапок'],
+      2: ['Метафора', 'Гипербола', 'Эпитет'],
+      3: ['Дисфемизм', 'Литота', 'Перифраз'],
+    },
+  },
+  {
+    categories: ['language', 'abstract'],
+    question: 'Как называется зеркальный повтор: «есть, чтобы жить, а не жить, чтобы есть»?',
+    tags: ['mirrored phrase'],
+    correct: 'Хиазм',
+    wrong: {
+      1: ['Пельмень', 'Сосулька', 'Самокат'],
+      2: ['Анафора', 'Градация', 'Инверсия'],
+      3: ['Эпифора', 'Анадиплосис', 'Симплока'],
+    },
+  },
+  {
+    categories: ['language', 'cis', 'century20', 'real', 'abstract'],
+    question: 'Как называется «надсмысловой» язык футуристов из придуманных слов?',
+    tags: ['futurists', 'invented words'],
+    correct: 'Заумь',
+    wrong: {
+      1: ['Пельмень', 'Валенок', 'Кочерга'],
+      2: ['Арго', 'Сленг', 'Эсперанто'],
+      3: ['Глоссолалия', 'Волапюк', 'Пиджин'],
     },
   },
 ];

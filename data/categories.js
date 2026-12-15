@@ -5,6 +5,8 @@
 // so ids are unique across all types.
 // required: every question has at least one category of this type.
 // A category may exist before its questions are written.
+// A group is a category with `members`: ids of categories of the same type, or of other groups.
+// Questions never list a group; a question is in a group if it is in any of its members.
 const CATEGORY_TYPES = [
   {
     id: 'topic',
@@ -22,6 +24,26 @@ const CATEGORY_TYPES = [
         name: 'География',
         description: 'Страны, столицы, реки, горы и океаны.',
         icon: 'categories/geography.png',
+        members: ['countries', 'nature'],
+      },
+      {
+        id: 'countries',
+        name: 'Страны и города',
+        description: 'Столицы, государства, города, границы и достопримечательности.',
+        icon: 'categories/countries.png',
+      },
+      {
+        id: 'nature',
+        name: 'Природа Земли',
+        description: 'Материки, горы, реки, озёра, моря, пустыни и острова.',
+        icon: 'categories/nature.png',
+      },
+      {
+        id: 'culture',
+        name: 'Культура',
+        description: 'Литература, кино, музыка и видеоигры.',
+        icon: 'categories/culture.png',
+        members: ['literature', 'cinema', 'music', 'games'],
       },
       {
         id: 'literature',
@@ -44,8 +66,34 @@ const CATEGORY_TYPES = [
       {
         id: 'science',
         name: 'Наука',
-        description: 'Открытия, учёные, изобретения и законы природы.',
+        description: 'Естественные науки и космос.',
         icon: 'categories/science.png',
+        members: ['natural', 'space'],
+      },
+      {
+        id: 'natural',
+        name: 'Естественные науки',
+        description: 'Физика, химия и биология.',
+        icon: 'categories/natural.png',
+        members: ['physics', 'chemistry', 'biology'],
+      },
+      {
+        id: 'physics',
+        name: 'Физика',
+        description: 'Законы природы, силы, свет, звук, электричество и физики.',
+        icon: 'categories/physics.png',
+      },
+      {
+        id: 'chemistry',
+        name: 'Химия',
+        description: 'Элементы, вещества, реакции и химики.',
+        icon: 'categories/chemistry.png',
+      },
+      {
+        id: 'biology',
+        name: 'Биология',
+        description: 'Клетки, тело человека, растения, генетика и эволюция.',
+        icon: 'categories/biology.png',
       },
       {
         id: 'animals',
@@ -67,9 +115,28 @@ const CATEGORY_TYPES = [
       },
       {
         id: 'beliefs',
-        name: 'Мифы и религии',
-        description: 'Боги, легенды, религии, приметы и гороскопы.',
+        name: 'Вера',
+        description: 'Мифы, религии и поверья.',
         icon: 'categories/beliefs.png',
+        members: ['religion', 'myths', 'superstitions'],
+      },
+      {
+        id: 'myths',
+        name: 'Мифы',
+        description: 'Боги, герои, чудовища и сказочная нечисть.',
+        icon: 'categories/myths.png',
+      },
+      {
+        id: 'religion',
+        name: 'Религия',
+        description: 'Священные книги, пророки, святые, обряды и праздники.',
+        icon: 'categories/religion.png',
+      },
+      {
+        id: 'superstitions',
+        name: 'Поверья',
+        description: 'Приметы, гороскопы, гадания, обереги и народные обычаи.',
+        icon: 'categories/superstitions.png',
       },
       {
         id: 'money',
@@ -82,6 +149,19 @@ const CATEGORY_TYPES = [
         name: 'Космос',
         description: 'Планеты, звёзды, галактики, Вселенная и полёты в космос.',
         icon: 'categories/space.png',
+        members: ['astronomy', 'cosmonautics'],
+      },
+      {
+        id: 'astronomy',
+        name: 'Астрономия',
+        description: 'Планеты, Луна, Солнце, звёзды, галактики и астрономы.',
+        icon: 'categories/astronomy.png',
+      },
+      {
+        id: 'cosmonautics',
+        name: 'Космонавтика',
+        description: 'Космонавты, ракеты, корабли, станции и космические аппараты.',
+        icon: 'categories/cosmonautics.png',
       },
       {
         id: 'transport',
@@ -100,6 +180,18 @@ const CATEGORY_TYPES = [
         name: 'Еда и кухня',
         description: 'Блюда разных стран, продукты и рецепты.',
         icon: 'categories/food.png',
+      },
+      {
+        id: 'holidays',
+        name: 'Праздники и традиции',
+        description: 'Праздники разных стран, обряды, свадьбы и народные обычаи.',
+        icon: 'categories/holidays.png',
+      },
+      {
+        id: 'language',
+        name: 'Язык и слова',
+        description: 'Происхождение слов, фразеологизмы, крылатые выражения, правила и алфавиты.',
+        icon: 'categories/language.png',
       },
     ],
   },
@@ -149,6 +241,12 @@ const CATEGORY_TYPES = [
         description: 'Россия и другие страны бывшего СССР.',
       },
       {
+        id: 'foreign',
+        name: 'Зарубежье',
+        description: 'Всё, кроме стран СНГ.',
+        members: ['europe', 'asia', 'africa', 'americas', 'oceania'],
+      },
+      {
         id: 'europe',
         name: 'Европа',
         description: 'Европа, кроме стран СНГ.',
@@ -193,6 +291,32 @@ const CATEGORY_TYPES = [
         id: 'abstract',
         name: 'Абстрактный',
         description: 'Числа, понятия, правила и законы.',
+      },
+    ],
+  },
+  {
+    id: 'layer',
+    name: 'Пласт культуры',
+    categories: [
+      {
+        id: 'high',
+        name: 'Высокая',
+        description: 'Классика и наука: то, что изучают в школе и вузе и хранят в музеях.',
+      },
+      {
+        id: 'folk',
+        name: 'Народная',
+        description: 'Фольклор: сказки, былины, обряды, поверья и традиции.',
+      },
+      {
+        id: 'mass',
+        name: 'Массовая',
+        description: 'То, что знают все: эстрада, популярное кино, спорт, быт.',
+      },
+      {
+        id: 'geek',
+        name: 'Гиковская',
+        description: 'Игры, фантастика, супергерои, аниме, интернет и молодёжная культура.',
       },
     ],
   },
