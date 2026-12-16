@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- Home Screen web app on iOS: the game background runs under the clock bar -->
+  <!-- Home Screen web app on iOS: an opaque black clock bar, the game starts below it
+       (a translucent bar blurred the top of the game) -->
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <title>Squiz — викторина</title>
-  <!-- Started from the iPhone Home Screen: leave room for the clock bar (see style.css) -->
-  <script>if (navigator.standalone) document.documentElement.classList.add('standalone');</script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
