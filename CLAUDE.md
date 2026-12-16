@@ -1,0 +1,32 @@
+# squiz
+
+A roguelike quiz game in plain HTML/CSS/JS, hosted on GitHub Pages.
+Content (questions, events, UI text) is in Russian; code and comments are in English.
+
+## Working rules
+
+- Never commit or push on your own. The owner commits; commit only on an explicit command
+  («комит и пуш», «закомить»), and one command covers one commit.
+- When asked a question, just answer it. Don't start changing things.
+- Before a larger change to a topic or mechanic, show the current state and a plan, and wait for OK.
+- Keep design decisions in `docs/design.md` (imported below). Record a decision there as soon
+  as it is made, with the date and the reason. Don't record guesses as decisions: unsure items
+  go to "Open questions".
+- Don't change the question-selection code unless asked.
+
+## Question content rules
+
+- Pixabay `tags` are English and taken from the question, never from the answer.
+- Every option (correct and wrong) is at most 28 characters.
+- No wrong option may be correct or a synonym of the answer.
+- No sound-alike wrong options (they are an indirect hint).
+- Using the answer in the question, or mentioning another question's answer, is fine.
+- The same answer for different questions is fine if the facts differ. Only the same fact
+  (even reworded or reversed) is a duplicate.
+- Wrong options: level 1 absurd, level 2 sensible, level 3 tricky; three each.
+- Culture layer (high / folk / mass / geek) only where culture applies; never list `foreign`.
+- Avoid sensitive Russian politics after 2000.
+- Delete questions only for strong reasons: duplicates, objectively bad questions, too many
+  of the same template. Never just for being hard.
+
+@docs/design.md
