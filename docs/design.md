@@ -15,6 +15,8 @@ to any section; each decision carries the date it was made.
 - **60–80 is the main playing mass** and must hold interesting questions. (2026-12-16)
 - History eras and games may lack fillers; that is fine. (2026-12-16)
 - Global `knownBy` calibration is postponed; fix only gross errors for now. (2026-12-16)
+- Many mechanics are fine: the player meets them one at a time, at the moment they happen
+  ("this kind of question", "this action"), not all at once. (2026-12-16)
 
 ## Run
 
@@ -72,15 +74,19 @@ data) and "guess the year" (slider, reuses the events base). (2026-12-16)
 
 ## Floor progress bar
 
+First step, done (2026-12-16): the bar shows only the floor's questions (green/red/grey
+segments); event marks between questions were removed, effects are not on the bar.
+
 New look (2026-12-16):
 - Made of segments, one per question, all of the same width and height.
 - Tall enough to fit an icon in the middle of a segment. The icon marks special
   questions (special question types).
 - The bar is desaturated; answered segments fill green (correct) or red (wrong).
 - Red/green alone is enough: the game is made for family, colour-blind support is not a goal.
-- An unanswered segment is one of several shades of grey by the question's difficulty;
-  after the answer it fills with the matching shade of green or red. Brightness/saturation
-  tells the level. (2026-12-16)
+- One tone everywhere: the road ahead is one grey, answered segments one green or one red
+  (a pure red, not orange). Difficulty is not shown on the bar. Colour comes only from the
+  special-question icons, which are multi-coloured, emoji-like. (2026-12-16) Earlier tries with
+  difficulty shades (5, then 3 tones) looked too motley.
 - A topic "train" (a run of consecutive questions from one topic) has a blue frame around
   its segments. (2026-12-16)
 - Trains can be by other category kinds too; the frame colour tells the kind:
@@ -88,6 +94,11 @@ New look (2026-12-16):
 - Trains may overlap in theory (a question can be in two trains at once). (2026-12-16)
 - Overlapping trains are drawn as nested frames: the second frame sits inside the first,
   a couple of pixels in. (2026-12-16)
+
+## Choices and the timer
+
+- Choices (topic for a train, trap curse, shop, path) happen before the next question
+  starts, so the timer is not running then. (2026-12-16)
 
 ## Path choice
 
@@ -153,7 +164,11 @@ New look (2026-12-16):
   assortment (fixed or random)? Can it sell buffs too?
 - Active consumables: which three join the dice? Likely a bomb that does 50/50 (the
   current `half`) (2026-12-16, not final). For the other two even the mechanics are open
-  (candidates: the current `time`, `torch`; a picture hint; an "audience poll").
+  (candidates: the current `time`, `torch`; a picture hint; an "audience poll"; a
+  "topic" consumable that starts a topic train on demand, idea of 2026-12-16). Questions
+  follow each other with no pause, so the topic consumable would be used during a
+  question and replace it, like the dice; the topic choice comes before the new question
+  starts.
 - Second chance: is the chosen wrong option removed (surely yes)? Does the timer restart?
   Is gold paid for a correct second try? Is there a cap on shields held? Icon: leaning to
   just a shield, maybe called "щит" (2026-12-16, not final).
@@ -164,13 +179,24 @@ New look (2026-12-16):
   (2026-12-16). Options: on marked segments of the route (2–4 in a row, avoidable by path
   choice); one complication for a whole floor; a "trap" segment where the player picks
   one of two curses (strong and short vs weak and long).
+- Where buffs/debuffs are shown on the question screen is not decided (2026-12-16). Now
+  they sit top right of the keeper; candidates: keep them there, or next to the timer.
+  Not on the consumable row at the bottom (rejected).
 - How other buffs/debuffs are shown on the bar. Proposed: a thin band under the covered
   segments with the effect icon at its start; not agreed. Its colours must not clash with
   the train frames (blue, brown, purple are taken).
 - Typed answer: how strictly to match (case, ё/е, typos, word forms); whether to accept
   alternative spellings listed in the data; how the flag is named.
+- Trains as frames or as strips under the segments (mockup of 2026-12-16 shows both)?
+- Train titles (2026-12-16): the active train categories may be shown as a title instead
+  of on the bar. Two candidates: large at the top, in the free space right of the keeper
+  (stacked when 2–3, smaller); or a line above the picture, always one line (font shrinks
+  when 2–3). The counter (questions left) always sits to the right of the name. Not above
+  the question text (rejected).
+- The bar mockups still felt overloaded (2026-12-16). Should the bar show less: only
+  grey/green/red, special icons and the current marker, with trains and effects shown in
+  the question card instead?
 - Progress bar: are special icons visible ahead of time or only on arrival? How is the
-  current segment marked? What if a floor has too many segments for a phone width? What
-  replaces the current event marks between questions?
+  current segment marked? What if a floor has too many segments for a phone width?
 - Scouted question: how many pictures / categories / words are revealed? How often does
   this type come up? In the mixed kind, is the mix the same for both candidates?

@@ -548,37 +548,6 @@ button {
   background: rgba(255, 255, 255, 0.1);
 }
 
-/* An event between two questions: "?" ahead, a plain grey square once passed */
-.enemy-bar .event-mark {
-  flex: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
-  background: var(--accent);
-  color: var(--ink);
-  font-size: 0.625rem;
-  font-weight: 800;
-  line-height: 14px;
-  text-align: center;
-}
-
-.enemy-bar .event-mark.topic {
-  background: var(--topic);
-}
-
-.enemy-bar .event-mark.gift {
-  background: var(--good);
-}
-
-.enemy-bar .event-mark.curse {
-  background: var(--bad);
-}
-
-.enemy-bar .event-mark.passed {
-  background: rgba(255, 255, 255, 0.25);
-  color: transparent;
-}
-
 .enemy-bar .segment::before {
   content: '';
   display: block;

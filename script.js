@@ -761,9 +761,8 @@ function renderEnemy() {
   renderFloorBar();
 }
 
-// One segment per question of the floor, green for a right answer and red for a wrong one,
-// with a small square between segments where an event happens, coloured by its kind
-// (a yellow "?" for a hidden one); once passed it turns plain grey.
+// One segment per question of the floor, green for a right answer and red for a wrong one.
+// Events between questions are not marked: the bar shows only the floor's questions.
 function renderFloorBar() {
   const { layout } = state;
   if (el.enemyProgress.dataset.layout !== String(layout.id)) {
@@ -773,24 +772,12 @@ function renderFloorBar() {
       const segment = document.createElement('span');
       segment.className = 'segment';
       parts.push(segment);
-      const event = layout.events.find((e) => e.after === i);
-      if (event) {
-        const mark = document.createElement('span');
-        mark.className = `event-mark ${event.hidden ? 'hidden-kind' : event.kind}`;
-        mark.dataset.after = i;
-        mark.textContent = event.hidden ? '?' : '';
-        mark.title = event.hidden ? 'Неизвестное событие' : EVENT_KINDS[event.kind].title;
-        parts.push(mark);
-      }
     }
     el.enemyProgress.replaceChildren(...parts);
   }
   el.enemyProgress.querySelectorAll('.segment').forEach((segment, i) => {
     segment.classList.toggle('right', state.results[i] === true);
     segment.classList.toggle('wrong', state.results[i] === false);
-  });
-  el.enemyProgress.querySelectorAll('.event-mark').forEach((mark) => {
-    mark.classList.toggle('passed', state.progress >= Number(mark.dataset.after));
   });
 }
 
