@@ -54,14 +54,25 @@ button {
   overflow: hidden;
 }
 
+/* Room kept on top for the iPhone clock bar. Only the Home Screen app runs under it (its
+   blur shows just the background); in the browser the page already starts below it.
+   The standalone class is set in index.html. */
+:root {
+  --top-inset: 0px;
+}
+
+.standalone {
+  --top-inset: env(safe-area-inset-top);
+}
+
 .screen {
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
   gap: var(--gap);
-  /* No room kept for the iPhone clock bar on top: the screens start right at the edge */
-  padding: var(--gap) 0.75rem calc(var(--gap) + env(safe-area-inset-bottom));
+  /* Room for the iPhone clock bar on top (Home Screen app only, see --top-inset) */
+  padding: calc(var(--gap) + var(--top-inset)) 0.75rem calc(var(--gap) + env(safe-area-inset-bottom));
 }
 
 .screen[hidden] {
@@ -82,7 +93,7 @@ button {
 .menu {
   align-items: center;
   gap: 1rem;
-  padding-top: calc(1.5rem + env(safe-area-inset-top));
+  padding-top: calc(1.5rem + var(--top-inset));
   padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
   background: var(--surface);
   text-align: center;
