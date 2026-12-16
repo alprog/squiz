@@ -24,11 +24,26 @@
       </div>
       <button id="play" type="button" class="primary big">Играть</button>
       <button id="open-stats" type="button" class="secondary">Статистика</button>
+      <button id="open-settings" type="button" class="secondary">Настройки</button>
       <!-- Debug: start from any floor. Shown only with ?debug in the address. -->
       <div id="debug" class="debug" hidden>
         <select id="debug-floor" aria-label="Этаж"></select>
         <button id="debug-start" type="button" class="secondary">Старт с этажа</button>
       </div>
+    </section>
+
+    <section id="screen-settings" class="screen settings" hidden>
+      <h2 class="stats-title">Настройки</h2>
+      <div class="settings-body">
+        <div class="setting">
+          <div class="setting-label">Прогрессбар <span class="setting-hint">(на ПК: клавиша F)</span></div>
+          <div id="setting-bar" class="setting-options">
+            <button type="button" data-value="normal">Обычный</button>
+            <button type="button" data-value="extended">Расширенный</button>
+          </div>
+        </div>
+      </div>
+      <button id="settings-back" type="button" class="secondary">В меню</button>
     </section>
 
     <section id="screen-stats" class="screen stats" hidden>

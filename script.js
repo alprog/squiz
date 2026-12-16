@@ -15,6 +15,7 @@ const NEXT_DELAY_WRONG_MS = 2200;
 const START_ABILITIES = { half: 2, time: 1, swap: 1, torch: 1 };
 const RECORD_KEY = 'squiz.record';
 const STATS_KEY = 'squiz.stats';
+const SETTINGS_KEY = 'squiz.settings';
 // A character sometimes asks a question one level above or below its own.
 const LEVEL_UP_CHANCE = 0.25;
 const LEVEL_DOWN_CHANCE = 0.15;
@@ -39,7 +40,11 @@ const el = {
     game: document.getElementById('screen-game'),
     event: document.getElementById('screen-event'),
     stats: document.getElementById('screen-stats'),
+    settings: document.getElementById('screen-settings'),
   },
+  openSettings: document.getElementById('open-settings'),
+  settingsBack: document.getElementById('settings-back'),
+  settingBar: document.getElementById('setting-bar'),
   openStats: document.getElementById('open-stats'),
   statsBody: document.getElementById('stats-body'),
   statsBack: document.getElementById('stats-back'),
@@ -511,6 +516,48 @@ function showMenu() {
   showScreen('menu');
 }
 
+// ---------- Settings ----------
+// Kept in the browser apart from the record and stats, so resetting those keeps them.
+// bar: the floor progress bar, 'normal' or 'extended' (taller, with special icons).
+
+const DEFAULT_SETTINGS = { bar: 'normal' };
+
+function loadSettings() {
+  try {
+    return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY)) };
+  } catch {
+    return { ...DEFAULT_SETTINGS };
+  }
+}
+
+const settings = loadSettings();
+
+function changeSetting(key, value) {
+  settings[key] = value;
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  } catch {
+    // Private mode or full storage: the setting lasts until the page is closed.
+  }
+  applySettings();
+}
+
+function applySettings() {
+  el.enemyProgress.classList.toggle('extended', settings.bar === 'extended');
+  for (const button of el.settingBar.querySelectorAll('button')) {
+    button.classList.toggle('chosen', button.dataset.value === settings.bar);
+  }
+}
+
+function showSettings() {
+  applySettings();
+  showScreen('settings');
+}
+
+function toggleBarMode() {
+  changeSetting('bar', settings.bar === 'extended' ? 'normal' : 'extended');
+}
+
 // ---------- Stats screen ----------
 
 function showStats() {
@@ -821,6 +868,7 @@ function renderEnemy() {
 
 // One segment per question of the floor, green for a right answer and red for a wrong one.
 // Events between questions are not marked: the bar shows only the floor's questions.
+// Special icons (layout.icons[i], an image path) are shown only in the extended bar.
 function renderFloorBar() {
   const { layout } = state;
   if (el.enemyProgress.dataset.layout !== String(layout.id)) {
@@ -836,6 +884,19 @@ function renderFloorBar() {
   el.enemyProgress.querySelectorAll('.segment').forEach((segment, i) => {
     segment.classList.toggle('right', state.results[i] === true);
     segment.classList.toggle('wrong', state.results[i] === false);
+    const src = layout.icons[i];
+    let icon = segment.querySelector('img');
+    if (!src) {
+      icon?.remove();
+      return;
+    }
+    if (!icon) {
+      icon = document.createElement('img');
+      icon.className = 'segment-icon';
+      icon.alt = '';
+      segment.append(icon);
+    }
+    if (icon.getAttribute('src') !== src) icon.src = src;
   });
 }
 
@@ -1141,7 +1202,8 @@ function makeFloorLayout() {
     after += length;
     events.push({ after, kind: drawEventKind(), hidden: Math.random() < HIDDEN_EVENT_CHANCE });
   }
-  return { id: ++layoutId, questions, events };
+  // icons: special icons by question index (none yet; for special question types)
+  return { id: ++layoutId, questions, events, icons: [] };
 }
 
 // The next event kind from the bag: the run never starts with a curse,
@@ -1308,6 +1370,20 @@ if (DEBUG) {
   el.debug.hidden = false;
 }
 el.openStats.addEventListener('click', showStats);
+el.openSettings.addEventListener('click', showSettings);
+el.settingsBack.addEventListener('click', showMenu);
+el.settingBar.addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (button) changeSetting('bar', button.dataset.value);
+});
+// F switches the bar mode on a computer; event.code is the key itself, so it also works
+// with the Russian layout (where it types А).
+document.addEventListener('keydown', (event) => {
+  if (event.code !== 'KeyF' || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+  if (event.target.closest?.('input, textarea, select, [contenteditable]')) return;
+  toggleBarMode();
+});
+applySettings();
 el.statsBack.addEventListener('click', showMenu);
 el.statsReset.addEventListener('click', () => {
   el.resetConfirm.hidden = false;

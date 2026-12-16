@@ -95,6 +95,15 @@ New look (2026-12-16):
 - Overlapping trains are drawn as nested frames: the second frame sits inside the first,
   a couple of pixels in. (2026-12-16)
 
+Two bar modes (2026-12-17):
+- Normal: as now, thin. Extended: a taller bar with room for a special icon in the middle
+  of a segment, shown only where a question is special. For debugging now, maybe later
+  for hard games. Nothing else differs.
+- Switched on a settings screen (opened from the menu) or with the F key on a computer.
+  The choice is kept in the browser.
+- Built 2026-12-17: the floor layout has `icons` (an image path by question index); no
+  special questions exist yet, so the list is empty.
+
 ## Effects on the question screen
 
 - Topics (trains) are shown as text titles in the free space right of the keeper,
