@@ -15,8 +15,6 @@ const NEXT_DELAY_WRONG_MS = 2200;
 const START_ABILITIES = { half: 2, time: 1, swap: 1, torch: 1 };
 const RECORD_KEY = 'squiz.record';
 const STATS_KEY = 'squiz.stats';
-// How long a question waits for its photo before it is shown without it.
-const PHOTO_WAIT_MS = 2500;
 // A character sometimes asks a question one level above or below its own.
 const LEVEL_UP_CHANCE = 0.25;
 const LEVEL_DOWN_CHANCE = 0.15;
@@ -71,6 +69,7 @@ const el = {
   enemyProgress: document.getElementById('enemy-progress'),
   enemySpeech: document.getElementById('enemy-speech'),
   picture: document.getElementById('picture'),
+  pictureFrame: document.querySelector('.picture'),
   timer: document.getElementById('timer'),
   question: document.getElementById('question'),
   answers: document.getElementById('answers'),
@@ -308,24 +307,87 @@ function effectStyle(effect) {
   return effect.powerUnit === 'category' ? 'topic' : effect.kind;
 }
 
-function renderEffects() {
-  const items = state.effects.map((active) => {
+// Topics (category effects) are shown as titles in the game's top row; the other effects
+// are badges on the picture. The talk and event screens show every effect as a badge.
+function isTopicEffect(active) {
+  return EFFECT_BY_ID[active.id].powerUnit === 'category';
+}
+
+// Titles: the first topic is the title, any others are smaller subtitles under it.
+function renderTopicTitles(node, topics) {
+  const lines = topics.map((active, index) => {
     const effect = EFFECT_BY_ID[active.id];
-    const power = active.power ? describePower(effect, active.power) : '';
-    const item = document.createElement('div');
-    item.className = `effect ${effectStyle(effect)}`;
-    item.title = `${effect.name}${power ? ` (${power})` : ''}: ${effect.description} Осталось вопросов: ${active.left}`;
-    const icon = document.createElement('img');
-    // A category effect shows the icon of its category.
-    icon.src = effect.powerUnit === 'category' ? CATEGORY_BY_ID[active.power]?.icon ?? effect.icon : effect.icon;
-    icon.alt = effect.name;
+    const line = document.createElement('div');
+    line.className = `fx-line ${index === 0 ? 'fx-title' : 'fx-sub'}`;
+    line.title = `${effect.name}: ${effect.description} Осталось вопросов: ${active.left}`;
+    // The text sits in its own box, so its full width can be measured
+    const text = document.createElement('span');
+    text.className = 'fx-text';
+    const name = document.createElement('span');
+    name.textContent = CATEGORY_BY_ID[active.power]?.name ?? effect.name;
     const left = document.createElement('span');
-    left.className = 'effect-left';
+    left.className = 'fx-left';
     left.textContent = active.left;
-    item.append(icon, left);
-    return item;
+    text.append(name, left);
+    line.append(text);
+    return line;
   });
-  el.effects.forEach((node) => node.replaceChildren(...items.map((item) => item.cloneNode(true))));
+  node.replaceChildren(...lines);
+  fitTopicTitles(node);
+}
+
+// Font sizes (px): the largest allowed, smaller when the line does not fit the width.
+const TITLE_FONT_MAX = 20;
+const SUBTITLE_FONT_MAX = 14;
+
+function fitTopicTitles(node) {
+  const width = node.clientWidth;
+  if (!width) return; // hidden; the resize observer fits it once shown
+  for (const line of node.children) {
+    const text = line.firstChild;
+    let size = line.classList.contains('fx-title') ? TITLE_FONT_MAX : SUBTITLE_FONT_MAX;
+    line.style.fontSize = `${size}px`;
+    // A few passes: the width does not scale exactly with the font (rounding)
+    for (let pass = 0; pass < 5 && text.getBoundingClientRect().width > width; pass++) {
+      size *= (width / text.getBoundingClientRect().width) * 0.98;
+      line.style.fontSize = `${size}px`;
+    }
+  }
+}
+
+const topicTitleObserver = new ResizeObserver((entries) => {
+  for (const entry of entries) fitTopicTitles(entry.target);
+});
+
+function effectBadge(active) {
+  const effect = EFFECT_BY_ID[active.id];
+  const power = active.power ? describePower(effect, active.power) : '';
+  const item = document.createElement('div');
+  item.className = `effect ${effectStyle(effect)}`;
+  item.title = `${effect.name}${power ? ` (${power})` : ''}: ${effect.description} Осталось вопросов: ${active.left}`;
+  const icon = document.createElement('img');
+  // A category effect shows the icon of its category.
+  icon.src = effect.powerUnit === 'category' ? CATEGORY_BY_ID[active.power]?.icon ?? effect.icon : effect.icon;
+  icon.alt = effect.name;
+  const left = document.createElement('span');
+  left.className = 'effect-left';
+  left.textContent = active.left;
+  item.append(icon, left);
+  return item;
+}
+
+function renderEffects() {
+  const topics = state.effects.filter(isTopicEffect);
+  el.effects.forEach((node) => {
+    if (node.closest('.top')) {
+      renderTopicTitles(node, topics);
+      topicTitleObserver.observe(node); // observing again is a no-op
+    } else if (node.closest('.picture')) {
+      node.replaceChildren(...state.effects.filter((active) => !isTopicEffect(active)).map(effectBadge));
+    } else {
+      node.replaceChildren(...state.effects.map(effectBadge));
+    }
+  });
 }
 
 // ---------- Record ----------
@@ -724,10 +786,6 @@ function releasePending(prepared) {
   state.used.delete(prepared.question);
 }
 
-function delay(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
 // ---------- Rendering ----------
 
 function renderHud() {
@@ -869,9 +927,9 @@ function startRun(floor = 1) {
   }
 }
 
-// Shows the prepared question once its photo is loaded (or after PHOTO_WAIT_MS),
-// then prepares the next one in the background.
-async function nextQuestion() {
+// Shows the prepared question at once; its photo appears whenever it arrives (the frame
+// shimmers until then). Then prepares the next question in the background.
+function nextQuestion() {
   clearTimeout(nextTimeout);
   stopTimer();
   const id = ++roundId;
@@ -886,7 +944,6 @@ async function nextQuestion() {
   speaker = pending.speaker;
   pending = null;
 
-  // Lay the question out hidden, so nothing jumps when it appears.
   el.question.textContent = question.question;
   const count = answerCount();
   let texts = pickAnswers(question, count, answerBias());
@@ -909,24 +966,18 @@ async function nextQuestion() {
   el.picture.removeAttribute('src');
   el.picture.alt = question.tags.join(', ');
   renderTimer(1);
-  el.screens.game.classList.add('waiting');
+  el.pictureFrame.classList.add('loading');
   renderHud();
   renderEffects();
   renderEnemy();
   renderAbilities();
 
-  const url = await Promise.race([photo, delay(PHOTO_WAIT_MS)]);
-  if (id !== roundId) return;
-  if (url) {
-    el.picture.src = url;
-  } else {
-    // Too slow: show the question now and the photo whenever it arrives.
-    photo.then((late) => {
-      if (late && id === roundId) el.picture.src = late;
-    });
-  }
+  photo.then((url) => {
+    if (id !== roundId) return;
+    if (url) el.picture.src = url;
+    el.pictureFrame.classList.remove('loading');
+  });
 
-  el.screens.game.classList.remove('waiting');
   const time = answerTime();
   current = { question, answered: false, time, deadline: Date.now() + time, roundId: id };
   prepareQuestion(1);

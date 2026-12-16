@@ -95,6 +95,18 @@ New look (2026-12-16):
 - Overlapping trains are drawn as nested frames: the second frame sits inside the first,
   a couple of pixels in. (2026-12-16)
 
+## Effects on the question screen
+
+- Topics (trains) are shown as text titles in the free space right of the keeper,
+  centred. Small: the font fits the width, up to a modest maximum (an earlier, much
+  larger version was rejected). With more than one, the rest are smaller subtitles under
+  the first. The counter (questions left) sits right of the name. Not above the question
+  text (rejected). (2026-12-16)
+- Buffs and debuffs stay badges (not text); they are shown on the picture. (2026-12-16)
+- Built 2026-12-16 with my own choices, not discussed: title up to 20px, subtitles up to
+  14px; badges in a column in the top right corner of the picture. The talk and event
+  screens still show all effects as small badges.
+
 ## Choices and the timer
 
 - Choices (topic for a train, trap curse, shop, path) happen before the next question
@@ -179,20 +191,12 @@ New look (2026-12-16):
   (2026-12-16). Options: on marked segments of the route (2–4 in a row, avoidable by path
   choice); one complication for a whole floor; a "trap" segment where the player picks
   one of two curses (strong and short vs weak and long).
-- Where buffs/debuffs are shown on the question screen is not decided (2026-12-16). Now
-  they sit top right of the keeper; candidates: keep them there, or next to the timer.
-  Not on the consumable row at the bottom (rejected).
 - How other buffs/debuffs are shown on the bar. Proposed: a thin band under the covered
   segments with the effect icon at its start; not agreed. Its colours must not clash with
   the train frames (blue, brown, purple are taken).
 - Typed answer: how strictly to match (case, ё/е, typos, word forms); whether to accept
   alternative spellings listed in the data; how the flag is named.
 - Trains as frames or as strips under the segments (mockup of 2026-12-16 shows both)?
-- Train titles (2026-12-16): the active train categories may be shown as a title instead
-  of on the bar. Two candidates: large at the top, in the free space right of the keeper
-  (stacked when 2–3, smaller); or a line above the picture, always one line (font shrinks
-  when 2–3). The counter (questions left) always sits to the right of the name. Not above
-  the question text (rejected).
 - The bar mockups still felt overloaded (2026-12-16). Should the bar show less: only
   grey/green/red, special icons and the current marker, with trains and effects shown in
   the question card instead?

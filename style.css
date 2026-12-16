@@ -317,86 +317,42 @@ button {
   font-size: 0.8125rem;
 }
 
-/* Effects beside the summary: big icons with a coloured glow instead of a round frame.
-   They fill the free space on the right: the badge size is worked out from the space
-   (container units) and from how many there are, laid out as
-   1 · 2 in a row · 3–4 in 2×2 · 5–6 in 3×2 · 7–9 in 3×3 · 10+ in 4×3,
-   so the row never grows taller. */
+/* Topics beside the summary: titles centred in the free space on the right. The first
+   topic is the title, any others are smaller subtitles under it. Font sizes are fitted
+   to the width by fitTopicTitles in script.js. */
 .top .effects {
-  --fx-gap: 0.375rem;
-  --cols: 1;
-  --rows: 1;
-  --fill: 0.85; /* a lone badge or a pair: a little below the full height */
-  container-type: size;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  align-items: center;
-  align-content: center;
-  gap: var(--fx-gap);
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 0.125rem;
   height: 100%;
+  min-width: 0;
 }
 
-.top .effects:has(> :nth-child(2)) {
-  --cols: 2;
-  --fill: 0.7;
+.fx-line {
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--topic);
 }
 
-.top .effects:has(> :nth-child(3)) {
-  --rows: 2;
-  --fill: 1;
-}
-
-.top .effects:has(> :nth-child(5)) {
-  --cols: 3;
-}
-
-.top .effects:has(> :nth-child(7)) {
-  --rows: 3;
-}
-
-.top .effects:has(> :nth-child(10)) {
-  --cols: 4;
-}
-
-.top .effect {
-  --size: min(
-    (100cqh - (var(--rows) - 1) * var(--fx-gap)) / var(--rows) * var(--fill),
-    (100cqw - (var(--cols) - 1) * var(--fx-gap)) / var(--cols)
-  );
-  flex: none;
-  width: var(--size);
-  height: var(--size);
-  border: none;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-}
-
-.top .effect img {
-  border-radius: 0;
-  filter: drop-shadow(0 0 2px var(--glow)) drop-shadow(0 0 7px var(--glow));
-}
-
-.top .effect.buff {
-  --glow: var(--good);
-}
-
-.top .effect.debuff {
-  --glow: var(--bad);
-}
-
-.top .effect.topic {
-  --glow: var(--topic);
-}
-
-.top .effect-left {
-  right: -0.25rem;
-  bottom: -0.25rem;
-  min-width: 1.25rem;
-  border-color: var(--glow);
-  font-size: 0.75rem;
+.fx-sub {
   font-weight: 700;
-  line-height: 1.125rem;
+}
+
+.fx-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+}
+
+/* Questions left, right of the name */
+.fx-left {
+  font-size: 0.7em;
+  font-weight: 700;
+  color: var(--muted);
 }
 
 /* Keeper: two columns that never overlap, the character on the left, speech and info
@@ -584,6 +540,7 @@ button {
 /* Question picture: the elastic part of the screen. It takes all the height the rest leaves,
    and shrinks on short screens or with many answers so everything fits. */
 .picture {
+  position: relative;
   flex: 1 1 250px;
   min-height: 70px;
   background: var(--panel);
@@ -592,30 +549,63 @@ button {
   overflow: hidden;
 }
 
-.picture img {
+.picture > img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.picture img:not([src]) {
+.picture > img:not([src]) {
   visibility: hidden;
 }
 
-/* While the photo is loading: the question is laid out but invisible, the frame shimmers */
-.question,
-.answers {
-  transition: opacity 0.2s;
-}
-
-.game.waiting .question,
-.game.waiting .answers {
-  opacity: 0;
+/* Buff and debuff badges in the top right corner of the picture: icons with a coloured
+   glow, in a column */
+.picture .effects {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
   pointer-events: none;
 }
 
-.game.waiting .picture {
+.picture .effect {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.picture .effect img {
+  border-radius: 0;
+  filter: drop-shadow(0 0 2px var(--glow)) drop-shadow(0 0 7px var(--glow));
+}
+
+.picture .effect.buff {
+  --glow: var(--good);
+}
+
+.picture .effect.debuff {
+  --glow: var(--bad);
+}
+
+.picture .effect-left {
+  right: -0.25rem;
+  bottom: -0.25rem;
+  min-width: 1.25rem;
+  border-color: var(--glow);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.125rem;
+}
+
+/* While the photo is loading the frame shimmers; the question is already shown */
+.picture.loading {
   background: linear-gradient(100deg, var(--panel) 30%, var(--panel-hover) 50%, var(--panel) 70%);
   background-size: 200% 100%;
   animation: shimmer 1.2s linear infinite;
