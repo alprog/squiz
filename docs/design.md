@@ -89,6 +89,32 @@ New look (2026-12-16):
 - Overlapping trains are drawn as nested frames: the second frame sits inside the first,
   a couple of pixels in. (2026-12-16)
 
+## Path choice
+
+- There must be a path-choice mechanic: at some points the player picks one of several
+  paths (sequences of segments). Not necessarily every round. (2026-12-16)
+
+## Shop
+
+- There will be a shop card where the player buys consumables (abilities such as
+  `half`, `time`, `swap`, `torch`) for gold. (2026-12-16)
+- The shop mechanic must exist; where it sits is to be found by trying. (2026-12-16)
+
+## Consumables
+
+- 4 active consumables, in the slots where the hint buttons are now. Dice is one of them;
+  the other three are not chosen yet. (2026-12-16)
+
+- Dice ("кубик", the `swap` ability): replaces the current question, or rerolls the two
+  topics offered for a topic train. (2026-12-16)
+
+- A passive consumable "second chance": it triggers by itself on a wrong answer. The
+  heart is not lost and the player answers the same question again; a second wrong answer
+  costs a heart. (2026-12-16)
+- At most one shield per question: with two shields, a second wrong answer on the same
+  question still costs a heart. (2026-12-16)
+- Hearts and shields have separate indicators. (2026-12-16)
+
 ## Topic trains
 
 - A topic is given as a block of consecutive questions ("pick the topic of the next three
@@ -117,6 +143,27 @@ New look (2026-12-16):
 - Topic trains: always 3 questions or 2–5? Is a forced
   (unchosen) topic a debuff? Does a chosen topic raise difficulty?
 - Trains: how to tell era from place when both are brown?
+- Route display: maybe (not final) the route is shown as a top panel during all questions
+  and shops. (2026-12-16)
+- Path choice: how often? How many paths (2?) and how long? What differs between paths
+  (difficulty, shop, special questions, trains, buffs/debuffs)? Is everything on a path
+  visible in advance? How is a fork drawn on the bar?
+- Shop: a segment on the bar in place of a question, or only between floors? Needs
+  playtesting. How often? Prices and
+  assortment (fixed or random)? Can it sell buffs too?
+- Active consumables: which three join the dice? Likely a bomb that does 50/50 (the
+  current `half`) (2026-12-16, not final). For the other two even the mechanics are open
+  (candidates: the current `time`, `torch`; a picture hint; an "audience poll").
+- Second chance: is the chosen wrong option removed (surely yes)? Does the timer restart?
+  Is gold paid for a correct second try? Is there a cap on shields held? Icon: leaning to
+  just a shield, maybe called "щит" (2026-12-16, not final).
+- Chest questions (idea, 2026-12-16): a special question marked as a chest; buffs come
+  from it only if the player opens it (answers correctly). Is a chest harder than usual?
+  Is the buff random or chosen? Is the chest visible on the route in advance?
+- How debuffs (more options, trickier options, faster timer…) are given — undecided
+  (2026-12-16). Options: on marked segments of the route (2–4 in a row, avoidable by path
+  choice); one complication for a whole floor; a "trap" segment where the player picks
+  one of two curses (strong and short vs weak and long).
 - How other buffs/debuffs are shown on the bar. Proposed: a thin band under the covered
   segments with the effect icon at its start; not agreed. Its colours must not clash with
   the train frames (blue, brown, purple are taken).
