@@ -161,7 +161,7 @@ QUESTIONS.countries = [
   {
     knownBy: 90,
     categories: ['countries', 'asia', 'real'],
-    question: 'Какая страна — родина сакуры и суши?',
+    question: 'Какая страна — родина сакуры и аниме?',
     tags: ['cherry blossom'],
     correct: 'Япония',
     wrong: {
