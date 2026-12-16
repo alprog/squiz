@@ -24,6 +24,7 @@
   --bad-bg: rgba(255, 122, 107, 0.2);
   --topic: #6fb3ff;
   --gap: 0.5rem;
+  --strip: 12px; /* height of the .status-strip on the top edge */
   --keeper: clamp(88px, 13vh, 116px); /* height of the game's top row with the floor keeper */
 }
 
@@ -35,6 +36,28 @@ body {
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* No rubber-band stretch at the top edge */
+html {
+  overscroll-behavior-y: none;
+}
+
+/* iOS 26 blurs the page under the clock bar unless a fixed, opaque element at least 90%
+   of the screen wide sits at the top edge; then the bar takes that element's colour.
+   Over 10px tall, so iOS reads its background-color rather than sampling pixels.
+   As wide as the game column, which is the whole width on a phone. */
+.status-strip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  max-width: 480px;
+  height: var(--strip);
+  margin: 0 auto;
+  background-color: var(--surface);
+  /* No pointer-events: none: iOS finds the strip by hit-testing the top edge */
 }
 
 button {
@@ -60,8 +83,8 @@ button {
   display: flex;
   flex-direction: column;
   gap: var(--gap);
-  /* No room kept for the iPhone clock bar on top: it is opaque (index.html) */
-  padding: var(--gap) 0.75rem calc(var(--gap) + env(safe-area-inset-bottom));
+  /* On top: room for the .status-strip, which covers the edge */
+  padding: var(--strip) 0.75rem calc(var(--gap) + env(safe-area-inset-bottom));
 }
 
 .screen[hidden] {

@@ -110,8 +110,13 @@ Two bar modes (2026-12-17):
   them, the keeper in the middle, gold in the top right corner with the topic titles
   under it. A separate line for hearts and gold above the keeper was tried and rejected:
   it took height from the picture. (2026-12-17)
-- iPhone Home Screen app: the clock bar is opaque black and the game starts below it; a
-  translucent bar blurred the top of the game even with extra room. (2026-12-17)
+- iPhone Home Screen app: no blur under the clock bar. A translucent bar blurred the top
+  of the game even with extra room, and an opaque `black` bar still blurred.
+  (2026-12-17)
+- Built 2026-12-17, not yet checked on the phone: no `apple-mobile-web-app-status-bar-style`
+  meta tag, and a fixed solid strip (12px, the game background colour) at the top edge.
+  iOS 26 fills the clock bar with the colour of such a strip instead of blurring (rules
+  from github.com/rexdotsh/ios-pwa-top-blur). The Home Screen icon must be re-added.
 
 ## Effects on the question screen
 

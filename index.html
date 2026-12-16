@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- Home Screen web app on iOS: an opaque black clock bar, the game starts below it
-       (a translucent bar blurred the top of the game) -->
+  <!-- Home Screen web app on iOS. No apple-mobile-web-app-status-bar-style on purpose:
+       with it iOS 26 blurs the top of the page (see .status-strip in style.css) -->
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <title>Squiz — викторина</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- A solid strip pinned to the top edge: iOS 26 fills the clock bar with its colour
+       instead of blurring the page under it. In the HTML, so it is there on first paint. -->
+  <div class="status-strip" aria-hidden="true"></div>
   <!-- One page, several screens: only one .screen is visible at a time. -->
   <main class="app">
     <section id="screen-menu" class="screen menu">
