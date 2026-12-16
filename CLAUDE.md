@@ -29,4 +29,10 @@ Content (questions, events, UI text) is in Russian; code and comments are in Eng
 - Delete questions only for strong reasons: duplicates, objectively bad questions, too many
   of the same template. Never just for being hard.
 
+## Where things are
+
+- `docs/handoff.md`: where the work stands and how the owner likes to work. Read it at the
+  start of a session.
+- `tools/`: scripts for checking and adding questions and events (`tools/README.md`).
+
 @docs/design.md
