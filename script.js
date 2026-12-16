@@ -83,9 +83,21 @@ const el = {
   toMenu: document.getElementById('to-menu'),
 };
 
-// Every question, tagged with the difficulty of its level pack (data/questions/level-NN.js).
-const allQuestions = Object.entries(window.QUESTIONS)
-  .flatMap(([level, questions]) => questions.map((q) => ({ ...q, difficulty: Number(level) })));
+// The floor for questions known by `knownBy`% of adults: the level whose own knownBy is closest,
+// the easier one on a tie.
+function levelForKnownBy(knownBy) {
+  let best = LEVELS[0];
+  for (const level of LEVELS) {
+    if (Math.abs(level.knownBy - knownBy) < Math.abs(best.knownBy - knownBy)) best = level;
+  }
+  return best.level;
+}
+
+// Every question, tagged with its pack's knownBy (data/questions/known-NN.js) and the floor it suits.
+const allQuestions = Object.entries(window.QUESTIONS).flatMap(([knownBy, questions]) => {
+  const difficulty = levelForKnownBy(Number(knownBy));
+  return questions.map((q) => ({ ...q, knownBy: Number(knownBy), difficulty }));
+});
 const CATEGORY_BY_ID = Object.fromEntries(CATEGORIES.map((category) => [category.id, category]));
 
 // For every category id, the ids it stands for: itself and, for a group, all its members at any depth.
