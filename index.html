@@ -96,8 +96,13 @@
     </section>
 
     <section id="screen-game" class="screen game" hidden>
-      <!-- Top row: the floor keeper, the player's summary, and active effects on the right -->
+      <!-- Top row: lives and the floor on the left, the floor keeper in the middle,
+           gold and the topic titles on the right -->
       <header class="top">
+        <div class="top-left">
+          <div id="lives" class="lives" aria-label="Жизни"></div>
+          <div class="hud-floor"></div>
+        </div>
         <section class="enemy">
           <img id="enemy-image" class="enemy-image" alt="">
           <div class="enemy-side">
@@ -108,12 +113,10 @@
             </div>
           </div>
         </section>
-        <div class="summary">
-          <div id="lives" class="lives" aria-label="Жизни"></div>
+        <div class="top-right">
           <div class="gold" aria-label="Золото">🪙 <span id="gold">0</span></div>
-          <div class="hud-floor"></div>
+          <div class="effects" aria-label="Эффекты"></div>
         </div>
-        <div class="effects" aria-label="Эффекты"></div>
       </header>
 
       <div id="enemy-progress" class="enemy-bar" aria-label="Вопросы этажа"></div>

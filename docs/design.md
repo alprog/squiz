@@ -104,10 +104,19 @@ Two bar modes (2026-12-17):
 - Built 2026-12-17: the floor layout has `icons` (an image path by question index); no
   special questions exist yet, so the list is empty.
 
+## Question screen top row
+
+- One row, as tall as the keeper: hearts in the top left corner with the floor under
+  them, the keeper in the middle, gold in the top right corner with the topic titles
+  under it. A separate line for hearts and gold above the keeper was tried and rejected:
+  it took height from the picture. (2026-12-17)
+- iPhone Home Screen app: the clock bar is opaque black and the game starts below it; a
+  translucent bar blurred the top of the game even with extra room. (2026-12-17)
+
 ## Effects on the question screen
 
-- Topics (trains) are shown as text titles in the free space right of the keeper,
-  centred. Small: the font fits the width, up to a modest maximum (an earlier, much
+- Topics (trains) are shown as text titles in the free space right of the keeper
+  (now under the gold), centred. Small: the font fits the width, up to a modest maximum (an earlier, much
   larger version was rejected). With more than one, the rest are smaller subtitles under
   the first. The counter (questions left) sits right of the name. Not above the question
   text (rejected). (2026-12-16)
