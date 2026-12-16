@@ -1,7 +1,7 @@
 'use strict';
 
 // Question categories, grouped by type.
-// A question lists category ids in its `categories` (data/questions/known-NN.js),
+// A question lists category ids in its `categories` (data/questions/<topic>.js),
 // so ids are unique across all types.
 // required: every question has at least one category of this type.
 // A category may exist before its questions are written.

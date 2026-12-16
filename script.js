@@ -93,11 +93,13 @@ function levelForKnownBy(knownBy) {
   return best.level;
 }
 
-// Every question, tagged with its pack's knownBy (data/questions/known-NN.js) and the floor it suits.
-const allQuestions = Object.entries(window.QUESTIONS).flatMap(([knownBy, questions]) => {
-  const difficulty = levelForKnownBy(Number(knownBy));
-  return questions.map((q) => ({ ...q, knownBy: Number(knownBy), difficulty }));
-});
+// Every question (data/questions/<topic>.js, keyed by its main topic; history is split
+// by era into data/questions/history-<era>.js), tagged with the floor it suits.
+const allQuestions = Object.entries(window.QUESTIONS).flatMap(([topic, questions]) => questions.map((q) => {
+  if (q.categories[0] !== topic) throw new Error(`Question in ${topic}.js has another main topic: ${q.question}`);
+  if (!Number.isFinite(q.knownBy)) throw new Error(`No knownBy in question: ${q.question}`);
+  return { ...q, difficulty: levelForKnownBy(q.knownBy) };
+}));
 const CATEGORY_BY_ID = Object.fromEntries(CATEGORIES.map((category) => [category.id, category]));
 
 // For every category id, the ids it stands for: itself and, for a group, all its members at any depth.
