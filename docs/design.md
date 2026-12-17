@@ -94,6 +94,8 @@ The game will have several kinds of questions. (2026-12-16)
    - The iOS keyboard shifts the screen up (the field is at the bottom). Shrinking the
      fixedFrame to the visual viewport (v0.2.5) worked poorly on the iPhone and was
      rolled back (owner, 2026-12-17). The dice does not focus the field.
+     Being tested (owner, 2026-12-17): on typed questions the bottomPanel sits above the
+     picture, so the field is high and the keyboard need not shift the screen.
 3. **Scouted question**: usually a hard question. Intel is shown for two candidate
    questions, and the player picks which one to answer. (2026-12-16)
    Scouting kinds:
