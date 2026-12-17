@@ -752,13 +752,12 @@ button {
 }
 
 .enemy-bar.extended .segment-icon {
-  display: block;
+  display: grid;
+  place-items: center;
   position: absolute;
   inset: 0;
-  margin: auto;
-  width: 18px;
-  height: 18px;
-  object-fit: contain;
+  font-size: 14px;
+  line-height: 1;
 }
 
 /* Settings: a label and a row of choices for each setting */

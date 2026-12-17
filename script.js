@@ -920,6 +920,9 @@ function formatYear(year) {
   return year < 0 ? `${-year} г. до н. э.` : `${year} г.`;
 }
 
+// The floor bar's icon for a question kind (shown in the extended bar)
+const KIND_ICONS = { compare: '⏳' };
+
 // Typed answer: exactly the answer, in any letter case.
 function isTypedCorrect(text, question) {
   return text.trim().toLowerCase() === question.correct.toLowerCase();
@@ -979,7 +982,7 @@ function renderEnemy() {
 
 // One segment per question of the floor, green for a right answer and red for a wrong one.
 // Events between questions are not marked: the bar shows only the floor's questions.
-// Special icons (layout.icons[i], an image path) are shown only in the extended bar.
+// Special icons (layout.icons[i], an emoji) are shown only in the extended bar.
 function renderFloorBar() {
   const { layout } = state;
   if (el.enemyProgress.dataset.layout !== String(layout.id)) {
@@ -995,19 +998,19 @@ function renderFloorBar() {
   el.enemyProgress.querySelectorAll('.segment').forEach((segment, i) => {
     segment.classList.toggle('right', state.results[i] === true);
     segment.classList.toggle('wrong', state.results[i] === false);
-    const src = layout.icons[i];
-    let icon = segment.querySelector('img');
-    if (!src) {
+    const mark = layout.icons[i];
+    let icon = segment.querySelector('.segment-icon');
+    if (!mark) {
       icon?.remove();
       return;
     }
     if (!icon) {
-      icon = document.createElement('img');
+      icon = document.createElement('span');
       icon.className = 'segment-icon';
-      icon.alt = '';
+      icon.setAttribute('aria-hidden', 'true');
       segment.append(icon);
     }
-    if (icon.getAttribute('src') !== src) icon.src = src;
+    icon.textContent = mark;
   });
 }
 
@@ -1389,8 +1392,9 @@ function makeFloorLayout() {
     kinds[1] = 'compare';
     kinds[questions - 1] = 'typed';
   }
-  // icons: special icons by question index (none yet; for special question types)
-  return { id: ++layoutId, questions, events, kinds, icons: [] };
+  // icons: special icons (emoji) by question index, for special question kinds
+  const icons = kinds.map((kind) => KIND_ICONS[kind]);
+  return { id: ++layoutId, questions, events, kinds, icons };
 }
 
 // The next event kind from the bag: the run never starts with a curse,

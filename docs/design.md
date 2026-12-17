@@ -143,8 +143,8 @@ Two bar modes (2026-12-17):
   for hard games. Nothing else differs.
 - Switched on a settings screen (opened from the menu) or with the F key on a computer.
   The choice is kept in the browser.
-- Built 2026-12-17: the floor layout has `icons` (an image path by question index); no
-  special questions exist yet, so the list is empty.
+- Built 2026-12-17: the floor layout has `icons` (an emoji by question index, from the
+  question kind: `KIND_ICONS` in `script.js`); so far only the mini-game has one (⏳).
 
 ## Question screen top row
 
@@ -267,7 +267,7 @@ Two bar modes (2026-12-17):
   mini-game is not in the question stats. Pairs: the gap window of the first event's era
   (after 1900: 1–15 years, 1700–1900: 3–40, before: 20–300), from different topics where
   possible, never the same year, no event twice in a run; `knownBy` is not used yet.
-  No icon on the floor bar yet.
+  Its floor-bar icon is ⏳ (owner, 2026-12-17), shown in the extended bar.
 - Interest comes from a non-obvious answer, not the topic: events close in time from
   different areas, or a counter-intuitive order (fax before the telephone). Comparing
   the invention of cinema with the fall of Rome is boring. (2026-12-16)
