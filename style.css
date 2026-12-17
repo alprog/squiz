@@ -820,16 +820,6 @@ button {
   gap: var(--gap);
 }
 
-/* Typed question (a test): the bottomPanel goes above the picture, so the field is high on
-   the screen and the iOS keyboard does not shift the page */
-.game-screen[data-kind="typed"] .bottom-panel {
-  order: 1;
-}
-
-.game-screen[data-kind="typed"] .middle-panel {
-  order: 2;
-}
-
 /* middlePanel, the question picture: the elastic part of the screen. It takes all the height the rest leaves,
    and shrinks on short screens or with many answers so everything fits. */
 .middle-panel {
