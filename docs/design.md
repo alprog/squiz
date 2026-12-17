@@ -3,6 +3,25 @@
 Decisions about the game, so they are not lost between sessions. Newest details may be added
 to any section; each decision carries the date it was made.
 
+## Terms
+
+- **iOS panel** («iOS-панель»): the iPhone's system bar with the clock and battery at the
+  top of the screen. Used in every conversation and in these notes (2026-12-17).
+- **marginPanel**: our fixed block at the top edge of the page, right under the iOS panel;
+  it gives the iOS panel its colour and stops the blur. On every screen. In code
+  `.margin-panel`, its height `--margin-panel`. Called "the strip" in older notes
+  (2026-12-17).
+- The game screen, top to bottom, under the marginPanel (2026-12-17):
+  - **topPanel**: the keeper, hearts, gold, topics, badges, exit, the floor bar (the part
+    with the three layouts);
+  - **middlePanel**: only the picture, which stretches to fill the free height;
+  - **bottomPanel**: the timer, the question, the answers and the hints.
+  These three are on the game screen only. In code (2026-12-17): `#top-panel`
+  (`.top-panel`, layouts `.top-panel-1`…`-3`, parts `.top-panel-exit`, `-vitals`, `-gold`,
+  `-floor`, `-topics`, `-badges`), `.middle-panel`, `.bottom-panel`; in JS `el.topPanel`,
+  `el.middlePanel`. CSS and HTML names use hyphens, JS names camelCase. `--panel` is a
+  colour (the tile background), not the topPanel.
+
 ## Principles
 
 - **Audience: family and friends**, not a public release. Accessibility features such as
@@ -125,23 +144,23 @@ Two bar modes (2026-12-17):
   the game yet. Exit asks for confirmation, then ends the run.
 - Topic lines are coloured by category type (topic blue, era/place brown, layer/world
   purple), in every layout. (2026-12-17)
-- iPhone Home Screen app: no blur under the clock bar. A translucent bar blurred the top
+- iPhone Home Screen app: no blur under the iOS panel. A translucent bar blurred the top
   of the game even with extra room, and an opaque `black` bar still blurred.
   (2026-12-17)
 - Built 2026-12-17, not yet checked on the phone: no `apple-mobile-web-app-status-bar-style`
   meta tag, and a fixed solid strip (12px, the game background colour) at the top edge.
-  iOS 26 fills the clock bar with the colour of such a strip instead of blurring (rules
+  iOS 26 fills the iOS panel with the colour of such a strip instead of blurring (rules
   from github.com/rexdotsh/ios-pwa-top-blur). The Home Screen icon must be re-added.
 - Tested on the iPhone (v0.4–v0.7, 2026-12-17): a 3px strip brings the blur back; 6px is
   enough (no blur). A strip with an opaque picture over a red `background-color` gave a red
-  clock bar: iOS takes the strip's `background-color`, not its pixels; a picture on the
+  iOS panel: iOS takes the strip's `background-color`, not its pixels; a picture on the
   strip does not hurt.
-- The strip is 6px, on every screen, in the screens' background colour (2026-12-17).
-  Screens start at the top edge and leave room for it. The clock bar gets only a plain
-  colour, so a glow cut at its edge looked poor. The owner prefers the strip and the
-  clock bar in the background colour to a black bar (2026-12-17).
-- Rule: a screen's background glow must not reach the iPhone clock bar: it dies out by the
-  top edge of the page. It may cover our strip, which repeats the screen's glow. On the
+- The marginPanel is 6px, on every screen, in the screens' background colour (2026-12-17).
+  Screens start at the top edge and leave room for it. The iOS panel gets only a plain
+  colour, so a glow cut at its edge looked poor. The owner prefers the marginPanel and the
+  iOS panel in the background colour to a black bar (2026-12-17).
+- Rule: a screen's background glow must not reach the iOS panel: it dies out by the
+  top edge of the page. It may cover the marginPanel, which repeats the screen's glow. On the
   game screen the glow is an ellipse 260px wide and 140px tall (radii), centred 140px
   down, so it dies out at the top edge; chosen by the owner from three widths
   (2026-12-17).

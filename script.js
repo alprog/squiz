@@ -46,7 +46,7 @@ const el = {
   settingsBack: document.getElementById('settings-back'),
   settingBar: document.getElementById('setting-bar'),
   settingPanel: document.getElementById('setting-panel'),
-  panel: document.getElementById('panel'),
+  topPanel: document.getElementById('top-panel'),
   exit: document.getElementById('exit'),
   shields: document.getElementById('shields'),
   openStats: document.getElementById('open-stats'),
@@ -78,7 +78,7 @@ const el = {
   enemyProgress: document.getElementById('enemy-progress'),
   enemySpeech: document.getElementById('enemy-speech'),
   picture: document.getElementById('picture'),
-  pictureFrame: document.querySelector('.picture'),
+  middlePanel: document.querySelector('.middle-panel'),
   timer: document.getElementById('timer'),
   question: document.getElementById('question'),
   answers: document.getElementById('answers'),
@@ -397,10 +397,10 @@ function effectBadge(active) {
 function renderEffects() {
   const topics = state.effects.filter(isTopicEffect);
   el.effects.forEach((node) => {
-    if (node.classList.contains('panel-topics')) {
+    if (node.classList.contains('top-panel-topics')) {
       renderTopicTitles(node, topics);
       topicTitleObserver.observe(node); // observing again is a no-op
-    } else if (node.classList.contains('panel-badges')) {
+    } else if (node.classList.contains('top-panel-badges')) {
       node.replaceChildren(...state.effects.filter((active) => !isTopicEffect(active)).map(effectBadge));
     } else {
       node.replaceChildren(...state.effects.map(effectBadge));
@@ -532,7 +532,7 @@ function showMenu() {
 // ---------- Settings ----------
 // Kept in the browser apart from the record and stats, so resetting those keeps them.
 // bar: the floor progress bar, 'normal' or 'extended' (taller, with special icons).
-// panel: the layout of the game's top panel, 1 to PANEL_LAYOUTS (see .panel-N in style.css).
+// panel: the layout of the game's top panel, 1 to PANEL_LAYOUTS (see .top-panel-N in style.css).
 
 const PANEL_LAYOUTS = 3;
 const DEFAULT_SETTINGS = { bar: 'normal', panel: 1 };
@@ -566,7 +566,7 @@ function applySettings() {
   for (const button of el.settingBar.querySelectorAll('button')) {
     button.classList.toggle('chosen', button.dataset.value === settings.bar);
   }
-  for (let n = 1; n <= PANEL_LAYOUTS; n++) el.panel.classList.toggle(`panel-${n}`, n === settings.panel);
+  for (let n = 1; n <= PANEL_LAYOUTS; n++) el.topPanel.classList.toggle(`top-panel-${n}`, n === settings.panel);
   for (const button of el.settingPanel.querySelectorAll('button')) {
     button.classList.toggle('chosen', Number(button.dataset.value) === settings.panel);
   }
@@ -1056,7 +1056,7 @@ function nextQuestion() {
   el.picture.removeAttribute('src');
   el.picture.alt = question.tags.join(', ');
   renderTimer(1);
-  el.pictureFrame.classList.add('loading');
+  el.middlePanel.classList.add('loading');
   renderHud();
   renderEffects();
   renderEnemy();
@@ -1065,7 +1065,7 @@ function nextQuestion() {
   photo.then((url) => {
     if (id !== roundId) return;
     if (url) el.picture.src = url;
-    el.pictureFrame.classList.remove('loading');
+    el.middlePanel.classList.remove('loading');
   });
 
   const time = answerTime();
