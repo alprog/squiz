@@ -352,6 +352,17 @@ button {
   background: var(--glow-game), var(--surface);
 }
 
+/* TEST: the topPanel starts at the top edge and lies over the marginPanel, to see what
+   iOS does when game elements cover the marginPanel */
+.game {
+  padding-top: 0;
+}
+
+.game .top-panel {
+  position: relative;
+  z-index: 11;
+}
+
 /* Game top panel: the keeper, lives and shields, gold, the floor, the exit button, topic
    titles, buff / debuff badges and the floor progress bar. Each part has a grid area;
    the panel-N class (settings, key G) picks one of the layouts below. */
