@@ -27,9 +27,10 @@
   --layer: #b48cff; /* culture layer and world trains */
   --gap: 0.5rem;
   --strip: 6px; /* height of the .status-strip on the top edge (3px brought the blur back) */
-  /* Glows of the screen backgrounds */
+  /* Glows of the screen backgrounds. Rule: a glow dies out by the top edge, so the clock
+     bar above it (plain colour) joins without a seam; the .status-strip repeats it */
   --glow-talk: radial-gradient(circle at 50% 42%, rgba(240, 169, 46, 0.22), transparent 62%);
-  --glow-game: radial-gradient(ellipse at 50% 0, rgba(240, 169, 46, 0.14), transparent 45%);
+  --glow-game: radial-gradient(ellipse 85% 80px at 50% 80px, rgba(240, 169, 46, 0.18), transparent);
   --glow-event: radial-gradient(circle at 50% 40%, rgba(240, 169, 46, 0.18), transparent 60%);
   --keeper: clamp(88px, 13vh, 116px); /* height of the game's top row with the floor keeper */
 }
@@ -53,8 +54,9 @@ html {
    of the screen wide sits at the top edge; then the bar takes that element's colour.
    6px tall is enough (tested on the iPhone); iOS takes its background-color, not its pixels.
    As wide as the game column, which is the whole width on a phone.
-   It has the screens' background colour, and every screen is plain that colour at its top
-   edge (no glow there), so the clock bar, the strip and the screen join without a seam.
+   It looks like a piece of the screen under it: the same background colour (that is what
+   iOS gives the clock bar) and the same glow, sized to the whole screen and cut to the
+   strip's height. Glows die out by the top edge, so the clock bar joins without a seam.
    The screens start at the top edge and leave room for it. */
 .status-strip {
   position: fixed;
@@ -66,7 +68,24 @@ html {
   height: var(--strip);
   margin: 0 auto;
   background-color: var(--surface);
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100vh;
+  background-size: 100% 100dvh;
   /* No pointer-events: none: iOS finds the strip by hit-testing the top edge */
+}
+
+/* The strip takes the glow of the screen that is shown */
+body:has(#screen-talk:not([hidden])) .status-strip {
+  background-image: var(--glow-talk);
+}
+
+body:has(#screen-game:not([hidden])) .status-strip {
+  background-image: var(--glow-game);
+}
+
+body:has(#screen-event:not([hidden])) .status-strip {
+  background-image: var(--glow-event);
 }
 
 button {
@@ -328,10 +347,9 @@ button {
   text-align: center;
 }
 
-/* Game: a faint glow at the top behind the enemy. It fades in below the top edge, so the
-   edge is plain background colour like the clock bar above it (see .status-strip). */
+/* Game: a faint glow behind the top panel; it dies out at the top edge */
 .game {
-  background: linear-gradient(var(--surface), transparent 40px), var(--glow-game), var(--surface);
+  background: var(--glow-game), var(--surface);
 }
 
 /* Game top panel: the keeper, lives and shields, gold, the floor, the exit button, topic

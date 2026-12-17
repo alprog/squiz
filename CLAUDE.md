@@ -7,12 +7,13 @@ Content (questions, events, UI text) is in Russian; code and comments are in Eng
 
 - Never commit or push on your own. The owner commits; commit only on an explicit command
   («комит и пуш», «закомить»), and one command covers one commit.
-- On every «комит и пуш», raise the minor version shown on the main menu by one
-  (`index.html`, `.version`: v0.1 → v0.2 → v0.3 …) and include it in that commit.
+- On every «комит и пуш», raise the last number of the version shown on the main menu by
+  one (`index.html`, `.version`: v0.1.1 → v0.1.2 → v0.1.3 …) and include it in that commit.
+  The version is three numbers since 2026-12-17; v0.8 is followed by v0.1.1.
   In the same step, put the new version into every local file address in `index.html`
-  (`style.css?v=0.3`, `script.js?v=0.3`, `data/...js?v=0.3`), so Safari and the iPhone
+  (`style.css?v=0.1.2`, `script.js?v=0.1.2`, `data/...js?v=0.1.2`), so Safari and the iPhone
   Home Screen app do not keep old cached files (GitHub Pages caches every file).
-  After the push, tell the owner which version was pushed (e.g. "запушена v0.4").
+  After the push, tell the owner which version was pushed (e.g. "запушена v0.1.2").
 - When asked a question, just answer it. Don't start changing things.
 - Before a larger change to a topic or mechanic, show the current state and a plan, and wait for OK.
 - Keep design decisions in `docs/design.md` (imported below). Record a decision there as soon

@@ -138,9 +138,12 @@ Two bar modes (2026-12-17):
   strip does not hurt.
 - The strip is 6px, on every screen, in the screens' background colour (2026-12-17).
   Screens start at the top edge and leave room for it. The clock bar gets only a plain
-  colour, so a glow cut at its edge looked poor; instead every screen is plain background
-  colour at its top edge: the game screen's glow fades in over the first 40px. Being
-  tried against a black bar (owner's choice pending).
+  colour, so a glow cut at its edge looked poor. The owner prefers the strip and the
+  clock bar in the background colour to a black bar (2026-12-17).
+- Rule: a screen's background glow must not reach the iPhone clock bar: it dies out by the
+  top edge of the page. It may cover our strip, which repeats the screen's glow. On the
+  game screen the glow is an ellipse centred lower, behind the top panel, dying out at
+  the top edge (2026-12-17).
 
 ## Effects on the question screen
 
