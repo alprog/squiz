@@ -296,6 +296,12 @@ Two bar modes (2026-12-17):
 - 4 active consumables, in the slots where the hint buttons are now. Dice is one of them;
   the other three are not chosen yet. (2026-12-16)
 
+- Hint buttons have flat colour icons, in the style of the bar's scales and pencil
+  (owner, 2026-12-17): the dice for `swap`, a bomb for `half` (50/50), an hourglass for
+  `time`. Files in `icons/` (`dice.svg`, `bomb.svg`, `hourglass.svg`), loaded as images
+  (with `?v=`), so an edit of the file shows in the game (owner, 2026-12-17). One-colour icons in the text colour were tried first and read worse than
+  the coloured scales and pencil (owner, 2026-12-17).
+
 - Dice ("кубик", the `swap` ability): replaces the current question, or rerolls the two
   topics offered for a topic train. (2026-12-16)
 

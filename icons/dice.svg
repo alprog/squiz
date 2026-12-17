@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- Dice: swaps the question. A true isometric cube: top (6), left (5) and right (3)
+       faces; the pips sit on each face's quarter grid (0.25 / 0.5 / 0.75), drawn in a
+       unit square mapped onto the face. The faces are drawn larger and cut by a mask:
+       the outline moved in by 1.9 and stroked with 3.8, which rounds the corners
+       inwards so no face eats into its neighbour -->
+<mask id="dice-round">
+<path d="M18 2.87 31.10 10.44 31.10 25.56 18 33.13 4.90 25.56 4.90 10.44Z" fill="#fff" stroke="#fff" stroke-width="3.8" stroke-linejoin="round"/>
+</mask>
+<g mask="url(#dice-round)">
+<path d="M-27 -7.98 -27 -5 63 -5 63 -7.98 18 18Z" fill="#EEF0F3"/>
+<path d="M-27 -7.98 18 18 18 40 -27 40Z" fill="#D3D7DC"/>
+<path d="M18 18 63 -7.98 63 40 18 40Z" fill="#B3B9C1"/>
+</g>
+<g fill="#3A3A3A">
+<g transform="matrix(15 -8.66 15 8.66 3 9.34)">
+<circle cx="0.5" cy="0.5" r="0.095"/>
+</g>
+<g transform="matrix(15 8.66 0 17.321 3 9.34)">
+<circle cx="0.3" cy="0.3" r="0.095"/>
+<circle cx="0.7" cy="0.7" r="0.095"/>
+</g>
+<g transform="matrix(15 -8.66 0 17.321 18 18)">
+<circle cx="0.75" cy="0.25" r="0.095"/>
+<circle cx="0.5" cy="0.5" r="0.095"/>
+<circle cx="0.25" cy="0.75" r="0.095"/>
+</g>
+</g>
+</svg>
