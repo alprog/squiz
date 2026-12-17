@@ -30,7 +30,7 @@
   /* Glows of the screen backgrounds. Rule: a glow dies out by the top edge, so the clock
      bar above it (plain colour) joins without a seam; the .status-strip repeats it */
   --glow-talk: radial-gradient(circle at 50% 42%, rgba(240, 169, 46, 0.22), transparent 62%);
-  --glow-game: radial-gradient(ellipse 85% 80px at 50% 80px, rgba(240, 169, 46, 0.18), transparent);
+  --glow-game: radial-gradient(ellipse 260px 140px at 50% 140px, rgba(240, 169, 46, 0.18), transparent);
   --glow-event: radial-gradient(circle at 50% 40%, rgba(240, 169, 46, 0.18), transparent 60%);
   --keeper: clamp(88px, 13vh, 116px); /* height of the game's top row with the floor keeper */
 }

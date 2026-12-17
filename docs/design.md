@@ -142,8 +142,9 @@ Two bar modes (2026-12-17):
   clock bar in the background colour to a black bar (2026-12-17).
 - Rule: a screen's background glow must not reach the iPhone clock bar: it dies out by the
   top edge of the page. It may cover our strip, which repeats the screen's glow. On the
-  game screen the glow is an ellipse centred lower, behind the top panel, dying out at
-  the top edge (2026-12-17).
+  game screen the glow is an ellipse 260px wide and 140px tall (radii), centred 140px
+  down, so it dies out at the top edge; chosen by the owner from three widths
+  (2026-12-17).
 
 ## Effects on the question screen
 
