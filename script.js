@@ -15,8 +15,7 @@ const NEXT_DELAY_WRONG_MS = 2200;
 const START_ABILITIES = { half: 2, time: 1, swap: 1, torch: 1 };
 const RECORD_KEY = 'squiz.record';
 const STATS_KEY = 'squiz.stats';
-// How long a question waits for its photo before it is shown without it.
-const PHOTO_WAIT_MS = 2500;
+const SETTINGS_KEY = 'squiz.settings';
 // A character sometimes asks a question one level above or below its own.
 const LEVEL_UP_CHANCE = 0.25;
 const LEVEL_DOWN_CHANCE = 0.15;
@@ -41,7 +40,15 @@ const el = {
     game: document.getElementById('screen-game'),
     event: document.getElementById('screen-event'),
     stats: document.getElementById('screen-stats'),
+    settings: document.getElementById('screen-settings'),
   },
+  openSettings: document.getElementById('open-settings'),
+  settingsBack: document.getElementById('settings-back'),
+  settingBar: document.getElementById('setting-bar'),
+  settingPanel: document.getElementById('setting-panel'),
+  panel: document.getElementById('panel'),
+  exit: document.getElementById('exit'),
+  shields: document.getElementById('shields'),
   openStats: document.getElementById('open-stats'),
   statsBody: document.getElementById('stats-body'),
   statsBack: document.getElementById('stats-back'),
@@ -71,6 +78,7 @@ const el = {
   enemyProgress: document.getElementById('enemy-progress'),
   enemySpeech: document.getElementById('enemy-speech'),
   picture: document.getElementById('picture'),
+  pictureFrame: document.querySelector('.picture'),
   timer: document.getElementById('timer'),
   question: document.getElementById('question'),
   answers: document.getElementById('answers'),
@@ -308,24 +316,96 @@ function effectStyle(effect) {
   return effect.powerUnit === 'category' ? 'topic' : effect.kind;
 }
 
-function renderEffects() {
-  const items = state.effects.map((active) => {
+// Topics (category effects) are shown as titles in the game's top row; the other effects
+// are badges on the picture. The talk and event screens show every effect as a badge.
+function isTopicEffect(active) {
+  return EFFECT_BY_ID[active.id].powerUnit === 'category';
+}
+
+// Titles: the first topic is the title, any others are smaller subtitles under it.
+function renderTopicTitles(node, topics) {
+  const lines = topics.map((active, index) => {
     const effect = EFFECT_BY_ID[active.id];
-    const power = active.power ? describePower(effect, active.power) : '';
-    const item = document.createElement('div');
-    item.className = `effect ${effectStyle(effect)}`;
-    item.title = `${effect.name}${power ? ` (${power})` : ''}: ${effect.description} Осталось вопросов: ${active.left}`;
-    const icon = document.createElement('img');
-    // A category effect shows the icon of its category.
-    icon.src = effect.powerUnit === 'category' ? CATEGORY_BY_ID[active.power]?.icon ?? effect.icon : effect.icon;
-    icon.alt = effect.name;
+    const line = document.createElement('div');
+    // The colour follows the category type, as the train frames: fx-topic, fx-era, …
+    const type = CATEGORY_BY_ID[active.power]?.type ?? 'topic';
+    line.className = `fx-line ${index === 0 ? 'fx-title' : 'fx-sub'} fx-${type}`;
+    line.title = `${effect.name}: ${effect.description} Осталось вопросов: ${active.left}`;
+    // The text sits in its own box, so its full width can be measured
+    const text = document.createElement('span');
+    text.className = 'fx-text';
+    const name = document.createElement('span');
+    name.textContent = CATEGORY_BY_ID[active.power]?.name ?? effect.name;
     const left = document.createElement('span');
-    left.className = 'effect-left';
+    left.className = 'fx-left';
     left.textContent = active.left;
-    item.append(icon, left);
-    return item;
+    text.append(name, left);
+    line.append(text);
+    return line;
   });
-  el.effects.forEach((node) => node.replaceChildren(...items.map((item) => item.cloneNode(true))));
+  node.replaceChildren(...lines);
+  fitTopicTitles(node);
+}
+
+// Font sizes (px): the largest allowed, smaller when the line does not fit the width.
+// A panel layout may change the maximums with --fx-title-max and --fx-sub-max.
+const TITLE_FONT_MAX = 20;
+const SUBTITLE_FONT_MAX = 14;
+
+function cssPixels(node, name, fallback) {
+  return parseFloat(getComputedStyle(node).getPropertyValue(name)) || fallback;
+}
+
+function fitTopicTitles(node) {
+  const width = node.clientWidth;
+  if (!width) return; // hidden; the resize observer fits it once shown
+  const titleMax = cssPixels(node, '--fx-title-max', TITLE_FONT_MAX);
+  const subMax = cssPixels(node, '--fx-sub-max', SUBTITLE_FONT_MAX);
+  for (const line of node.children) {
+    const text = line.firstChild;
+    let size = line.classList.contains('fx-title') ? titleMax : subMax;
+    line.style.fontSize = `${size}px`;
+    // A few passes: the width does not scale exactly with the font (rounding)
+    for (let pass = 0; pass < 5 && text.getBoundingClientRect().width > width; pass++) {
+      size *= (width / text.getBoundingClientRect().width) * 0.98;
+      line.style.fontSize = `${size}px`;
+    }
+  }
+}
+
+const topicTitleObserver = new ResizeObserver((entries) => {
+  for (const entry of entries) fitTopicTitles(entry.target);
+});
+
+function effectBadge(active) {
+  const effect = EFFECT_BY_ID[active.id];
+  const power = active.power ? describePower(effect, active.power) : '';
+  const item = document.createElement('div');
+  item.className = `effect ${effectStyle(effect)}`;
+  item.title = `${effect.name}${power ? ` (${power})` : ''}: ${effect.description} Осталось вопросов: ${active.left}`;
+  const icon = document.createElement('img');
+  // A category effect shows the icon of its category.
+  icon.src = effect.powerUnit === 'category' ? CATEGORY_BY_ID[active.power]?.icon ?? effect.icon : effect.icon;
+  icon.alt = effect.name;
+  const left = document.createElement('span');
+  left.className = 'effect-left';
+  left.textContent = active.left;
+  item.append(icon, left);
+  return item;
+}
+
+function renderEffects() {
+  const topics = state.effects.filter(isTopicEffect);
+  el.effects.forEach((node) => {
+    if (node.classList.contains('panel-topics')) {
+      renderTopicTitles(node, topics);
+      topicTitleObserver.observe(node); // observing again is a no-op
+    } else if (node.classList.contains('panel-badges')) {
+      node.replaceChildren(...state.effects.filter((active) => !isTopicEffect(active)).map(effectBadge));
+    } else {
+      node.replaceChildren(...state.effects.map(effectBadge));
+    }
+  });
 }
 
 // ---------- Record ----------
@@ -447,6 +527,62 @@ function showMenu() {
   leaveRound();
   el.record.textContent = describeRecord(loadRecord());
   showScreen('menu');
+}
+
+// ---------- Settings ----------
+// Kept in the browser apart from the record and stats, so resetting those keeps them.
+// bar: the floor progress bar, 'normal' or 'extended' (taller, with special icons).
+// panel: the layout of the game's top panel, 1 to PANEL_LAYOUTS (see .panel-N in style.css).
+
+const PANEL_LAYOUTS = 3;
+const DEFAULT_SETTINGS = { bar: 'normal', panel: 1 };
+
+function loadSettings() {
+  let saved;
+  try {
+    saved = { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY)) };
+  } catch {
+    return { ...DEFAULT_SETTINGS };
+  }
+  // A layout that no longer exists falls back to the default
+  if (!(saved.panel >= 1 && saved.panel <= PANEL_LAYOUTS)) saved.panel = DEFAULT_SETTINGS.panel;
+  return saved;
+}
+
+const settings = loadSettings();
+
+function changeSetting(key, value) {
+  settings[key] = value;
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  } catch {
+    // Private mode or full storage: the setting lasts until the page is closed.
+  }
+  applySettings();
+}
+
+function applySettings() {
+  el.enemyProgress.classList.toggle('extended', settings.bar === 'extended');
+  for (const button of el.settingBar.querySelectorAll('button')) {
+    button.classList.toggle('chosen', button.dataset.value === settings.bar);
+  }
+  for (let n = 1; n <= PANEL_LAYOUTS; n++) el.panel.classList.toggle(`panel-${n}`, n === settings.panel);
+  for (const button of el.settingPanel.querySelectorAll('button')) {
+    button.classList.toggle('chosen', Number(button.dataset.value) === settings.panel);
+  }
+}
+
+function showSettings() {
+  applySettings();
+  showScreen('settings');
+}
+
+function toggleBarMode() {
+  changeSetting('bar', settings.bar === 'extended' ? 'normal' : 'extended');
+}
+
+function nextPanelLayout() {
+  changeSetting('panel', (settings.panel % PANEL_LAYOUTS) + 1);
 }
 
 // ---------- Stats screen ----------
@@ -724,15 +860,13 @@ function releasePending(prepared) {
   state.used.delete(prepared.question);
 }
 
-function delay(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
 // ---------- Rendering ----------
 
 function renderHud() {
   const hearts = '❤️'.repeat(state.lives) + '🖤'.repeat(START_LIVES - state.lives);
   el.lives.forEach((node) => { node.textContent = hearts; });
+  // Shields ("second chance") are not in the game yet; state.shields is set by hand to test
+  el.shields.textContent = '🛡️'.repeat(state.shields ?? 0);
   el.gold.forEach((node) => { node.textContent = state.gold; });
   el.hudFloor.forEach((node) => { node.textContent = `Этаж ${state.floor}`; });
 }
@@ -763,6 +897,7 @@ function renderEnemy() {
 
 // One segment per question of the floor, green for a right answer and red for a wrong one.
 // Events between questions are not marked: the bar shows only the floor's questions.
+// Special icons (layout.icons[i], an image path) are shown only in the extended bar.
 function renderFloorBar() {
   const { layout } = state;
   if (el.enemyProgress.dataset.layout !== String(layout.id)) {
@@ -778,6 +913,19 @@ function renderFloorBar() {
   el.enemyProgress.querySelectorAll('.segment').forEach((segment, i) => {
     segment.classList.toggle('right', state.results[i] === true);
     segment.classList.toggle('wrong', state.results[i] === false);
+    const src = layout.icons[i];
+    let icon = segment.querySelector('img');
+    if (!src) {
+      icon?.remove();
+      return;
+    }
+    if (!icon) {
+      icon = document.createElement('img');
+      icon.className = 'segment-icon';
+      icon.alt = '';
+      segment.append(icon);
+    }
+    if (icon.getAttribute('src') !== src) icon.src = src;
   });
 }
 
@@ -869,9 +1017,9 @@ function startRun(floor = 1) {
   }
 }
 
-// Shows the prepared question once its photo is loaded (or after PHOTO_WAIT_MS),
-// then prepares the next one in the background.
-async function nextQuestion() {
+// Shows the prepared question at once; its photo appears whenever it arrives (the frame
+// shimmers until then). Then prepares the next question in the background.
+function nextQuestion() {
   clearTimeout(nextTimeout);
   stopTimer();
   const id = ++roundId;
@@ -886,7 +1034,6 @@ async function nextQuestion() {
   speaker = pending.speaker;
   pending = null;
 
-  // Lay the question out hidden, so nothing jumps when it appears.
   el.question.textContent = question.question;
   const count = answerCount();
   let texts = pickAnswers(question, count, answerBias());
@@ -909,24 +1056,18 @@ async function nextQuestion() {
   el.picture.removeAttribute('src');
   el.picture.alt = question.tags.join(', ');
   renderTimer(1);
-  el.screens.game.classList.add('waiting');
+  el.pictureFrame.classList.add('loading');
   renderHud();
   renderEffects();
   renderEnemy();
   renderAbilities();
 
-  const url = await Promise.race([photo, delay(PHOTO_WAIT_MS)]);
-  if (id !== roundId) return;
-  if (url) {
-    el.picture.src = url;
-  } else {
-    // Too slow: show the question now and the photo whenever it arrives.
-    photo.then((late) => {
-      if (late && id === roundId) el.picture.src = late;
-    });
-  }
+  photo.then((url) => {
+    if (id !== roundId) return;
+    if (url) el.picture.src = url;
+    el.pictureFrame.classList.remove('loading');
+  });
 
-  el.screens.game.classList.remove('waiting');
   const time = answerTime();
   current = { question, answered: false, time, deadline: Date.now() + time, roundId: id };
   prepareQuestion(1);
@@ -1090,7 +1231,8 @@ function makeFloorLayout() {
     after += length;
     events.push({ after, kind: drawEventKind(), hidden: Math.random() < HIDDEN_EVENT_CHANCE });
   }
-  return { id: ++layoutId, questions, events };
+  // icons: special icons by question index (none yet; for special question types)
+  return { id: ++layoutId, questions, events, icons: [] };
 }
 
 // The next event kind from the bag: the run never starts with a curse,
@@ -1257,6 +1399,29 @@ if (DEBUG) {
   el.debug.hidden = false;
 }
 el.openStats.addEventListener('click', showStats);
+el.openSettings.addEventListener('click', showSettings);
+el.settingsBack.addEventListener('click', showMenu);
+el.settingBar.addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (button) changeSetting('bar', button.dataset.value);
+});
+el.settingPanel.addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (button) changeSetting('panel', Number(button.dataset.value));
+});
+el.exit.addEventListener('click', () => {
+  if (confirm('Выйти в меню? Забег закончится.')) showMenu();
+});
+// On a computer F switches the bar mode and G the top panel layout; event.code is the
+// key itself, so they also work with the Russian layout (where they type А and П).
+const KEY_ACTIONS = { KeyF: toggleBarMode, KeyG: nextPanelLayout };
+document.addEventListener('keydown', (event) => {
+  const action = KEY_ACTIONS[event.code];
+  if (!action || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+  if (event.target.closest?.('input, textarea, select, [contenteditable]')) return;
+  action();
+});
+applySettings();
 el.statsBack.addEventListener('click', showMenu);
 el.statsReset.addEventListener('click', () => {
   el.resetConfirm.hidden = false;

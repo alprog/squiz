@@ -95,6 +95,56 @@ New look (2026-12-16):
 - Overlapping trains are drawn as nested frames: the second frame sits inside the first,
   a couple of pixels in. (2026-12-16)
 
+Two bar modes (2026-12-17):
+- Normal: as now, thin. Extended: a taller bar with room for a special icon in the middle
+  of a segment, shown only where a question is special. For debugging now, maybe later
+  for hard games. Nothing else differs.
+- Switched on a settings screen (opened from the menu) or with the F key on a computer.
+  The choice is kept in the browser.
+- Built 2026-12-17: the floor layout has `icons` (an image path by question index); no
+  special questions exist yet, so the list is empty.
+
+## Question screen top row
+
+- One row, as tall as the keeper: hearts in the top left corner with the floor under
+  them, the keeper in the middle, gold in the top right corner with the topic titles
+  under it. A separate line for hearts and gold above the keeper was tried and rejected:
+  it took height from the picture. (2026-12-17)
+- The top panel holds: the progress bar, the keeper, topic titles, buff / debuff badges,
+  room for hearts and shields, gold, an exit-to-menu button. Layouts are being compared;
+  they are switched on the settings screen or with the G key. (2026-12-17)
+- The progress bar always spans the full width; layouts with a shorter bar were dropped.
+  (2026-12-17)
+- The exit button sits on the right (a layout with it on the left was dropped) and is
+  square with rounded corners in every layout. (2026-12-17)
+- Layouts kept, built 2026-12-17 (2–3 my own choices, not discussed): 2 keeper in the
+  middle, 3 keeper on the left, 1 (the default) from the owner's mockup:
+  keeper on the left; hearts, shields and gold in three lines beside it; topics in
+  capitals in the middle, all lines the same size; a square exit button top right with
+  badges on dark tiles under it; no floor label. Shields show as 🛡️ but do not exist in
+  the game yet. Exit asks for confirmation, then ends the run.
+- Topic lines are coloured by category type (topic blue, era/place brown, layer/world
+  purple), in every layout. (2026-12-17)
+- iPhone Home Screen app: no blur under the clock bar. A translucent bar blurred the top
+  of the game even with extra room, and an opaque `black` bar still blurred.
+  (2026-12-17)
+- Built 2026-12-17, not yet checked on the phone: no `apple-mobile-web-app-status-bar-style`
+  meta tag, and a fixed solid strip (12px, the game background colour) at the top edge.
+  iOS 26 fills the clock bar with the colour of such a strip instead of blurring (rules
+  from github.com/rexdotsh/ios-pwa-top-blur). The Home Screen icon must be re-added.
+
+## Effects on the question screen
+
+- Topics (trains) are shown as text titles in the free space right of the keeper
+  (now under the gold), centred. Small: the font fits the width, up to a modest maximum (an earlier, much
+  larger version was rejected). With more than one, the rest are smaller subtitles under
+  the first. The counter (questions left) sits right of the name. Not above the question
+  text (rejected). (2026-12-16)
+- Buffs and debuffs stay badges (not text). (2026-12-16) First on the picture; since
+  2026-12-17 in the top panel.
+- Built 2026-12-16 with my own choices, not discussed: title up to 20px, subtitles up to
+  14px. The talk and event screens still show all effects as small badges.
+
 ## Choices and the timer
 
 - Choices (topic for a train, trap curse, shop, path) happen before the next question
@@ -179,20 +229,12 @@ New look (2026-12-16):
   (2026-12-16). Options: on marked segments of the route (2–4 in a row, avoidable by path
   choice); one complication for a whole floor; a "trap" segment where the player picks
   one of two curses (strong and short vs weak and long).
-- Where buffs/debuffs are shown on the question screen is not decided (2026-12-16). Now
-  they sit top right of the keeper; candidates: keep them there, or next to the timer.
-  Not on the consumable row at the bottom (rejected).
 - How other buffs/debuffs are shown on the bar. Proposed: a thin band under the covered
   segments with the effect icon at its start; not agreed. Its colours must not clash with
   the train frames (blue, brown, purple are taken).
 - Typed answer: how strictly to match (case, ё/е, typos, word forms); whether to accept
   alternative spellings listed in the data; how the flag is named.
 - Trains as frames or as strips under the segments (mockup of 2026-12-16 shows both)?
-- Train titles (2026-12-16): the active train categories may be shown as a title instead
-  of on the bar. Two candidates: large at the top, in the free space right of the keeper
-  (stacked when 2–3, smaller); or a line above the picture, always one line (font shrinks
-  when 2–3). The counter (questions left) always sits to the right of the name. Not above
-  the question text (rejected).
 - The bar mockups still felt overloaded (2026-12-16). Should the bar show less: only
   grey/green/red, special icons and the current marker, with trains and effects shown in
   the question card instead?

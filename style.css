@@ -23,7 +23,10 @@
   --bad: #ff7a6b;
   --bad-bg: rgba(255, 122, 107, 0.2);
   --topic: #6fb3ff;
+  --era: #c98a55; /* era and place trains */
+  --layer: #b48cff; /* culture layer and world trains */
   --gap: 0.5rem;
+  --strip: 12px; /* height of the .status-strip on the top edge */
   --keeper: clamp(88px, 13vh, 116px); /* height of the game's top row with the floor keeper */
 }
 
@@ -35,6 +38,28 @@ body {
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* No rubber-band stretch at the top edge */
+html {
+  overscroll-behavior-y: none;
+}
+
+/* iOS 26 blurs the page under the clock bar unless a fixed, opaque element at least 90%
+   of the screen wide sits at the top edge; then the bar takes that element's colour.
+   Over 10px tall, so iOS reads its background-color rather than sampling pixels.
+   As wide as the game column, which is the whole width on a phone. */
+.status-strip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  max-width: 480px;
+  height: var(--strip);
+  margin: 0 auto;
+  background-color: var(--surface);
+  /* No pointer-events: none: iOS finds the strip by hit-testing the top edge */
 }
 
 button {
@@ -60,8 +85,8 @@ button {
   display: flex;
   flex-direction: column;
   gap: var(--gap);
-  /* No room kept for the iPhone clock bar on top: the screens start right at the edge */
-  padding: var(--gap) 0.75rem calc(var(--gap) + env(safe-area-inset-bottom));
+  /* On top: room for the .status-strip, which covers the edge */
+  padding: var(--strip) 0.75rem calc(var(--gap) + env(safe-area-inset-bottom));
 }
 
 .screen[hidden] {
@@ -82,7 +107,7 @@ button {
 .menu {
   align-items: center;
   gap: 1rem;
-  padding-top: calc(1.5rem + env(safe-area-inset-top));
+  padding-top: 1.5rem;
   padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
   background: var(--surface);
   text-align: center;
@@ -288,115 +313,250 @@ button {
 
 /* Game: a faint glow at the top behind the enemy */
 .game {
-  background: radial-gradient(ellipse at 20% 0, rgba(240, 169, 46, 0.14), transparent 45%), var(--surface);
+  background: radial-gradient(ellipse at 50% 0, rgba(240, 169, 46, 0.14), transparent 45%), var(--surface);
 }
 
-/* Game top row: the floor keeper, the player's summary (lives, gold, floor) and active
-   effects pushed to the right. Its height is set by --keeper. */
-.top {
+/* Game top panel: the keeper, lives and shields, gold, the floor, the exit button, topic
+   titles, buff / debuff badges and the floor progress bar. Each part has a grid area;
+   the panel-N class (settings, key G) picks one of the layouts below. */
+.panel {
+  --panel-keeper: var(--keeper); /* the keeper's height */
   flex: none;
-  height: var(--keeper);
   display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr);
-  /* A fixed row, so the keeper's height: 100% resolves to the row height */
-  grid-template-rows: 100%;
   align-items: center;
-  gap: 0.75rem;
-}
-
-.summary {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.375rem;
+  gap: 0.25rem 0.5rem;
   font-size: 1.125rem;
   font-weight: 600;
 }
 
-.summary .hud-floor {
+.panel-exit {
+  grid-area: exit;
+  justify-self: end;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 1.125rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.panel-vitals {
+  grid-area: vitals;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.375rem;
+  min-width: 0;
+}
+
+.panel-gold {
+  grid-area: gold;
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.panel-floor {
+  grid-area: floor;
+  justify-self: start;
   font-size: 0.8125rem;
 }
 
-/* Effects beside the summary: big icons with a coloured glow instead of a round frame.
-   They fill the free space on the right: the badge size is worked out from the space
-   (container units) and from how many there are, laid out as
-   1 · 2 in a row · 3–4 in 2×2 · 5–6 in 3×2 · 7–9 in 3×3 · 10+ in 4×3,
-   so the row never grows taller. */
-.top .effects {
-  --fx-gap: 0.375rem;
-  --cols: 1;
-  --rows: 1;
-  --fill: 0.85; /* a lone badge or a pair: a little below the full height */
-  container-type: size;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  align-items: center;
-  align-content: center;
-  gap: var(--fx-gap);
-  height: 100%;
+.panel .enemy {
+  grid-area: keeper;
+  justify-self: center;
+  height: var(--panel-keeper);
 }
 
-.top .effects:has(> :nth-child(2)) {
-  --cols: 2;
-  --fill: 0.7;
+.panel .enemy-bar {
+  grid-area: bar;
 }
 
-.top .effects:has(> :nth-child(3)) {
-  --rows: 2;
-  --fill: 1;
+/* Topic titles: centred in their area. The first topic is the title, any others are
+   smaller subtitles under it. Font sizes are fitted to the width by fitTopicTitles. */
+.panel-topics {
+  grid-area: topics;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 0.125rem;
+  align-self: stretch;
+  min-width: 0;
 }
 
-.top .effects:has(> :nth-child(5)) {
-  --cols: 3;
+/* Buff and debuff badges: icons with a coloured glow and the questions left */
+.panel-badges {
+  grid-area: badges;
+  justify-content: flex-start;
+  align-self: center;
+  gap: 0.5rem;
+  min-width: 0;
 }
 
-.top .effects:has(> :nth-child(7)) {
-  --rows: 3;
-}
-
-.top .effects:has(> :nth-child(10)) {
-  --cols: 4;
-}
-
-.top .effect {
-  --size: min(
-    (100cqh - (var(--rows) - 1) * var(--fx-gap)) / var(--rows) * var(--fill),
-    (100cqw - (var(--cols) - 1) * var(--fx-gap)) / var(--cols)
-  );
-  flex: none;
-  width: var(--size);
-  height: var(--size);
+.panel-badges .effect {
+  width: 1.75rem;
+  height: 1.75rem;
   border: none;
   border-radius: 0;
   background: none;
   box-shadow: none;
 }
 
-.top .effect img {
+.panel-badges .effect img {
   border-radius: 0;
-  filter: drop-shadow(0 0 2px var(--glow)) drop-shadow(0 0 7px var(--glow));
+  filter: drop-shadow(0 0 2px var(--glow)) drop-shadow(0 0 6px var(--glow));
 }
 
-.top .effect.buff {
+.panel-badges .effect.buff {
   --glow: var(--good);
 }
 
-.top .effect.debuff {
+.panel-badges .effect.debuff {
   --glow: var(--bad);
 }
 
-.top .effect.topic {
-  --glow: var(--topic);
+.panel-badges .effect-left {
+  right: -0.375rem;
+  bottom: -0.375rem;
+  min-width: 1.125rem;
+  border-color: var(--glow);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1rem;
 }
 
-.top .effect-left {
+/* 1. Keeper on the left; beside it hearts, shields and gold in three lines; the topics
+   in capitals in the middle, every line the same size; exit and badges on tiles on the
+   right; no floor label */
+.panel-1 {
+  column-gap: 0.375rem;
+  font-size: 1rem;
+  --fx-title-max: 17px;
+  --fx-sub-max: 17px;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "keeper vitals topics exit"
+    "keeper gold   topics badges"
+    "bar    bar    bar    bar";
+}
+
+.panel-1 .panel-floor {
+  display: none;
+}
+
+.panel-1 .panel-vitals {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.125rem;
+}
+
+.panel-1 .panel-gold {
+  justify-self: start;
+}
+
+.panel-1 .fx-line {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.panel-1 .panel-badges {
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.panel-1 .panel-badges .effect {
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0.1875rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.panel-1 .panel-badges .effect img {
+  filter: none;
+}
+
+.panel-1 .panel-badges .effect-left {
   right: -0.25rem;
-  bottom: -0.25rem;
-  min-width: 1.25rem;
-  border-color: var(--glow);
-  font-size: 0.75rem;
+  bottom: -0.3125rem;
+  min-width: 1rem;
+  font-size: 0.625rem;
+  line-height: 0.875rem;
+  border: 2px solid var(--text);
+  background: var(--bg);
+  border-radius: 50%;
+}
+
+/* 2. Keeper in the middle: lives, gold, floor and badges on the left; exit and the topic
+   on the right; the bar under everything */
+.panel-2 {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas:
+    "vitals keeper exit"
+    "gold   keeper topics"
+    "floor  keeper topics"
+    "badges keeper topics"
+    "bar    bar    bar";
+}
+
+.panel-2 .panel-gold {
+  justify-self: start;
+}
+
+/* 3. Keeper on the left: lives and exit on top, the topic and gold in the middle,
+   badges and the floor at the bottom */
+.panel-3 {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "keeper vitals exit"
+    "keeper topics gold"
+    "keeper badges floor"
+    "bar    bar    bar";
+}
+
+.panel-3 .panel-floor {
+  justify-self: end;
+}
+
+.fx-line {
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--topic);
+}
+
+.fx-sub {
   font-weight: 700;
-  line-height: 1.125rem;
+}
+
+/* Title colour by category type, as the train frames on the bar */
+.fx-era,
+.fx-place {
+  color: var(--era);
+}
+
+.fx-layer,
+.fx-world {
+  color: var(--layer);
+}
+
+.fx-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+}
+
+/* Questions left, right of the name */
+.fx-left {
+  font-size: 0.7em;
+  font-weight: 700;
+  color: var(--muted);
 }
 
 /* Keeper: two columns that never overlap, the character on the left, speech and info
@@ -570,6 +730,71 @@ button {
   background: var(--bad);
 }
 
+/* Extended bar: taller, room for a special icon in the middle of a segment */
+.enemy-bar.extended {
+  height: 26px;
+}
+
+.enemy-bar.extended .segment {
+  position: relative;
+  height: 22px;
+  border-radius: 5px;
+}
+
+.segment-icon {
+  display: none;
+}
+
+.enemy-bar.extended .segment-icon {
+  display: block;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+/* Settings: a label and a row of choices for each setting */
+.settings-body {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+.setting-label {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.setting-hint {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.setting-options {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: var(--gap);
+}
+
+.setting-options button {
+  padding: 0.6rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.setting-options button.chosen {
+  border-color: var(--gold);
+  color: var(--gold);
+  font-weight: 700;
+}
+
 .timer-bar {
   flex: none;
   height: 6px;
@@ -584,6 +809,7 @@ button {
 /* Question picture: the elastic part of the screen. It takes all the height the rest leaves,
    and shrinks on short screens or with many answers so everything fits. */
 .picture {
+  position: relative;
   flex: 1 1 250px;
   min-height: 70px;
   background: var(--panel);
@@ -592,30 +818,19 @@ button {
   overflow: hidden;
 }
 
-.picture img {
+.picture > img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.picture img:not([src]) {
+.picture > img:not([src]) {
   visibility: hidden;
 }
 
-/* While the photo is loading: the question is laid out but invisible, the frame shimmers */
-.question,
-.answers {
-  transition: opacity 0.2s;
-}
-
-.game.waiting .question,
-.game.waiting .answers {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.game.waiting .picture {
+/* While the photo is loading the frame shimmers; the question is already shown */
+.picture.loading {
   background: linear-gradient(100deg, var(--panel) 30%, var(--panel-hover) 50%, var(--panel) 70%);
   background-size: 200% 100%;
   animation: shimmer 1.2s linear infinite;

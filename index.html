@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- Home Screen web app on iOS: the game background runs under the clock bar -->
+  <!-- Home Screen web app on iOS. No apple-mobile-web-app-status-bar-style on purpose:
+       with it iOS 26 blurs the top of the page (see .status-strip in style.css) -->
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Squiz — викторина</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- A solid strip pinned to the top edge: iOS 26 fills the clock bar with its colour
+       instead of blurring the page under it. In the HTML, so it is there on first paint. -->
+  <div class="status-strip" aria-hidden="true"></div>
   <!-- One page, several screens: only one .screen is visible at a time. -->
   <main class="app">
     <section id="screen-menu" class="screen menu">
@@ -24,11 +27,34 @@
       </div>
       <button id="play" type="button" class="primary big">Играть</button>
       <button id="open-stats" type="button" class="secondary">Статистика</button>
+      <button id="open-settings" type="button" class="secondary">Настройки</button>
       <!-- Debug: start from any floor. Shown only with ?debug in the address. -->
       <div id="debug" class="debug" hidden>
         <select id="debug-floor" aria-label="Этаж"></select>
         <button id="debug-start" type="button" class="secondary">Старт с этажа</button>
       </div>
+    </section>
+
+    <section id="screen-settings" class="screen settings" hidden>
+      <h2 class="stats-title">Настройки</h2>
+      <div class="settings-body">
+        <div class="setting">
+          <div class="setting-label">Прогрессбар <span class="setting-hint">(на ПК: клавиша F)</span></div>
+          <div id="setting-bar" class="setting-options">
+            <button type="button" data-value="normal">Обычный</button>
+            <button type="button" data-value="extended">Расширенный</button>
+          </div>
+        </div>
+        <div class="setting">
+          <div class="setting-label">Верхняя панель <span class="setting-hint">(на ПК: клавиша G)</span></div>
+          <div id="setting-panel" class="setting-options">
+            <button type="button" data-value="1">1</button>
+            <button type="button" data-value="2">2</button>
+            <button type="button" data-value="3">3</button>
+          </div>
+        </div>
+      </div>
+      <button id="settings-back" type="button" class="secondary">В меню</button>
     </section>
 
     <section id="screen-stats" class="screen stats" hidden>
@@ -80,8 +106,16 @@
     </section>
 
     <section id="screen-game" class="screen game" hidden>
-      <!-- Top row: the floor keeper, the player's summary, and active effects on the right -->
-      <header class="top">
+      <!-- Top panel: every part has its own grid area; the panel-N class (settings, key G)
+           picks one of the layouts in style.css -->
+      <header id="panel" class="panel">
+        <button id="exit" type="button" class="panel-exit" aria-label="Выйти в меню">✕</button>
+        <div class="panel-vitals">
+          <div id="lives" class="lives" aria-label="Жизни"></div>
+          <div id="shields" class="shields" aria-label="Щиты"></div>
+        </div>
+        <div class="panel-gold gold" aria-label="Золото">🪙 <span id="gold">0</span></div>
+        <div class="panel-floor hud-floor"></div>
         <section class="enemy">
           <img id="enemy-image" class="enemy-image" alt="">
           <div class="enemy-side">
@@ -92,15 +126,11 @@
             </div>
           </div>
         </section>
-        <div class="summary">
-          <div id="lives" class="lives" aria-label="Жизни"></div>
-          <div class="gold" aria-label="Золото">🪙 <span id="gold">0</span></div>
-          <div class="hud-floor"></div>
-        </div>
-        <div class="effects" aria-label="Эффекты"></div>
+        <!-- Topic titles and the buff / debuff badges -->
+        <div class="panel-topics effects" aria-label="Темы"></div>
+        <div class="panel-badges effects" aria-label="Эффекты"></div>
+        <div id="enemy-progress" class="enemy-bar" aria-label="Вопросы этажа"></div>
       </header>
-
-      <div id="enemy-progress" class="enemy-bar" aria-label="Вопросы этажа"></div>
 
       <div class="picture">
         <img id="picture" alt="">
