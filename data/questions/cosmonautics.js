@@ -42,6 +42,7 @@ QUESTIONS.cosmonautics = [
     question: 'Как называется состояние, когда на орбите всё парит в воздухе?',
     tags: ['orbit', 'floating'],
     correct: 'Невесомость',
+    typed: true,
     wrong: {
       1: ['Щекотка', 'Икота', 'Мурашки'],
       2: ['Перегрузка', 'Жара', 'Холод'],
@@ -55,6 +56,7 @@ QUESTIONS.cosmonautics = [
     question: 'Как называют людей, летающих в космос, в России?',
     tags: ['space', 'russia'],
     correct: 'Космонавты',
+    typed: true,
     wrong: {
       1: ['Водолазы', 'Трактористы', 'Повара'],
       2: ['Лётчики', 'Пилоты', 'Инженеры'],
@@ -79,6 +81,7 @@ QUESTIONS.cosmonautics = [
     question: 'Что надевают для выхода в открытый космос?',
     tags: ['spacewalk'],
     correct: 'Скафандр',
+    typed: true,
     wrong: {
       1: ['Халат', 'Пижаму', 'Валенки'],
       2: ['Гидрокостюм', 'Комбинезон', 'Бронежилет'],
@@ -91,6 +94,7 @@ QUESTIONS.cosmonautics = [
     question: 'Какой газ нужен человеку для дыхания на орбите?',
     tags: ['breathing', 'orbit'],
     correct: 'Кислород',
+    typed: true,
     wrong: {
       1: ['Лимонад', 'Пар', 'Дым'],
       2: ['Азот', 'Водород', 'Гелий'],
@@ -140,6 +144,7 @@ QUESTIONS.cosmonautics = [
     question: 'Как называется станция на орбите, где живут экипажи разных стран?',
     tags: ['station', 'countries'],
     correct: 'МКС',
+    typed: true,
     wrong: {
       1: ['Простоквашино', 'Изба', 'Шалаш'],
       2: ['«Салют»', '«Скайлэб»', '«Алмаз»'],
@@ -152,6 +157,7 @@ QUESTIONS.cosmonautics = [
     question: 'С какого космодрома в Казахстане стартовал первый человек в космос?',
     tags: ['cosmodrome', 'kazakhstan'],
     correct: 'Байконур',
+    typed: true,
     wrong: {
       1: ['Простоквашино', 'Сочи', 'Анапа'],
       2: ['Плесецк', 'Капустин Яр', 'Свободный'],
@@ -188,6 +194,7 @@ QUESTIONS.cosmonautics = [
     question: 'Как называется российское космическое агентство?',
     tags: ['russian', 'agency'],
     correct: 'Роскосмос',
+    typed: true,
     wrong: {
       1: ['Аэрофлот', 'Газпром', 'Почта России'],
       2: ['ESA', 'JAXA', 'SpaceX'],
@@ -225,6 +232,7 @@ QUESTIONS.cosmonautics = [
     question: 'Как сокращённо называется Центр управления полётами?',
     tags: ['control', 'flights'],
     correct: 'ЦУП',
+    typed: true,
     wrong: {
       1: ['ЖЭК', 'ГАИ', 'ДК'],
       2: ['НИИ', 'КБ', 'МКАД'],
@@ -237,6 +245,7 @@ QUESTIONS.cosmonautics = [
     question: 'Как называется круглое окно в космическом корабле или на судне?',
     tags: ['round window', 'spaceship', 'ship'],
     correct: 'Иллюминатор',
+    typed: true,
     wrong: {
       1: ['Скворечник', 'Дуршлаг', 'Аквариум'],
       2: ['Форточка', 'Витраж', 'Экран'],
@@ -250,6 +259,7 @@ QUESTIONS.cosmonautics = [
     question: 'Как звали собаку, первой полетевшую на орбиту в 1957 году?',
     tags: ['dog', '1957'],
     correct: 'Лайка',
+    typed: true,
     wrong: {
       1: ['Мурка', 'Хрюша', 'Кеша'],
       2: ['Жучка', 'Каштанка', 'Муму'],
@@ -323,6 +333,7 @@ QUESTIONS.cosmonautics = [
     question: 'На каком тренажёре отрабатывают перегрузки перед полётом?',
     tags: ['overload', 'training'],
     correct: 'Центрифуга',
+    typed: true,
     wrong: {
       1: ['Батут', 'Качели', 'Горка'],
       2: ['Тренажёрный зал', 'Барокамера', 'Бассейн'],
@@ -335,6 +346,7 @@ QUESTIONS.cosmonautics = [
     question: 'Сколько человек было на борту во время первого полёта в космос?',
     tags: ['first spaceflight', 'crew'],
     correct: 'Один',
+    typed: true,
     wrong: {
       1: ['Сто', 'Пятьдесят', 'Двадцать'],
       2: ['Двое', 'Трое', 'Четверо'],
@@ -372,6 +384,7 @@ QUESTIONS.cosmonautics = [
     question: 'Как называется новый российский космодром на Дальнем Востоке?',
     tags: ['cosmodrome', 'east'],
     correct: 'Восточный',
+    typed: true,
     wrong: {
       1: ['Лукоморье', 'Нарния', 'Шир'],
       2: ['Плесецк', 'Капустин Яр', 'Свободный'],
@@ -384,6 +397,7 @@ QUESTIONS.cosmonautics = [
     question: 'Как называется отечественная система спутниковой навигации?',
     tags: ['satellite navigation'],
     correct: 'ГЛОНАСС',
+    typed: true,
     wrong: {
       1: ['ОГОНЁК', 'КОМПАС-ТВ', 'ДОЗОР'],
       2: ['GPS', 'Galileo', 'BeiDou'],
@@ -459,6 +473,7 @@ QUESTIONS.cosmonautics = [
     question: 'Как называется отсек, через который космонавты выходят наружу, не выпуская воздух?',
     tags: ['airlock', 'spacewalk'],
     correct: 'Шлюз',
+    typed: true,
     wrong: {
       1: ['Форточка', 'Калитка', 'Подъезд'],
       2: ['Люк', 'Тамбур', 'Трюм'],
@@ -792,6 +807,7 @@ QUESTIONS.cosmonautics = [
     question: 'Как звали первого шимпанзе, полетевшего в космос (1961)?',
     tags: ['chimp', '1961'],
     correct: 'Хэм',
+    typed: true,
     wrong: {
       1: ['Кинг-Конг', 'Абу', 'Чита'],
       2: ['Бонзо', 'Коко', 'Чарли'],

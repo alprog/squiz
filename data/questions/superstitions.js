@@ -18,6 +18,7 @@ QUESTIONS.superstitions = [
     question: 'Какого цвета кошка, перебежавшая дорогу, по примете сулит неудачу?',
     tags: ['cat', 'road'],
     correct: 'Чёрная',
+    typed: true,
     wrong: {
       1: ['Зелёная', 'Фиолетовая', 'Синяя'],
       2: ['Белая', 'Рыжая', 'Серая'],
@@ -42,6 +43,7 @@ QUESTIONS.superstitions = [
     question: 'Как зовут внучку новогоднего волшебника, сделанную из снега?',
     tags: ['granddaughter', 'snow'],
     correct: 'Снегурочка',
+    typed: true,
     wrong: {
       1: ['Баба Яга', 'Кикимора', 'Шапокляк'],
       2: ['Алёнушка', 'Василиса', 'Марья-искусница'],
@@ -79,6 +81,7 @@ QUESTIONS.superstitions = [
     question: 'Кто, по поверью, приносит детей?',
     tags: ['babies', 'belief'],
     correct: 'Аист',
+    typed: true,
     wrong: {
       1: ['Пингвин', 'Крокодил', 'Ёжик'],
       2: ['Ворона', 'Голубь', 'Ласточка'],
@@ -91,6 +94,7 @@ QUESTIONS.superstitions = [
     question: 'Что сжигают на Масленицу?',
     tags: ['carnival', 'burn'],
     correct: 'Чучело',
+    typed: true,
     wrong: {
       1: ['Носки', 'Учебники', 'Чайник'],
       2: ['Дрова', 'Солому', 'Хворост'],
@@ -115,6 +119,7 @@ QUESTIONS.superstitions = [
     question: 'Какое растение отпугивает вампиров?',
     tags: ['vampire', 'plant'],
     correct: 'Чеснок',
+    typed: true,
     wrong: {
       1: ['Огурец', 'Арбуз', 'Банан'],
       2: ['Лук', 'Перец', 'Хрен'],
@@ -127,6 +132,7 @@ QUESTIONS.superstitions = [
     question: 'Какой праздник, когда дети в костюмах ходят по домам и просят сладости?',
     tags: ['costumes', 'candy'],
     correct: 'Хэллоуин',
+    typed: true,
     wrong: {
       1: ['День налоговика', 'День шахтёра', 'День металлурга'],
       2: ['Масленица', 'Пасха', 'Новый год'],
@@ -151,6 +157,7 @@ QUESTIONS.superstitions = [
     question: 'Как называют человека, который составляет гороскопы?',
     tags: ['horoscope'],
     correct: 'Астролог',
+    typed: true,
     wrong: {
       1: ['Сантехник', 'Повар', 'Таксист'],
       2: ['Экстрасенс', 'Хиромант', 'Нумеролог'],
@@ -163,6 +170,7 @@ QUESTIONS.superstitions = [
     question: 'Что делают девушки на Святки, чтобы узнать о женихе?',
     tags: ['girls', 'groom'],
     correct: 'Гадают',
+    typed: true,
     wrong: {
       1: ['Играют в футбол', 'Чинят машину', 'Пилят дрова'],
       2: ['Поют', 'Танцуют', 'Шьют'],
@@ -176,6 +184,7 @@ QUESTIONS.superstitions = [
     question: 'Сколько знаков зодиака?',
     tags: ['zodiac'],
     correct: 'Двенадцать',
+    typed: true,
     wrong: {
       1: ['Сто', 'Миллион', 'Два'],
       2: ['Семь', 'Десять', 'Девять'],
@@ -188,6 +197,7 @@ QUESTIONS.superstitions = [
     question: 'Что, по примете, разбить — к семи годам несчастий?',
     tags: ['broken', 'superstition'],
     correct: 'Зеркало',
+    typed: true,
     wrong: {
       1: ['Арбуз', 'Пельмень', 'Сугроб'],
       2: ['Тарелку', 'Чашку', 'Вазу'],
@@ -200,6 +210,7 @@ QUESTIONS.superstitions = [
     question: 'Какой знак зодиака изображают бараном?',
     tags: ['zodiac', 'ram'],
     correct: 'Овен',
+    typed: true,
     wrong: {
       1: ['Пингвин', 'Ёжик', 'Таракан'],
       2: ['Лев', 'Рак', 'Рыбы'],
@@ -212,6 +223,7 @@ QUESTIONS.superstitions = [
     question: 'Из какого овоща делают фонарь Джека?',
     tags: ['lantern', 'jack'],
     correct: 'Тыква',
+    typed: true,
     wrong: {
       1: ['Горошек', 'Петрушка', 'Укроп'],
       2: ['Кабачок', 'Арбуз', 'Дыня'],
@@ -309,6 +321,7 @@ QUESTIONS.superstitions = [
     question: 'Сколько листочков у клевера, приносящего счастье?',
     tags: ['clover', 'luck'],
     correct: 'Четыре',
+    typed: true,
     wrong: {
       1: ['Сто', 'Ноль', 'Миллион'],
       2: ['Три', 'Два', 'Пять'],
@@ -345,6 +358,7 @@ QUESTIONS.superstitions = [
     question: 'Как называются гадальные карты со «старшими арканами»?',
     tags: ['cards', 'fortune'],
     correct: 'Таро',
+    typed: true,
     wrong: {
       1: ['Уно', 'Монополия', 'Домино'],
       2: ['Пасьянс', 'Преферанс', 'Бридж'],
@@ -370,6 +384,7 @@ QUESTIONS.superstitions = [
     question: 'Что, по примете, нельзя давать в долг вечером?',
     tags: ['evening', 'loan'],
     correct: 'Деньги',
+    typed: true,
     wrong: {
       1: ['Слона', 'Самолёт', 'Луну'],
       2: ['Книги', 'Посуду', 'Одежду'],
@@ -395,6 +410,7 @@ QUESTIONS.superstitions = [
     question: 'Какой знак зодиака у родившихся 1 января?',
     tags: ['january', 'zodiac'],
     correct: 'Козерог',
+    typed: true,
     wrong: {
       1: ['Кабачок', 'Бублик', 'Пингвин'],
       2: ['Водолей', 'Стрелец', 'Рыбы'],
@@ -407,6 +423,7 @@ QUESTIONS.superstitions = [
     question: 'Какой знак зодиака у родившихся 8 марта?',
     tags: ['march', 'zodiac'],
     correct: 'Рыбы',
+    typed: true,
     wrong: {
       1: ['Бублик', 'Кабачок', 'Пингвин'],
       2: ['Овен', 'Водолей', 'Телец'],
@@ -419,6 +436,7 @@ QUESTIONS.superstitions = [
     question: 'Как называются песни, которые поют на Святки, обходя дома?',
     tags: ['carols', 'houses'],
     correct: 'Колядки',
+    typed: true,
     wrong: {
       1: ['Рэп', 'Гимн', 'Опера'],
       2: ['Частушки', 'Былины', 'Романсы'],
@@ -432,6 +450,7 @@ QUESTIONS.superstitions = [
     question: 'Что, по примете, упало — к приходу гостя-мужчины?',
     tags: ['guest', 'fall'],
     correct: 'Нож',
+    typed: true,
     wrong: {
       1: ['Шкаф', 'Самолёт', 'Метеорит'],
       2: ['Тарелка', 'Кружка', 'Чашка'],
@@ -444,6 +463,7 @@ QUESTIONS.superstitions = [
     question: 'Какое животное, по примете, 2 февраля предсказывает приход весны?',
     tags: ['february', 'spring'],
     correct: 'Сурок',
+    typed: true,
     wrong: {
       1: ['Пингвин', 'Жираф', 'Крокодил'],
       2: ['Ёж', 'Медведь', 'Барсук'],
@@ -457,6 +477,7 @@ QUESTIONS.superstitions = [
     question: 'Какой знак зодиака изображают кентавром?',
     tags: ['zodiac', 'centaur'],
     correct: 'Стрелец',
+    typed: true,
     wrong: {
       1: ['Пингвин', 'Ёжик', 'Таракан'],
       2: ['Козерог', 'Телец', 'Овен'],
@@ -469,6 +490,7 @@ QUESTIONS.superstitions = [
     question: 'Какой знак зодиака у родившихся 1 мая?',
     tags: ['may', 'zodiac'],
     correct: 'Телец',
+    typed: true,
     wrong: {
       1: ['Пингвин', 'Бублик', 'Кабачок'],
       2: ['Овен', 'Близнецы', 'Рак'],
@@ -482,6 +504,7 @@ QUESTIONS.superstitions = [
     question: 'Какое животное открывает китайский гороскоп?',
     tags: ['chinese', 'horoscope'],
     correct: 'Крыса',
+    typed: true,
     wrong: {
       1: ['Пингвин', 'Жираф', 'Кенгуру'],
       2: ['Тигр', 'Дракон', 'Бык'],
@@ -494,6 +517,7 @@ QUESTIONS.superstitions = [
     question: 'Какой знак зодиака идёт сразу после Девы?',
     tags: ['zodiac', 'order'],
     correct: 'Весы',
+    typed: true,
     wrong: {
       1: ['Пингвин', 'Бублик', 'Чайник'],
       2: ['Рыбы', 'Овен', 'Близнецы'],
@@ -507,6 +531,7 @@ QUESTIONS.superstitions = [
     question: 'Как называется синий оберег-глаз, популярный в Турции?',
     tags: ['turkey', 'eye'],
     correct: 'Назар',
+    typed: true,
     wrong: {
       1: ['Бублик', 'Пончик', 'Помидор'],
       2: ['Ловец снов', 'Хамса', 'Амулет'],
@@ -532,6 +557,7 @@ QUESTIONS.superstitions = [
     question: 'Какой цвет считается цветом траура в Китае?',
     tags: ['china', 'mourning'],
     correct: 'Белый',
+    typed: true,
     wrong: {
       1: ['Клетчатый', 'Полосатый', 'Радужный'],
       2: ['Чёрный', 'Серый', 'Фиолетовый'],
@@ -557,6 +583,7 @@ QUESTIONS.superstitions = [
     question: 'Какое созвездие Солнце пересекает, но астрологи не включают его в зодиак?',
     tags: ['constellation', 'sun'],
     correct: 'Змееносец',
+    typed: true,
     wrong: {
       1: ['Пингвин', 'Чайник', 'Бублик'],
       2: ['Орион', 'Большая Медведица', 'Кассиопея'],
@@ -570,6 +597,7 @@ QUESTIONS.superstitions = [
     question: 'Какой камень, по поверью древних греков, защищает от опьянения?',
     tags: ['wine', 'stone'],
     correct: 'Аметист',
+    typed: true,
     wrong: {
       1: ['Кирпич', 'Гравий', 'Щебень'],
       2: ['Рубин', 'Изумруд', 'Сапфир'],
@@ -582,6 +610,7 @@ QUESTIONS.superstitions = [
     question: 'Как называется амулет в виде ладони с глазом в центре?',
     tags: ['palm', 'eye'],
     correct: 'Хамса',
+    typed: true,
     wrong: {
       1: ['Варежка', 'Перчатка', 'Прихватка'],
       2: ['Ловец снов', 'Подкова', 'Анкх'],
@@ -594,6 +623,7 @@ QUESTIONS.superstitions = [
     question: 'Какая планета в современной астрологии управляет Скорпионом?',
     tags: ['scorpio', 'astrology'],
     correct: 'Плутон',
+    typed: true,
     wrong: {
       1: ['Татуин', 'Набу', 'Пандора'],
       2: ['Венера', 'Юпитер', 'Сатурн'],
@@ -607,6 +637,7 @@ QUESTIONS.superstitions = [
     question: 'Как назывались гадания по полёту птиц в Древнем Риме?',
     tags: ['birds', 'rome'],
     correct: 'Ауспиции',
+    typed: true,
     wrong: {
       1: ['Аплодисменты', 'Чипсы', 'Пельмени'],
       2: ['Хиромантия', 'Нумерология', 'Астрология'],

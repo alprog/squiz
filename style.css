@@ -95,7 +95,7 @@ button {
 }
 
 /* Menu: dark backdrop; the cover art is shown whole between the title and the controls */
-.menu {
+.menu-screen {
   align-items: center;
   gap: 1rem;
   padding-top: 1.5rem;
@@ -156,13 +156,13 @@ button {
 }
 
 /* Talk: the floor's character is shown large before the fight, lit by a warm glow */
-.talk {
+.talk-screen {
   align-items: center;
   text-align: center;
   background: var(--glow-talk), var(--surface);
 }
 
-.talk .hud {
+.talk-screen .hud {
   align-self: stretch;
 }
 
@@ -318,7 +318,7 @@ button {
 }
 
 /* Game: a faint glow behind the top panel; it dies out at the top edge */
-.game {
+.game-screen {
   background: var(--glow-game), var(--surface);
 }
 
@@ -600,12 +600,12 @@ button {
 }
 
 /* Without the speech and the info (the default): just the character, in the middle */
-.game.quiet .enemy {
+.game-screen.quiet .enemy {
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
 }
 
-.game.quiet .enemy-side {
+.game-screen.quiet .enemy-side {
   display: none;
 }
 
@@ -1188,7 +1188,7 @@ button {
     min-height: 2.5rem;
   }
 
-  .game {
+  .game-screen {
     --keeper: 80px;
   }
 
@@ -1199,7 +1199,7 @@ button {
 }
 
 /* Event in the middle of a floor */
-.event {
+.event-screen {
   background: var(--glow-event), var(--surface);
 }
 

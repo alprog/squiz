@@ -35,12 +35,12 @@ const DEBUG = params.has('debug');
 
 const el = {
   screens: {
-    menu: document.getElementById('screen-menu'),
-    talk: document.getElementById('screen-talk'),
-    game: document.getElementById('screen-game'),
-    event: document.getElementById('screen-event'),
-    stats: document.getElementById('screen-stats'),
-    settings: document.getElementById('screen-settings'),
+    menu: document.getElementById('menu-screen'),
+    talk: document.getElementById('talk-screen'),
+    game: document.getElementById('game-screen'),
+    event: document.getElementById('event-screen'),
+    stats: document.getElementById('stats-screen'),
+    settings: document.getElementById('settings-screen'),
   },
   openSettings: document.getElementById('open-settings'),
   settingsBack: document.getElementById('settings-back'),

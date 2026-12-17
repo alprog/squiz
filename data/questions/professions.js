@@ -18,6 +18,7 @@ QUESTIONS.professions = [
     question: 'Кто лечит животных?',
     tags: ['animals', 'treatment'],
     correct: 'Ветеринар',
+    typed: true,
     wrong: {
       1: ['Космонавт', 'Балерина', 'Клоун'],
       2: ['Зоолог', 'Кинолог', 'Фельдшер'],
@@ -30,6 +31,7 @@ QUESTIONS.professions = [
     question: 'Кто тушит пожары?',
     tags: ['fires'],
     correct: 'Пожарный',
+    typed: true,
     wrong: {
       1: ['Кондитер', 'Фокусник', 'Парикмахер'],
       2: ['Спасатель', 'Полицейский', 'Сторож'],
@@ -42,6 +44,7 @@ QUESTIONS.professions = [
     question: 'Кто приносит письма и газеты?',
     tags: ['letters', 'newspapers'],
     correct: 'Почтальон',
+    typed: true,
     wrong: {
       1: ['Водолаз', 'Каскадёр', 'Акробат'],
       2: ['Курьер', 'Продавец', 'Дворник'],
@@ -54,6 +57,7 @@ QUESTIONS.professions = [
     question: 'Кто печёт хлеб?',
     tags: ['bread', 'baking'],
     correct: 'Пекарь',
+    typed: true,
     wrong: {
       1: ['Шахтёр', 'Водолаз', 'Астроном'],
       2: ['Повар', 'Кондитер', 'Мельник'],
@@ -66,6 +70,7 @@ QUESTIONS.professions = [
     question: 'Кто выдаёт книги читателям?',
     tags: ['books', 'readers'],
     correct: 'Библиотекарь',
+    typed: true,
     wrong: {
       1: ['Пират', 'Шериф', 'Ковбой'],
       2: ['Продавец', 'Учитель', 'Писатель'],
@@ -78,6 +83,7 @@ QUESTIONS.professions = [
     question: 'Кто лечит зубы?',
     tags: ['teeth', 'treatment'],
     correct: 'Стоматолог',
+    typed: true,
     wrong: {
       1: ['Зубная фея', 'Кузнец', 'Звонарь'],
       2: ['Терапевт', 'Хирург', 'Окулист'],
@@ -90,6 +96,7 @@ QUESTIONS.professions = [
     question: 'Кто присматривает за чужими детьми дома за плату?',
     tags: ['children', 'home', 'babysitting'],
     correct: 'Няня',
+    typed: true,
     wrong: {
       1: ['Шахтёр', 'Водолаз', 'Подводник'],
       2: ['Воспитательница', 'Учительница', 'Медсестра'],
@@ -102,6 +109,7 @@ QUESTIONS.professions = [
     question: 'Кто подметает двор и убирает снег у дома?',
     tags: ['yard', 'sweeping', 'snow'],
     correct: 'Дворник',
+    typed: true,
     wrong: {
       1: ['Дирижёр', 'Скульптор', 'Жокей'],
       2: ['Сторож', 'Садовник', 'Уборщица'],
@@ -114,6 +122,7 @@ QUESTIONS.professions = [
     question: 'Кто продаёт товары в магазине?',
     tags: ['shop', 'selling goods'],
     correct: 'Продавец',
+    typed: true,
     wrong: {
       1: ['Шахтёр', 'Матрос', 'Астронавт'],
       2: ['Кассир', 'Грузчик', 'Охранник'],
@@ -126,6 +135,7 @@ QUESTIONS.professions = [
     question: 'Кто чинит электропроводку?',
     tags: ['electrical wiring', 'repair'],
     correct: 'Электрик',
+    typed: true,
     wrong: {
       1: ['Балерина', 'Скрипач', 'Гончар'],
       2: ['Слесарь', 'Монтажник', 'Механик'],
@@ -138,6 +148,7 @@ QUESTIONS.professions = [
     question: 'Кто доставляет заказы из интернет-магазинов до двери?',
     tags: ['delivery', 'online orders', 'door'],
     correct: 'Курьер',
+    typed: true,
     wrong: {
       1: ['Кузнец', 'Гончар', 'Конюх'],
       2: ['Почтальон', 'Таксист', 'Грузчик'],
@@ -150,6 +161,7 @@ QUESTIONS.professions = [
     question: 'Кто пробивает покупки и принимает оплату в магазине?',
     tags: ['checkout', 'payment', 'shop'],
     correct: 'Кассир',
+    typed: true,
     wrong: {
       1: ['Шахтёр', 'Сварщик', 'Тракторист'],
       2: ['Консультант', 'Охранник', 'Бухгалтер'],
@@ -162,6 +174,7 @@ QUESTIONS.professions = [
     question: 'Кто переносит тяжёлые ящики и мебель при смене квартиры?',
     tags: ['heavy boxes', 'furniture', 'relocation'],
     correct: 'Грузчик',
+    typed: true,
     wrong: {
       1: ['Пастух', 'Лоцман', 'Бортник'],
       2: ['Курьер', 'Водитель', 'Сторож'],
@@ -174,6 +187,7 @@ QUESTIONS.professions = [
     question: 'Кто учит зверей выполнять номера на арене?',
     tags: ['animals', 'arena', 'tricks'],
     correct: 'Дрессировщик',
+    typed: true,
     wrong: {
       1: ['Нотариус', 'Ювелир', 'Бухгалтер'],
       2: ['Ветеринар', 'Зоотехник', 'Кинолог'],
@@ -186,6 +200,7 @@ QUESTIONS.professions = [
     question: 'Кто обслуживает пассажиров в авиарейсе?',
     tags: ['passengers', 'flight'],
     correct: 'Стюардесса',
+    typed: true,
     wrong: {
       1: ['Доярка', 'Балерина', 'Ткачиха'],
       2: ['Кассирша', 'Официантка', 'Медсестра'],
@@ -198,6 +213,7 @@ QUESTIONS.professions = [
     question: 'Кто делает уколы и ставит капельницы в больнице?',
     tags: ['injections', 'hospital'],
     correct: 'Медсестра',
+    typed: true,
     wrong: {
       1: ['Певица', 'Балерина', 'Швея'],
       2: ['Санитарка', 'Сиделка', 'Акушерка'],
@@ -210,6 +226,7 @@ QUESTIONS.professions = [
     question: 'Кто работает под землёй и добывает уголь?',
     tags: ['underground', 'coal'],
     correct: 'Шахтёр',
+    typed: true,
     wrong: {
       1: ['Космонавт', 'Лётчик', 'Альпинист'],
       2: ['Геолог', 'Нефтяник', 'Строитель'],
@@ -222,6 +239,7 @@ QUESTIONS.professions = [
     question: 'Кто ухаживает за растениями в саду?',
     tags: ['plants', 'garden'],
     correct: 'Садовник',
+    typed: true,
     wrong: {
       1: ['Водолаз', 'Ювелир', 'Трубочист'],
       2: ['Лесник', 'Фермер', 'Дворник'],
@@ -234,6 +252,7 @@ QUESTIONS.professions = [
     question: 'Кто смешивает коктейли за стойкой?',
     tags: ['cocktails', 'bar counter'],
     correct: 'Бармен',
+    typed: true,
     wrong: {
       1: ['Скалолаз', 'Водолаз', 'Звездочёт'],
       2: ['Официант', 'Повар', 'Кассир'],
@@ -246,6 +265,7 @@ QUESTIONS.professions = [
     question: 'Кто возит пассажиров на легковой машине за плату?',
     tags: ['passengers', 'car', 'fare'],
     correct: 'Таксист',
+    typed: true,
     wrong: {
       1: ['Звонарь', 'Мельник', 'Гончар'],
       2: ['Водитель автобуса', 'Курьер', 'Дальнобойщик'],
@@ -258,6 +278,7 @@ QUESTIONS.professions = [
     question: 'Кто занимается с малышами в детском саду?',
     tags: ['kindergarten', 'kids'],
     correct: 'Воспитатель',
+    typed: true,
     wrong: {
       1: ['Шахтёр', 'Космонавт', 'Пират'],
       2: ['Учитель', 'Няня', 'Вожатый'],
@@ -270,6 +291,7 @@ QUESTIONS.professions = [
     question: 'Кто разминает мышцы спортсменам руками?',
     tags: ['muscles', 'athletes', 'hands'],
     correct: 'Массажист',
+    typed: true,
     wrong: {
       1: ['Кочегар', 'Сапожник', 'Звонарь'],
       2: ['Тренер', 'Врач', 'Физиотерапевт'],
@@ -282,6 +304,7 @@ QUESTIONS.professions = [
     question: 'Кто делает операции?',
     tags: ['operations'],
     correct: 'Хирург',
+    typed: true,
     wrong: {
       1: ['Кочегар', 'Жонглёр', 'Пастух'],
       2: ['Терапевт', 'Анестезиолог', 'Медсестра'],
@@ -294,6 +317,7 @@ QUESTIONS.professions = [
     question: 'Кто рубит деревья?',
     tags: ['cutting trees'],
     correct: 'Лесоруб',
+    typed: true,
     wrong: {
       1: ['Флорист', 'Визажист', 'Ювелир'],
       2: ['Лесник', 'Плотник', 'Столяр'],
@@ -306,6 +330,7 @@ QUESTIONS.professions = [
     question: 'Кто защищает обвиняемого на процессе?',
     tags: ['defendant', 'trial'],
     correct: 'Адвокат',
+    typed: true,
     wrong: {
       1: ['Акробат', 'Жонглёр', 'Пастух'],
       2: ['Прокурор', 'Следователь', 'Нотариус'],
@@ -319,6 +344,7 @@ QUESTIONS.professions = [
     question: 'Кто разделывает туши и продаёт мясо?',
     tags: ['carcasses', 'meat'],
     correct: 'Мясник',
+    typed: true,
     wrong: {
       1: ['Трубочист', 'Водолаз', 'Скалолаз'],
       2: ['Повар', 'Фермер', 'Охотник'],
@@ -331,6 +357,7 @@ QUESTIONS.professions = [
     question: 'Кто в салоне городского транспорта берёт плату за проезд и выдаёт билет?',
     tags: ['public transport', 'fare', 'ticket'],
     correct: 'Кондуктор',
+    typed: true,
     wrong: {
       1: ['Балерина', 'Дирижёр', 'Фокусник'],
       2: ['Водитель', 'Контролёр', 'Кассир'],
@@ -343,6 +370,7 @@ QUESTIONS.professions = [
     question: 'Кто чинит обувь?',
     tags: ['shoes', 'repair'],
     correct: 'Сапожник',
+    typed: true,
     wrong: {
       1: ['Клоун', 'Флорист', 'Кондитер'],
       2: ['Портной', 'Слесарь', 'Часовщик'],
@@ -355,6 +383,7 @@ QUESTIONS.professions = [
     question: 'Кто шьёт одежду на заказ по меркам?',
     tags: ['clothes', 'custom', 'measurements'],
     correct: 'Портной',
+    typed: true,
     wrong: {
       1: ['Трубочист', 'Лесоруб', 'Звездочёт'],
       2: ['Модельер', 'Ткач', 'Сапожник'],
@@ -367,6 +396,7 @@ QUESTIONS.professions = [
     question: 'Какая работница строчит одежду на машинке в цехе фабрики?',
     tags: ['sewing machine', 'factory'],
     correct: 'Швея',
+    typed: true,
     wrong: {
       1: ['Доярка', 'Балерина', 'Космонавтка'],
       2: ['Ткачиха', 'Прядильщица', 'Вязальщица'],
@@ -379,6 +409,7 @@ QUESTIONS.professions = [
     question: 'Кто делает пирожные и пряничные домики?',
     tags: ['pastries', 'gingerbread houses'],
     correct: 'Кондитер',
+    typed: true,
     wrong: {
       1: ['Бухгалтер', 'Нотариус', 'Аудитор'],
       2: ['Повар', 'Бариста', 'Мельник'],
@@ -391,6 +422,7 @@ QUESTIONS.professions = [
     question: 'Кто красит стены валиком?',
     tags: ['walls', 'roller', 'painting'],
     correct: 'Маляр',
+    typed: true,
     wrong: {
       1: ['Звонарь', 'Пастух', 'Ямщик'],
       2: ['Штукатур', 'Художник', 'Плиточник'],
@@ -403,6 +435,7 @@ QUESTIONS.professions = [
     question: 'Кто ремонтирует автомобили в автосервисе?',
     tags: ['car repair', 'service'],
     correct: 'Автомеханик',
+    typed: true,
     wrong: {
       1: ['Балерина', 'Арфистка', 'Флейтист'],
       2: ['Водитель', 'Инженер', 'Мойщик'],
@@ -415,6 +448,7 @@ QUESTIONS.professions = [
     question: 'Кто охраняет здание по ночам?',
     tags: ['building', 'night', 'guard'],
     correct: 'Сторож',
+    typed: true,
     wrong: {
       1: ['Балерина', 'Кондитер', 'Скрипач'],
       2: ['Дворник', 'Вахтёр', 'Полицейский'],
@@ -427,6 +461,7 @@ QUESTIONS.professions = [
     question: 'Кто водит большой грузовик в дальние рейсы?',
     tags: ['truck', 'long haul'],
     correct: 'Дальнобойщик',
+    typed: true,
     wrong: {
       1: ['Скрипач', 'Балерина', 'Ювелир'],
       2: ['Таксист', 'Тракторист', 'Экспедитор'],
@@ -439,6 +474,7 @@ QUESTIONS.professions = [
     question: 'Кто лечит детей?',
     tags: ['children', 'treatment'],
     correct: 'Педиатр',
+    typed: true,
     wrong: {
       1: ['Дрессировщик', 'Клоун', 'Пекарь'],
       2: ['Терапевт', 'Хирург', 'Логопед'],
@@ -451,6 +487,7 @@ QUESTIONS.professions = [
     question: 'Кто проверяет зрение и подбирает очки?',
     tags: ['eyesight', 'glasses'],
     correct: 'Окулист',
+    typed: true,
     wrong: {
       1: ['Кукловод', 'Звонарь', 'Мельник'],
       2: ['Отоларинголог', 'Невролог', 'Терапевт'],
@@ -463,6 +500,7 @@ QUESTIONS.professions = [
     question: 'Кто отпускает лекарства в аптеке?',
     tags: ['pharmacy', 'medicines'],
     correct: 'Фармацевт',
+    typed: true,
     wrong: {
       1: ['Пекарь', 'Кузнец', 'Бариста'],
       2: ['Медсестра', 'Терапевт', 'Кассир'],
@@ -475,6 +513,7 @@ QUESTIONS.professions = [
     question: 'Кто на ферме дважды в день обслуживает бурёнок у подойника?',
     tags: ['farm', 'milking pail'],
     correct: 'Доярка',
+    typed: true,
     wrong: {
       1: ['Стюардесса', 'Балерина', 'Певица'],
       2: ['Пастушка', 'Скотница', 'Телятница'],
@@ -487,6 +526,7 @@ QUESTIONS.professions = [
     question: 'Кто поддерживает обвинение на процессе?',
     tags: ['prosecution', 'trial'],
     correct: 'Прокурор',
+    typed: true,
     wrong: {
       1: ['Пекарь', 'Повар', 'Кондитер'],
       2: ['Адвокат', 'Следователь', 'Секретарь'],
@@ -499,6 +539,7 @@ QUESTIONS.professions = [
     question: 'Кто расследует преступления и допрашивает свидетелей?',
     tags: ['crimes', 'witnesses'],
     correct: 'Следователь',
+    typed: true,
     wrong: {
       1: ['Флорист', 'Садовник', 'Пасечник'],
       2: ['Прокурор', 'Адвокат', 'Участковый'],
@@ -511,6 +552,7 @@ QUESTIONS.professions = [
     question: 'Кто ставит музыку на вечеринках и в эфире?',
     tags: ['music', 'parties', 'air'],
     correct: 'Диджей',
+    typed: true,
     wrong: {
       1: ['Дворник', 'Конюх', 'Пастух'],
       2: ['Звукорежиссёр', 'Продюсер', 'Композитор'],
@@ -524,6 +566,7 @@ QUESTIONS.professions = [
     question: 'Кто убирает урожай зерна в поле на огромной машине?',
     tags: ['grain harvest', 'field', 'machine'],
     correct: 'Комбайнёр',
+    typed: true,
     wrong: {
       1: ['Пианист', 'Танкист', 'Филателист'],
       2: ['Тракторист', 'Агроном', 'Фермер'],
@@ -536,6 +579,7 @@ QUESTIONS.professions = [
     question: 'Кто помогает при родах в роддоме?',
     tags: ['childbirth', 'maternity'],
     correct: 'Акушерка',
+    typed: true,
     wrong: {
       1: ['Кочегар', 'Каменщик', 'Звонарь'],
       2: ['Медсестра', 'Педиатр', 'Санитарка'],
@@ -548,6 +592,7 @@ QUESTIONS.professions = [
     question: 'Как коротко называют специалиста по уху, горлу и носу?',
     tags: ['ear', 'throat', 'nose'],
     correct: 'ЛОР',
+    typed: true,
     wrong: {
       1: ['Сварщик', 'Банщик', 'Клоун'],
       2: ['Окулист', 'Стоматолог', 'Терапевт'],
@@ -560,6 +605,7 @@ QUESTIONS.professions = [
     question: 'Кто чистит дымоходы?',
     tags: ['chimneys', 'cleaning'],
     correct: 'Трубочист',
+    typed: true,
     wrong: {
       1: ['Космонавт', 'Бариста', 'Флорист'],
       2: ['Кочегар', 'Печник', 'Дворник'],
@@ -572,6 +618,7 @@ QUESTIONS.professions = [
     question: 'Кто выполняет опасные трюки в кино вместо исполнителя роли?',
     tags: ['stunts', 'role'],
     correct: 'Каскадёр',
+    typed: true,
     wrong: {
       1: ['Бухгалтер', 'Нотариус', 'Аудитор'],
       2: ['Дублёр', 'Статист', 'Гримёр'],
@@ -584,6 +631,7 @@ QUESTIONS.professions = [
     question: 'Кто делает макияж моделям и невестам?',
     tags: ['makeup', 'models', 'brides'],
     correct: 'Визажист',
+    typed: true,
     wrong: {
       1: ['Сварщик', 'Штукатур', 'Каменщик'],
       2: ['Парикмахер', 'Косметолог', 'Маникюрша'],
@@ -608,6 +656,7 @@ QUESTIONS.professions = [
     question: 'Кто готовит кофе в кофейне?',
     tags: ['coffee', 'coffee shop'],
     correct: 'Бариста',
+    typed: true,
     wrong: {
       1: ['Шахтёр', 'Лесоруб', 'Кочегар'],
       2: ['Бармен', 'Официант', 'Повар'],
@@ -620,6 +669,7 @@ QUESTIONS.professions = [
     question: 'Кто делает мебель из дерева?',
     tags: ['wooden furniture'],
     correct: 'Столяр',
+    typed: true,
     wrong: {
       1: ['Кондитер', 'Визажист', 'Флорист'],
       2: ['Плотник', 'Токарь', 'Маляр'],
@@ -632,6 +682,7 @@ QUESTIONS.professions = [
     question: 'Кто веселил короля колкими шутками при дворе?',
     tags: ['king', 'court', 'jokes'],
     correct: 'Шут',
+    typed: true,
     wrong: {
       1: ['Бухгалтер', 'Нотариус', 'Аудитор'],
       2: ['Скоморох', 'Менестрель', 'Паж'],
@@ -644,6 +695,7 @@ QUESTIONS.professions = [
     question: 'Кто управляет башенным краном?',
     tags: ['tower crane'],
     correct: 'Крановщик',
+    typed: true,
     wrong: {
       1: ['Журавль', 'Аист', 'Цапля'],
       2: ['Монтажник', 'Стропальщик', 'Экскаваторщик'],
@@ -657,6 +709,7 @@ QUESTIONS.professions = [
     question: 'Кто заверяет документы и сделки?',
     tags: ['documents', 'certify'],
     correct: 'Нотариус',
+    typed: true,
     wrong: {
       1: ['Кондитер', 'Звонарь', 'Ямщик'],
       2: ['Адвокат', 'Юрист', 'Секретарь'],
@@ -669,6 +722,7 @@ QUESTIONS.professions = [
     question: 'Кто составляет цветочные композиции?',
     tags: ['flower arrangements'],
     correct: 'Флорист',
+    typed: true,
     wrong: {
       1: ['Шахтёр', 'Кузнец', 'Сварщик'],
       2: ['Садовник', 'Декоратор', 'Продавец'],
@@ -681,6 +735,7 @@ QUESTIONS.professions = [
     question: 'Кто погружает пациента в наркоз?',
     tags: ['anesthesia', 'patient'],
     correct: 'Анестезиолог',
+    typed: true,
     wrong: {
       1: ['Сказочник', 'Гипнотизёр', 'Дирижёр'],
       2: ['Хирург', 'Терапевт', 'Медсестра'],
@@ -693,6 +748,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает горные породы и ищет полезные ископаемые?',
     tags: ['rocks', 'minerals', 'search'],
     correct: 'Геолог',
+    typed: true,
     wrong: {
       1: ['Кондитер', 'Портной', 'Флорист'],
       2: ['Географ', 'Шахтёр', 'Археолог'],
@@ -705,6 +761,7 @@ QUESTIONS.professions = [
     question: 'Кто кладёт печи?',
     tags: ['stoves', 'building'],
     correct: 'Печник',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Флорист', 'Визажист'],
       2: ['Каменщик', 'Кочегар', 'Трубочист'],
@@ -717,6 +774,7 @@ QUESTIONS.professions = [
     question: 'Кто ухаживает за обитателями конюшни?',
     tags: ['stable', 'care'],
     correct: 'Конюх',
+    typed: true,
     wrong: {
       1: ['Ювелир', 'Нотариус', 'Бухгалтер'],
       2: ['Жокей', 'Кузнец', 'Чабан'],
@@ -729,6 +787,7 @@ QUESTIONS.professions = [
     question: 'Кто держит ульи и собирает мёд?',
     tags: ['beehives', 'honey'],
     correct: 'Пасечник',
+    typed: true,
     wrong: {
       1: ['Кондитер', 'Звонарь', 'Мельник'],
       2: ['Садовник', 'Фермер', 'Агроном'],
@@ -741,6 +800,7 @@ QUESTIONS.professions = [
     question: 'Кто ищет улики на месте преступления?',
     tags: ['evidence', 'crime scene'],
     correct: 'Криминалист',
+    typed: true,
     wrong: {
       1: ['Кладоискатель', 'Грибник', 'Коллекционер'],
       2: ['Следователь', 'Прокурор', 'Участковый'],
@@ -753,6 +813,7 @@ QUESTIONS.professions = [
     question: 'Кто создаёт новые ароматы духов?',
     tags: ['perfume', 'scents'],
     correct: 'Парфюмер',
+    typed: true,
     wrong: {
       1: ['Кочегар', 'Трубочист', 'Сварщик'],
       2: ['Химик', 'Косметолог', 'Флорист'],
@@ -765,6 +826,7 @@ QUESTIONS.professions = [
     question: 'Кто пробует вино, чай или сыр, оценивая вкус?',
     tags: ['wine', 'tea', 'cheese', 'tasting'],
     correct: 'Дегустатор',
+    typed: true,
     wrong: {
       1: ['Кочегар', 'Бондарь', 'Пастух'],
       2: ['Повар', 'Сомелье', 'Бармен'],
@@ -777,6 +839,7 @@ QUESTIONS.professions = [
     question: 'Кто восстанавливает старинные картины?',
     tags: ['old paintings', 'restoration'],
     correct: 'Реставратор',
+    typed: true,
     wrong: {
       1: ['Кочегар', 'Пасечник', 'Шахтёр'],
       2: ['Художник', 'Искусствовед', 'Хранитель'],
@@ -789,6 +852,7 @@ QUESTIONS.professions = [
     question: 'Кто водит туристов по музею, рассказывая об экспонатах?',
     tags: ['tourists', 'museum', 'exhibits'],
     correct: 'Экскурсовод',
+    typed: true,
     wrong: {
       1: ['Сварщик', 'Трубочист', 'Кочегар'],
       2: ['Смотритель', 'Хранитель', 'Искусствовед'],
@@ -801,6 +865,7 @@ QUESTIONS.professions = [
     question: 'Кто веселил народ на Руси песнями, плясками и шутками?',
     tags: ['rus', 'songs', 'jokes'],
     correct: 'Скоморох',
+    typed: true,
     wrong: {
       1: ['Космонавт', 'Бухгалтер', 'Стюардесса'],
       2: ['Гусляр', 'Сказитель', 'Балалаечник'],
@@ -813,6 +878,7 @@ QUESTIONS.professions = [
     question: 'Кто чинит часы?',
     tags: ['clocks', 'repair'],
     correct: 'Часовщик',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Таксидермист', 'Стюард'],
       2: ['Ювелир', 'Механик', 'Электрик'],
@@ -825,6 +891,7 @@ QUESTIONS.professions = [
     question: 'Кто делает серьги и броши из драгметаллов?',
     tags: ['earrings', 'brooches', 'precious metals'],
     correct: 'Ювелир',
+    typed: true,
     wrong: {
       1: ['Стюард', 'Таксист', 'Кочегар'],
       2: ['Часовщик', 'Гравёр', 'Скульптор'],
@@ -837,6 +904,7 @@ QUESTIONS.professions = [
     question: 'Кто обрабатывает металл напильником в тисках?',
     tags: ['metal', 'file', 'vise'],
     correct: 'Слесарь',
+    typed: true,
     wrong: {
       1: ['Флорист', 'Бариста', 'Стюард'],
       2: ['Токарь', 'Кузнец', 'Сварщик'],
@@ -849,6 +917,7 @@ QUESTIONS.professions = [
     question: 'Кто исправляет заикание и ставит звуки речи?',
     tags: ['stuttering', 'speech sounds'],
     correct: 'Логопед',
+    typed: true,
     wrong: {
       1: ['Попугай', 'Чревовещатель', 'Диктор'],
       2: ['Психолог', 'Невролог', 'Отоларинголог'],
@@ -862,6 +931,7 @@ QUESTIONS.professions = [
     question: 'Кто кладёт стены с помощью мастерка и раствора?',
     tags: ['walls', 'trowel', 'mortar'],
     correct: 'Каменщик',
+    typed: true,
     wrong: {
       1: ['Фокусник', 'Пианист', 'Жонглёр'],
       2: ['Плотник', 'Маляр', 'Сварщик'],
@@ -886,6 +956,7 @@ QUESTIONS.professions = [
     question: 'Кто составляет прогноз погоды?',
     tags: ['weather forecast'],
     correct: 'Синоптик',
+    typed: true,
     wrong: {
       1: ['Гадалка', 'Шаман', 'Звездочёт'],
       2: ['Географ', 'Астроном', 'Океанолог'],
@@ -898,6 +969,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает окаменелые останки древних ящеров?',
     tags: ['fossils', 'ancient lizards'],
     correct: 'Палеонтолог',
+    typed: true,
     wrong: {
       1: ['Пастух', 'Кинолог', 'Звонарь'],
       2: ['Антрополог', 'Зоолог', 'Геолог'],
@@ -910,6 +982,7 @@ QUESTIONS.professions = [
     question: 'Кто управляет движением в небе над взлётным полем с вышки?',
     tags: ['airfield', 'tower', 'traffic'],
     correct: 'Авиадиспетчер',
+    typed: true,
     wrong: {
       1: ['Звонарь', 'Флорист', 'Бондарь'],
       2: ['Штурман', 'Бортинженер', 'Метеоролог'],
@@ -934,6 +1007,7 @@ QUESTIONS.professions = [
     question: 'Кто делает артистам парики и накладные носы перед спектаклем?',
     tags: ['wigs', 'fake noses', 'performance'],
     correct: 'Гримёр',
+    typed: true,
     wrong: {
       1: ['Кондитер', 'Пасечник', 'Конюх'],
       2: ['Костюмер', 'Визажист', 'Парикмахер'],
@@ -946,6 +1020,7 @@ QUESTIONS.professions = [
     question: 'Кто ставит танцы?',
     tags: ['dances', 'staging'],
     correct: 'Хореограф',
+    typed: true,
     wrong: {
       1: ['Бухгалтер', 'Нотариус', 'Пастух'],
       2: ['Балерина', 'Режиссёр', 'Дирижёр'],
@@ -958,6 +1033,7 @@ QUESTIONS.professions = [
     question: 'Кто помогает купить или продать квартиру?',
     tags: ['buy', 'sell', 'apartment'],
     correct: 'Риелтор',
+    typed: true,
     wrong: {
       1: ['Лесоруб', 'Бондарь', 'Конюх'],
       2: ['Нотариус', 'Оценщик', 'Застройщик'],
@@ -970,6 +1046,7 @@ QUESTIONS.professions = [
     question: 'Кто звонит в колокола?',
     tags: ['bells', 'ringing'],
     correct: 'Звонарь',
+    typed: true,
     wrong: {
       1: ['Флорист', 'Бариста', 'Визажист'],
       2: ['Глашатай', 'Регент', 'Дьякон'],
@@ -982,6 +1059,7 @@ QUESTIONS.professions = [
     question: 'Кто вставляет стёкла в окна?',
     tags: ['glass', 'windows'],
     correct: 'Стекольщик',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Визажист', 'Стюард'],
       2: ['Стеклодув', 'Плотник', 'Столяр'],
@@ -994,6 +1072,7 @@ QUESTIONS.professions = [
     question: 'Какой специалист лечит гипертонию и аритмию?',
     tags: ['hypertension', 'arrhythmia'],
     correct: 'Кардиолог',
+    typed: true,
     wrong: {
       1: ['Ювелир', 'Звонарь', 'Ямщик'],
       2: ['Терапевт', 'Невролог', 'Хирург'],
@@ -1006,6 +1085,7 @@ QUESTIONS.professions = [
     question: 'Кто кладёт кафель на стены и пол?',
     tags: ['tiles', 'walls', 'floor'],
     correct: 'Плиточник',
+    typed: true,
     wrong: {
       1: ['Космонавт', 'Бариста', 'Флорист'],
       2: ['Каменщик', 'Маляр', 'Штукатур'],
@@ -1019,6 +1099,7 @@ QUESTIONS.professions = [
     question: 'Кто торгует старинными вещами?',
     tags: ['old things', 'trade'],
     correct: 'Антиквар',
+    typed: true,
     wrong: {
       1: ['Пират', 'Кладоискатель', 'Гном'],
       2: ['Историк', 'Коллекционер', 'Оценщик'],
@@ -1031,6 +1112,7 @@ QUESTIONS.professions = [
     question: 'Кто следит за охотничьими угодьями и зверем в них?',
     tags: ['hunting grounds', 'game'],
     correct: 'Егерь',
+    typed: true,
     wrong: {
       1: ['Водолаз', 'Стюард', 'Бариста'],
       2: ['Лесоруб', 'Охотник', 'Садовник'],
@@ -1043,6 +1125,7 @@ QUESTIONS.professions = [
     question: 'Кто планирует перевозки и поставки грузов?',
     tags: ['shipping', 'supplies'],
     correct: 'Логист',
+    typed: true,
     wrong: {
       1: ['Клоун', 'Жонглёр', 'Фокусник'],
       2: ['Экспедитор', 'Диспетчер', 'Кладовщик'],
@@ -1067,6 +1150,7 @@ QUESTIONS.professions = [
     question: 'Кто записывает и сводит звук в студии?',
     tags: ['sound', 'studio', 'mixing'],
     correct: 'Звукорежиссёр',
+    typed: true,
     wrong: {
       1: ['Пасечник', 'Лесник', 'Бондарь'],
       2: ['Диджей', 'Композитор', 'Аранжировщик'],
@@ -1079,6 +1163,7 @@ QUESTIONS.professions = [
     question: 'Кто красиво пишет буквы от руки?',
     tags: ['beautiful handwriting'],
     correct: 'Каллиграф',
+    typed: true,
     wrong: {
       1: ['Пастух', 'Бондарь', 'Кочегар'],
       2: ['Художник', 'Писарь', 'Гравёр'],
@@ -1091,6 +1176,7 @@ QUESTIONS.professions = [
     question: 'Как называется повар на корабле?',
     tags: ['ship', 'cook'],
     correct: 'Кок',
+    typed: true,
     wrong: {
       1: ['Шут', 'Звонарь', 'Писарь'],
       2: ['Боцман', 'Юнга', 'Стюард'],
@@ -1103,6 +1189,7 @@ QUESTIONS.professions = [
     question: 'Как называется мальчик-ученик в судовой команде?',
     tags: ['boy', 'apprentice', 'crew'],
     correct: 'Юнга',
+    typed: true,
     wrong: {
       1: ['Паж', 'Шут', 'Оруженосец'],
       2: ['Боцман', 'Кок', 'Лоцман'],
@@ -1115,6 +1202,7 @@ QUESTIONS.professions = [
     question: 'Кто командует палубной командой и следит за такелажем?',
     tags: ['deck crew', 'rigging'],
     correct: 'Боцман',
+    typed: true,
     wrong: {
       1: ['Барабанщик', 'Трубочист', 'Скоморох'],
       2: ['Капитан', 'Штурман', 'Лоцман'],
@@ -1127,6 +1215,7 @@ QUESTIONS.professions = [
     question: 'Кто прокладывает курс корабля или лайнера?',
     tags: ['course', 'plotting'],
     correct: 'Штурман',
+    typed: true,
     wrong: {
       1: ['Флорист', 'Кондитер', 'Бариста'],
       2: ['Лоцман', 'Капитан', 'Боцман'],
@@ -1151,6 +1240,7 @@ QUESTIONS.professions = [
     question: 'Кто вытачивает детали на станке, вращающем заготовку?',
     tags: ['lathe', 'parts'],
     correct: 'Токарь',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Таксист', 'Флорист'],
       2: ['Фрезеровщик', 'Слесарь', 'Сварщик'],
@@ -1163,6 +1253,7 @@ QUESTIONS.professions = [
     question: 'Кто проводит корабли через опасные места у берега?',
     tags: ['ships', 'dangerous waters'],
     correct: 'Лоцман',
+    typed: true,
     wrong: {
       1: ['Ямщик', 'Кучер', 'Конюх'],
       2: ['Капитан', 'Штурман', 'Боцман'],
@@ -1175,6 +1266,7 @@ QUESTIONS.professions = [
     question: 'Кто следит за двигателями лайнера прямо в полёте?',
     tags: ['engines', 'airliner', 'flight'],
     correct: 'Бортинженер',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Флорист', 'Пасечник'],
       2: ['Штурман', 'Авиадиспетчер', 'Стюард'],
@@ -1187,6 +1279,7 @@ QUESTIONS.professions = [
     question: 'Кто ведёт игру за столом в казино?',
     tags: ['casino', 'table'],
     correct: 'Крупье',
+    typed: true,
     wrong: {
       1: ['Пастух', 'Мельник', 'Звонарь'],
       2: ['Аукционист', 'Бармен', 'Администратор'],
@@ -1199,6 +1292,7 @@ QUESTIONS.professions = [
     question: 'Кто принимает ставки на спорт?',
     tags: ['sports betting'],
     correct: 'Букмекер',
+    typed: true,
     wrong: {
       1: ['Пекарь', 'Звонарь', 'Гончар'],
       2: ['Крупье', 'Брокер', 'Кассир'],
@@ -1211,6 +1305,7 @@ QUESTIONS.professions = [
     question: 'Кто пишет рекламные тексты?',
     tags: ['advertising texts'],
     correct: 'Копирайтер',
+    typed: true,
     wrong: {
       1: ['Звонарь', 'Лесоруб', 'Пасечник'],
       2: ['Журналист', 'Редактор', 'Маркетолог'],
@@ -1223,6 +1318,7 @@ QUESTIONS.professions = [
     question: 'Кто работает под водой в специальном снаряжении?',
     tags: ['underwater', 'equipment'],
     correct: 'Водолаз',
+    typed: true,
     wrong: {
       1: ['Таксист', 'Стюард', 'Бариста'],
       2: ['Спасатель', 'Подводник', 'Аквалангист'],
@@ -1235,6 +1331,7 @@ QUESTIONS.professions = [
     question: 'Какой специалист лечит нервную систему?',
     tags: ['nervous system'],
     correct: 'Невролог',
+    typed: true,
     wrong: {
       1: ['Бондарь', 'Звонарь', 'Ямщик'],
       2: ['Психиатр', 'Психолог', 'Терапевт'],
@@ -1247,6 +1344,7 @@ QUESTIONS.professions = [
     question: 'Кто из медиков со средним образованием работает в сельском медпункте?',
     tags: ['medic', 'rural', 'ambulance'],
     correct: 'Фельдшер',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Стюард', 'Таксист'],
       2: ['Медсестра', 'Санитар', 'Терапевт'],
@@ -1260,6 +1358,7 @@ QUESTIONS.professions = [
     question: 'Кто определяет стоимость квартир и машин?',
     tags: ['value', 'apartments', 'cars'],
     correct: 'Оценщик',
+    typed: true,
     wrong: {
       1: ['Кочегар', 'Пастух', 'Ямщик'],
       2: ['Риелтор', 'Нотариус', 'Аудитор'],
@@ -1272,6 +1371,7 @@ QUESTIONS.professions = [
     question: 'Кто проверяет отчётность фирмы со стороны?',
     tags: ['company reports', 'external check'],
     correct: 'Аудитор',
+    typed: true,
     wrong: {
       1: ['Пастух', 'Конюх', 'Доярка'],
       2: ['Счетовод', 'Налоговик', 'Экономист'],
@@ -1284,6 +1384,7 @@ QUESTIONS.professions = [
     question: 'Кто подсказывает текст из будки у края сцены?',
     tags: ['booth', 'stage', 'prompting'],
     correct: 'Суфлёр',
+    typed: true,
     wrong: {
       1: ['Попугай', 'Чревовещатель', 'Кукушка'],
       2: ['Режиссёр', 'Гримёр', 'Помреж'],
@@ -1296,6 +1397,7 @@ QUESTIONS.professions = [
     question: 'Кто исправляет опечатки в тексте перед печатью?',
     tags: ['typos', 'before printing'],
     correct: 'Корректор',
+    typed: true,
     wrong: {
       1: ['Кочегар', 'Конюх', 'Пастух'],
       2: ['Редактор', 'Наборщик', 'Верстальщик'],
@@ -1308,6 +1410,7 @@ QUESTIONS.professions = [
     question: 'Кто возил людей на почтовых тройках между станциями?',
     tags: ['post troika', 'stations'],
     correct: 'Ямщик',
+    typed: true,
     wrong: {
       1: ['Пекарь', 'Флорист', 'Бариста'],
       2: ['Извозчик', 'Кучер', 'Конюх'],
@@ -1320,6 +1423,7 @@ QUESTIONS.professions = [
     question: 'Кто переводит речь для глухих?',
     tags: ['deaf', 'interpreting'],
     correct: 'Сурдопереводчик',
+    typed: true,
     wrong: {
       1: ['Мим', 'Дирижёр', 'Регулировщик'],
       2: ['Логопед', 'Дефектолог', 'Сурдолог'],
@@ -1332,6 +1436,7 @@ QUESTIONS.professions = [
     question: 'Кто ведёт торги, объявляя «Продано!»?',
     tags: ['auction', 'sold'],
     correct: 'Аукционист',
+    typed: true,
     wrong: {
       1: ['Сапожник', 'Плотник', 'Дятел'],
       2: ['Брокер', 'Оценщик', 'Аудитор'],
@@ -1344,6 +1449,7 @@ QUESTIONS.professions = [
     question: 'Кто развозил людей по городу на пролётке?',
     tags: ['city', 'carriage'],
     correct: 'Извозчик',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Визажист', 'Стюард'],
       2: ['Ямщик', 'Кучер', 'Конюх'],
@@ -1356,6 +1462,7 @@ QUESTIONS.professions = [
     question: 'Кто ссужал в долг под большие проценты?',
     tags: ['lending', 'high interest'],
     correct: 'Ростовщик',
+    typed: true,
     wrong: {
       1: ['Робин Гуд', 'Санта-Клаус', 'Скоморох'],
       2: ['Купец', 'Меняла', 'Казначей'],
@@ -1368,6 +1475,7 @@ QUESTIONS.professions = [
     question: 'Кто перевозил людей и телеги через реку на плоту по канату?',
     tags: ['river crossing', 'raft', 'rope'],
     correct: 'Паромщик',
+    typed: true,
     wrong: {
       1: ['Стюард', 'Кондитер', 'Ювелир'],
       2: ['Лодочник', 'Рыбак', 'Лоцман'],
@@ -1380,6 +1488,7 @@ QUESTIONS.professions = [
     question: 'Кто кроет крыши?',
     tags: ['roofs'],
     correct: 'Кровельщик',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Визажист', 'Таксист'],
       2: ['Плотник', 'Каменщик', 'Маляр'],
@@ -1392,6 +1501,7 @@ QUESTIONS.professions = [
     question: 'Какой специалист лечит болезни кожи?',
     tags: ['skin diseases'],
     correct: 'Дерматолог',
+    typed: true,
     wrong: {
       1: ['Пастух', 'Ямщик', 'Звонарь'],
       2: ['Косметолог', 'Аллерголог', 'Терапевт'],
@@ -1404,6 +1514,7 @@ QUESTIONS.professions = [
     question: 'Кто писал образа для храмов Древней Руси?',
     tags: ['holy images', 'churches'],
     correct: 'Иконописец',
+    typed: true,
     wrong: {
       1: ['Таксист', 'Флорист', 'Стюард'],
       2: ['Писец', 'Дьяк', 'Звонарь'],
@@ -1417,6 +1528,7 @@ QUESTIONS.professions = [
     question: 'Кто заливает расплавленный металл в формы?',
     tags: ['molten metal', 'molds'],
     correct: 'Литейщик',
+    typed: true,
     wrong: {
       1: ['Пианист', 'Скрипач', 'Арфист'],
       2: ['Слесарь', 'Токарь', 'Сварщик'],
@@ -1429,6 +1541,7 @@ QUESTIONS.professions = [
     question: 'Кто вручную обтёсывает каменные глыбы для построек?',
     tags: ['stone blocks', 'hewing'],
     correct: 'Каменотёс',
+    typed: true,
     wrong: {
       1: ['Таксист', 'Бариста', 'Стюард'],
       2: ['Каменщик', 'Скульптор', 'Плотник'],
@@ -1441,6 +1554,7 @@ QUESTIONS.professions = [
     question: 'Кто переплетает книги?',
     tags: ['book binding'],
     correct: 'Переплётчик',
+    typed: true,
     wrong: {
       1: ['Звонарь', 'Пастух', 'Конюх'],
       2: ['Печатник', 'Наборщик', 'Библиотекарь'],
@@ -1453,6 +1567,7 @@ QUESTIONS.professions = [
     question: 'Кто пасёт овечьи отары в горах?',
     tags: ['sheep flocks', 'mountains'],
     correct: 'Чабан',
+    typed: true,
     wrong: {
       1: ['Ювелир', 'Скрипач', 'Бариста'],
       2: ['Конюх', 'Доярка', 'Фермер'],
@@ -1465,6 +1580,7 @@ QUESTIONS.professions = [
     question: 'Кто на земле обслуживает и чинит лайнеры перед вылетом?',
     tags: ['airliners', 'ground maintenance'],
     correct: 'Авиатехник',
+    typed: true,
     wrong: {
       1: ['Оригамист', 'Кондитер', 'Портной'],
       2: ['Бортинженер', 'Авиадиспетчер', 'Штурман'],
@@ -1477,6 +1593,7 @@ QUESTIONS.professions = [
     question: 'Какой специалист лечит болезни щитовидки и гормональные сбои?',
     tags: ['thyroid', 'hormones'],
     correct: 'Эндокринолог',
+    typed: true,
     wrong: {
       1: ['Кондитер', 'Пасечник', 'Звонарь'],
       2: ['Терапевт', 'Диетолог', 'Гастроэнтеролог'],
@@ -1489,6 +1606,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает птиц?',
     tags: ['birds', 'study'],
     correct: 'Орнитолог',
+    typed: true,
     wrong: {
       1: ['Пасечник', 'Бондарь', 'Ямщик'],
       2: ['Зоолог', 'Энтомолог', 'Ветеринар'],
@@ -1501,6 +1619,7 @@ QUESTIONS.professions = [
     question: 'Кто вскрывает тела умерших, чтобы установить причину смерти?',
     tags: ['autopsy', 'cause of death'],
     correct: 'Патологоанатом',
+    typed: true,
     wrong: {
       1: ['Пасечник', 'Бондарь', 'Ямщик'],
       2: ['Хирург', 'Криминалист', 'Следователь'],
@@ -1514,6 +1633,7 @@ QUESTIONS.professions = [
     question: 'Кто ищет и нанимает сотрудников для компаний?',
     tags: ['hiring', 'employees'],
     correct: 'Рекрутер',
+    typed: true,
     wrong: {
       1: ['Пастух', 'Звонарь', 'Бондарь'],
       2: ['Кадровик', 'Менеджер', 'Секретарь'],
@@ -1526,6 +1646,7 @@ QUESTIONS.professions = [
     question: 'Кто изготавливает предметы реквизита для сцены?',
     tags: ['stage props'],
     correct: 'Бутафор',
+    typed: true,
     wrong: {
       1: ['Пастух', 'Конюх', 'Доярка'],
       2: ['Декоратор', 'Костюмер', 'Гримёр'],
@@ -1538,6 +1659,7 @@ QUESTIONS.professions = [
     question: 'Кто громко объявлял указы на городской площади?',
     tags: ['decrees', 'town square'],
     correct: 'Глашатай',
+    typed: true,
     wrong: {
       1: ['Попугай', 'Петух', 'Будильник'],
       2: ['Писарь', 'Звонарь', 'Гонец'],
@@ -1550,6 +1672,7 @@ QUESTIONS.professions = [
     question: 'Кто ходил по дворам с ящиком, играющим мелодию при вращении ручки?',
     tags: ['courtyards', 'crank music box'],
     correct: 'Шарманщик',
+    typed: true,
     wrong: {
       1: ['Космонавт', 'Бариста', 'Стюард'],
       2: ['Скоморох', 'Гусляр', 'Звонарь'],
@@ -1562,6 +1685,7 @@ QUESTIONS.professions = [
     question: 'Кто встречал гостей у дверей дорогих отелей и домов?',
     tags: ['doors', 'hotels', 'guests'],
     correct: 'Швейцар',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Таксист', 'Стюард'],
       2: ['Дворецкий', 'Лакей', 'Сторож'],
@@ -1574,6 +1698,7 @@ QUESTIONS.professions = [
     question: 'Кто выкармливал грудью чужого младенца в дворянской семье?',
     tags: ['nursing', 'baby', 'noble family'],
     correct: 'Кормилица',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Стюард', 'Таксист'],
       2: ['Няня', 'Гувернантка', 'Повитуха'],
@@ -1586,6 +1711,7 @@ QUESTIONS.professions = [
     question: 'Кто вручную перекладывает рельсы на развилках путей?',
     tags: ['rails', 'junctions'],
     correct: 'Стрелочник',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Таксидермист', 'Визажист'],
       2: ['Машинист', 'Обходчик', 'Диспетчер'],
@@ -1598,6 +1724,7 @@ QUESTIONS.professions = [
     question: 'Кто управлял прислугой и хозяйством в богатом доме?',
     tags: ['servants', 'rich house'],
     correct: 'Дворецкий',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Таксист', 'Стюард'],
       2: ['Камердинер', 'Лакей', 'Конюх'],
@@ -1611,6 +1738,7 @@ QUESTIONS.professions = [
     question: 'Кто делает бочки?',
     tags: ['barrels'],
     correct: 'Бондарь',
+    typed: true,
     wrong: {
       1: ['Космонавт', 'Стюардесса', 'Визажист'],
       2: ['Столяр', 'Гончар', 'Плотник'],
@@ -1623,6 +1751,7 @@ QUESTIONS.professions = [
     question: 'Кто пишет речи для политиков?',
     tags: ['speeches', 'politicians'],
     correct: 'Спичрайтер',
+    typed: true,
     wrong: {
       1: ['Пастух', 'Ямщик', 'Бондарь'],
       2: ['Пресс-секретарь', 'Копирайтер', 'Журналист'],
@@ -1635,6 +1764,7 @@ QUESTIONS.professions = [
     question: 'Кто составляет карты?',
     tags: ['maps'],
     correct: 'Картограф',
+    typed: true,
     wrong: {
       1: ['Кондитер', 'Таксист', 'Стюард'],
       2: ['Геодезист', 'Географ', 'Штурман'],
@@ -1647,6 +1777,7 @@ QUESTIONS.professions = [
     question: 'Кто вёл записи тростниковой палочкой в стране пирамид?',
     tags: ['reed pen', 'pyramids'],
     correct: 'Писец',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Таксист', 'Стюард'],
       2: ['Ремесленник', 'Визирь', 'Жрец-чтец'],
@@ -1671,6 +1802,7 @@ QUESTIONS.professions = [
     question: 'Кто собирает и изучает монеты?',
     tags: ['coins', 'collecting'],
     correct: 'Нумизмат',
+    typed: true,
     wrong: {
       1: ['Таксист', 'Флорист', 'Стюард'],
       2: ['Филателист', 'Бонист', 'Антиквар'],
@@ -1683,6 +1815,7 @@ QUESTIONS.professions = [
     question: 'Кто воспитывал дворянских детей на дому, часто иностранка?',
     tags: ['noble children', 'home'],
     correct: 'Гувернантка',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Таксист', 'Стюард'],
       2: ['Няня', 'Кормилица', 'Учительница'],
@@ -1696,6 +1829,7 @@ QUESTIONS.professions = [
     question: 'Кто организует выставки в музее или галерее?',
     tags: ['exhibitions', 'gallery'],
     correct: 'Куратор',
+    typed: true,
     wrong: {
       1: ['Пекарь', 'Мельник', 'Пастух'],
       2: ['Экскурсовод', 'Смотритель', 'Галерист'],
@@ -1708,6 +1842,7 @@ QUESTIONS.professions = [
     question: 'Кто служил в лавке купца, торгуя товаром?',
     tags: ['merchant shop', 'clerk'],
     correct: 'Приказчик',
+    typed: true,
     wrong: {
       1: ['Флорист', 'Бариста', 'Стюардесса'],
       2: ['Купец', 'Коробейник', 'Ростовщик'],
@@ -1720,6 +1855,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает общество с помощью опросов?',
     tags: ['society', 'surveys'],
     correct: 'Социолог',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Таксист', 'Звонарь'],
       2: ['Психолог', 'Политолог', 'Экономист'],
@@ -1732,6 +1868,7 @@ QUESTIONS.professions = [
     question: 'Кто в старину принимал роды в деревне?',
     tags: ['childbirth', 'village', 'old times'],
     correct: 'Повитуха',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Стюард', 'Таксист'],
       2: ['Знахарка', 'Кормилица', 'Сиделка'],
@@ -1744,6 +1881,7 @@ QUESTIONS.professions = [
     question: 'Кто бурит скважины?',
     tags: ['drilling wells'],
     correct: 'Буровик',
+    typed: true,
     wrong: {
       1: ['Стюардесса', 'Бариста', 'Флорист'],
       2: ['Геолог', 'Шахтёр', 'Сварщик'],
@@ -1756,6 +1894,7 @@ QUESTIONS.professions = [
     question: 'Кто в средневековом городе — ремесленник после ученичества, работающий по найму?',
     tags: ['craftsman', 'apprenticeship'],
     correct: 'Подмастерье',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Таксист', 'Стюард'],
       2: ['Мастер', 'Ученик', 'Цеховой старшина'],
@@ -1781,6 +1920,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает жуков и бабочек?',
     tags: ['beetles', 'butterflies'],
     correct: 'Энтомолог',
+    typed: true,
     wrong: {
       1: ['Ямщик', 'Бондарь', 'Звонарь'],
       2: ['Орнитолог', 'Зоолог', 'Биолог'],
@@ -1794,6 +1934,7 @@ QUESTIONS.professions = [
     question: 'Кто сохраняет шкуры животных, придавая им вид живых?',
     tags: ['animal skins', 'lifelike'],
     correct: 'Таксидермист',
+    typed: true,
     wrong: {
       1: ['Повар', 'Портной', 'Кондитер'],
       2: ['Скульптор', 'Ветеринар', 'Охотник'],
@@ -1806,6 +1947,7 @@ QUESTIONS.professions = [
     question: 'Кто выдувает изделия из раскалённого стекла?',
     tags: ['hot glass', 'blowing'],
     correct: 'Стеклодув',
+    typed: true,
     wrong: {
       1: ['Трубач', 'Горнист', 'Флейтист'],
       2: ['Литейщик', 'Стекольщик', 'Ювелир'],
@@ -1818,6 +1960,7 @@ QUESTIONS.professions = [
     question: 'Как назывался военачальник, управлявший городом в Московской Руси?',
     tags: ['military leader', 'muscovy'],
     correct: 'Воевода',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Таксист', 'Стюард'],
       2: ['Дьяк', 'Боярин', 'Сотник'],
@@ -1830,6 +1973,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает рыб?',
     tags: ['fish', 'study'],
     correct: 'Ихтиолог',
+    typed: true,
     wrong: {
       1: ['Пасечник', 'Бондарь', 'Звонарь'],
       2: ['Зоолог', 'Океанолог', 'Гидробиолог'],
@@ -1842,6 +1986,7 @@ QUESTIONS.professions = [
     question: 'Кто гранит драгоценные камни?',
     tags: ['gemstones', 'cutting'],
     correct: 'Огранщик',
+    typed: true,
     wrong: {
       1: ['Таксист', 'Бариста', 'Стюард'],
       2: ['Ювелир', 'Гравёр', 'Шлифовщик'],
@@ -1854,6 +1999,7 @@ QUESTIONS.professions = [
     question: 'Как назывался старший чиновник приказа в Московской Руси?',
     tags: ['official', 'muscovy'],
     correct: 'Дьяк',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Таксист', 'Визажист'],
       2: ['Боярин', 'Воевода', 'Стрелец'],
@@ -1866,6 +2012,7 @@ QUESTIONS.professions = [
     question: 'Кто обучает детей с нарушениями развития?',
     tags: ['children', 'developmental disorders'],
     correct: 'Дефектолог',
+    typed: true,
     wrong: {
       1: ['Ювелир', 'Ямщик', 'Бондарь'],
       2: ['Логопед', 'Психиатр', 'Воспитатель'],
@@ -1878,6 +2025,7 @@ QUESTIONS.professions = [
     question: 'Как называется офицер для поручений при генерале?',
     tags: ['officer', 'general', 'errands'],
     correct: 'Адъютант',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Стюард', 'Таксист'],
       2: ['Ординарец', 'Денщик', 'Интендант'],
@@ -1891,6 +2039,7 @@ QUESTIONS.professions = [
     question: 'Кто составляет словари?',
     tags: ['dictionaries'],
     correct: 'Лексикограф',
+    typed: true,
     wrong: {
       1: ['Конюх', 'Пасечник', 'Звонарь'],
       2: ['Лингвист', 'Корректор', 'Редактор'],
@@ -1903,6 +2052,7 @@ QUESTIONS.professions = [
     question: 'Кто на турнирах объявлял участников и разбирался в гербах?',
     tags: ['tournaments', 'announcing', 'coats of arms'],
     correct: 'Герольд',
+    typed: true,
     wrong: {
       1: ['Таксист', 'Бариста', 'Стюард'],
       2: ['Шут', 'Менестрель', 'Паж'],
@@ -1927,6 +2077,7 @@ QUESTIONS.professions = [
     question: 'Как назывался солдат-слуга при офицере в царской армии?',
     tags: ['soldier servant', 'officer'],
     correct: 'Денщик',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Таксист', 'Стюард'],
       2: ['Адъютант', 'Ординарец', 'Вестовой'],
@@ -1939,6 +2090,7 @@ QUESTIONS.professions = [
     question: 'Как называлось объединение ремесленников одной профессии в средневековом городе?',
     tags: ['craftsmen', 'association'],
     correct: 'Цех',
+    typed: true,
     wrong: {
       1: ['Хор', 'Оркестр', 'Табор'],
       2: ['Артель', 'Профсоюз', 'Братство'],
@@ -1951,6 +2103,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает пещеры?',
     tags: ['caves', 'study'],
     correct: 'Спелеолог',
+    typed: true,
     wrong: {
       1: ['Стюард', 'Бариста', 'Флорист'],
       2: ['Геолог', 'Альпинист', 'Археолог'],
@@ -1964,6 +2117,7 @@ QUESTIONS.professions = [
     question: 'Кто проверяет билеты и рассаживает зрителей в театре?',
     tags: ['tickets', 'theatre', 'seats'],
     correct: 'Капельдинер',
+    typed: true,
     wrong: {
       1: ['Пасечник', 'Бондарь', 'Конюх'],
       2: ['Гардеробщик', 'Администратор', 'Охранник'],
@@ -1976,6 +2130,7 @@ QUESTIONS.professions = [
     question: 'Кто в древности собирал подати — например, в Евангелии?',
     tags: ['levies', 'gospel'],
     correct: 'Мытарь',
+    typed: true,
     wrong: {
       1: ['Пастух', 'Звонарь', 'Ямщик'],
       2: ['Ростовщик', 'Казначей', 'Меняла'],
@@ -1988,6 +2143,7 @@ QUESTIONS.professions = [
     question: 'Кто монтирует опоры и вышки на большой высоте?',
     tags: ['towers', 'great height'],
     correct: 'Верхолаз',
+    typed: true,
     wrong: {
       1: ['Космонавт', 'Пилот', 'Стюардесса'],
       2: ['Альпинист', 'Крановщик', 'Кровельщик'],
@@ -2000,6 +2156,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает грибы?',
     tags: ['mushrooms', 'study'],
     correct: 'Миколог',
+    typed: true,
     wrong: {
       1: ['Таксист', 'Стюард', 'Бариста'],
       2: ['Ботаник', 'Грибник', 'Микробиолог'],
@@ -2013,6 +2170,7 @@ QUESTIONS.professions = [
     question: 'Какой специалист лечит болезни крови?',
     tags: ['blood diseases'],
     correct: 'Гематолог',
+    typed: true,
     wrong: {
       1: ['Вампир', 'Комар', 'Пиявочник'],
       2: ['Кардиолог', 'Терапевт', 'Иммунолог'],
@@ -2025,6 +2183,7 @@ QUESTIONS.professions = [
     question: 'Как назывался личный слуга барина, следивший за его гардеробом?',
     tags: ['valet', 'wardrobe'],
     correct: 'Камердинер',
+    typed: true,
     wrong: {
       1: ['Космонавт', 'Бариста', 'Таксист'],
       2: ['Дворецкий', 'Лакей', 'Ключник'],
@@ -2037,6 +2196,7 @@ QUESTIONS.professions = [
     question: 'Какой специалист лечит пожилых людей?',
     tags: ['elderly', 'treatment'],
     correct: 'Гериатр',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Таксист', 'Стюард'],
       2: ['Терапевт', 'Педиатр', 'Невролог'],
@@ -2050,6 +2210,7 @@ QUESTIONS.professions = [
     question: 'Кто рассчитывает страховые риски с помощью математики?',
     tags: ['insurance risks', 'math'],
     correct: 'Актуарий',
+    typed: true,
     wrong: {
       1: ['Клоун', 'Гадалка', 'Звездочёт'],
       2: ['Аудитор', 'Экономист', 'Брокер'],
@@ -2062,6 +2223,7 @@ QUESTIONS.professions = [
     question: 'Кто у древних скандинавов слагал песни о подвигах?',
     tags: ['ancient scandinavians', 'songs', 'deeds'],
     correct: 'Скальд',
+    typed: true,
     wrong: {
       1: ['Таксист', 'Визажист', 'Стюард'],
       2: ['Бард', 'Друид', 'Ярл'],
@@ -2074,6 +2236,7 @@ QUESTIONS.professions = [
     question: 'Кто рассчитывает стоимость строительных работ?',
     tags: ['construction costs'],
     correct: 'Сметчик',
+    typed: true,
     wrong: {
       1: ['Кочегар', 'Бариста', 'Звонарь'],
       2: ['Прораб', 'Бухгалтер', 'Архитектор'],
@@ -2086,6 +2249,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает быт и культуру народов в экспедициях?',
     tags: ['peoples', 'culture', 'expeditions'],
     correct: 'Этнограф',
+    typed: true,
     wrong: {
       1: ['Стюард', 'Бариста', 'Флорист'],
       2: ['Археолог', 'Историк', 'Социолог'],
@@ -2098,6 +2262,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает численность и состав населения?',
     tags: ['population', 'size'],
     correct: 'Демограф',
+    typed: true,
     wrong: {
       1: ['Таксист', 'Бариста', 'Флорист'],
       2: ['Социолог', 'Статистик', 'Географ'],
@@ -2110,6 +2275,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает почвы?',
     tags: ['soils', 'study'],
     correct: 'Почвовед',
+    typed: true,
     wrong: {
       1: ['Стюард', 'Бариста', 'Флорист'],
       2: ['Агроном', 'Геолог', 'Ботаник'],
@@ -2122,6 +2288,7 @@ QUESTIONS.professions = [
     question: 'Кто доставляет срочные государственные документы?',
     tags: ['urgent state documents'],
     correct: 'Фельдъегерь',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Таксист', 'Стюард'],
       2: ['Почтальон', 'Ямщик', 'Глашатай'],
@@ -2134,6 +2301,7 @@ QUESTIONS.professions = [
     question: 'Как назывался ордынский сборщик дани на Руси?',
     tags: ['horde', 'tribute'],
     correct: 'Баскак',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Таксист', 'Стюард'],
       2: ['Хан', 'Мурза', 'Темник'],
@@ -2146,6 +2314,7 @@ QUESTIONS.professions = [
     question: 'Какой специалист лечит нарушения сна?',
     tags: ['sleep disorders'],
     correct: 'Сомнолог',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Стюард', 'Таксист'],
       2: ['Невролог', 'Психиатр', 'Психотерапевт'],
@@ -2159,6 +2328,7 @@ QUESTIONS.professions = [
     question: 'Кто выступает в парике в высших судах туманного Альбиона?',
     tags: ['wig', 'high court'],
     correct: 'Барристер',
+    typed: true,
     wrong: {
       1: ['Пудель', 'Пастух', 'Скоморох'],
       2: ['Солиситор', 'Нотариус', 'Шериф'],
@@ -2171,6 +2341,7 @@ QUESTIONS.professions = [
     question: 'Кто торговал на улицах горячим пряным питьём зимой?',
     tags: ['streets', 'hot spiced drink', 'winter'],
     correct: 'Сбитенщик',
+    typed: true,
     wrong: {
       1: ['Космонавт', 'Визажист', 'Таксидермист'],
       2: ['Квасник', 'Пирожник', 'Лавочник'],
@@ -2183,6 +2354,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает гербы?',
     tags: ['coats of arms'],
     correct: 'Геральдист',
+    typed: true,
     wrong: {
       1: ['Таксист', 'Стюард', 'Флорист'],
       2: ['Генеалог', 'Историк', 'Нумизмат'],
@@ -2195,6 +2367,7 @@ QUESTIONS.professions = [
     question: 'Кто в армии отвечает за снабжение продовольствием и обмундированием?',
     tags: ['army', 'supplies'],
     correct: 'Интендант',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Стюард', 'Таксист'],
       2: ['Ординарец', 'Адъютант', 'Казначей'],
@@ -2207,6 +2380,7 @@ QUESTIONS.professions = [
     question: 'Кто составляет родословные?',
     tags: ['family trees'],
     correct: 'Генеалог',
+    typed: true,
     wrong: {
       1: ['Стюард', 'Таксист', 'Бариста'],
       2: ['Архивариус', 'Историк', 'Нотариус'],
@@ -2219,6 +2393,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает змей и жаб?',
     tags: ['snakes', 'toads'],
     correct: 'Герпетолог',
+    typed: true,
     wrong: {
       1: ['Звонарь', 'Ямщик', 'Бондарь'],
       2: ['Зоолог', 'Ветеринар', 'Террариумист'],
@@ -2231,6 +2406,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает вечные льды в горах и у полюсов?',
     tags: ['eternal ice', 'poles'],
     correct: 'Гляциолог',
+    typed: true,
     wrong: {
       1: ['Фигурист', 'Хоккеист', 'Мороженщик'],
       2: ['Климатолог', 'Геолог', 'Океанолог'],
@@ -2243,6 +2419,7 @@ QUESTIONS.professions = [
     question: 'Кто собирает и изучает купюры?',
     tags: ['bills', 'collecting'],
     correct: 'Бонист',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Стюард', 'Таксист'],
       2: ['Нумизмат', 'Филателист', 'Фалерист'],
@@ -2256,6 +2433,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает самоцветы и определяет их подлинность?',
     tags: ['gems', 'authenticity'],
     correct: 'Геммолог',
+    typed: true,
     wrong: {
       1: ['Пастух', 'Ямщик', 'Бондарь'],
       2: ['Ювелир', 'Огранщик', 'Минералог'],
@@ -2268,6 +2446,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает деревья и кустарники?',
     tags: ['trees', 'shrubs'],
     correct: 'Дендролог',
+    typed: true,
     wrong: {
       1: ['Стюард', 'Бариста', 'Таксист'],
       2: ['Ботаник', 'Лесник', 'Садовник'],
@@ -2280,6 +2459,7 @@ QUESTIONS.professions = [
     question: 'Кто ходил за армией и сбывал солдатам припасы?',
     tags: ['army', 'selling goods'],
     correct: 'Маркитант',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Стюард', 'Таксист'],
       2: ['Интендант', 'Коробейник', 'Обозник'],
@@ -2292,6 +2472,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает почерк, чтобы судить о характере человека?',
     tags: ['handwriting', 'character'],
     correct: 'Графолог',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Таксист', 'Стюард'],
       2: ['Каллиграф', 'Палеограф', 'Криминалист'],
@@ -2317,6 +2498,7 @@ QUESTIONS.professions = [
     question: 'Кто ведёт замеры подземных выработок и наносит их на планы?',
     tags: ['underground workings', 'plans'],
     correct: 'Маркшейдер',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Флорист', 'Визажист'],
       2: ['Шахтёр', 'Геолог', 'Топограф'],
@@ -2329,6 +2511,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает озёра?',
     tags: ['lakes', 'study'],
     correct: 'Лимнолог',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Стюард', 'Таксист'],
       2: ['Океанолог', 'Гидролог', 'Ихтиолог'],
@@ -2341,6 +2524,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает происхождение географических названий?',
     tags: ['place names', 'origin'],
     correct: 'Топонимист',
+    typed: true,
     wrong: {
       1: ['Стюард', 'Бариста', 'Флорист'],
       2: ['Лингвист', 'Историк', 'Картограф'],
@@ -2353,6 +2537,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает флаги?',
     tags: ['flags', 'study'],
     correct: 'Вексиллолог',
+    typed: true,
     wrong: {
       1: ['Ямщик', 'Бондарь', 'Звонарь'],
       2: ['Геральдист', 'Историк', 'Дипломат'],
@@ -2365,6 +2550,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает старинные почерки и рукописи?',
     tags: ['old handwriting', 'manuscripts'],
     correct: 'Палеограф',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Таксист', 'Стюард'],
       2: ['Архивариус', 'Каллиграф', 'Историк'],
@@ -2377,6 +2563,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает ордена и медали?',
     tags: ['orders', 'medals'],
     correct: 'Фалерист',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Стюард', 'Таксист'],
       2: ['Нумизмат', 'Геральдист', 'Бонист'],
@@ -2390,6 +2577,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает мхи?',
     tags: ['mosses', 'study'],
     correct: 'Бриолог',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Таксист', 'Стюард'],
       2: ['Ботаник', 'Миколог', 'Лихенолог'],
@@ -2402,6 +2590,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает улиток и мидий?',
     tags: ['snails', 'mussels'],
     correct: 'Малаколог',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Стюард', 'Таксист'],
       2: ['Ихтиолог', 'Океанолог', 'Зоолог'],
@@ -2414,6 +2603,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает млекопитающих?',
     tags: ['mammals', 'study'],
     correct: 'Териолог',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Стюард', 'Таксист'],
       2: ['Зоолог', 'Ветеринар', 'Орнитолог'],
@@ -2426,6 +2616,7 @@ QUESTIONS.professions = [
     question: 'Кто изучает старинные печати?',
     tags: ['old seals'],
     correct: 'Сфрагист',
+    typed: true,
     wrong: {
       1: ['Бариста', 'Стюард', 'Таксист'],
       2: ['Нотариус', 'Палеограф', 'Геральдист'],

@@ -20,6 +20,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'В какой стране жили самураи?',
     tags: ['samurai'],
     correct: 'Япония',
+    typed: true,
     wrong: {
       1: ['Бразилия', 'Исландия', 'Мексика'],
       2: ['Китай', 'Корея', 'Монголия'],
@@ -32,6 +33,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называется старинная крепость в самом центре Москвы?',
     tags: ['fortress walls', 'red brick'],
     correct: 'Кремль',
+    typed: true,
     wrong: {
       1: ['Хогвартс', 'Диснейленд', 'Эйфелева башня'],
       2: ['Тауэр', 'Бастилия', 'Колизей'],
@@ -44,6 +46,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли средневековых воинов в доспехах, сражавшихся верхом?',
     tags: ['armor', 'horse', 'warrior'],
     correct: 'Рыцари',
+    typed: true,
     wrong: {
       1: ['Хоккеисты', 'Пожарные', 'Космонавты'],
       2: ['Гусары', 'Драгуны', 'Казаки'],
@@ -68,6 +71,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто правил средневековым королевством?',
     tags: ['kingdom', 'crown'],
     correct: 'Король',
+    typed: true,
     wrong: {
       1: ['Президент', 'Мэр', 'Директор'],
       2: ['Губернатор', 'Премьер', 'Генсек'],
@@ -105,6 +109,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Что надевал рыцарь на тело перед битвой?',
     tags: ['knight', 'battle'],
     correct: 'Доспехи',
+    typed: true,
     wrong: {
       1: ['Пижаму', 'Смокинг', 'Купальник'],
       2: ['Шубу', 'Тулуп', 'Плащ'],
@@ -129,6 +134,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какую плетёную обувь носили крестьяне на Руси?',
     tags: ['peasants', 'shoes'],
     correct: 'Лапти',
+    typed: true,
     wrong: {
       1: ['Кроссовки', 'Шлёпанцы', 'Кеды'],
       2: ['Валенки', 'Сапоги', 'Онучи'],
@@ -153,6 +159,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называется обитель, где живут монахи?',
     tags: ['monks', 'abode'],
     correct: 'Монастырь',
+    typed: true,
     wrong: {
       1: ['Офис', 'Хостел', 'Коворкинг'],
       2: ['Замок', 'Дворец', 'Казарма'],
@@ -178,6 +185,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывались средневековые воины-мореходы из Скандинавии?',
     tags: ['longship', 'fjord'],
     correct: 'Викинги',
+    typed: true,
     wrong: {
       1: ['Пингвины', 'Ковбои', 'Ниндзя'],
       2: ['Самураи', 'Рыцари', 'Казаки'],
@@ -190,6 +198,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой народ возглавлял Чингисхан?',
     tags: ['genghis khan', 'statue'],
     correct: 'Монголы',
+    typed: true,
     wrong: {
       1: ['Викинги', 'Индейцы', 'Эльфы'],
       2: ['Китайцы', 'Персы', 'Турки'],
@@ -226,6 +235,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город был столицей Византии?',
     tags: ['hagia sophia'],
     correct: 'Константинополь',
+    typed: true,
     wrong: {
       1: ['Простоквашино', 'Лас-Вегас', 'Нарния'],
       2: ['Рим', 'Афины', 'Каир'],
@@ -238,6 +248,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называется доспех из сплетённых металлических колец?',
     tags: ['armor', 'rings', 'knights'],
     correct: 'Кольчуга',
+    typed: true,
     wrong: {
       1: ['Свитер', 'Пуховик', 'Худи'],
       2: ['Латы', 'Кираса', 'Шлем'],
@@ -250,6 +261,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался правитель Золотой Орды?',
     tags: ['horde', 'ruler'],
     correct: 'Хан',
+    typed: true,
     wrong: {
       1: ['Директор', 'Капитан', 'Шериф'],
       2: ['Царь', 'Султан', 'Шах'],
@@ -262,6 +274,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Что Русь платила Орде?',
     tags: ['horde', 'payment'],
     correct: 'Дань',
+    typed: true,
     wrong: {
       1: ['Лайки', 'Комплименты', 'Чаевые'],
       2: ['Выкуп', 'Пошлину', 'Штраф'],
@@ -274,6 +287,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называется переносное жилище монголов-кочевников?',
     tags: ['nomads', 'dwelling'],
     correct: 'Юрта',
+    typed: true,
     wrong: {
       1: ['Небоскрёб', 'Трейлер', 'Хрущёвка'],
       2: ['Изба', 'Шалаш', 'Землянка'],
@@ -286,6 +300,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто ковал мечи и доспехи?',
     tags: ['forge', 'armor'],
     correct: 'Кузнецы',
+    typed: true,
     wrong: {
       1: ['Программисты', 'Визажисты', 'Баристы'],
       2: ['Плотники', 'Гончары', 'Ткачи'],
@@ -298,6 +313,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли знатных людей при князе на Руси?',
     tags: ['nobility', 'prince'],
     correct: 'Бояре',
+    typed: true,
     wrong: {
       1: ['Блогеры', 'Хипстеры', 'Мажоры'],
       2: ['Холопы', 'Смерды', 'Купцы'],
@@ -311,6 +327,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто сидел за Круглым столом короля Артура?',
     tags: ['round table', 'castle'],
     correct: 'Рыцари',
+    typed: true,
     wrong: {
       1: ['Пингвины', 'Космонавты', 'Ковбои'],
       2: ['Викинги', 'Самураи', 'Гладиаторы'],
@@ -323,6 +340,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город был столицей Древней Руси?',
     tags: ['ancient church', 'golden domes'],
     correct: 'Киев',
+    typed: true,
     wrong: {
       1: ['Париж', 'Лондон', 'Простоквашино'],
       2: ['Москва', 'Санкт-Петербург', 'Казань'],
@@ -347,6 +365,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли японских воинов-лазутчиков в чёрном?',
     tags: ['japan', 'spies', 'warriors'],
     correct: 'Ниндзя',
+    typed: true,
     wrong: {
       1: ['Джедаи', 'Смурфики', 'Супергерои'],
       2: ['Самураи', 'Гейши', 'Сумоисты'],
@@ -359,6 +378,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой князь крестил Русь?',
     tags: ['baptism', 'prince'],
     correct: 'Владимир',
+    typed: true,
     wrong: {
       1: ['Чебурашка', 'Колобок', 'Емеля'],
       2: ['Ярослав', 'Олег', 'Игорь'],
@@ -383,6 +403,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называется эпоха расцвета искусства в Италии XIV–XVI веков?',
     tags: ['italy', 'art', 'renaissance'],
     correct: 'Возрождение',
+    typed: true,
     wrong: {
       1: ['Каникулы', 'Перемена', 'Тихий час'],
       2: ['Просвещение', 'Барокко', 'Романтизм'],
@@ -420,6 +441,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какое взрывчатое вещество изобрели в Древнем Китае?',
     tags: ['ancient china'],
     correct: 'Порох',
+    typed: true,
     wrong: {
       1: ['Сахар', 'Зубная паста', 'Клей'],
       2: ['Бензин', 'Керосин', 'Нефть'],
@@ -468,6 +490,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называется зависимость Руси от Орды в XIII–XV веках?',
     tags: ['horde', 'tribute'],
     correct: 'Иго',
+    typed: true,
     wrong: {
       1: ['Каникулы', 'Карантин', 'Субботник'],
       2: ['Крепостное право', 'Опричнина', 'Смута'],
@@ -492,6 +515,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называется средневековый лук на ложе, стреляющий болтами?',
     tags: ['bow', 'bolts'],
     correct: 'Арбалет',
+    typed: true,
     wrong: {
       1: ['Водяной пистолет', 'Хлопушка', 'Мухобойка'],
       2: ['Праща', 'Катапульта', 'Пищаль'],
@@ -516,6 +540,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался помощник, носивший оружие рыцаря?',
     tags: ['knight', 'servant'],
     correct: 'Оруженосец',
+    typed: true,
     wrong: {
       1: ['Курьер', 'Стажёр', 'Секретарь'],
       2: ['Конюх', 'Дворецкий', 'Писарь'],
@@ -528,6 +553,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался знак рода, изображённый на щите рыцаря?',
     tags: ['shield', 'knight', 'emblem'],
     correct: 'Герб',
+    typed: true,
     wrong: {
       1: ['Стикер', 'Эмодзи', 'Наклейка'],
       2: ['Флаг', 'Вымпел', 'Штандарт'],
@@ -552,6 +578,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой знак нашивали на одежду крестоносцы?',
     tags: ['crusaders', 'clothing'],
     correct: 'Крест',
+    typed: true,
     wrong: {
       1: ['Смайлик', 'Сердечко', 'Звёздочку'],
       2: ['Полумесяц', 'Звезду', 'Лилию'],
@@ -564,6 +591,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли людей, шедших к святым местам на поклонение?',
     tags: ['holy places', 'pilgrimage'],
     correct: 'Паломники',
+    typed: true,
     wrong: {
       1: ['Блогеры', 'Курьеры', 'Дальнобойщики'],
       2: ['Туристы', 'Бродяги', 'Торговцы'],
@@ -576,6 +604,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называется меч самурая?',
     tags: ['samurai', 'sword'],
     correct: 'Катана',
+    typed: true,
     wrong: {
       1: ['Шампур', 'Зубочистка', 'Шпатель'],
       2: ['Сабля', 'Шпага', 'Ятаган'],
@@ -600,6 +629,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называются цветные стеклянные окна соборов?',
     tags: ['cathedral', 'colored glass'],
     correct: 'Витражи',
+    typed: true,
     wrong: {
       1: ['Стеклопакеты', 'Жалюзи', 'Иллюминаторы'],
       2: ['Мозаики', 'Фрески', 'Гобелены'],
@@ -612,6 +642,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какие хищные птицы помогали знати охотиться?',
     tags: ['hunting', 'nobility', 'birds'],
     correct: 'Соколы',
+    typed: true,
     wrong: {
       1: ['Пингвины', 'Попугаи', 'Курицы'],
       2: ['Совы', 'Вороны', 'Аисты'],
@@ -625,6 +656,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая война длилась 116 лет?',
     tags: ['medieval knights'],
     correct: 'Столетняя',
+    typed: true,
     wrong: {
       1: ['Звёздные войны', 'Война миров', 'Война и мир'],
       2: ['Тридцатилетняя', 'Семилетняя', 'Крымская'],
@@ -673,6 +705,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался поединок рыцарей на копьях на глазах у публики?',
     tags: ['knights', 'lances', 'joust'],
     correct: 'Турнир',
+    typed: true,
     wrong: {
       1: ['Пикник', 'Утренник', 'Квест'],
       2: ['Дуэль', 'Парад', 'Охота'],
@@ -685,6 +718,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлась церковная служба, судившая еретиков и «ведьм»?',
     tags: ['heretics', 'witches', 'trial'],
     correct: 'Инквизиция',
+    typed: true,
     wrong: {
       1: ['ГИБДД', 'Роспотребнадзор', 'ЖЭК'],
       2: ['Опричнина', 'Святейший синод', 'Тайная канцелярия'],
@@ -697,6 +731,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто в Средние века переписывал книги от руки?',
     tags: ['manuscript', 'scribe'],
     correct: 'Монахи',
+    typed: true,
     wrong: {
       1: ['Роботы', 'Принтеры', 'Блогеры'],
       2: ['Рыцари', 'Купцы', 'Крестьяне'],
@@ -721,6 +756,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какое прозвище было у князя Ярослава, при котором составили «Русскую правду»?',
     tags: ['prince', 'laws'],
     correct: 'Мудрый',
+    typed: true,
     wrong: {
       1: ['Весёлый', 'Сонный', 'Лохматый'],
       2: ['Великий', 'Храбрый', 'Грозный'],
@@ -745,6 +781,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какие цифры Европа переняла у арабов в Средние века?',
     tags: ['numbers', 'arabs'],
     correct: 'Арабские',
+    typed: true,
     wrong: {
       1: ['Марсианские', 'Эльфийские', 'Клингонские'],
       2: ['Римские', 'Греческие', 'Китайские'],
@@ -781,6 +818,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывались воины, служившие князю на Руси?',
     tags: ['prince', 'warriors'],
     correct: 'Дружина',
+    typed: true,
     wrong: {
       1: ['Футбольная команда', 'Хор', 'Бригада'],
       2: ['Полк', 'Армия', 'Орда'],
@@ -793,6 +831,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называется ритуальное самоубийство самурая?',
     tags: ['samurai', 'ritual'],
     correct: 'Харакири',
+    typed: true,
     wrong: {
       1: ['Суши', 'Караоке', 'Оригами'],
       2: ['Камикадзе', 'Ниндзюцу', 'Дзюдо'],
@@ -817,6 +856,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая крепость в Лондоне была королевской тюрьмой и хранит регалии?',
     tags: ['fortress', 'london'],
     correct: 'Тауэр',
+    typed: true,
     wrong: {
       1: ['Хогвартс', 'Азкабан', 'Диснейленд'],
       2: ['Букингемский дворец', 'Вестминстер', 'Виндзор'],
@@ -853,6 +893,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город, по преданию, основал Ярослав Мудрый на Волге?',
     tags: ['volga', 'city'],
     correct: 'Ярославль',
+    typed: true,
     wrong: {
       1: ['Нью-Йорк', 'Голливуд', 'Сочи'],
       2: ['Кострому', 'Тверь', 'Углич'],
@@ -878,6 +919,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город был главной целью крестовых походов?',
     tags: ['crusades', 'holy city'],
     correct: 'Иерусалим',
+    typed: true,
     wrong: {
       1: ['Лас-Вегас', 'Нарния', 'Голливуд'],
       2: ['Рим', 'Мекка', 'Багдад'],
@@ -890,6 +932,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какую игру с королём и ферзём Европа переняла у арабов?',
     tags: ['board game', 'king', 'queen'],
     correct: 'Шахматы',
+    typed: true,
     wrong: {
       1: ['Футбол', 'Тетрис', 'Покер'],
       2: ['Шашки', 'Домино', 'Бильярд'],
@@ -902,6 +945,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывались высокие нарядные дома знати с башенками на Руси?',
     tags: ['wooden house', 'nobility'],
     correct: 'Терема',
+    typed: true,
     wrong: {
       1: ['Офисы', 'Торговые центры', 'Хрущёвки'],
       2: ['Избы', 'Юрты', 'Шалаши'],
@@ -914,6 +958,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой литературный вампир назван по прозвищу правителя Валахии?',
     tags: ['vampire', 'wallachia'],
     correct: 'Дракула',
+    typed: true,
     wrong: {
       1: ['Шрек', 'Кощей', 'Бармалей'],
       2: ['Носферату', 'Ван Хельсинг', 'Лестат'],
@@ -926,6 +971,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлась стена из вкопанных заострённых брёвен?',
     tags: ['logs', 'fortification'],
     correct: 'Частокол',
+    typed: true,
     wrong: {
       1: ['Шлагбаум', 'Турникет', 'Колючая проволока'],
       2: ['Вал', 'Ров', 'Плетень'],
@@ -963,6 +1009,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Что изобрёл Иоганн Гутенберг?',
     tags: ['medieval workshop'],
     correct: 'Книгопечатание',
+    typed: true,
     wrong: {
       1: ['Пиццу', 'Пылесос', 'Самокат'],
       2: ['Телескоп', 'Компас', 'Порох'],
@@ -987,6 +1034,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как звали варяга, которого, по летописи, призвали княжить в Новгород?',
     tags: ['viking', 'longboat'],
     correct: 'Рюрик',
+    typed: true,
     wrong: {
       1: ['Гагарин', 'Колобок', 'Буратино'],
       2: ['Владимир', 'Ярослав', 'Святослав'],
@@ -999,6 +1047,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлось народное собрание в древнем Новгороде?',
     tags: ['assembly', 'novgorod'],
     correct: 'Вече',
+    typed: true,
     wrong: {
       1: ['Тусовка', 'Флешмоб', 'Чат'],
       2: ['Дума', 'Сейм', 'Боярский совет'],
@@ -1023,6 +1072,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой князь, по летописи, прибил щит на вратах Царьграда?',
     tags: ['shield', 'gates'],
     correct: 'Олег',
+    typed: true,
     wrong: {
       1: ['Колобок', 'Чебурашка', 'Емеля'],
       2: ['Святослав', 'Игорь', 'Рюрик'],
@@ -1059,6 +1109,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город на Волхове звали «Господин Великий»?',
     tags: ['volkhov', 'city'],
     correct: 'Новгород',
+    typed: true,
     wrong: {
       1: ['Лас-Вегас', 'Готэм', 'Изумрудный город'],
       2: ['Киев', 'Москва', 'Владимир'],
@@ -1071,6 +1122,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли турок, создавших империю со столицей в Стамбуле?',
     tags: ['turks', 'empire'],
     correct: 'Османы',
+    typed: true,
     wrong: {
       1: ['Хоббиты', 'Смурфики', 'Эльфы'],
       2: ['Арабы', 'Персы', 'Монголы'],
@@ -1083,6 +1135,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какое изобретение XIII века помогло старикам читать?',
     tags: ['reading', 'old age'],
     correct: 'Очки',
+    typed: true,
     wrong: {
       1: ['Фонарик', 'Бинокль', 'Телевизор'],
       2: ['Свеча', 'Лампада', 'Зеркало'],
@@ -1095,6 +1148,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлась денежная единица Киевской Руси, ставшая валютой Украины?',
     tags: ['currency', 'kievan rus'],
     correct: 'Гривна',
+    typed: true,
     wrong: {
       1: ['Биткоин', 'Фантик', 'Лайк'],
       2: ['Рубль', 'Злотый', 'Копейка'],
@@ -1119,6 +1173,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называются фигуры чудищ на крышах готических соборов?',
     tags: ['cathedral', 'monsters', 'roof'],
     correct: 'Горгульи',
+    typed: true,
     wrong: {
       1: ['Смурфики', 'Покемоны', 'Миньоны'],
       2: ['Ангелы', 'Атланты', 'Кариатиды'],
@@ -1168,6 +1223,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Из какого города был путешественник Марко Поло?',
     tags: ['silk road', 'caravan'],
     correct: 'Венеция',
+    typed: true,
     wrong: {
       1: ['Простоквашино', 'Лас-Вегас', 'Голливуд'],
       2: ['Лондон', 'Париж', 'Мадрид'],
@@ -1192,6 +1248,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой хан начал нашествие на Русь в 1237 году?',
     tags: ['horsemen', 'steppe'],
     correct: 'Батый',
+    typed: true,
     wrong: {
       1: ['Хан Соло', 'Наполеон', 'Ганнибал'],
       2: ['Узбек', 'Ахмат', 'Тамерлан'],
@@ -1204,6 +1261,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой народ построил свою столицу на месте нынешнего Мехико?',
     tags: ['ancient city', 'mexico'],
     correct: 'Ацтеки',
+    typed: true,
     wrong: {
       1: ['Эльфы', 'Марсиане', 'Тролли'],
       2: ['Сиу', 'Ирокезы', 'Апачи'],
@@ -1276,6 +1334,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называют династию первых русских князей и царей?',
     tags: ['dynasty', 'princes'],
     correct: 'Рюриковичи',
+    typed: true,
     wrong: {
       1: ['Симпсоны', 'Смешарики', 'Флинстоуны'],
       2: ['Романовы', 'Годуновы', 'Шуйские'],
@@ -1312,6 +1371,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город спасла от осады англичан Жанна д\'Арк?',
     tags: ['siege', 'maid'],
     correct: 'Орлеан',
+    typed: true,
     wrong: {
       1: ['Простоквашино', 'Хогвартс', 'Нарнию'],
       2: ['Париж', 'Лион', 'Марсель'],
@@ -1324,6 +1384,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли на Руси несвободных слуг и рабов?',
     tags: ['servants', 'slaves'],
     correct: 'Холопы',
+    typed: true,
     wrong: {
       1: ['Стажёры', 'Волонтёры', 'Курьеры'],
       2: ['Смерды', 'Бояре', 'Купцы'],
@@ -1337,6 +1398,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая древняя цивилизация построила Мачу-Пикчу?',
     tags: ['machu picchu'],
     correct: 'Инки',
+    typed: true,
     wrong: {
       1: ['Викинги', 'Римляне', 'Гномы'],
       2: ['Ирокезы', 'Апачи', 'Сиу'],
@@ -1349,6 +1411,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая княгиня отомстила древлянам за смерть мужа?',
     tags: ['medieval', 'village'],
     correct: 'Ольга',
+    typed: true,
     wrong: {
       1: ['Клеопатра', 'Золушка', 'Мата Хари'],
       2: ['Марфа Посадница', 'Ефросинья Старицкая', 'Елена Глинская'],
@@ -1361,6 +1424,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался человек, получивший землю от сеньора за службу?',
     tags: ['feudal lord', 'land'],
     correct: 'Вассал',
+    typed: true,
     wrong: {
       1: ['Блогер', 'Курьер', 'Стажёр'],
       2: ['Холоп', 'Крепостной', 'Купец'],
@@ -1373,6 +1437,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город захватили турки-османы в 1453 году?',
     tags: ['ottoman', 'siege'],
     correct: 'Константинополь',
+    typed: true,
     wrong: {
       1: ['Лас-Вегас', 'Гонолулу', 'Рио-де-Жанейро'],
       2: ['Рим', 'Афины', 'Венеция'],
@@ -1385,6 +1450,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называются боевые корабли викингов?',
     tags: ['vikings', 'longship'],
     correct: 'Драккары',
+    typed: true,
     wrong: {
       1: ['Подлодки', 'Яхты', 'Катамараны'],
       2: ['Галеры', 'Каравеллы', 'Фрегаты'],
@@ -1397,6 +1463,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой ордынский правитель проиграл Куликовскую битву?',
     tags: ['horde', 'battle'],
     correct: 'Мамай',
+    typed: true,
     wrong: {
       1: ['Карабас-Барабас', 'Бармалей', 'Кощей'],
       2: ['Батый', 'Чингисхан', 'Тамерлан'],
@@ -1421,6 +1488,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли странствующих поэтов-певцов средневековой Франции?',
     tags: ['poets', 'singers', 'france'],
     correct: 'Трубадуры',
+    typed: true,
     wrong: {
       1: ['Рэперы', 'Блогеры', 'Диджеи'],
       2: ['Скоморохи', 'Гусляры', 'Шуты'],
@@ -1445,6 +1513,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая семья банкиров правила Флоренцией?',
     tags: ['bankers', 'florence'],
     correct: 'Медичи',
+    typed: true,
     wrong: {
       1: ['Симпсоны', 'Адамсы', 'Смурфики'],
       2: ['Борджиа', 'Сфорца', 'Габсбурги'],
@@ -1457,6 +1526,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой степной народ постоянно нападал на Русь в XII веке?',
     tags: ['steppe', 'raids'],
     correct: 'Половцы',
+    typed: true,
     wrong: {
       1: ['Марсиане', 'Хоббиты', 'Ковбои'],
       2: ['Монголы', 'Турки', 'Шведы'],
@@ -1481,6 +1551,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой хромой завоеватель XIV века создал державу в Средней Азии?',
     tags: ['conqueror', 'central asia'],
     correct: 'Тамерлан',
+    typed: true,
     wrong: {
       1: ['Хоттабыч', 'Аладдин', 'Синдбад'],
       2: ['Чингисхан', 'Батый', 'Мамай'],
@@ -1493,6 +1564,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город был столицей Тамерлана?',
     tags: ['capital', 'conqueror'],
     correct: 'Самарканд',
+    typed: true,
     wrong: {
       1: ['Лас-Вегас', 'Гонолулу', 'Рио'],
       2: ['Бухара', 'Хива', 'Ташкент'],
@@ -1505,6 +1577,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывались элитные пехотинцы турецкого султана?',
     tags: ['sultan', 'infantry'],
     correct: 'Янычары',
+    typed: true,
     wrong: {
       1: ['Джедаи', 'Трансформеры', 'Смурфики'],
       2: ['Мамлюки', 'Спахи', 'Сипаи'],
@@ -1529,6 +1602,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой цветок — символ французских королей?',
     tags: ['flower', 'french kings'],
     correct: 'Лилия',
+    typed: true,
     wrong: {
       1: ['Ромашка', 'Кактус', 'Одуванчик'],
       2: ['Роза', 'Тюльпан', 'Пион'],
@@ -1577,6 +1651,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой университет — старейший в англоязычном мире?',
     tags: ['university', 'england'],
     correct: 'Оксфорд',
+    typed: true,
     wrong: {
       1: ['Хогвартс', 'Простоквашино', 'Смольный'],
       2: ['Кембридж', 'Гарвард', 'Йель'],
@@ -1626,6 +1701,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как европейцы называли мусульман Испании и Северной Африки?',
     tags: ['spain', 'muslims'],
     correct: 'Мавры',
+    typed: true,
     wrong: {
       1: ['Марсиане', 'Хоббиты', 'Эльфы'],
       2: ['Турки', 'Персы', 'Арабы'],
@@ -1650,6 +1726,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой самурайский кодекс чести требовал верности до смерти?',
     tags: ['samurai', 'honor'],
     correct: 'Бусидо',
+    typed: true,
     wrong: {
       1: ['Суши', 'Караоке', 'Тамагочи'],
       2: ['Кун-фу', 'Дзюдо', 'Карате'],
@@ -1662,6 +1739,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался военный правитель Японии при императоре?',
     tags: ['japan', 'ruler'],
     correct: 'Сёгун',
+    typed: true,
     wrong: {
       1: ['Покемон', 'Тамагочи', 'Пикачу'],
       2: ['Самурай', 'Ниндзя', 'Ронин'],
@@ -1674,6 +1752,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город был столицей Северо-Восточной Руси до возвышения Москвы?',
     tags: ['capital', 'north-east'],
     correct: 'Владимир',
+    typed: true,
     wrong: {
       1: ['Лас-Вегас', 'Нарния', 'Готэм'],
       2: ['Киев', 'Новгород', 'Санкт-Петербург'],
@@ -1698,6 +1777,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой итальянец XIII века принёс в Европу числа и свою последовательность?',
     tags: ['numbers', 'sequence'],
     correct: 'Фибоначчи',
+    typed: true,
     wrong: {
       1: ['Пиноккио', 'Марио', 'Чиполлино'],
       2: ['Галилей', 'Леонардо да Винчи', 'Коперник'],
@@ -1710,6 +1790,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли налог в пользу церкви — десятую часть урожая?',
     tags: ['church', 'harvest', 'tax'],
     correct: 'Десятина',
+    typed: true,
     wrong: {
       1: ['Сотка', 'Пятёрка', 'Чаевые'],
       2: ['Оброк', 'Барщина', 'Подать'],
@@ -1734,6 +1815,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли возчиков ямской почтовой службы на Руси?',
     tags: ['post', 'horses'],
     correct: 'Ямщики',
+    typed: true,
     wrong: {
       1: ['Курьеры', 'Таксисты', 'Дальнобойщики'],
       2: ['Кучера', 'Извозчики', 'Бурлаки'],
@@ -1746,6 +1828,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город был столицей халифата из сказок «Тысячи и одной ночи»?',
     tags: ['caliphate', 'arabian nights'],
     correct: 'Багдад',
+    typed: true,
     wrong: {
       1: ['Лас-Вегас', 'Готэм', 'Нарния'],
       2: ['Каир', 'Мекка', 'Стамбул'],
@@ -1782,6 +1865,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлась бесплатная работа крестьянина на земле господина?',
     tags: ['peasant', 'lord', 'labor'],
     correct: 'Барщина',
+    typed: true,
     wrong: {
       1: ['Пятиминутка', 'Тусовка', 'Тимбилдинг'],
       2: ['Налог', 'Дань', 'Пошлина'],
@@ -1795,6 +1879,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называются каменные статуи острова Пасхи?',
     tags: ['easter island'],
     correct: 'Моаи',
+    typed: true,
     wrong: {
       1: ['Смайлики', 'Чебурашки', 'Матрёшки'],
       2: ['Сфинксы', 'Тотемы', 'Идолы'],
@@ -1831,6 +1916,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как звали Чингисхана до того, как он стал ханом?',
     tags: ['name', 'conqueror'],
     correct: 'Темучин',
+    typed: true,
     wrong: {
       1: ['Хоттабыч', 'Аладдин', 'Маугли'],
       2: ['Батый', 'Тамерлан', 'Мамай'],
@@ -1843,6 +1929,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой монах-богатырь сразился с Челубеем перед Куликовской битвой?',
     tags: ['duel', 'monk', 'battle'],
     correct: 'Пересвет',
+    typed: true,
     wrong: {
       1: ['Илья Муромец', 'Добрыня Никитич', 'Алёша Попович'],
       2: ['Сергий Радонежский', 'Андрей Рублёв', 'Дмитрий Донской'],
@@ -1867,6 +1954,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался ханский указ, дававший князю право на княжение?',
     tags: ['khan', 'decree'],
     correct: 'Ярлык',
+    typed: true,
     wrong: {
       1: ['Лайк', 'Стикер', 'Смайлик'],
       2: ['Указ', 'Манифест', 'Грамота'],
@@ -1891,6 +1979,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какое прозвище получил Святополк, убийца братьев Бориса и Глеба?',
     tags: ['prince', 'murder'],
     correct: 'Окаянный',
+    typed: true,
     wrong: {
       1: ['Весёлый', 'Пушистый', 'Сонный'],
       2: ['Мудрый', 'Великий', 'Храбрый'],
@@ -1903,6 +1992,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой «божественный ветер» дважды спас Японию от монгольского флота?',
     tags: ['wind', 'fleet', 'japan'],
     correct: 'Камикадзе',
+    typed: true,
     wrong: {
       1: ['Сквозняк', 'Фен', 'Вентилятор'],
       2: ['Цунами', 'Сирокко', 'Муссон'],
@@ -1939,6 +2029,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой титул носил правитель Венецианской республики?',
     tags: ['venice', 'ruler'],
     correct: 'Дож',
+    typed: true,
     wrong: {
       1: ['Босс', 'Шеф', 'Капитан'],
       2: ['Король', 'Герцог', 'Князь'],
@@ -1952,6 +2043,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Ко двору какого монгольского хана попал Марко Поло?',
     tags: ['mongol khan', 'court'],
     correct: 'Хубилая',
+    typed: true,
     wrong: {
       1: ['Хана Соло', 'Шрека', 'Кощея'],
       2: ['Чингисхана', 'Батыя', 'Тамерлана'],
@@ -1964,6 +2056,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город в пустыне Мали славился золотом и рукописями?',
     tags: ['desert', 'manuscripts', 'mali'],
     correct: 'Тимбукту',
+    typed: true,
     wrong: {
       1: ['Лас-Вегас', 'Изумрудный город', 'Нарния'],
       2: ['Каир', 'Марракеш', 'Карфаген'],
@@ -1976,6 +2069,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как испанцы называли отвоевание земель у мавров?',
     tags: ['spain', 'reconquest'],
     correct: 'Реконкиста',
+    typed: true,
     wrong: {
       1: ['Фиеста', 'Сиеста', 'Коррида'],
       2: ['Инквизиция', 'Конкиста', 'Крестовый поход'],
@@ -1988,6 +2082,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город за упорную оборону Батый назвал «злым городом»?',
     tags: ['siege', 'batu'],
     correct: 'Козельск',
+    typed: true,
     wrong: {
       1: ['Простоквашино', 'Нарния', 'Готэм'],
       2: ['Москва', 'Киев', 'Рязань'],
@@ -2000,6 +2095,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какое прозвище получил Иван III?',
     tags: ['nickname', 'tsar'],
     correct: 'Великий',
+    typed: true,
     wrong: {
       1: ['Весёлый', 'Сонный', 'Кудрявый'],
       2: ['Грозный', 'Мудрый', 'Тишайший'],
@@ -2024,6 +2120,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какое имя — «страна городов» — дали Руси скандинавы?',
     tags: ['scandinavians', 'land of towns'],
     correct: 'Гардарика',
+    typed: true,
     wrong: {
       1: ['Нарния', 'Мордор', 'Атлантида'],
       2: ['Скандинавия', 'Московия', 'Тартария'],
@@ -2036,6 +2133,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли самураев, оставшихся без господина?',
     tags: ['samurai', 'master'],
     correct: 'Ронины',
+    typed: true,
     wrong: {
       1: ['Покемоны', 'Ниндзяго', 'Смурфики'],
       2: ['Сёгуны', 'Даймё', 'Ниндзя'],
@@ -2060,6 +2158,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называется стиль, предшествовавший готике, с толстыми стенами и арками?',
     tags: ['architecture', 'arches'],
     correct: 'Романский',
+    typed: true,
     wrong: {
       1: ['Хай-тек', 'Минимализм', 'Лофт'],
       2: ['Барокко', 'Ампир', 'Классицизм'],
@@ -2072,6 +2171,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город был главным торговым соперником Венеции?',
     tags: ['trade', 'rival'],
     correct: 'Генуя',
+    typed: true,
     wrong: {
       1: ['Лас-Вегас', 'Гонолулу', 'Дубай'],
       2: ['Рим', 'Флоренция', 'Милан'],
@@ -2085,6 +2185,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой внук Тамерлана построил обсерваторию в Самарканде?',
     tags: ['observatory', 'samarkand'],
     correct: 'Улугбек',
+    typed: true,
     wrong: {
       1: ['Хоттабыч', 'Аладдин', 'Синдбад'],
       2: ['Чингисхан', 'Батый', 'Бабур'],
@@ -2097,6 +2198,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался союз северных торговых городов во главе с Любеком?',
     tags: ['trade', 'league', 'cities'],
     correct: 'Ганза',
+    typed: true,
     wrong: {
       1: ['Лига Справедливости', 'Профсоюз', 'Фан-клуб'],
       2: ['Антанта', 'Евросоюз', 'Хартия'],
@@ -2109,6 +2211,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой султан отвоевал Иерусалим у крестоносцев в 1187 году?',
     tags: ['sultan', 'jerusalem'],
     correct: 'Саладин',
+    typed: true,
     wrong: {
       1: ['Аладдин', 'Хоттабыч', 'Синдбад'],
       2: ['Сулейман', 'Мехмед II', 'Баязид'],
@@ -2133,6 +2236,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлась столица ацтеков на озере?',
     tags: ['aztecs', 'lake', 'capital'],
     correct: 'Теночтитлан',
+    typed: true,
     wrong: {
       1: ['Эльдорадо', 'Атлантида', 'Изумрудный город'],
       2: ['Куско', 'Мачу-Пикчу', 'Чичен-Ица'],
@@ -2145,6 +2249,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлась столица империи инков в Андах?',
     tags: ['inca', 'andes', 'capital'],
     correct: 'Куско',
+    typed: true,
     wrong: {
       1: ['Эльдорадо', 'Атлантида', 'Изумрудный город'],
       2: ['Теночтитлан', 'Лима', 'Богота'],
@@ -2157,6 +2262,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'При какой династии Великая стена приобрела нынешний вид?',
     tags: ['great wall', 'dynasty'],
     correct: 'Мин',
+    typed: true,
     wrong: {
       1: ['Покемон', 'Тамагочи', 'Кунг-фу'],
       2: ['Хань', 'Цинь', 'Тан'],
@@ -2170,6 +2276,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто написал трактат «Государь»?',
     tags: ['old book'],
     correct: 'Макиавелли',
+    typed: true,
     wrong: {
       1: ['Наполеон', 'Агата Кристи', 'Карлсон'],
       2: ['Данте', 'Петрарка', 'Боккаччо'],
@@ -2206,6 +2313,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой сын Александра Невского стал первым князем московским?',
     tags: ['son', 'prince', 'moscow'],
     correct: 'Даниил',
+    typed: true,
     wrong: {
       1: ['Емеля', 'Садко', 'Иван-царевич'],
       2: ['Ярослав', 'Дмитрий', 'Владимир'],
@@ -2219,6 +2327,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлось узелковое письмо инков?',
     tags: ['inca', 'knots'],
     correct: 'Кипу',
+    typed: true,
     wrong: {
       1: ['Морзе', 'Смайлики', 'Макраме'],
       2: ['Клинопись', 'Иероглифы', 'Руны'],
@@ -2231,6 +2340,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлась монгольская династия, правившая Китаем?',
     tags: ['mongols', 'china', 'dynasty'],
     correct: 'Юань',
+    typed: true,
     wrong: {
       1: ['Покемон', 'Тамагочи', 'Кунг-фу'],
       2: ['Мин', 'Хань', 'Цинь'],
@@ -2243,6 +2353,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой хан сжёг Москву в 1382 году?',
     tags: ['khan', 'moscow', 'fire'],
     correct: 'Тохтамыш',
+    typed: true,
     wrong: {
       1: ['Хан Соло', 'Шрек', 'Бармалей'],
       2: ['Батый', 'Мамай', 'Чингисхан'],
@@ -2316,6 +2427,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлась столица Золотой Орды?',
     tags: ['steppe', 'nomads'],
     correct: 'Сарай',
+    typed: true,
     wrong: {
       1: ['Берлин', 'Лас-Вегас', 'Изумрудный город'],
       2: ['Самарканд', 'Бахчисарай', 'Хива'],
@@ -2341,6 +2453,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'При каком императоре построили собор Святой Софии в Константинополе?',
     tags: ['hagia sophia'],
     correct: 'Юстиниан',
+    typed: true,
     wrong: {
       1: ['Наполеон', 'Пётр I', 'Зевс'],
       2: ['Нерон', 'Адриан', 'Октавиан'],
@@ -2353,6 +2466,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как звали жену Ярослава Мудрого?',
     tags: ['medieval', 'princess'],
     correct: 'Ингигерда',
+    typed: true,
     wrong: {
       1: ['Клеопатра', 'Василиса', 'Брунгильда'],
       2: ['Елена Глинская', 'Софья Палеолог', 'Марфа Посадница'],
@@ -2377,6 +2491,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'При какой династии построили Запретный город в Пекине?',
     tags: ['forbidden city'],
     correct: 'Мин',
+    typed: true,
     wrong: {
       1: ['Романовы', 'Тюдоры', 'Самураи'],
       2: ['Хань', 'Тан', 'Цинь'],
@@ -2402,6 +2517,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой полководец Юстиниана отвоевал Италию у остготов?',
     tags: ['byzantine mosaic'],
     correct: 'Велизарий',
+    typed: true,
     wrong: {
       1: ['Суворов', 'Наполеон', 'Конан'],
       2: ['Аттила', 'Аларих', 'Стилихон'],
@@ -2426,6 +2542,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой договор 1494 года разделил мир между Испанией и Португалией?',
     tags: ['old map'],
     correct: 'Тордесильясский',
+    typed: true,
     wrong: {
       1: ['Договор аренды', 'Кодекс пирата', 'Устав ООН'],
       2: ['Версальский', 'Брестский', 'Парижский'],

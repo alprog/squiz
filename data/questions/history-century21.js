@@ -20,6 +20,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Что обязали носить в транспорте и магазинах во время пандемии 2020 года?',
     tags: ['pandemic', 'transport', 'shops'],
     correct: 'Маски',
+    typed: true,
     wrong: {
       1: ['Короны', 'Ласты', 'Акваланги'],
       2: ['Шлемы', 'Галстуки', 'Бейджи'],
@@ -83,6 +84,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как в 2020 году прозвали работу из дома?',
     tags: ['work from home', '2020'],
     correct: 'Удалёнка',
+    typed: true,
     wrong: {
       1: ['Отгул', 'Прогул', 'Субботник'],
       2: ['Командировка', 'Вахта', 'Подработка'],
@@ -107,6 +109,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая валюта в 2002 году вошла в наличный оборот в Германии и Франции?',
     tags: ['currency', '2002', 'germany', 'france'],
     correct: 'Евро',
+    typed: true,
     wrong: {
       1: ['Фантики', 'Биткоины', 'Дублоны'],
       2: ['Доллар', 'Фунт', 'Франк'],
@@ -132,6 +135,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли режим, когда во время пандемии люди не выходили из дома?',
     tags: ['pandemic', 'stay home'],
     correct: 'Самоизоляция',
+    typed: true,
     wrong: {
       1: ['Сиеста', 'Медитация', 'Спячка'],
       2: ['Комендантский час', 'Отпуск', 'Каникулы'],
@@ -180,6 +184,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой экзамен в 2009 году стал обязательным для всех выпускников?',
     tags: ['exam', '2009', 'graduates'],
     correct: 'ЕГЭ',
+    typed: true,
     wrong: {
       1: ['Тест на ДНК', 'Квест', 'Караоке'],
       2: ['ОГЭ', 'ЦТ', 'Сессия'],
@@ -193,6 +198,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'В каком китайском городе впервые выявили COVID-19?',
     tags: ['covid', 'chinese city'],
     correct: 'Ухань',
+    typed: true,
     wrong: {
       1: ['Покемон-сити', 'Готэм', 'Атлантида'],
       2: ['Пекин', 'Шанхай', 'Гонконг'],
@@ -229,6 +235,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли наступление 2000 года и нового тысячелетия?',
     tags: ['2000', 'new millennium'],
     correct: 'Миллениум',
+    typed: true,
     wrong: {
       1: ['Абракадабра', 'Хакуна матата', 'Тамагочи'],
       2: ['Ренессанс', 'Юбилей', 'Апокалипсис'],
@@ -327,6 +334,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какую страну США оккупировали в 2003 году, свергнув Саддама Хусейна?',
     tags: ['united states', '2003', 'saddam'],
     correct: 'Ирак',
+    typed: true,
     wrong: {
       1: ['Нарнию', 'Атлантиду', 'Мордор'],
       2: ['Иран', 'Сирию', 'Египет'],
@@ -388,6 +396,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая организация объявила пандемию коронавируса в марте 2020 года?',
     tags: ['pandemic', 'organization', 'march 2020'],
     correct: 'ВОЗ',
+    typed: true,
     wrong: {
       1: ['ФИФА', 'НАСА', 'Хогвартс'],
       2: ['ООН', 'ЮНЕСКО', 'Красный Крест'],
@@ -448,6 +457,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая страна горела в «чёрное лето» 2019–2020 годов, когда погибли миллиарды животных?',
     tags: ['black summer', 'fires', 'animals'],
     correct: 'Австралия',
+    typed: true,
     wrong: {
       1: ['Атлантида', 'Нарния', 'Мордор'],
       2: ['Индия', 'Египет', 'Аргентина'],
@@ -521,6 +531,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой буквой греческого алфавита назвали штамм коронавируса конца 2021 года?',
     tags: ['greek letter', 'strain', '2021'],
     correct: 'Омикрон',
+    typed: true,
     wrong: {
       1: ['Ё', 'Щ', 'Ы'],
       2: ['Альфа', 'Бета', 'Гамма'],
@@ -533,6 +544,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какое здание под Вашингтоном протаранил самолёт 11 сентября 2001 года?',
     tags: ['washington', 'plane', 'september 11'],
     correct: 'Пентагон',
+    typed: true,
     wrong: {
       1: ['Хогвартс', 'Колизей', 'Тадж-Махал'],
       2: ['Белый дом', 'Капитолий', 'Монумент Вашингтона'],
@@ -545,6 +557,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какое движение снова захватило власть в Афганистане в 2021 году?',
     tags: ['afghanistan', '2021', 'power'],
     correct: 'Талибан',
+    typed: true,
     wrong: {
       1: ['Скауты', 'Хиппи', 'Тимуровцы'],
       2: ['ИРА', 'Хезболла', 'Красные кхмеры'],
@@ -569,6 +582,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой ураган в 2005 году затопил Новый Орлеан?',
     tags: ['hurricane', '2005', 'new orleans'],
     correct: 'Катрина',
+    typed: true,
     wrong: {
       1: ['Барби', 'Золушка', 'Мальвина'],
       2: ['Ирма', 'Харви', 'Мария'],
@@ -714,6 +728,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называется система переводов по номеру телефона, появившаяся в 2019 году?',
     tags: ['transfers', 'phone number', '2019'],
     correct: 'СБП',
+    typed: true,
     wrong: {
       1: ['МГУ', 'ГТО', 'ЦСКА'],
       2: ['SWIFT', 'PayPal', 'Western Union'],
@@ -775,6 +790,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какое здание штурмовали сторонники Трампа 6 января 2021 года?',
     tags: ['trump supporters', 'january 6', '2021'],
     correct: 'Капитолий',
+    typed: true,
     wrong: {
       1: ['Хогвартс', 'Диснейленд', 'Колизей'],
       2: ['Белый дом', 'Пентагон', 'Статую Свободы'],
@@ -799,6 +815,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как Турция попросила называть себя в ООН с 2022 года?',
     tags: ['turkey', 'un', '2022', 'name'],
     correct: 'Тюркие',
+    typed: true,
     wrong: {
       1: ['Индюшка', 'Нарния', 'Атлантида'],
       2: ['Османия', 'Анатолия', 'Византия'],
@@ -835,6 +852,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая эпидемия вспыхнула в Западной Африке в 2014 году?',
     tags: ['epidemic', '2014', 'west africa'],
     correct: 'Эбола',
+    typed: true,
     wrong: {
       1: ['Икота', 'Чих', 'Зевота'],
       2: ['Холера', 'Чума', 'Оспа'],
@@ -859,6 +877,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой парк открыли рядом с Кремлём в 2017 году?',
     tags: ['park', 'kremlin', '2017'],
     correct: 'Зарядье',
+    typed: true,
     wrong: {
       1: ['Диснейленд', 'Юрский парк', 'Луна-парк'],
       2: ['Парк Горького', 'Сокольники', 'Измайлово'],
@@ -968,6 +987,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой регион Испании в 2017 году провёл спорный референдум о независимости?',
     tags: ['spain', '2017', 'referendum'],
     correct: 'Каталония',
+    typed: true,
     wrong: {
       1: ['Нарния', 'Атлантида', 'Шир'],
       2: ['Андалусия', 'Галисия', 'Валенсия'],
@@ -992,6 +1012,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'От какого неофициального названия страны отказались Нидерланды в 2020 году?',
     tags: ['netherlands', '2020', 'unofficial name'],
     correct: 'Голландия',
+    typed: true,
     wrong: {
       1: ['Тюльпания', 'Мельничия', 'Сыроварня'],
       2: ['Бельгия', 'Дания', 'Лапландия'],
@@ -1052,6 +1073,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какую страну опустошило землетрясение в январе 2010 года?',
     tags: ['earthquake', 'january 2010'],
     correct: 'Гаити',
+    typed: true,
     wrong: {
       1: ['Нарнию', 'Атлантиду', 'Луну'],
       2: ['Японию', 'Италию', 'Турцию'],
@@ -1064,6 +1086,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какое международное соглашение о климате подписали в 2015 году?',
     tags: ['climate agreement', '2015'],
     correct: 'Парижское',
+    typed: true,
     wrong: {
       1: ['Шоколадное', 'Пикниковое', 'Пиратское'],
       2: ['Ялтинское', 'Хельсинкское', 'Венское'],
@@ -1089,6 +1112,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая страна отделилась от Сербии в 2006 году?',
     tags: ['serbia', '2006', 'separation'],
     correct: 'Черногория',
+    typed: true,
     wrong: {
       1: ['Нарния', 'Лилипутия', 'Тридевятое царство'],
       2: ['Хорватия', 'Словения', 'Босния и Герцеговина'],
@@ -1101,6 +1125,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая страна перешла на евро 1 января 2026 года?',
     tags: ['euro', '2026'],
     correct: 'Болгария',
+    typed: true,
     wrong: {
       1: ['Лилипутия', 'Шоколадия', 'Мордор'],
       2: ['Польша', 'Швеция', 'Дания'],
@@ -1113,6 +1138,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой император Японии в 2019 году первым за 200 лет отрёкся от трона?',
     tags: ['emperor of japan', '2019', 'abdicate'],
     correct: 'Акихито',
+    typed: true,
     wrong: {
       1: ['Пикачу', 'Годзилла', 'Наруто'],
       2: ['Хирохито', 'Мэйдзи', 'Тайсё'],
@@ -1126,6 +1152,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая страна в 2023 году перешла на евро, став 20-й в еврозоне?',
     tags: ['euro', '2023', 'eurozone'],
     correct: 'Хорватия',
+    typed: true,
     wrong: {
       1: ['Атлантида', 'Нарния', 'Шир'],
       2: ['Польша', 'Чехия', 'Венгрия'],
@@ -1138,6 +1165,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называется эпоха правления японского императора с 2019 года?',
     tags: ['era', 'japan', '2019'],
     correct: 'Рэйва',
+    typed: true,
     wrong: {
       1: ['Покемон', 'Суши', 'Аниме'],
       2: ['Мэйдзи', 'Сёва', 'Эдо'],
@@ -1150,6 +1178,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как с 2018 года называется бывший Свазиленд?',
     tags: ['swaziland', '2018'],
     correct: 'Эсватини',
+    typed: true,
     wrong: {
       1: ['Ваканда', 'Чунга-Чанга', 'Мумба-Юмба'],
       2: ['Лесото', 'Ботсвана', 'Намибия'],
@@ -1175,6 +1204,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая страна в 2011 году перешла через линию перемены дат, пропустив 30 декабря?',
     tags: ['date line', '2011', 'skip'],
     correct: 'Самоа',
+    typed: true,
     wrong: {
       1: ['Нарния', 'Атлантида', 'Шир'],
       2: ['Япония', 'Австралия', 'Россия'],

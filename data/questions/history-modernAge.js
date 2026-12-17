@@ -32,6 +32,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто грабил торговые корабли в Карибском море?',
     tags: ['caribbean', 'ship', 'sea'],
     correct: 'Пираты',
+    typed: true,
     wrong: {
       1: ['Пингвины', 'Космонавты', 'Хоккеисты'],
       2: ['Рыбаки', 'Китобои', 'Таможенники'],
@@ -45,6 +46,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли пастухов, перегонявших коров на Диком Западе?',
     tags: ['wild west', 'cow', 'herd'],
     correct: 'Ковбои',
+    typed: true,
     wrong: {
       1: ['Космонавты', 'Клоуны', 'Банкиры'],
       2: ['Шерифы', 'Фермеры', 'Старатели'],
@@ -57,6 +59,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался поединок дворян для защиты чести?',
     tags: ['duel', 'nobleman', 'honor'],
     correct: 'Дуэль',
+    typed: true,
     wrong: {
       1: ['Чаепитие', 'Пикник', 'Субботник'],
       2: ['Турнир', 'Фехтование', 'Бокс'],
@@ -82,6 +85,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто жил в Америке до прихода европейцев?',
     tags: ['prairie', 'teepee'],
     correct: 'Индейцы',
+    typed: true,
     wrong: {
       1: ['Пингвины', 'Эльфы', 'Хоббиты'],
       2: ['Испанцы', 'Англичане', 'Французы'],
@@ -94,6 +98,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто командовал русской армией в Бородинском сражении?',
     tags: ['cannon', 'battle'],
     correct: 'Кутузов',
+    typed: true,
     wrong: {
       1: ['Чапаев', 'Илья Муромец', 'Гулливер'],
       2: ['Жуков', 'Ушаков', 'Нахимов'],
@@ -106,6 +111,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'С какой страной Россия воевала в Отечественной войне 1812 года?',
     tags: ['cannon', 'fortress'],
     correct: 'Франция',
+    typed: true,
     wrong: {
       1: ['Бразилия', 'Япония', 'Атлантида'],
       2: ['Турция', 'Швеция', 'Польша'],
@@ -118,6 +124,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая страна купила у России Аляску?',
     tags: ['alaska'],
     correct: 'США',
+    typed: true,
     wrong: {
       1: ['Монако', 'Ватикан', 'Бразилия'],
       2: ['Япония', 'Китай', 'Франция'],
@@ -168,6 +175,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто открыл Америку в 1492 году?',
     tags: ['caravel', 'ship'],
     correct: 'Колумб',
+    typed: true,
     wrong: {
       1: ['Гагарин', 'Наполеон', 'Робинзон Крузо'],
       2: ['Кук', 'Беринг', 'Марко Поло'],
@@ -216,6 +224,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая династия правила Россией 300 лет до 1917 года?',
     tags: ['russia', 'palace'],
     correct: 'Романовы',
+    typed: true,
     wrong: {
       1: ['Ивановы', 'Карамазовы', 'Смешарики'],
       2: ['Габсбурги', 'Бурбоны', 'Тюдоры'],
@@ -228,6 +237,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называют участников восстания 1825 года на Сенатской площади?',
     tags: ['snow', 'square'],
     correct: 'Декабристы',
+    typed: true,
     wrong: {
       1: ['Хиппи', 'Пираты', 'Ковбои'],
       2: ['Большевики', 'Народники', 'Славянофилы'],
@@ -240,6 +250,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город охватил пожар после вступления Наполеона в 1812 году?',
     tags: ['fire', 'old city'],
     correct: 'Москва',
+    typed: true,
     wrong: {
       1: ['Лас-Вегас', 'Простоквашино', 'Нью-Йорк'],
       2: ['Киев', 'Минск', 'Варшава'],
@@ -252,6 +263,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой титул носил правитель Османской империи?',
     tags: ['mosque', 'istanbul'],
     correct: 'Султан',
+    typed: true,
     wrong: {
       1: ['Шериф', 'Дирижёр', 'Капитан'],
       2: ['Король', 'Император', 'Царь'],
@@ -276,6 +288,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Что Пётр I велел брить боярам?',
     tags: ['boyars', 'razor'],
     correct: 'Бороды',
+    typed: true,
     wrong: {
       1: ['Ноги', 'Брови', 'Коленки'],
       2: ['Усы', 'Головы', 'Виски'],
@@ -288,6 +301,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывались крестьяне, принадлежавшие помещику?',
     tags: ['peasants', 'landowner'],
     correct: 'Крепостные',
+    typed: true,
     wrong: {
       1: ['Хипстеры', 'Фрилансеры', 'Блогеры'],
       2: ['Казаки', 'Купцы', 'Мещане'],
@@ -324,6 +338,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто охранял южные границы России, живя станицами на Дону?',
     tags: ['don river', 'border', 'village'],
     correct: 'Казаки',
+    typed: true,
     wrong: {
       1: ['Гномы', 'Эльфы', 'Ковбои'],
       2: ['Стрельцы', 'Драгуны', 'Гусары'],
@@ -349,6 +364,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Что носили на голове вельможи XVIII века вместо своих волос?',
     tags: ['wig', 'nobleman', 'eighteenth century'],
     correct: 'Парики',
+    typed: true,
     wrong: {
       1: ['Шлемы', 'Кастрюли', 'Наушники'],
       2: ['Шапки-ушанки', 'Колпаки', 'Кокошники'],
@@ -373,6 +389,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли стража закона в городках Дикого Запада?',
     tags: ['wild west', 'law', 'town'],
     correct: 'Шериф',
+    typed: true,
     wrong: {
       1: ['Бэтмен', 'Робокоп', 'Дед Мороз'],
       2: ['Мэр', 'Судья', 'Пастор'],
@@ -410,6 +427,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой полководец говорил «Тяжело в учении — легко в бою»?',
     tags: ['soldiers', 'training'],
     correct: 'Суворов',
+    typed: true,
     wrong: {
       1: ['Карлсон', 'Гагарин', 'Чебурашка'],
       2: ['Кутузов', 'Жуков', 'Багратион'],
@@ -446,6 +464,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой топорик был оружием индейцев Северной Америки?',
     tags: ['native american', 'axe', 'weapon'],
     correct: 'Томагавк',
+    typed: true,
     wrong: {
       1: ['Лазер', 'Тапок', 'Скалка'],
       2: ['Бумеранг', 'Мачете', 'Ятаган'],
@@ -470,6 +489,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какое растение для курения европейцы привезли из Америки?',
     tags: ['smoking', 'plant', 'america'],
     correct: 'Табак',
+    typed: true,
     wrong: {
       1: ['Укроп', 'Кактус', 'Бамбук'],
       2: ['Чай', 'Кофе', 'Хлопок'],
@@ -482,6 +502,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой русский генералиссимус не проиграл ни одной битвы?',
     tags: ['generalissimo', 'battle'],
     correct: 'Суворов',
+    typed: true,
     wrong: {
       1: ['Чебурашка', 'Карлсон', 'Дед Мороз'],
       2: ['Кутузов', 'Багратион', 'Румянцев'],
@@ -494,6 +515,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли богатых торговцев в царской России?',
     tags: ['merchants', 'tsarist russia'],
     correct: 'Купцы',
+    typed: true,
     wrong: {
       1: ['Космонавты', 'Блогеры', 'Рэперы'],
       2: ['Бояре', 'Дворяне', 'Мещане'],
@@ -506,6 +528,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Что носили под платьем дамы XVIII–XIX веков, чтобы утянуть талию?',
     tags: ['ladies', 'waist', 'dress'],
     correct: 'Корсет',
+    typed: true,
     wrong: {
       1: ['Спасательный жилет', 'Скафандр', 'Бронежилет'],
       2: ['Фартук', 'Жилет', 'Халат'],
@@ -543,6 +566,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто смертельно ранил Пушкина на дуэли?',
     tags: ['pushkin', 'duel', 'wound'],
     correct: 'Дантес',
+    typed: true,
     wrong: {
       1: ['Наполеон', 'Бармалей', 'Дракула'],
       2: ['Булгарин', 'Бенкендорф', 'Чаадаев'],
@@ -568,6 +592,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Чья экспедиция первой совершила кругосветное плавание?',
     tags: ['globe', 'ship'],
     correct: 'Магеллан',
+    typed: true,
     wrong: {
       1: ['Синдбад', 'Гагарин', 'Ной'],
       2: ['Кук', 'Крузенштерн', 'Беринг'],
@@ -580,6 +605,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто был первым президентом США?',
     tags: ['white house'],
     correct: 'Вашингтон',
+    typed: true,
     wrong: {
       1: ['Наполеон', 'Колумб', 'Микки Маус'],
       2: ['Линкольн', 'Рузвельт', 'Кеннеди'],
@@ -604,6 +630,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой президент США отменил рабство?',
     tags: ['slavery', 'president'],
     correct: 'Линкольн',
+    typed: true,
     wrong: {
       1: ['Санта-Клаус', 'Микки Маус', 'Рональд Макдональд'],
       2: ['Вашингтон', 'Рузвельт', 'Кеннеди'],
@@ -664,6 +691,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывались лихие кавалеристы в ментиках и с усами?',
     tags: ['cavalry', 'uniform', 'moustache'],
     correct: 'Гусары',
+    typed: true,
     wrong: {
       1: ['Пожарные', 'Клоуны', 'Ковбои'],
       2: ['Драгуны', 'Уланы', 'Кирасиры'],
@@ -689,6 +717,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто начал присоединение Сибири к России в XVI веке?',
     tags: ['siberia'],
     correct: 'Ермак',
+    typed: true,
     wrong: {
       1: ['Колумб', 'Гагарин', 'Дед Мороз'],
       2: ['Пугачёв', 'Разин', 'Болотников'],
@@ -701,6 +730,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли самозванца, выдававшего себя за спасённого царевича Дмитрия?',
     tags: ['impostor', 'tsarevich'],
     correct: 'Лжедмитрий',
+    typed: true,
     wrong: {
       1: ['Буратино', 'Незнайка', 'Карлсон'],
       2: ['Пугачёв', 'Разин', 'Болотников'],
@@ -713,6 +743,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какое прозвание получила Екатерина II?',
     tags: ['empress', 'nickname'],
     correct: 'Великая',
+    typed: true,
     wrong: {
       1: ['Весёлая', 'Сонная', 'Вредная'],
       2: ['Мудрая', 'Грозная', 'Святая'],
@@ -761,6 +792,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой полуостров присоединила к России Екатерина II в 1783 году?',
     tags: ['catherine the great', 'peninsula'],
     correct: 'Крым',
+    typed: true,
     wrong: {
       1: ['Антарктиду', 'Луну', 'Атлантиду'],
       2: ['Камчатку', 'Ямал', 'Таймыр'],
@@ -786,6 +818,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая страна подарила США Статую Свободы?',
     tags: ['statue of liberty'],
     correct: 'Франция',
+    typed: true,
     wrong: {
       1: ['Китай', 'Ямайка', 'Австралия'],
       2: ['Германия', 'Голландия', 'Канада'],
@@ -810,6 +843,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой полководец перешёл с армией через Альпы в 1799 году?',
     tags: ['alps'],
     correct: 'Суворов',
+    typed: true,
     wrong: {
       1: ['Гагарин', 'Колумб', 'Санта-Клаус'],
       2: ['Жуков', 'Багратион', 'Ушаков'],
@@ -858,6 +892,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какого фаворита Екатерины II связывают с «деревнями»-декорациями?',
     tags: ['village', 'decorations'],
     correct: 'Потёмкина',
+    typed: true,
     wrong: {
       1: ['Карлсона', 'Буратино', 'Шрека'],
       2: ['Суворова', 'Кутузова', 'Румянцева'],
@@ -870,6 +905,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называется первый музей России, основанный Петром I?',
     tags: ['museum', 'peter the great'],
     correct: 'Кунсткамера',
+    typed: true,
     wrong: {
       1: ['Макдоналдс', 'Диснейленд', 'Аквапарк'],
       2: ['Эрмитаж', 'Третьяковка', 'Русский музей'],
@@ -930,6 +966,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался укреплённый лагерь запорожских казаков?',
     tags: ['zaporozhian cossacks', 'camp'],
     correct: 'Сечь',
+    typed: true,
     wrong: {
       1: ['Диснейленд', 'Хогвартс', 'Луна-парк'],
       2: ['Станица', 'Острог', 'Кремль'],
@@ -954,6 +991,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывались московские пехотинцы с бердышами и пищалями?',
     tags: ['infantry', 'moscow', 'halberd'],
     correct: 'Стрельцы',
+    typed: true,
     wrong: {
       1: ['Пожарные', 'Стиляги', 'Хиппи'],
       2: ['Мушкетёры', 'Гренадеры', 'Драгуны'],
@@ -966,6 +1004,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой кардинал фактически правил Францией при Людовике XIII?',
     tags: ['cardinal', 'france', 'louis xiii'],
     correct: 'Ришелье',
+    typed: true,
     wrong: {
       1: ['Дракула', 'Фантомас', 'Бэтмен'],
       2: ['Лютер', 'Кальвин', 'Савонарола'],
@@ -1014,6 +1053,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Каких животных миллионами истребили на Диком Западе?',
     tags: ['wild west', 'animals', 'millions'],
     correct: 'Бизонов',
+    typed: true,
     wrong: {
       1: ['Динозавров', 'Драконов', 'Единорогов'],
       2: ['Мустангов', 'Койотов', 'Медведей'],
@@ -1063,6 +1103,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая британская королева дала имя эпохе XIX века?',
     tags: ['queen', 'britain'],
     correct: 'Виктория',
+    typed: true,
     wrong: {
       1: ['Мальвина', 'Барби', 'Белоснежка'],
       2: ['Елизавета II', 'Анна', 'Мария Стюарт'],
@@ -1135,6 +1176,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывались игрушечные полки юного Петра I?',
     tags: ['peter the great', 'regiment', 'toy'],
     correct: 'Потешные',
+    typed: true,
     wrong: {
       1: ['Плюшевые', 'Пряничные', 'Мультяшные'],
       2: ['Стрелецкие', 'Гвардейские', 'Казачьи'],
@@ -1147,6 +1189,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой соратник Петра I, по легенде, торговал в юности пирожками?',
     tags: ['peter the great', 'pie', 'companion'],
     correct: 'Меншиков',
+    typed: true,
     wrong: {
       1: ['Колобок', 'Карлсон', 'Винни-Пух'],
       2: ['Ломоносов', 'Суворов', 'Потёмкин'],
@@ -1171,6 +1214,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая императрица была дочерью Петра I?',
     tags: ['empress', 'daughter'],
     correct: 'Елизавета',
+    typed: true,
     wrong: {
       1: ['Белоснежка', 'Дюймовочка', 'Мальвина'],
       2: ['Екатерина II', 'Софья', 'Ольга'],
@@ -1195,6 +1239,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называют противников церковной реформы патриарха Никона?',
     tags: ['church reform', 'opponents'],
     correct: 'Старообрядцы',
+    typed: true,
     wrong: {
       1: ['Хиппи', 'Панки', 'Готы'],
       2: ['Католики', 'Протестанты', 'Мусульмане'],
@@ -1219,6 +1264,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Сколько жён было у английского короля Генриха VIII?',
     tags: ['henry viii', 'wives', 'king'],
     correct: 'Шесть',
+    typed: true,
     wrong: {
       1: ['Сто', 'Тысяча', 'Миллион'],
       2: ['Две', 'Три', 'Одна'],
@@ -1243,6 +1289,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая страна первой совершила промышленный переворот?',
     tags: ['industrial revolution', 'country'],
     correct: 'Англия',
+    typed: true,
     wrong: {
       1: ['Атлантида', 'Лилипутия', 'Нарния'],
       2: ['Россия', 'Китай', 'Испания'],
@@ -1255,6 +1302,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какую дочь индейского вождя прославил мультфильм Диснея?',
     tags: ['native american', 'chief', 'daughter', 'disney'],
     correct: 'Покахонтас',
+    typed: true,
     wrong: {
       1: ['Белоснежка', 'Ариэль', 'Эльза'],
       2: ['Мулан', 'Моана', 'Жасмин'],
@@ -1267,6 +1315,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто победил в Гражданской войне США?',
     tags: ['civil war', 'united states'],
     correct: 'Север',
+    typed: true,
     wrong: {
       1: ['Инопланетяне', 'Динозавры', 'Пингвины'],
       2: ['Юг', 'Англия', 'Мексика'],
@@ -1352,6 +1401,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой монах начал Реформацию своими 95 тезисами?',
     tags: ['monk', 'church door'],
     correct: 'Лютер',
+    typed: true,
     wrong: {
       1: ['Чебурашка', 'Карлсон', 'Буратино'],
       2: ['Савонарола', 'Эразм', 'Коперник'],
@@ -1388,6 +1438,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как звали первую жену Наполеона?',
     tags: ['napoleon', 'wife'],
     correct: 'Жозефина',
+    typed: true,
     wrong: {
       1: ['Мальвина', 'Золушка', 'Барби'],
       2: ['Мария-Антуанетта', 'Екатерина', 'Марианна'],
@@ -1400,6 +1451,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто усовершенствовал паровую машину, начав промышленную революцию?',
     tags: ['steam engine', 'industrial revolution'],
     correct: 'Уатт',
+    typed: true,
     wrong: {
       1: ['Карлсон', 'Винни-Пух', 'Буратино'],
       2: ['Эдисон', 'Тесла', 'Ньютон'],
@@ -1412,6 +1464,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город героически оборонялся 349 дней в Крымскую войну?',
     tags: ['siege', 'defense'],
     correct: 'Севастополь',
+    typed: true,
     wrong: {
       1: ['Простоквашино', 'Лас-Вегас', 'Нарния'],
       2: ['Одесса', 'Ялта', 'Керчь'],
@@ -1424,6 +1477,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой товар американцы сбросили в море в Бостоне в 1773 году?',
     tags: ['boston', 'harbor', 'protest'],
     correct: 'Чай',
+    typed: true,
     wrong: {
       1: ['Мороженое', 'Попкорн', 'Колу'],
       2: ['Ром', 'Табак', 'Сахар'],
@@ -1436,6 +1490,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывались вечера с танцами, которые ввёл Пётр I?',
     tags: ['peter the great', 'dance', 'evening'],
     correct: 'Ассамблеи',
+    typed: true,
     wrong: {
       1: ['Дискотеки', 'Рейвы', 'Флешмобы'],
       2: ['Посиделки', 'Вечорки', 'Хороводы'],
@@ -1460,6 +1515,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какую турецкую крепость штурмом взял Суворов в 1790 году?',
     tags: ['suvorov', 'fortress', 'assault'],
     correct: 'Измаил',
+    typed: true,
     wrong: {
       1: ['Хогвартс', 'Нарнию', 'Атлантиду'],
       2: ['Стамбул', 'Анкару', 'Смирну'],
@@ -1484,6 +1540,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой имам 25 лет воевал с Россией на Кавказе?',
     tags: ['imam', 'caucasus', 'war'],
     correct: 'Шамиль',
+    typed: true,
     wrong: {
       1: ['Аладдин', 'Синдбад', 'Хоттабыч'],
       2: ['Ермолов', 'Багратион', 'Барятинский'],
@@ -1508,6 +1565,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой гетман перешёл на сторону Карла XII?',
     tags: ['hetman', 'charles xii', 'betrayal'],
     correct: 'Мазепа',
+    typed: true,
     wrong: {
       1: ['Карлсон', 'Винни-Пух', 'Колобок'],
       2: ['Хмельницкий', 'Сагайдачный', 'Дорошенко'],
@@ -1520,6 +1578,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какое ханство Иван Грозный присоединил в 1552 году?',
     tags: ['ivan the terrible', 'khanate', '1552'],
     correct: 'Казанское',
+    typed: true,
     wrong: {
       1: ['Сказочное', 'Шоколадное', 'Пряничное'],
       2: ['Крымское', 'Сибирское', 'Хивинское'],
@@ -1532,6 +1591,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой землепроходец дал имя городу на Амуре?',
     tags: ['explorer', 'city', 'amur'],
     correct: 'Хабаров',
+    typed: true,
     wrong: {
       1: ['Робинзон', 'Гулливер', 'Колобок'],
       2: ['Ермак', 'Дежнёв', 'Беринг'],
@@ -1580,6 +1640,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как звали любимую жену султана Сулеймана Великолепного?',
     tags: ['sultan', 'wife'],
     correct: 'Хюррем',
+    typed: true,
     wrong: {
       1: ['Жасмин', 'Белоснежка', 'Фиона'],
       2: ['Нефертити', 'Клеопатра', 'Мумтаз-Махал'],
@@ -1628,6 +1689,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая страна названа в честь Симона Боливара?',
     tags: ['country', 'named after'],
     correct: 'Боливия',
+    typed: true,
     wrong: {
       1: ['Нарния', 'Лилипутия', 'Шоколадия'],
       2: ['Бразилия', 'Мексика', 'Чили'],
@@ -1689,6 +1751,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какое прозвище было у царя Алексея Михайловича?',
     tags: ['tsar', 'nickname'],
     correct: 'Тишайший',
+    typed: true,
     wrong: {
       1: ['Бармалей', 'Карабас', 'Колобок'],
       2: ['Грозный', 'Великий', 'Освободитель'],
@@ -1701,6 +1764,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая сестра правила страной при юных Петре и Иване?',
     tags: ['regent', 'sister'],
     correct: 'Софья',
+    typed: true,
     wrong: {
       1: ['Белоснежка', 'Мальвина', 'Баба-яга'],
       2: ['Анна', 'Елизавета', 'Екатерина'],
@@ -1713,6 +1777,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой адмирал не проиграл ни одного сражения и причислен к святым?',
     tags: ['admiral', 'saint'],
     correct: 'Ушаков',
+    typed: true,
     wrong: {
       1: ['Попай', 'Капитан Врунгель', 'Губка Боб'],
       2: ['Нахимов', 'Нельсон', 'Колчак'],
@@ -1785,6 +1850,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой гетман провёл Переяславскую раду с Россией в 1654 году?',
     tags: ['hetman', 'council', '1654'],
     correct: 'Хмельницкий',
+    typed: true,
     wrong: {
       1: ['Тарас Бульба', 'Карабас-Барабас', 'Дед Мазай'],
       2: ['Сагайдачный', 'Дорошенко', 'Выговский'],
@@ -1797,6 +1863,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался режим террора Ивана Грозного с 1565 года?',
     tags: ['ivan the terrible', 'terror', '1565'],
     correct: 'Опричнина',
+    typed: true,
     wrong: {
       1: ['Дискотека', 'Сиеста', 'Карнавал'],
       2: ['Смута', 'Бироновщина', 'Аракчеевщина'],
@@ -1833,6 +1900,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая европейская война длилась с 1618 по 1648 год?',
     tags: ['european war', '1618'],
     correct: 'Тридцатилетняя',
+    typed: true,
     wrong: {
       1: ['Звёздная', 'Снежковая', 'Подушечная'],
       2: ['Столетняя', 'Семилетняя', 'Северная'],
@@ -1857,6 +1925,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'На какой остров впервые сослали Наполеона в 1814 году?',
     tags: ['napoleon', 'exile', '1814'],
     correct: 'Эльба',
+    typed: true,
     wrong: {
       1: ['Остров сокровищ', 'Атлантида', 'Чунга-Чанга'],
       2: ['Корсика', 'Сицилия', 'Мальта'],
@@ -1881,6 +1950,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто возглавил поход «краснорубашечников» за объединение Италии?',
     tags: ['red shirts', 'italy', 'unification'],
     correct: 'Гарибальди',
+    typed: true,
     wrong: {
       1: ['Чиполлино', 'Пиноккио', 'Марио'],
       2: ['Муссолини', 'Наполеон', 'Цезарь'],
@@ -1893,6 +1963,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город Китай уступил Британии после Опиумной войны?',
     tags: ['china', 'britain', 'opium war'],
     correct: 'Гонконг',
+    typed: true,
     wrong: {
       1: ['Изумрудный город', 'Готэм', 'Эльдорадо'],
       2: ['Пекин', 'Токио', 'Сеул'],
@@ -1905,6 +1976,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой шотландский миссионер открыл водопад Виктория?',
     tags: ['waterfall', 'scottish missionary'],
     correct: 'Ливингстон',
+    typed: true,
     wrong: {
       1: ['Шрек', 'Тарзан', 'Доктор Айболит'],
       2: ['Колумб', 'Кук', 'Магеллан'],
@@ -1929,6 +2001,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой конкистадор завоевал империю ацтеков?',
     tags: ['conquistador', 'aztec empire'],
     correct: 'Кортес',
+    typed: true,
     wrong: {
       1: ['Зорро', 'Дон Кихот', 'Санчо Панса'],
       2: ['Колумб', 'Магеллан', 'Веспуччи'],
@@ -1941,6 +2014,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой правитель ацтеков встретил Кортеса в 1519 году?',
     tags: ['aztec ruler', '1519'],
     correct: 'Монтесума',
+    typed: true,
     wrong: {
       1: ['Чунга-Чанга', 'Бармалей', 'Хоттабыч'],
       2: ['Тутанхамон', 'Чингисхан', 'Саладин'],
@@ -2002,6 +2076,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Каким прозвищем называли Александра III?',
     tags: ['alexander iii', 'nickname'],
     correct: 'Миротворец',
+    typed: true,
     wrong: {
       1: ['Плюшевый', 'Сонный', 'Кудрявый'],
       2: ['Освободитель', 'Великий', 'Тишайший'],
@@ -2014,6 +2089,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой патриарх провёл реформу, расколовшую Русскую церковь?',
     tags: ['patriarch', 'church', 'reform'],
     correct: 'Никон',
+    typed: true,
     wrong: {
       1: ['Гудвин', 'Мерлин', 'Дамблдор'],
       2: ['Иов', 'Тихон', 'Гермоген'],
@@ -2038,6 +2114,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какую турецкую крепость Пётр I взял в 1696 году?',
     tags: ['peter the great', 'fortress', '1696'],
     correct: 'Азов',
+    typed: true,
     wrong: {
       1: ['Нарнию', 'Мордор', 'Камелот'],
       2: ['Стамбул', 'Анкару', 'Трапезунд'],
@@ -2074,6 +2151,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой остров в Карибском море был знаменитой базой пиратов?',
     tags: ['caribbean', 'island', 'pirates'],
     correct: 'Тортуга',
+    typed: true,
     wrong: {
       1: ['Атлантида', 'Остров Буян', 'Нарния'],
       2: ['Барбадос', 'Тринидад', 'Мартиника'],
@@ -2086,6 +2164,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто казнил короля Карла I и стал лордом-протектором Англии?',
     tags: ['charles i', 'lord protector'],
     correct: 'Кромвель',
+    typed: true,
     wrong: {
       1: ['Робин Гуд', 'Гарри Поттер', 'Шрек'],
       2: ['Ньютон', 'Шекспир', 'Нельсон'],
@@ -2098,6 +2177,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой британский полководец разбил Наполеона при Ватерлоо?',
     tags: ['waterloo', 'british', 'commander'],
     correct: 'Веллингтон',
+    typed: true,
     wrong: {
       1: ['Шерлок Холмс', 'Робин Гуд', 'Винни-Пух'],
       2: ['Нельсон', 'Черчилль', 'Кромвель'],
@@ -2122,6 +2202,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая династия последней правила Китаем?',
     tags: ['dynasty', 'china', 'last'],
     correct: 'Цин',
+    typed: true,
     wrong: {
       1: ['Кунг-фу', 'Покемон', 'Дим-сам'],
       2: ['Мин', 'Хань', 'Тан'],
@@ -2147,6 +2228,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой камень помог расшифровать египетские иероглифы?',
     tags: ['hieroglyphs'],
     correct: 'Розеттский',
+    typed: true,
     wrong: {
       1: ['Философский', 'Лунный', 'Драгоценный'],
       2: ['Мраморный', 'Нефритовый', 'Алмазный'],
@@ -2183,6 +2265,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'С каким французским философом переписывалась Екатерина II?',
     tags: ['catherine the great', 'french', 'philosopher', 'letter'],
     correct: 'Вольтер',
+    typed: true,
     wrong: {
       1: ['Д\'Артаньян', 'Гаргантюа', 'Астерикс'],
       2: ['Декарт', 'Паскаль', 'Монтень'],
@@ -2219,6 +2302,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой вождь апачей долго воевал с армиями США и Мексики?',
     tags: ['apache', 'chief', 'war'],
     correct: 'Джеронимо',
+    typed: true,
     wrong: {
       1: ['Человек-паук', 'Шрек', 'Гойко Митич'],
       2: ['Монтесума', 'Атауальпа', 'Тупак Амару'],
@@ -2231,6 +2315,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой конкистадор завоевал империю инков?',
     tags: ['conquistador', 'inca empire'],
     correct: 'Писарро',
+    typed: true,
     wrong: {
       1: ['Дон Корлеоне', 'Бэтмен', 'Пиноккио'],
       2: ['Колумб', 'Магеллан', 'Дрейк'],
@@ -2256,6 +2341,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто возглавил первую русскую кругосветную экспедицию?',
     tags: ['sailing ship'],
     correct: 'Крузенштерн',
+    typed: true,
     wrong: {
       1: ['Гагарин', 'Синдбад', 'Колобок'],
       2: ['Беринг', 'Магеллан', 'Кук'],
@@ -2305,6 +2391,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто командовал русским флотом в Синопском сражении?',
     tags: ['sailing warship'],
     correct: 'Нахимов',
+    typed: true,
     wrong: {
       1: ['Колумб', 'Джек Воробей', 'Гагарин'],
       2: ['Макаров', 'Колчак', 'Кутузов'],
@@ -2405,6 +2492,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто был первым патриархом Московским?',
     tags: ['orthodox church'],
     correct: 'Иов',
+    typed: true,
     wrong: {
       1: ['Распутин', 'Дед Мороз', 'Гэндальф'],
       2: ['Сергий Радонежский', 'Андрей Рублёв', 'Нил Сорский'],
@@ -2430,6 +2518,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлось первое постоянное английское поселение в Америке?',
     tags: ['colonial village'],
     correct: 'Джеймстаун',
+    typed: true,
     wrong: {
       1: ['Лондон', 'Голливуд', 'Простоквашино'],
       2: ['Нью-Йорк', 'Филадельфия', 'Квебек'],

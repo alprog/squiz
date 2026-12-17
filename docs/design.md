@@ -13,6 +13,8 @@ to any section; each decision carries the date it was made.
 - **fixedFrame**: a fixed, opaque block over the whole window, always shown; all screens
   lie in it and are shown and hidden inside it. In code `.fixed-frame` (the `main`
   element). Replaced the marginPanel (2026-12-17).
+- Screens are named `<name>-screen` in code (`#game-screen`, `.game-screen`; in talk
+  `gameScreen`, `eventScreen`): menu, settings, stats, talk, event, game (2026-12-17).
 - The game screen, top to bottom, from the top edge (2026-12-17):
   - **topPanel**: the keeper, hearts, gold, topics, badges, exit, the floor bar (the part
     with the three layouts);
@@ -77,6 +79,11 @@ The game will have several kinds of questions. (2026-12-16)
    - Taken from the main question base, but only questions whose answer is a single word
      and unambiguous. Such questions will be marked later (a flag in the question data).
    - Rare: roughly 1 in 50 questions (a first feel, not a final number).
+   - Marked in the data with `typed: true` (after `correct`), 2026-12-17: the answer is one
+     word of Russian letters in the nominative (or a dictionary form that has no case:
+     indeclinable names, adverbs). 3855 of 6787 questions. Found with a morphology
+     analyser (pymorphy3); doubtful cases checked by hand against the question.
+     `tools/add-questions.js` does not set the flag yet.
 3. **Scouted question**: usually a hard question. Intel is shown for two candidate
    questions, and the player picks which one to answer. (2026-12-16)
    Scouting kinds:
@@ -276,7 +283,8 @@ Two bar modes (2026-12-17):
   segments with the effect icon at its start; not agreed. Its colours must not clash with
   the train frames (blue, brown, purple are taken).
 - Typed answer: how strictly to match (case, ё/е, typos, word forms); whether to accept
-  alternative spellings listed in the data; how the flag is named.
+  alternative spellings listed in the data. Should ambiguous answers (synonyms such as
+  медсестра / медбрат) lose the flag?
 - Trains as frames or as strips under the segments (mockup of 2026-12-16 shows both)?
 - The bar mockups still felt overloaded (2026-12-16). Should the bar show less: only
   grey/green/red, special icons and the current marker, with trains and effects shown in

@@ -12,7 +12,7 @@
 <body>
   <!-- One page, several screens: only one .screen is visible at a time. -->
   <main class="fixed-frame">
-    <section id="screen-menu" class="screen menu">
+    <section id="menu-screen" class="screen menu-screen">
       <div class="menu-head">
         <h1 class="logo">Squiz</h1>
         <p class="tagline">Десять этажей. Десять хранителей. Три жизни.</p>
@@ -34,7 +34,7 @@
       <div class="version">v0.2.2</div>
     </section>
 
-    <section id="screen-settings" class="screen settings" hidden>
+    <section id="settings-screen" class="screen settings-screen" hidden>
       <h2 class="stats-title">Настройки</h2>
       <div class="settings-body">
         <div class="setting">
@@ -56,7 +56,7 @@
       <button id="settings-back" type="button" class="secondary">В меню</button>
     </section>
 
-    <section id="screen-stats" class="screen stats" hidden>
+    <section id="stats-screen" class="screen stats-screen" hidden>
       <h2 class="stats-title">Статистика</h2>
       <div id="stats-body" class="stats-body"></div>
       <div class="stats-buttons">
@@ -76,7 +76,7 @@
       </div>
     </section>
 
-    <section id="screen-talk" class="screen talk" hidden>
+    <section id="talk-screen" class="screen talk-screen" hidden>
       <!-- Only the floor: hearts and gold are shown on the game screen -->
       <header class="hud">
         <div class="hud-floor"></div>
@@ -89,7 +89,7 @@
       <div id="talk-replies" class="talk-replies"></div>
     </section>
 
-    <section id="screen-event" class="screen event" hidden>
+    <section id="event-screen" class="screen event-screen" hidden>
       <!-- Only the floor: hearts and gold are shown on the game screen -->
       <header class="hud">
         <div class="hud-floor"></div>
@@ -102,7 +102,7 @@
       <div id="event-options" class="event-options"></div>
     </section>
 
-    <section id="screen-game" class="screen game" hidden>
+    <section id="game-screen" class="screen game-screen" hidden>
       <!-- topPanel: every part has its own grid area; the top-panel-N class (settings, key G)
            picks one of the layouts in style.css -->
       <header id="top-panel" class="top-panel">

@@ -32,6 +32,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'С какой страной СССР воевал в Великой Отечественной войне?',
     tags: ['vintage tank'],
     correct: 'Германия',
+    typed: true,
     wrong: {
       1: ['Атлантида', 'Бразилия', 'Австралия'],
       2: ['Франция', 'Англия', 'США'],
@@ -45,6 +46,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Знамя какой страны водрузили над Рейхстагом в 1945 году?',
     tags: ['reichstag', 'berlin'],
     correct: 'СССР',
+    typed: true,
     wrong: {
       1: ['Германия', 'Япония', 'Атлантида'],
       2: ['Польша', 'Китай', 'Канада'],
@@ -57,6 +59,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город был столицей СССР?',
     tags: ['soviet architecture'],
     correct: 'Москва',
+    typed: true,
     wrong: {
       1: ['Париж', 'Нью-Йорк', 'Простоквашино'],
       2: ['Киев', 'Минск', 'Ташкент'],
@@ -81,6 +84,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывались деньги в СССР?',
     tags: ['old coins'],
     correct: 'Рубль',
+    typed: true,
     wrong: {
       1: ['Фантики', 'Пиастры', 'Дублоны'],
       2: ['Доллар', 'Марка', 'Фунт'],
@@ -93,6 +97,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто был лидером нацистской Германии?',
     tags: ['war ruins'],
     correct: 'Гитлер',
+    typed: true,
     wrong: {
       1: ['Чаплин', 'Бетховен', 'Эйнштейн'],
       2: ['Бисмарк', 'Вильгельм II', 'Франко'],
@@ -129,6 +134,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто был вождём Октябрьской революции 1917 года?',
     tags: ['revolution'],
     correct: 'Ленин',
+    typed: true,
     wrong: {
       1: ['Пушкин', 'Гагарин', 'Колобок'],
       2: ['Керенский', 'Николай II', 'Распутин'],
@@ -141,6 +147,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто руководил СССР во время Великой Отечественной войны?',
     tags: ['soviet', 'soldier'],
     correct: 'Сталин',
+    typed: true,
     wrong: {
       1: ['Николай II', 'Наполеон', 'Пётр I'],
       2: ['Брежнев', 'Горбачёв', 'Троцкий'],
@@ -178,6 +185,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой корабль затонул в 1912 году после столкновения с айсбергом?',
     tags: ['iceberg', 'ocean'],
     correct: 'Титаник',
+    typed: true,
     wrong: {
       1: ['Ноев ковчег', 'Чёрная жемчужина', 'Надувной матрас'],
       2: ['Аврора', 'Варяг', 'Мэйфлауэр'],
@@ -190,6 +198,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлась советская детская организация с красными галстуками?',
     tags: ['red neckerchief', 'children'],
     correct: 'Пионеры',
+    typed: true,
     wrong: {
       1: ['Хиппи', 'Ковбои', 'Пираты'],
       2: ['Скауты', 'Кадеты', 'Юнги'],
@@ -214,6 +223,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'В какой стране произошла Октябрьская революция?',
     tags: ['revolution', 'red flag'],
     correct: 'Россия',
+    typed: true,
     wrong: {
       1: ['Бразилия', 'Монако', 'Ямайка'],
       2: ['Франция', 'Германия', 'Китай'],
@@ -226,6 +236,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город пережил блокаду длиной 872 дня?',
     tags: ['winter', 'ruins'],
     correct: 'Ленинград',
+    typed: true,
     wrong: {
       1: ['Париж', 'Сочи', 'Простоквашино'],
       2: ['Киев', 'Минск', 'Одесса'],
@@ -250,6 +261,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался Волгоград во время Великой Отечественной войны?',
     tags: ['volgograd'],
     correct: 'Сталинград',
+    typed: true,
     wrong: {
       1: ['Москва', 'Париж', 'Изумрудный город'],
       2: ['Горький', 'Куйбышев', 'Свердловск'],
@@ -262,6 +274,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто руководил СССР в годы перестройки?',
     tags: ['kremlin'],
     correct: 'Горбачёв',
+    typed: true,
     wrong: {
       1: ['Пётр I', 'Наполеон', 'Карлсон'],
       2: ['Брежнев', 'Хрущёв', 'Сталин'],
@@ -274,6 +287,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто руководил СССР с 1964 по 1982 год?',
     tags: ['soviet', 'medals'],
     correct: 'Брежнев',
+    typed: true,
     wrong: {
       1: ['Чебурашка', 'Гагарин', 'Пушкин'],
       2: ['Сталин', 'Ленин', 'Горбачёв'],
@@ -286,6 +300,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывались коллективные хозяйства в советской деревне?',
     tags: ['village', 'soviet', 'farm'],
     correct: 'Колхозы',
+    typed: true,
     wrong: {
       1: ['Аквапарки', 'Офисы', 'Стартапы'],
       2: ['Артели', 'Кооперативы', 'Фермы'],
@@ -323,6 +338,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как в СССР обращались друг к другу вместо «господин»?',
     tags: ['ussr', 'address', 'mister'],
     correct: 'Товарищ',
+    typed: true,
     wrong: {
       1: ['Ваше величество', 'Чувак', 'Сэр'],
       2: ['Гражданин', 'Барин', 'Сударь'],
@@ -336,6 +352,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто был первым президентом России?',
     tags: ['kremlin', 'russia'],
     correct: 'Ельцин',
+    typed: true,
     wrong: {
       1: ['Иван Грозный', 'Наполеон', 'Дед Мороз'],
       2: ['Хрущёв', 'Брежнев', 'Андропов'],
@@ -348,6 +365,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая страна сбросила атомные бомбы на Японию в 1945 году?',
     tags: ['nuclear explosion'],
     correct: 'США',
+    typed: true,
     wrong: {
       1: ['Монако', 'Ватикан', 'Исландия'],
       2: ['СССР', 'Германия', 'Китай'],
@@ -360,6 +378,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая страна первой высадила людей на Луну?',
     tags: ['moon', 'astronaut'],
     correct: 'США',
+    typed: true,
     wrong: {
       1: ['Монако', 'Ватикан', 'Ямайка'],
       2: ['Китай', 'Германия', 'Франция'],
@@ -384,6 +403,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая стена пала в 1989 году?',
     tags: ['wall', 'graffiti'],
     correct: 'Берлинская',
+    typed: true,
     wrong: {
       1: ['Шведская', 'Великая Китайская', 'Кремлёвская'],
       2: ['Варшавская', 'Парижская', 'Московская'],
@@ -396,6 +416,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой крейсер дал сигнал к штурму Зимнего дворца?',
     tags: ['cruiser', 'river'],
     correct: 'Аврора',
+    typed: true,
     wrong: {
       1: ['Титаник', 'Наутилус', 'Чёрная жемчужина'],
       2: ['Адмирал Нахимов', 'Петропавловск', 'Севастополь'],
@@ -408,6 +429,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой советский лидер призывал сажать кукурузу?',
     tags: ['corn field'],
     correct: 'Хрущёв',
+    typed: true,
     wrong: {
       1: ['Чиполлино', 'Гагарин', 'Пушкин'],
       2: ['Сталин', 'Ленин', 'Горбачёв'],
@@ -456,6 +478,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'На какой город впервые сбросили атомную бомбу в 1945 году?',
     tags: ['nuclear explosion'],
     correct: 'Хиросима',
+    typed: true,
     wrong: {
       1: ['Пекин', 'Сидней', 'Москва'],
       2: ['Киото', 'Перл-Харбор', 'Сеул'],
@@ -493,6 +516,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Что изобрели братья Райт?',
     tags: ['vintage workshop', 'brothers'],
     correct: 'Самолёт',
+    typed: true,
     wrong: {
       1: ['Пылесос', 'Пельмени', 'Утюг'],
       2: ['Автомобиль', 'Телефон', 'Паровоз'],
@@ -505,6 +529,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался советский план развития хозяйства на пять лет?',
     tags: ['factory', 'workers'],
     correct: 'Пятилетка',
+    typed: true,
     wrong: {
       1: ['Пятёрочка', 'Пятница', 'Пятачок'],
       2: ['НЭП', 'Продразвёрстка', 'Индустриализация'],
@@ -517,6 +542,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая партия правила в СССР?',
     tags: ['ussr', 'party', 'rule'],
     correct: 'КПСС',
+    typed: true,
     wrong: {
       1: ['ЛДПР', '«Единая Россия»', 'Партия зелёных'],
       2: ['Партия кадетов', 'Партия октябристов', 'НСДАП'],
@@ -529,6 +555,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлась молодёжная организация, куда вступали после пионеров?',
     tags: ['youth organization', 'pioneers'],
     correct: 'Комсомол',
+    typed: true,
     wrong: {
       1: ['Хогвартс', 'Скауты', 'Клуб «Винкс»'],
       2: ['Октябрята', 'Профсоюз', 'Тимуровцы'],
@@ -541,6 +568,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался бесплатный общий труд по выходным в СССР?',
     tags: ['free labor', 'weekend', 'ussr'],
     correct: 'Субботник',
+    typed: true,
     wrong: {
       1: ['Шопинг', 'Пикник', 'Сабантуй'],
       2: ['Отгул', 'Выходной', 'Отпуск'],
@@ -553,6 +581,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли квартиру, где жили несколько семей с общей кухней?',
     tags: ['apartment', 'families', 'shared kitchen'],
     correct: 'Коммуналка',
+    typed: true,
     wrong: {
       1: ['Пентхаус', 'Особняк', 'Вилла'],
       2: ['Хрущёвка', 'Сталинка', 'Дача'],
@@ -590,6 +619,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлась система советских исправительно-трудовых лагерей?',
     tags: ['barbed wire', 'snow'],
     correct: 'ГУЛАГ',
+    typed: true,
     wrong: {
       1: ['Хогвартс', 'Диснейленд', 'Простоквашино'],
       2: ['Артек', 'Колхоз', 'Совнархоз'],
@@ -602,6 +632,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывались младшие школьники до вступления в пионеры?',
     tags: ['junior school', 'pioneers'],
     correct: 'Октябрята',
+    typed: true,
     wrong: {
       1: ['Смурфики', 'Телепузики', 'Покемоны'],
       2: ['Комсомольцы', 'Скауты', 'Тимуровцы'],
@@ -614,6 +645,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли противников большевиков в Гражданской войне?',
     tags: ['civil war', 'bolsheviks', 'opponents'],
     correct: 'Белые',
+    typed: true,
     wrong: {
       1: ['Полосатые', 'Пятнистые', 'Клетчатые'],
       2: ['Оранжевые', 'Жёлтые', 'Серые'],
@@ -626,6 +658,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой красный комдив, по легенде, утонул в реке Урал?',
     tags: ['red commander', 'river', 'legend'],
     correct: 'Чапаев',
+    typed: true,
     wrong: {
       1: ['Колобок', 'Карлсон', 'Винни-Пух'],
       2: ['Будённый', 'Ворошилов', 'Фрунзе'],
@@ -687,6 +720,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто принимал Парад Победы в 1945 году?',
     tags: ['victory parade'],
     correct: 'Жуков',
+    typed: true,
     wrong: {
       1: ['Чебурашка', 'Гагарин', 'Карлсон'],
       2: ['Кутузов', 'Суворов', 'Сталин'],
@@ -699,6 +733,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Что запрещал «сухой закон» в США в 1920-х?',
     tags: ['prohibition', 'usa'],
     correct: 'Алкоголь',
+    typed: true,
     wrong: {
       1: ['Воду', 'Мороженое', 'Зонтики'],
       2: ['Табак', 'Азартные игры', 'Оружие'],
@@ -711,6 +746,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто был премьер-министром Британии во Второй мировой войне?',
     tags: ['prime minister', 'britain'],
     correct: 'Черчилль',
+    typed: true,
     wrong: {
       1: ['Шерлок Холмс', 'Мистер Бин', 'Гарри Поттер'],
       2: ['Рузвельт', 'Тэтчер', 'де Голль'],
@@ -723,6 +759,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как звали фашистского диктатора Италии?',
     tags: ['dictator', 'italy'],
     correct: 'Муссолини',
+    typed: true,
     wrong: {
       1: ['Пиноккио', 'Чиполлино', 'Марио'],
       2: ['Франко', 'Гитлер', 'Салазар'],
@@ -735,6 +772,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая организация создана в 1945 году для сохранения мира?',
     tags: ['peace', 'organization'],
     correct: 'ООН',
+    typed: true,
     wrong: {
       1: ['ЖЭК', 'Минздрав', 'Почта России'],
       2: ['НАТО', 'Лига Наций', 'Евросоюз'],
@@ -747,6 +785,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто привёл Индию к независимости ненасильственной борьбой?',
     tags: ['india', 'independence', 'nonviolence'],
     correct: 'Ганди',
+    typed: true,
     wrong: {
       1: ['Маугли', 'Багира', 'Шерхан'],
       2: ['Будда', 'Тагор', 'Ашока'],
@@ -759,6 +798,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'В какую страну СССР ввёл войска в 1979 году?',
     tags: ['soviet troops', 'mountains'],
     correct: 'Афганистан',
+    typed: true,
     wrong: {
       1: ['Мадагаскар', 'Исландию', 'Новую Зеландию'],
       2: ['Иран', 'Пакистан', 'Монголию'],
@@ -783,6 +823,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как в народе называли советскую реактивную установку БМ-13?',
     tags: ['rocket launcher', 'soviet'],
     correct: 'Катюша',
+    typed: true,
     wrong: {
       1: ['Чебурашка', 'Матрёшка', 'Хрюша'],
       2: ['Максим', 'Калашников', 'Т-34'],
@@ -807,6 +848,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая крепость первой приняла удар немцев 22 июня 1941 года?',
     tags: ['fortress', '1941', 'attack'],
     correct: 'Брестская',
+    typed: true,
     wrong: {
       1: ['Хогвартс', 'Шоколадная', 'Снежная'],
       2: ['Петропавловская', 'Кронштадтская', 'Псковская'],
@@ -819,6 +861,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли извещение о гибели солдата на фронте?',
     tags: ['notice', 'soldier', 'death'],
     correct: 'Похоронка',
+    typed: true,
     wrong: {
       1: ['Валентинка', 'Открытка', 'Квитанция'],
       2: ['Повестка', 'Телеграмма', 'Справка'],
@@ -831,6 +874,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называют уничтожение евреев нацистами?',
     tags: ['nazi', 'jews', 'extermination'],
     correct: 'Холокост',
+    typed: true,
     wrong: {
       1: ['Апокалипсис', 'Армагеддон', 'Хэллоуин'],
       2: ['Погром', 'Аншлюс', 'Блицкриг'],
@@ -843,6 +887,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'На какой японский город сбросили вторую атомную бомбу?',
     tags: ['atomic bomb', 'second', 'city'],
     correct: 'Нагасаки',
+    typed: true,
     wrong: {
       1: ['Токийский Диснейленд', 'Годзилла', 'Покемон-сити'],
       2: ['Токио', 'Осака', 'Киото'],
@@ -855,6 +900,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой «старец» влиял на царскую семью и был убит в 1916 году?',
     tags: ['elder', 'tsar family', '1916'],
     correct: 'Распутин',
+    typed: true,
     wrong: {
       1: ['Гэндальф', 'Хоттабыч', 'Дамблдор'],
       2: ['Иоанн Кронштадтский', 'Серафим Саровский', 'Фёдор Кузьмич'],
@@ -867,6 +913,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какое движение 1960-х призывало «Занимайтесь любовью, а не войной»?',
     tags: ['movement', '1960s', 'love'],
     correct: 'Хиппи',
+    typed: true,
     wrong: {
       1: ['Готы', 'Эмо', 'Ниндзя'],
       2: ['Панки', 'Стиляги', 'Рокеры'],
@@ -879,6 +926,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая настоящая фамилия была у Ленина?',
     tags: ['lenin', 'real surname'],
     correct: 'Ульянов',
+    typed: true,
     wrong: {
       1: ['Пушкин', 'Чебурашкин', 'Карлсон'],
       2: ['Джугашвили', 'Бронштейн', 'Иванов'],
@@ -903,6 +951,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто вошёл в «Большую тройку» вместе со Сталиным и Рузвельтом?',
     tags: ['big three', 'stalin', 'roosevelt'],
     correct: 'Черчилль',
+    typed: true,
     wrong: {
       1: ['Карлсон', 'Шерлок Холмс', 'Винни-Пух'],
       2: ['Гитлер', 'Муссолини', 'Де Голль'],
@@ -940,6 +989,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называют годы правления Хрущёва после разоблачения культа личности?',
     tags: ['soviet', 'thaw'],
     correct: 'Оттепель',
+    typed: true,
     wrong: {
       1: ['Гололёд', 'Слякоть', 'Метель'],
       2: ['Застой', 'Перестройка', 'НЭП'],
@@ -952,6 +1002,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли японских лётчиков-смертников?',
     tags: ['japanese', 'pilots', 'suicide'],
     correct: 'Камикадзе',
+    typed: true,
     wrong: {
       1: ['Покемоны', 'Тамагочи', 'Суши'],
       2: ['Самураи', 'Ниндзя', 'Ронины'],
@@ -964,6 +1015,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой шахтёр дал имя движению ударников труда?',
     tags: ['miner', 'labor movement'],
     correct: 'Стаханов',
+    typed: true,
     wrong: {
       1: ['Гагарин', 'Чапаев', 'Карлсон'],
       2: ['Ворошилов', 'Будённый', 'Калинин'],
@@ -976,6 +1028,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлась шапка красноармейца с острым верхом и звездой?',
     tags: ['red army', 'hat', 'star'],
     correct: 'Будёновка',
+    typed: true,
     wrong: {
       1: ['Корона', 'Сомбреро', 'Панама'],
       2: ['Папаха', 'Пилотка', 'Фуражка'],
@@ -1037,6 +1090,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто первым достиг Южного полюса?',
     tags: ['antarctica', 'expedition'],
     correct: 'Амундсен',
+    typed: true,
     wrong: {
       1: ['Дед Мороз', 'Гагарин', 'Колумб'],
       2: ['Магеллан', 'Кук', 'Беринг'],
@@ -1085,6 +1139,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'С какой страной в Азии воевали США в 1965–1973 годах?',
     tags: ['war', 'jungle', 'helicopters'],
     correct: 'Вьетнам',
+    typed: true,
     wrong: {
       1: ['Нарния', 'Мордор', 'Атлантида'],
       2: ['Корея', 'Китай', 'Япония'],
@@ -1097,6 +1152,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называют брежневскую эпоху 1970-х?',
     tags: ['soviet', 'seventies'],
     correct: 'Застой',
+    typed: true,
     wrong: {
       1: ['Каникулы', 'Сиеста', 'Тихий час'],
       2: ['Оттепель', 'Перестройка', 'Гласность'],
@@ -1109,6 +1165,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая битва 1942–1943 годов стала коренным переломом в войне?',
     tags: ['battle', 'winter', 'ruins'],
     correct: 'Сталинградская',
+    typed: true,
     wrong: {
       1: ['Битва экстрасенсов', 'Битва хоров', 'Звёздные войны'],
       2: ['Бородинская', 'Полтавская', 'Ледовое побоище'],
@@ -1121,6 +1178,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой формы были солдатские письма с фронта?',
     tags: ['letter', 'soldier', 'front'],
     correct: 'Треугольник',
+    typed: true,
     wrong: {
       1: ['Сердечко', 'Звёздочка', 'Самолётик'],
       2: ['Квадрат', 'Круг', 'Конверт'],
@@ -1181,6 +1239,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался чек для приватизации 1992 года?',
     tags: ['privatization', 'check', '1992'],
     correct: 'Ваучер',
+    typed: true,
     wrong: {
       1: ['Купон на пиццу', 'Лотерейка', 'Кешбэк'],
       2: ['Талон', 'Облигация', 'Акция'],
@@ -1193,6 +1252,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли модную молодёжь 1950-х с коками и узкими брюками?',
     tags: ['youth', '1950s', 'fashion'],
     correct: 'Стиляги',
+    typed: true,
     wrong: {
       1: ['Эмо', 'Покемоны', 'Смурфики'],
       2: ['Хиппи', 'Панки', 'Рокеры'],
@@ -1217,6 +1277,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой военный блок создали западные страны в 1949 году?',
     tags: ['military bloc', 'west', '1949'],
     correct: 'НАТО',
+    typed: true,
     wrong: {
       1: ['ООН', 'ЮНЕСКО', 'ФИФА'],
       2: ['Варшавский договор', 'Антанта', 'Тройственный союз'],
@@ -1229,6 +1290,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кого из британских премьеров прозвали «железной леди»?',
     tags: ['british prime minister', 'iron lady'],
     correct: 'Тэтчер',
+    typed: true,
     wrong: {
       1: ['Мэри Поппинс', 'Гермиону', 'Леди Гагу'],
       2: ['Елизавету II', 'Принцессу Диану', 'Черчилля'],
@@ -1253,6 +1315,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался Санкт-Петербург с 1914 по 1924 год?',
     tags: ['saint petersburg', '1914', '1924'],
     correct: 'Петроград',
+    typed: true,
     wrong: {
       1: ['Готэм', 'Изумрудный город', 'Нарния'],
       2: ['Ленинград', 'Москва', 'Царицын'],
@@ -1277,6 +1340,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлась немецкая тактика молниеносной войны?',
     tags: ['german tactic', 'lightning war'],
     correct: 'Блицкриг',
+    typed: true,
     wrong: {
       1: ['Сиеста', 'Карнавал', 'Чаепитие'],
       2: ['Барбаросса', 'Холокост', 'Аншлюс'],
@@ -1289,6 +1353,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли спекулянтов импортными вещами в СССР?',
     tags: ['speculators', 'imported goods', 'ussr'],
     correct: 'Фарцовщики',
+    typed: true,
     wrong: {
       1: ['Блогеры', 'Ютуберы', 'Инфлюенсеры'],
       2: ['Стиляги', 'Тунеядцы', 'Мешочники'],
@@ -1314,6 +1379,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая страна раньше называлась Персией?',
     tags: ['persian carpet'],
     correct: 'Иран',
+    typed: true,
     wrong: {
       1: ['Франция', 'Бразилия', 'Япония'],
       2: ['Индия', 'Египет', 'Греция'],
@@ -1326,6 +1392,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой крейсер в 1904 году принял неравный бой у Чемульпо?',
     tags: ['cruiser', 'sea'],
     correct: 'Варяг',
+    typed: true,
     wrong: {
       1: ['Титаник', 'Наутилус', 'Чёрная жемчужина'],
       2: ['Аврора', 'Потёмкин', 'Адмирал Нахимов'],
@@ -1338,6 +1405,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Где в феврале 1945 года встретились лидеры СССР, США и Великобритании?',
     tags: ['churchill', 'statue'],
     correct: 'Ялта',
+    typed: true,
     wrong: {
       1: ['Лас-Вегас', 'Рио-де-Жанейро', 'Бобруйск'],
       2: ['Женева', 'Вена', 'Берлин'],
@@ -1350,6 +1418,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Где союзники высадились в июне 1944 года, открыв второй фронт?',
     tags: ['soldiers', 'beach'],
     correct: 'Нормандия',
+    typed: true,
     wrong: {
       1: ['Мальдивы', 'Камчатка', 'Антарктида'],
       2: ['Греция', 'Норвегия', 'Дания'],
@@ -1362,6 +1431,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'В каком городе убили президента Кеннеди?',
     tags: ['vintage car'],
     correct: 'Даллас',
+    typed: true,
     wrong: {
       1: ['Простоквашино', 'Хогвартс', 'Нарния'],
       2: ['Нью-Йорк', 'Вашингтон', 'Чикаго'],
@@ -1410,6 +1480,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какую железную дорогу называли «стройкой века» в 1970-е?',
     tags: ['railway', 'construction'],
     correct: 'БАМ',
+    typed: true,
     wrong: {
       1: ['Детскую железную дорогу', 'Американские горки', 'Монорельс'],
       2: ['Транссиб', 'Турксиб', 'Октябрьскую'],
@@ -1446,6 +1517,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой лётчик в 1937 году перелетел через Северный полюс в США?',
     tags: ['pilot', 'north pole', '1937'],
     correct: 'Чкалов',
+    typed: true,
     wrong: {
       1: ['Карлсон', 'Винни-Пух', 'Баба-яга'],
       2: ['Гагарин', 'Покрышкин', 'Маресьев'],
@@ -1494,6 +1566,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлась политика открытости при Горбачёве?',
     tags: ['gorbachev', 'openness', 'policy'],
     correct: 'Гласность',
+    typed: true,
     wrong: {
       1: ['Болтливость', 'Прозрачность стёкол', 'Громкость'],
       2: ['Застой', 'Оттепель', 'НЭП'],
@@ -1506,6 +1579,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлась политика расового разделения в ЮАР?',
     tags: ['racial segregation', 'south africa'],
     correct: 'Апартеид',
+    typed: true,
     wrong: {
       1: ['Хакуна матата', 'Карнавал', 'Сиеста'],
       2: ['Холокост', 'Колониализм', 'Рабство'],
@@ -1518,6 +1592,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая настоящая фамилия была у Сталина?',
     tags: ['stalin', 'real surname'],
     correct: 'Джугашвили',
+    typed: true,
     wrong: {
       1: ['Шерлок', 'Колобков', 'Железняков'],
       2: ['Ульянов', 'Бронштейн', 'Дзержинский'],
@@ -1530,6 +1605,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назвали присоединение Австрии к Германии в 1938 году?',
     tags: ['austria', 'germany', '1938'],
     correct: 'Аншлюс',
+    typed: true,
     wrong: {
       1: ['Пикник', 'Субботник', 'Карнавал'],
       2: ['Блицкриг', 'Пакт', 'Ультиматум'],
@@ -1542,6 +1618,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывались советские органы госбезопасности с 1954 года?',
     tags: ['state security', '1954'],
     correct: 'КГБ',
+    typed: true,
     wrong: {
       1: ['ФБР', 'МИ-6', 'ЦРУ'],
       2: ['ЧК', 'НКВД', 'ОГПУ'],
@@ -1554,6 +1631,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Что выдавали в позднем СССР на сахар, мыло и водку?',
     tags: ['late ussr', 'sugar', 'soap'],
     correct: 'Талоны',
+    typed: true,
     wrong: {
       1: ['Медали', 'Бонусы', 'Стикеры'],
       2: ['Кредиты', 'Грамоты', 'Путёвки'],
@@ -1566,6 +1644,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как в народе называли сотрудников ВЧК и КГБ?',
     tags: ['cheka', 'kgb', 'officers'],
     correct: 'Чекисты',
+    typed: true,
     wrong: {
       1: ['Ниндзя', 'Джедаи', 'Смурфики'],
       2: ['Гусары', 'Жандармы', 'Опричники'],
@@ -1603,6 +1682,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлась политика 1920-х, разрешившая частную торговлю?',
     tags: ['private trade', 'soviet'],
     correct: 'НЭП',
+    typed: true,
     wrong: {
       1: ['ЕГЭ', 'СМС', 'МКАД'],
       2: ['ГОЭЛРО', 'Продразвёрстка', 'Пятилетка'],
@@ -1615,6 +1695,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался комитет, пытавшийся захватить власть в августе 1991?',
     tags: ['coup', 'moscow', 'tanks'],
     correct: 'ГКЧП',
+    typed: true,
     wrong: {
       1: ['ЖКХ', 'ГИБДД', 'ЕГЭ'],
       2: ['Политбюро', 'ЦК КПСС', 'КГБ'],
@@ -1627,6 +1708,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто возглавлял Временное правительство осенью 1917 года?',
     tags: ['provisional government', '1917'],
     correct: 'Керенский',
+    typed: true,
     wrong: {
       1: ['Карлсон', 'Шерлок', 'Чапаев'],
       2: ['Ленин', 'Троцкий', 'Сталин'],
@@ -1687,6 +1769,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какое государство образовано в 1948 году на Ближнем Востоке?',
     tags: ['state', '1948', 'middle east'],
     correct: 'Израиль',
+    typed: true,
     wrong: {
       1: ['Атлантида', 'Шамбала', 'Мордор'],
       2: ['Египет', 'Турция', 'Ирак'],
@@ -1747,6 +1830,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли добровольцев, помогавших милиции следить за порядком?',
     tags: ['volunteers', 'police', 'order'],
     correct: 'Дружинники',
+    typed: true,
     wrong: {
       1: ['Супергерои', 'Мстители', 'Смурфики'],
       2: ['Пионеры', 'Тимуровцы', 'Стиляги'],
@@ -1772,6 +1856,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался кризис 1962 года из-за советских ракет на Кубе?',
     tags: ['missile'],
     correct: 'Карибский',
+    typed: true,
     wrong: {
       1: ['Банановый', 'Ромовый', 'Сигарный'],
       2: ['Берлинский', 'Суэцкий', 'Корейский'],
@@ -1796,6 +1881,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой адмирал стал «верховным правителем» белых в 1918 году?',
     tags: ['admiral', 'supreme ruler', 'whites'],
     correct: 'Колчак',
+    typed: true,
     wrong: {
       1: ['Попай', 'Нельсон', 'Врунгель'],
       2: ['Нахимов', 'Ушаков', 'Макаров'],
@@ -1808,6 +1894,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался советский план электрификации всей страны?',
     tags: ['soviet plan', 'electrification'],
     correct: 'ГОЭЛРО',
+    typed: true,
     wrong: {
       1: ['Тамагочи', 'Пикачу', 'Эврика'],
       2: ['Пятилетка', 'НЭП', 'Индустриализация'],
@@ -1820,6 +1907,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли зажиточных крестьян, которых раскулачивали?',
     tags: ['rich peasants', 'dispossession'],
     correct: 'Кулаки',
+    typed: true,
     wrong: {
       1: ['Хоббиты', 'Гномы', 'Эльфы'],
       2: ['Бедняки', 'Батраки', 'Середняки'],
@@ -1892,6 +1980,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой президент США ушёл в отставку из-за Уотергейта?',
     tags: ['us president', 'watergate', 'resignation'],
     correct: 'Никсон',
+    typed: true,
     wrong: {
       1: ['Гомер Симпсон', 'Микки-Маус', 'Супермен'],
       2: ['Кеннеди', 'Рейган', 'Клинтон'],
@@ -1904,6 +1993,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлась партия Гитлера?',
     tags: ['hitler', 'party'],
     correct: 'НСДАП',
+    typed: true,
     wrong: {
       1: ['ЛДПР', 'ФИФА', 'НАСА'],
       2: ['КПСС', 'СДПГ', 'ХДС'],
@@ -1916,6 +2006,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой лагерь смерти освободила Красная армия 27 января 1945 года?',
     tags: ['death camp', 'red army', '1945'],
     correct: 'Освенцим',
+    typed: true,
     wrong: {
       1: ['Артек', 'Орлёнок', 'Хогвартс'],
       2: ['Дахау', 'Бухенвальд', 'Заксенхаузен'],
@@ -1928,6 +2019,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто основал Турецкую республику?',
     tags: ['founder', 'turkish republic'],
     correct: 'Ататюрк',
+    typed: true,
     wrong: {
       1: ['Аладдин', 'Хоттабыч', 'Синдбад'],
       2: ['Сулейман', 'Мехмед', 'Саладин'],
@@ -1940,6 +2032,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой академик-диссидент был сослан в Горький?',
     tags: ['academician', 'dissident', 'exile'],
     correct: 'Сахаров',
+    typed: true,
     wrong: {
       1: ['Айболит', 'Знайка', 'Карлсон'],
       2: ['Солженицын', 'Бродский', 'Высоцкий'],
@@ -1952,6 +2045,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой календарь ввели в России в 1918 году?',
     tags: ['calendar', 'russia', '1918'],
     correct: 'Григорианский',
+    typed: true,
     wrong: {
       1: ['Майя', 'Отрывной', 'Лунный'],
       2: ['Юлианский', 'Китайский', 'Мусульманский'],
@@ -1964,6 +2058,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как в советское время назывался Нижний Новгород?',
     tags: ['nizhny novgorod', 'soviet name'],
     correct: 'Горький',
+    typed: true,
     wrong: {
       1: ['Сладкий', 'Солёный', 'Кислый'],
       2: ['Калинин', 'Куйбышев', 'Свердловск'],
@@ -1988,6 +2083,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли советских правозащитников, критиковавших власть?',
     tags: ['soviet', 'human rights', 'critics'],
     correct: 'Диссиденты',
+    typed: true,
     wrong: {
       1: ['Блогеры', 'Хакеры', 'Тролли'],
       2: ['Стиляги', 'Хиппи', 'Тунеядцы'],
@@ -2073,6 +2169,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой генсек 15 лет возглавлял КГБ?',
     tags: ['general secretary', 'kgb'],
     correct: 'Андропов',
+    typed: true,
     wrong: {
       1: ['Шерлок Холмс', 'Джеймс Бонд', 'Штирлиц'],
       2: ['Брежнев', 'Хрущёв', 'Горбачёв'],
@@ -2085,6 +2182,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой генерал захватил власть в Чили в 1973 году?',
     tags: ['general', 'chile', '1973'],
     correct: 'Пиночет',
+    typed: true,
     wrong: {
       1: ['Пиноккио', 'Зорро', 'Дон Кихот'],
       2: ['Кастро', 'Франко', 'Перон'],
@@ -2097,6 +2195,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая страна отделилась от Индии в 1947 году?',
     tags: ['india', '1947', 'partition'],
     correct: 'Пакистан',
+    typed: true,
     wrong: {
       1: ['Атлантида', 'Нарния', 'Шамбала'],
       2: ['Китай', 'Иран', 'Непал'],
@@ -2109,6 +2208,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой прорыв русской армии 1916 года назван по имени генерала?',
     tags: ['breakthrough', '1916', 'general'],
     correct: 'Брусиловский',
+    typed: true,
     wrong: {
       1: ['Карлсоновский', 'Чебурашкин', 'Колобковый'],
       2: ['Суворовский', 'Кутузовский', 'Жуковский'],
@@ -2157,6 +2257,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался американский проект создания атомной бомбы?',
     tags: ['american project', 'atomic bomb'],
     correct: 'Манхэттенский',
+    typed: true,
     wrong: {
       1: ['Бруклинский мост', 'Голливудский', 'Диснеевский'],
       2: ['Лос-Анджелесский', 'Чикагский', 'Техасский'],
@@ -2205,6 +2306,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город сделали «открытым», чтобы немцы не разрушили его в 1940 году?',
     tags: ['open city', '1940', 'germans'],
     correct: 'Париж',
+    typed: true,
     wrong: {
       1: ['Атлантиду', 'Хогвартс', 'Готэм'],
       2: ['Лондон', 'Москву', 'Варшаву'],
@@ -2218,6 +2320,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'На какой реке в 1945 году встретились советские и американские войска?',
     tags: ['river', 'handshake'],
     correct: 'Эльба',
+    typed: true,
     wrong: {
       1: ['Нил', 'Амазонка', 'Миссисипи'],
       2: ['Волга', 'Днепр', 'Висла'],
@@ -2230,6 +2333,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался план нападения Германии на СССР?',
     tags: ['tanks'],
     correct: 'Барбаросса',
+    typed: true,
     wrong: {
       1: ['Ы', 'Буря в пустыне', 'Красная шапочка'],
       2: ['Оверлорд', 'Уран', 'Морской лев'],
@@ -2242,6 +2346,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался первый в мире атомный ледокол?',
     tags: ['icebreaker'],
     correct: 'Ленин',
+    typed: true,
     wrong: {
       1: ['Титаник', 'Наутилус', 'Чебурашка'],
       2: ['Аврора', 'Варяг', 'Гагарин'],
@@ -2315,6 +2420,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто был генсеком между Андроповым и Горбачёвым?',
     tags: ['general secretary', 'andropov', 'gorbachev'],
     correct: 'Черненко',
+    typed: true,
     wrong: {
       1: ['Чебурашка', 'Карлсон', 'Колобок'],
       2: ['Брежнев', 'Хрущёв', 'Ельцин'],
@@ -2339,6 +2445,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кого из немецких лётчиков прозвали «Красным бароном»?',
     tags: ['german pilot', 'red baron'],
     correct: 'Рихтгофена',
+    typed: true,
     wrong: {
       1: ['Мюнхгаузена', 'Карлсона', 'Снупи'],
       2: ['Геринга', 'Гесса', 'Цеппелина'],
@@ -2351,6 +2458,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой советский лётчик сбил больше всех вражеских самолётов?',
     tags: ['soviet pilot', 'enemy aircraft'],
     correct: 'Кожедуб',
+    typed: true,
     wrong: {
       1: ['Карлсон', 'Попай', 'Винни-Пух'],
       2: ['Гагарин', 'Чкалов', 'Гастелло'],
@@ -2363,6 +2471,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой генерал командовал 62-й армией в Сталинграде?',
     tags: ['general', '62nd army', 'stalingrad'],
     correct: 'Чуйков',
+    typed: true,
     wrong: {
       1: ['Карлсон', 'Попай', 'Шрек'],
       2: ['Жуков', 'Конев', 'Рокоссовский'],
@@ -2426,6 +2535,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Где в 1949 году испытали первую советскую атомную бомбу?',
     tags: ['nuclear test'],
     correct: 'Семипалатинск',
+    typed: true,
     wrong: {
       1: ['Сочи', 'Лас-Вегас', 'Простоквашино'],
       2: ['Байконур', 'Плесецк', 'Капустин Яр'],

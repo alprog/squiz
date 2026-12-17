@@ -20,6 +20,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'В какой стране находятся пирамиды Гизы?',
     tags: ['pyramids'],
     correct: 'Египет',
+    typed: true,
     wrong: {
       1: ['Франция', 'Норвегия', 'Антарктида'],
       2: ['Ирак', 'Греция', 'Индия'],
@@ -32,6 +33,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'В какой стране построили Великую стену?',
     tags: ['great wall'],
     correct: 'Китай',
+    typed: true,
     wrong: {
       1: ['Бразилия', 'Исландия', 'Австралия'],
       2: ['Индия', 'Япония', 'Корея'],
@@ -56,6 +58,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Что первобытные люди научились добывать и хранить, чтобы греться и готовить?',
     tags: ['stone age', 'warmth'],
     correct: 'Огонь',
+    typed: true,
     wrong: {
       1: ['Электричество', 'Wi-Fi', 'Газ'],
       2: ['Воду', 'Соль', 'Мёд'],
@@ -69,6 +72,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто сражался на арене Колизея на потеху публике?',
     tags: ['colosseum', 'arena'],
     correct: 'Гладиаторы',
+    typed: true,
     wrong: {
       1: ['Космонавты', 'Ковбои', 'Балерины'],
       2: ['Рыцари', 'Самураи', 'Викинги'],
@@ -93,6 +97,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли правителей Древнего Египта?',
     tags: ['egypt', 'hieroglyphs'],
     correct: 'Фараоны',
+    typed: true,
     wrong: {
       1: ['Президенты', 'Мэры', 'Дворецкие'],
       2: ['Ханы', 'Императоры', 'Короли'],
@@ -105,6 +110,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называют забальзамированные тела древних египтян?',
     tags: ['ancient egypt', 'embalming'],
     correct: 'Мумии',
+    typed: true,
     wrong: {
       1: ['Зомби', 'Роботы', 'Манекены'],
       2: ['Скелеты', 'Статуи', 'Идолы'],
@@ -117,6 +123,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Каких покрытых шерстью гигантов-слонов ели первобытные охотники?',
     tags: ['stone age', 'hunters'],
     correct: 'Мамонтов',
+    typed: true,
     wrong: {
       1: ['Хомяков', 'Пингвинов', 'Ёжиков'],
       2: ['Динозавров', 'Бизонов', 'Медведей'],
@@ -129,6 +136,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Сколько было классических чудес света?',
     tags: ['wonders of the world'],
     correct: 'Семь',
+    typed: true,
     wrong: {
       1: ['Сто', 'Миллион', 'Одно'],
       2: ['Три', 'Пять', 'Десять'],
@@ -153,6 +161,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какое древнее изобретение с осью облегчило перевозку грузов?',
     tags: ['cart', 'axle'],
     correct: 'Колесо',
+    typed: true,
     wrong: {
       1: ['Самокат', 'Пропеллер', 'Лифт'],
       2: ['Сани', 'Плот', 'Рычаг'],
@@ -178,6 +187,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'В какой стране находится Колизей?',
     tags: ['colosseum'],
     correct: 'Италия',
+    typed: true,
     wrong: {
       1: ['Бразилия', 'Канада', 'Австралия'],
       2: ['Франция', 'Испания', 'Германия'],
@@ -190,6 +200,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто возглавил самое известное восстание рабов в Древнем Риме?',
     tags: ['slave revolt', 'ancient rome'],
     correct: 'Спартак',
+    typed: true,
     wrong: {
       1: ['Робин Гуд', 'Чапаев', 'Зорро'],
       2: ['Цезарь', 'Ганнибал', 'Нерон'],
@@ -202,6 +213,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой древний грек известен теоремой о прямоугольном треугольнике?',
     tags: ['right triangle', 'geometry'],
     correct: 'Пифагор',
+    typed: true,
     wrong: {
       1: ['Колобок', 'Карлсон', 'Буратино'],
       2: ['Архимед', 'Евклид', 'Аристотель'],
@@ -274,6 +286,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Что римляне прокладывали по всей империи, мостя камнем?',
     tags: ['paving', 'stone', 'empire'],
     correct: 'Дороги',
+    typed: true,
     wrong: {
       1: ['Аквапарки', 'Аэропорты', 'Метро'],
       2: ['Каналы', 'Рельсы', 'Тоннели'],
@@ -310,6 +323,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Что носили римские легионеры на голове в бою?',
     tags: ['legionary', 'battle'],
     correct: 'Шлем',
+    typed: true,
     wrong: {
       1: ['Кепку', 'Панаму', 'Бейсболку'],
       2: ['Корону', 'Венок', 'Тюрбан'],
@@ -322,6 +336,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая египетская царица была возлюбленной Цезаря?',
     tags: ['queen', 'caesar', 'love'],
     correct: 'Клеопатра',
+    typed: true,
     wrong: {
       1: ['Барби', 'Мальвина', 'Золушка'],
       2: ['Нефертити', 'Хатшепсут', 'Семирамида'],
@@ -371,6 +386,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой древнегреческий город славился суровыми воинами?',
     tags: ['ancient warrior', 'shield'],
     correct: 'Спарта',
+    typed: true,
     wrong: {
       1: ['Простоквашино', 'Лас-Вегас', 'Нарния'],
       2: ['Рим', 'Карфаген', 'Троя'],
@@ -419,6 +435,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой титул носили правители Рима, начиная с Августа?',
     tags: ['ruler', 'ancient rome'],
     correct: 'Император',
+    typed: true,
     wrong: {
       1: ['Президент', 'Мэр', 'Губернатор'],
       2: ['Царь', 'Король', 'Фараон'],
@@ -468,6 +485,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называется письменность Древнего Египта?',
     tags: ['ancient egypt', 'temple wall'],
     correct: 'Иероглифы',
+    typed: true,
     wrong: {
       1: ['Смайлики', 'Ноты', 'Ребусы'],
       2: ['Кириллица', 'Латиница', 'Арабская вязь'],
@@ -480,6 +498,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называли воинов Древнего Рима?',
     tags: ['roman soldier'],
     correct: 'Легионеры',
+    typed: true,
     wrong: {
       1: ['Ковбои', 'Пираты', 'Ниндзя'],
       2: ['Викинги', 'Самураи', 'Рыцари'],
@@ -492,6 +511,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как звали юного фараона, чью нетронутую гробницу нашли в 1922 году?',
     tags: ['egyptian tomb'],
     correct: 'Тутанхамон',
+    typed: true,
     wrong: {
       1: ['Наполеон', 'Гагарин', 'Чебурашка'],
       2: ['Клеопатра', 'Нефертити', 'Хеопс'],
@@ -504,6 +524,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто сказал «Пришёл, увидел, победил»?',
     tags: ['roman statue'],
     correct: 'Цезарь',
+    typed: true,
     wrong: {
       1: ['Карлсон', 'Гагарин', 'Колобок'],
       2: ['Наполеон', 'Александр Македонский', 'Ганнибал'],
@@ -528,6 +549,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как римляне называли чужие народы за границами империи?',
     tags: ['ancient rome', 'foreigners'],
     correct: 'Варвары',
+    typed: true,
     wrong: {
       1: ['Инопланетяне', 'Хоббиты', 'Смурфики'],
       2: ['Плебеи', 'Рабы', 'Провинциалы'],
@@ -577,6 +599,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'В какой город греки проникли, спрятавшись в деревянном коне?',
     tags: ['wooden horse'],
     correct: 'Троя',
+    typed: true,
     wrong: {
       1: ['Простоквашино', 'Лас-Вегас', 'Нарния'],
       2: ['Рим', 'Спарта', 'Афины'],
@@ -589,6 +612,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какое животное, по легенде, выкормило основателей Рима?',
     tags: ['rome', 'statue'],
     correct: 'Волчица',
+    typed: true,
     wrong: {
       1: ['Кенгуру', 'Пингвин', 'Жираф'],
       2: ['Медведица', 'Лиса', 'Олениха'],
@@ -613,6 +637,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто был последней правительницей Древнего Египта?',
     tags: ['ancient egypt'],
     correct: 'Клеопатра',
+    typed: true,
     wrong: {
       1: ['Шахерезада', 'Мата Хари', 'Мэри Поппинс'],
       2: ['Тутанхамон', 'Рамзес II', 'Эхнатон'],
@@ -649,6 +674,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какую ткань древний Китай веками хранил в секрете от мира?',
     tags: ['fabric', 'ancient china'],
     correct: 'Шёлк',
+    typed: true,
     wrong: {
       1: ['Джинс', 'Флис', 'Полиэстер'],
       2: ['Хлопок', 'Лён', 'Шерсть'],
@@ -661,6 +687,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлась одежда римского гражданина из ткани, обёрнутой вокруг тела?',
     tags: ['ancient rome', 'clothing'],
     correct: 'Тога',
+    typed: true,
     wrong: {
       1: ['Пижама', 'Худи', 'Смокинг'],
       2: ['Туника', 'Плащ', 'Мантия'],
@@ -673,6 +700,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой слепой поэт, по преданию, сочинил «Илиаду» и «Одиссею»?',
     tags: ['blind poet', 'ancient greece'],
     correct: 'Гомер',
+    typed: true,
     wrong: {
       1: ['Винни-Пух', 'Карлсон', 'Незнайка'],
       2: ['Эзоп', 'Сафо', 'Вергилий'],
@@ -685,6 +713,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой римский город засыпало пеплом извержения в 79 году?',
     tags: ['ash', 'eruption', 'ancient city'],
     correct: 'Помпеи',
+    typed: true,
     wrong: {
       1: ['Гонолулу', 'Лас-Вегас', 'Дубай'],
       2: ['Рим', 'Неаполь', 'Венеция'],
@@ -709,6 +738,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался высший совет знати в Древнем Риме?',
     tags: ['council', 'ancient rome'],
     correct: 'Сенат',
+    typed: true,
     wrong: {
       1: ['Профсоюз', 'Родительский комитет', 'Фан-клуб'],
       2: ['Парламент', 'Вече', 'Дума'],
@@ -746,6 +776,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой император, по легенде, пел под лиру, глядя на пожар Рима?',
     tags: ['fire', 'ancient rome', 'lyre'],
     correct: 'Нерон',
+    typed: true,
     wrong: {
       1: ['Карлсон', 'Кот Леопольд', 'Винни-Пух'],
       2: ['Калигула', 'Цезарь', 'Август'],
@@ -758,6 +789,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называется каменный гроб, в котором хоронили фараона?',
     tags: ['stone coffin', 'pharaoh'],
     correct: 'Саркофаг',
+    typed: true,
     wrong: {
       1: ['Сундук', 'Шкаф', 'Холодильник'],
       2: ['Гробница', 'Склеп', 'Урна'],
@@ -794,6 +826,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Что надевали актёры древнегреческого театра на лицо?',
     tags: ['theater', 'actors', 'ancient greece'],
     correct: 'Маски',
+    typed: true,
     wrong: {
       1: ['Противогазы', 'Солнечные очки', 'Шарфы'],
       2: ['Парики', 'Венки', 'Шлемы'],
@@ -807,6 +840,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город называют родиной демократии?',
     tags: ['ancient greek ruins'],
     correct: 'Афины',
+    typed: true,
     wrong: {
       1: ['Лас-Вегас', 'Простоквашино', 'Голливуд'],
       2: ['Рим', 'Париж', 'Лондон'],
@@ -831,6 +865,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называют победу ценой огромных потерь — по имени древнего царя?',
     tags: ['victory', 'losses'],
     correct: 'Пиррова',
+    typed: true,
     wrong: {
       1: ['Шоколадная', 'Сладкая', 'Лёгкая'],
       2: ['Цезарева', 'Ганнибалова', 'Александрова'],
@@ -855,6 +890,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой древний мудрец Поднебесной учил почитать старших и предков?',
     tags: ['sage', 'ancient china'],
     correct: 'Конфуций',
+    typed: true,
     wrong: {
       1: ['Кунг-фу Панда', 'Мулан', 'Покемон'],
       2: ['Будда', 'Чингисхан', 'Мао Цзэдун'],
@@ -867,6 +903,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как в Древнем Риме называли простой народ?',
     tags: ['ancient rome', 'common people'],
     correct: 'Плебеи',
+    typed: true,
     wrong: {
       1: ['Хипстеры', 'Пингвины', 'Тинейджеры'],
       2: ['Рабы', 'Варвары', 'Холопы'],
@@ -891,6 +928,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой древний город на Евфрате славился башней и садами?',
     tags: ['euphrates', 'ancient city'],
     correct: 'Вавилон',
+    typed: true,
     wrong: {
       1: ['Гонконг', 'Лас-Вегас', 'Дубай'],
       2: ['Афины', 'Карфаген', 'Троя'],
@@ -903,6 +941,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город был главным соперником Афин?',
     tags: ['rival', 'ancient greece'],
     correct: 'Спарта',
+    typed: true,
     wrong: {
       1: ['Простоквашино', 'Лас-Вегас', 'Нарния'],
       2: ['Рим', 'Карфаген', 'Троя'],
@@ -915,6 +954,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой философ, по преданию, жил в бочке?',
     tags: ['philosopher', 'barrel'],
     correct: 'Диоген',
+    typed: true,
     wrong: {
       1: ['Винни-Пух', 'Карлсон', 'Буратино'],
       2: ['Сократ', 'Платон', 'Аристотель'],
@@ -951,6 +991,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Что римляне пили разбавленным водой?',
     tags: ['ancient rome', 'drink'],
     correct: 'Вино',
+    typed: true,
     wrong: {
       1: ['Колу', 'Кефир', 'Квас'],
       2: ['Пиво', 'Молоко', 'Мёд'],
@@ -963,6 +1004,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называются замкнутые сословия в Индии?',
     tags: ['india', 'society'],
     correct: 'Касты',
+    typed: true,
     wrong: {
       1: ['Фан-клубы', 'Чаты', 'Фитнес-клубы'],
       2: ['Кланы', 'Гильдии', 'Племена'],
@@ -999,6 +1041,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался древнегреческий сосуд с двумя ручками для вина и масла?',
     tags: ['vessel', 'handles', 'ancient greece'],
     correct: 'Амфора',
+    typed: true,
     wrong: {
       1: ['Чайник', 'Термос', 'Кулер'],
       2: ['Ваза', 'Бочка', 'Чаша'],
@@ -1011,6 +1054,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался крупный отряд римской армии из нескольких тысяч воинов?',
     tags: ['army', 'ancient rome'],
     correct: 'Легион',
+    typed: true,
     wrong: {
       1: ['Хор', 'Оркестр', 'Флешмоб'],
       2: ['Полк', 'Батальон', 'Дивизия'],
@@ -1036,6 +1080,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какую реку перешёл Цезарь со словами «Жребий брошен»?',
     tags: ['river', 'crossing', 'legion'],
     correct: 'Рубикон',
+    typed: true,
     wrong: {
       1: ['Волгу', 'Амазонку', 'Миссисипи'],
       2: ['Тибр', 'Дунай', 'Рейн'],
@@ -1060,6 +1105,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'От какого места бежал в Афины гонец с вестью о победе над персами?',
     tags: ['messenger', 'running', 'ancient greece'],
     correct: 'Марафон',
+    typed: true,
     wrong: {
       1: ['Простоквашино', 'Лас-Вегас', 'Нарния'],
       2: ['Спарта', 'Олимпия', 'Коринф'],
@@ -1072,6 +1118,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как звали фараона, для которого построили самую большую пирамиду?',
     tags: ['pyramid', 'pharaoh'],
     correct: 'Хеопс',
+    typed: true,
     wrong: {
       1: ['Колобок', 'Карлсон', 'Бармалей'],
       2: ['Тутанхамон', 'Рамзес II', 'Эхнатон'],
@@ -1084,6 +1131,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город, по словам Катона, «должен быть разрушен»?',
     tags: ['ruins', 'ancient city'],
     correct: 'Карфаген',
+    typed: true,
     wrong: {
       1: ['Простоквашино', 'Лас-Вегас', 'Нарния'],
       2: ['Афины', 'Спарта', 'Троя'],
@@ -1108,6 +1156,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Чей знаменитый бюст царицы хранится в Берлине?',
     tags: ['bust', 'queen', 'berlin'],
     correct: 'Нефертити',
+    typed: true,
     wrong: {
       1: ['Барби', 'Мальвины', 'Белоснежки'],
       2: ['Клеопатры', 'Хатшепсут', 'Береники'],
@@ -1132,6 +1181,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как греки называли землю между Тигром и Евфратом?',
     tags: ['rivers', 'ancient land'],
     correct: 'Месопотамия',
+    typed: true,
     wrong: {
       1: ['Атлантида', 'Нарния', 'Гиперборея'],
       2: ['Палестина', 'Аравия', 'Персия'],
@@ -1156,6 +1206,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлась главная площадь Древнего Рима?',
     tags: ['square', 'ancient rome'],
     correct: 'Форум',
+    typed: true,
     wrong: {
       1: ['Фудкорт', 'Парковка', 'Детская площадка'],
       2: ['Капитолий', 'Палатин', 'Цирк'],
@@ -1192,6 +1243,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой принцип управления приписывают римлянам: «… и властвуй»?',
     tags: ['rule', 'principle'],
     correct: 'Разделяй',
+    typed: true,
     wrong: {
       1: ['Танцуй', 'Пой', 'Спи'],
       2: ['Побеждай', 'Правь', 'Царствуй'],
@@ -1204,6 +1256,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какое германское племя дало имя бессмысленным разрушителям?',
     tags: ['tribe', 'destruction'],
     correct: 'Вандалы',
+    typed: true,
     wrong: {
       1: ['Хоббиты', 'Гоблины', 'Смурфики'],
       2: ['Гунны', 'Готы', 'Франки'],
@@ -1289,6 +1342,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой спартанский царь с тремя сотнями воинов погиб у Фермопил?',
     tags: ['spartans', 'battle', 'mountain pass'],
     correct: 'Леонид',
+    typed: true,
     wrong: {
       1: ['Колобок', 'Чебурашка', 'Карлсон'],
       2: ['Ликург', 'Агамемнон', 'Менелай'],
@@ -1325,6 +1379,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлось торжественное шествие победившего римского полководца?',
     tags: ['procession', 'general', 'ancient rome'],
     correct: 'Триумф',
+    typed: true,
     wrong: {
       1: ['Флешмоб', 'Дискотека', 'Утренник'],
       2: ['Парад', 'Карнавал', 'Салют'],
@@ -1349,6 +1404,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая великая библиотека древности погибла в Египте?',
     tags: ['library', 'scrolls', 'ancient egypt'],
     correct: 'Александрийская',
+    typed: true,
     wrong: {
       1: ['Ленинская', 'Википедия', 'Хогвартская'],
       2: ['Пергамская', 'Афинская', 'Римская'],
@@ -1361,6 +1417,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как звали грозного вождя гуннов, прозванного «бичом Божьим»?',
     tags: ['huns', 'leader'],
     correct: 'Аттила',
+    typed: true,
     wrong: {
       1: ['Шрек', 'Конан', 'Халк'],
       2: ['Чингисхан', 'Батый', 'Тамерлан'],
@@ -1385,6 +1442,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как звали брата Ромула, основателя Рима?',
     tags: ['brothers', 'ancient rome'],
     correct: 'Рем',
+    typed: true,
     wrong: {
       1: ['Чук', 'Гек', 'Тук'],
       2: ['Нума', 'Тит', 'Марк'],
@@ -1409,6 +1467,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Сколько больших пирамид стоит в Гизе?',
     tags: ['pyramids', 'giza'],
     correct: 'Три',
+    typed: true,
     wrong: {
       1: ['Сто', 'Тысяча', 'Миллион'],
       2: ['Две', 'Пять', 'Семь'],
@@ -1457,6 +1516,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто был учителем юного Александра Македонского?',
     tags: ['teacher', 'young king'],
     correct: 'Аристотель',
+    typed: true,
     wrong: {
       1: ['Мэри Поппинс', 'Фрекен Бок', 'Карабас-Барабас'],
       2: ['Сократ', 'Платон', 'Пифагор'],
@@ -1469,6 +1529,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Что значит «лаконичный» — от области вокруг Спарты?',
     tags: ['spartans', 'speech'],
     correct: 'Краткий',
+    typed: true,
     wrong: {
       1: ['Сладкий', 'Пушистый', 'Громкий'],
       2: ['Вежливый', 'Грубый', 'Смелый'],
@@ -1481,6 +1542,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывались общественные бани Древнего Рима?',
     tags: ['baths', 'ancient rome'],
     correct: 'Термы',
+    typed: true,
     wrong: {
       1: ['Аквапарки', 'Джакузи', 'Бассейны'],
       2: ['Акведуки', 'Цистерны', 'Нимфеи'],
@@ -1505,6 +1567,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называется календарь, введённый Цезарем?',
     tags: ['calendar', 'caesar'],
     correct: 'Юлианский',
+    typed: true,
     wrong: {
       1: ['Шоколадный', 'Отрывной', 'Настольный'],
       2: ['Григорианский', 'Римский', 'Лунный'],
@@ -1529,6 +1592,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой лидийский царь вошёл в поговорку богатством?',
     tags: ['king', 'wealth'],
     correct: 'Крез',
+    typed: true,
     wrong: {
       1: ['Скрудж Макдак', 'Кощей', 'Буратино'],
       2: ['Мидас', 'Соломон', 'Дарий'],
@@ -1565,6 +1629,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какое море римляне называли «нашим»?',
     tags: ['sea', 'ancient rome'],
     correct: 'Средиземное',
+    typed: true,
     wrong: {
       1: ['Море Лаптевых', 'Саргассово', 'Охотское'],
       2: ['Чёрное', 'Красное', 'Каспийское'],
@@ -1590,6 +1655,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город завоеватель Персидской империи основал в Египте?',
     tags: ['lighthouse', 'egypt'],
     correct: 'Александрия',
+    typed: true,
     wrong: {
       1: ['Простоквашино', 'Лас-Вегас', 'Нарния'],
       2: ['Каир', 'Мемфис', 'Фивы'],
@@ -1602,6 +1668,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называется древнейший период каменного века?',
     tags: ['stone age', 'period'],
     correct: 'Палеолит',
+    typed: true,
     wrong: {
       1: ['Пластилин', 'Палисадник', 'Плейлист'],
       2: ['Мезолит', 'Неолит', 'Энеолит'],
@@ -1614,6 +1681,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называют вымерших древних людей, названных по долине в Германии?',
     tags: ['valley', 'germany', 'ancient people'],
     correct: 'Неандертальцы',
+    typed: true,
     wrong: {
       1: ['Хоббиты', 'Гномы', 'Эльфы'],
       2: ['Кроманьонцы', 'Питекантропы', 'Австралопитеки'],
@@ -1650,6 +1718,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался строй греческой пехоты сплошной стеной щитов?',
     tags: ['infantry', 'shields'],
     correct: 'Фаланга',
+    typed: true,
     wrong: {
       1: ['Флешмоб', 'Хоровод', 'Очередь'],
       2: ['Каре', 'Клин', 'Колонна'],
@@ -1686,6 +1755,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая птица венчала знамя римского легиона?',
     tags: ['legion', 'standard', 'bird'],
     correct: 'Орёл',
+    typed: true,
     wrong: {
       1: ['Пингвин', 'Хомяк', 'Пеликан'],
       2: ['Ворон', 'Сокол', 'Голубь'],
@@ -1722,6 +1792,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какое слово произошло от названия школы Аристотеля?',
     tags: ['school', 'philosopher'],
     correct: 'Лицей',
+    typed: true,
     wrong: {
       1: ['Детсад', 'Кружок', 'Тусовка'],
       2: ['Университет', 'Колледж', 'Семинария'],
@@ -1746,6 +1817,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой древний грек первым учил, что всё состоит из атомов?',
     tags: ['atoms', 'ancient greece'],
     correct: 'Демокрит',
+    typed: true,
     wrong: {
       1: ['Карлсон', 'Колобок', 'Незнайка'],
       2: ['Архимед', 'Пифагор', 'Аристотель'],
@@ -1770,6 +1842,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какая империя построила дворцы Персеполя?',
     tags: ['palace', 'ruins'],
     correct: 'Персидская',
+    typed: true,
     wrong: {
       1: ['Галактическая', 'Шоколадная', 'Мультяшная'],
       2: ['Римская', 'Египетская', 'Македонская'],
@@ -1806,6 +1879,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой цвет одежды был знаком римских императоров?',
     tags: ['color', 'emperor'],
     correct: 'Пурпурный',
+    typed: true,
     wrong: {
       1: ['Салатовый', 'Розовый', 'Бирюзовый'],
       2: ['Золотой', 'Белый', 'Синий'],
@@ -1819,6 +1893,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывались древнегреческие города-государства?',
     tags: ['city-state', 'ancient greece'],
     correct: 'Полисы',
+    typed: true,
     wrong: {
       1: ['Муравейники', 'Райцентры', 'Посёлки'],
       2: ['Княжества', 'Номы', 'Колонии'],
@@ -1831,6 +1906,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой философ основал Академию?',
     tags: ['academy', 'philosopher'],
     correct: 'Платон',
+    typed: true,
     wrong: {
       1: ['Карлсон', 'Колобок', 'Незнайка'],
       2: ['Сократ', 'Аристотель', 'Пифагор'],
@@ -1843,6 +1919,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называлось изгнание по голосованию черепками в Афинах?',
     tags: ['exile', 'vote', 'shards'],
     correct: 'Остракизм',
+    typed: true,
     wrong: {
       1: ['Бойкот', 'Карантин', 'Абонемент'],
       2: ['Ссылка', 'Опала', 'Анафема'],
@@ -1903,6 +1980,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто разрушил храм в Иерусалиме в 70 году?',
     tags: ['temple', 'jerusalem'],
     correct: 'Римляне',
+    typed: true,
     wrong: {
       1: ['Марсиане', 'Пингвины', 'Хоббиты'],
       2: ['Египтяне', 'Персы', 'Вавилоняне'],
@@ -1916,6 +1994,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кого называют «отцом истории»?',
     tags: ['ancient scroll'],
     correct: 'Геродот',
+    typed: true,
     wrong: {
       1: ['Колобок', 'Гагарин', 'Пушкин'],
       2: ['Сократ', 'Платон', 'Аристотель'],
@@ -1928,6 +2007,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой персидский царь вёл огромное войско против 300 спартанцев?',
     tags: ['persian king', 'army'],
     correct: 'Ксеркс',
+    typed: true,
     wrong: {
       1: ['Хоттабыч', 'Шахерезада', 'Аладдин'],
       2: ['Чингисхан', 'Ганнибал', 'Аттила'],
@@ -1940,6 +2020,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой оратор, по преданию, клал в рот камешки, чтобы избавиться от косноязычия?',
     tags: ['orator', 'pebbles'],
     correct: 'Демосфен',
+    typed: true,
     wrong: {
       1: ['Карлсон', 'Винни-Пух', 'Буратино'],
       2: ['Цицерон', 'Сократ', 'Перикл'],
@@ -1952,6 +2033,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто написал «Начала» — основу школьной геометрии?',
     tags: ['geometry', 'textbook'],
     correct: 'Евклид',
+    typed: true,
     wrong: {
       1: ['Колобок', 'Карлсон', 'Буратино'],
       2: ['Пифагор', 'Архимед', 'Аристотель'],
@@ -1976,6 +2058,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Кто сжёг храм Артемиды, чтобы прославиться?',
     tags: ['temple', 'arson', 'fame'],
     correct: 'Герострат',
+    typed: true,
     wrong: {
       1: ['Карлсон', 'Нерон', 'Прометей'],
       2: ['Ксеркс', 'Калигула', 'Аттила'],
@@ -2025,6 +2108,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой царь Вавилона издал законы «око за око»?',
     tags: ['laws', 'eye for an eye'],
     correct: 'Хаммурапи',
+    typed: true,
     wrong: {
       1: ['Хоттабыч', 'Аладдин', 'Синдбад'],
       2: ['Навуходоносор', 'Дарий', 'Ксеркс'],
@@ -2037,6 +2121,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называются ступенчатые храмы-башни Месопотамии?',
     tags: ['temple tower', 'mesopotamia'],
     correct: 'Зиккураты',
+    typed: true,
     wrong: {
       1: ['Небоскрёбы', 'Пагоды', 'Минареты'],
       2: ['Пирамиды', 'Обелиски', 'Мастабы'],
@@ -2061,6 +2146,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой римский поэт написал «Энеиду»?',
     tags: ['roman poet', 'epic'],
     correct: 'Вергилий',
+    typed: true,
     wrong: {
       1: ['Винни-Пух', 'Карлсон', 'Незнайка'],
       2: ['Гомер', 'Цицерон', 'Цезарь'],
@@ -2073,6 +2159,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как называют войны Рима с Карфагеном?',
     tags: ['wars', 'carthage'],
     correct: 'Пунические',
+    typed: true,
     wrong: {
       1: ['Звёздные', 'Клоунские', 'Шоколадные'],
       2: ['Галльские', 'Македонские', 'Гражданские'],
@@ -2097,6 +2184,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой город основали древние греки на месте Севастополя?',
     tags: ['greek colony', 'crimea'],
     correct: 'Херсонес',
+    typed: true,
     wrong: {
       1: ['Простоквашино', 'Лас-Вегас', 'Нарния'],
       2: ['Афины', 'Спарта', 'Троя'],
@@ -2109,6 +2197,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывались греческие боевые корабли с тремя рядами вёсел?',
     tags: ['warships', 'oars'],
     correct: 'Триремы',
+    typed: true,
     wrong: {
       1: ['Подлодки', 'Яхты', 'Катамараны'],
       2: ['Галеоны', 'Каравеллы', 'Фрегаты'],
@@ -2122,6 +2211,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какую французскую пещеру с рисунками зовут «Сикстинской капеллой первобытности»?',
     tags: ['cave', 'paintings', 'france'],
     correct: 'Ласко',
+    typed: true,
     wrong: {
       1: ['Диснейленд', 'Лувр', 'Мулен Руж'],
       2: ['Альтамира', 'Капова', 'Бхимбетка'],
@@ -2146,6 +2236,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как звали зодчего первой пирамиды, позже обожествлённого?',
     tags: ['architect', 'pyramid'],
     correct: 'Имхотеп',
+    typed: true,
     wrong: {
       1: ['Чебурашка', 'Буратино', 'Незнайка'],
       2: ['Хеопс', 'Джосер', 'Рамзес'],
@@ -2170,6 +2261,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Чей дворец на Крите связывают с легендой о лабиринте?',
     tags: ['palace', 'crete', 'labyrinth'],
     correct: 'Кносский',
+    typed: true,
     wrong: {
       1: ['Букингемский', 'Кремлёвский', 'Зимний'],
       2: ['Микенский', 'Спартанский', 'Афинский'],
@@ -2207,6 +2299,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какое вулканическое стекло шло на острые древние орудия?',
     tags: ['volcanic glass', 'blade'],
     correct: 'Обсидиан',
+    typed: true,
     wrong: {
       1: ['Хрусталь', 'Стеклопакет', 'Бутылка'],
       2: ['Кремень', 'Гранит', 'Кварц'],
@@ -2231,6 +2324,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой персидский царь проиграл битву при Марафоне?',
     tags: ['persian king', 'battle'],
     correct: 'Дарий',
+    typed: true,
     wrong: {
       1: ['Шахерезада', 'Синдбад', 'Хоттабыч'],
       2: ['Ксеркс', 'Кир', 'Навуходоносор'],
@@ -2268,6 +2362,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой народ создал алфавит, ставший основой греческого?',
     tags: ['greek alphabet'],
     correct: 'Финикийцы',
+    typed: true,
     wrong: {
       1: ['Викинги', 'Ацтеки', 'Хоббиты'],
       2: ['Римляне', 'Этруски', 'Персы'],
@@ -2292,6 +2387,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как звали женщину-фараона, носившую накладную бороду?',
     tags: ['female pharaoh', 'beard'],
     correct: 'Хатшепсут',
+    typed: true,
     wrong: {
       1: ['Клеопатра', 'Нефертити', 'Мумия'],
       2: ['Исида', 'Береника', 'Арсиноя'],
@@ -2304,6 +2400,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой фараон построил первую ступенчатую пирамиду?',
     tags: ['step pyramid'],
     correct: 'Джосер',
+    typed: true,
     wrong: {
       1: ['Колобок', 'Карлсон', 'Шрек'],
       2: ['Хеопс', 'Хефрен', 'Тутанхамон'],
@@ -2316,6 +2413,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой учёный в Александрии первым измерил окружность Земли?',
     tags: ['circumference', 'earth'],
     correct: 'Эратосфен',
+    typed: true,
     wrong: {
       1: ['Колобок', 'Карлсон', 'Незнайка'],
       2: ['Архимед', 'Пифагор', 'Аристотель'],
@@ -2328,6 +2426,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой народ вырезал гигантские каменные головы в Мексике?',
     tags: ['stone heads', 'mexico'],
     correct: 'Ольмеки',
+    typed: true,
     wrong: {
       1: ['Хоббиты', 'Смурфики', 'Гномы'],
       2: ['Ацтеки', 'Инки', 'Майя'],
@@ -2353,6 +2452,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой римский император построил вал поперёк Британии?',
     tags: ['roman wall'],
     correct: 'Адриан',
+    typed: true,
     wrong: {
       1: ['Наполеон', 'Карл Великий', 'Король Артур'],
       2: ['Нерон', 'Калигула', 'Октавиан'],
@@ -2365,6 +2465,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как звали коня Александра Македонского?',
     tags: ['horse', 'statue'],
     correct: 'Буцефал',
+    typed: true,
     wrong: {
       1: ['Иго-го', 'Юлий', 'Сивка-Бурка'],
       2: ['Ксанф', 'Арион', 'Слейпнир'],
@@ -2377,6 +2478,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался гладиатор с сетью и трезубцем?',
     tags: ['gladiator', 'net', 'trident'],
     correct: 'Ретиарий',
+    typed: true,
     wrong: {
       1: ['Нептун', 'Рыбак', 'Аквамен'],
       2: ['Мирмиллон', 'Секутор', 'Фракиец'],
@@ -2390,6 +2492,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой фараон был мужем Нефертити?',
     tags: ['nefertiti'],
     correct: 'Эхнатон',
+    typed: true,
     wrong: {
       1: ['Наполеон', 'Цезарь', 'Аладдин'],
       2: ['Хеопс', 'Тутмос III', 'Птолемей'],
@@ -2402,6 +2505,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Какой римский полководец разбил Ганнибала при Заме?',
     tags: ['war elephant'],
     correct: 'Сципион',
+    typed: true,
     wrong: {
       1: ['Наполеон', 'Суворов', 'Гладиатор'],
       2: ['Цезарь', 'Помпей', 'Красс'],
@@ -2414,6 +2518,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как звали коня, которого Калигула хотел сделать консулом?',
     tags: ['horse', 'roman'],
     correct: 'Инцитат',
+    typed: true,
     wrong: {
       1: ['Конёк-Горбунок', 'Плотва', 'Пржевальский'],
       2: ['Пегас', 'Слейпнир', 'Ксанф'],
