@@ -45,6 +45,10 @@ const el = {
   openSettings: document.getElementById('open-settings'),
   settingsBack: document.getElementById('settings-back'),
   settingBar: document.getElementById('setting-bar'),
+  settingPanel: document.getElementById('setting-panel'),
+  panel: document.getElementById('panel'),
+  exit: document.getElementById('exit'),
+  shields: document.getElementById('shields'),
   openStats: document.getElementById('open-stats'),
   statsBody: document.getElementById('stats-body'),
   statsBack: document.getElementById('stats-back'),
@@ -323,7 +327,9 @@ function renderTopicTitles(node, topics) {
   const lines = topics.map((active, index) => {
     const effect = EFFECT_BY_ID[active.id];
     const line = document.createElement('div');
-    line.className = `fx-line ${index === 0 ? 'fx-title' : 'fx-sub'}`;
+    // The colour follows the category type, as the train frames: fx-topic, fx-era, …
+    const type = CATEGORY_BY_ID[active.power]?.type ?? 'topic';
+    line.className = `fx-line ${index === 0 ? 'fx-title' : 'fx-sub'} fx-${type}`;
     line.title = `${effect.name}: ${effect.description} Осталось вопросов: ${active.left}`;
     // The text sits in its own box, so its full width can be measured
     const text = document.createElement('span');
@@ -342,15 +348,22 @@ function renderTopicTitles(node, topics) {
 }
 
 // Font sizes (px): the largest allowed, smaller when the line does not fit the width.
+// A panel layout may change the maximums with --fx-title-max and --fx-sub-max.
 const TITLE_FONT_MAX = 20;
 const SUBTITLE_FONT_MAX = 14;
+
+function cssPixels(node, name, fallback) {
+  return parseFloat(getComputedStyle(node).getPropertyValue(name)) || fallback;
+}
 
 function fitTopicTitles(node) {
   const width = node.clientWidth;
   if (!width) return; // hidden; the resize observer fits it once shown
+  const titleMax = cssPixels(node, '--fx-title-max', TITLE_FONT_MAX);
+  const subMax = cssPixels(node, '--fx-sub-max', SUBTITLE_FONT_MAX);
   for (const line of node.children) {
     const text = line.firstChild;
-    let size = line.classList.contains('fx-title') ? TITLE_FONT_MAX : SUBTITLE_FONT_MAX;
+    let size = line.classList.contains('fx-title') ? titleMax : subMax;
     line.style.fontSize = `${size}px`;
     // A few passes: the width does not scale exactly with the font (rounding)
     for (let pass = 0; pass < 5 && text.getBoundingClientRect().width > width; pass++) {
@@ -384,10 +397,10 @@ function effectBadge(active) {
 function renderEffects() {
   const topics = state.effects.filter(isTopicEffect);
   el.effects.forEach((node) => {
-    if (node.closest('.top')) {
+    if (node.classList.contains('panel-topics')) {
       renderTopicTitles(node, topics);
       topicTitleObserver.observe(node); // observing again is a no-op
-    } else if (node.closest('.picture')) {
+    } else if (node.classList.contains('panel-badges')) {
       node.replaceChildren(...state.effects.filter((active) => !isTopicEffect(active)).map(effectBadge));
     } else {
       node.replaceChildren(...state.effects.map(effectBadge));
@@ -519,15 +532,21 @@ function showMenu() {
 // ---------- Settings ----------
 // Kept in the browser apart from the record and stats, so resetting those keeps them.
 // bar: the floor progress bar, 'normal' or 'extended' (taller, with special icons).
+// panel: the layout of the game's top panel, 1 to PANEL_LAYOUTS (see .panel-N in style.css).
 
-const DEFAULT_SETTINGS = { bar: 'normal' };
+const PANEL_LAYOUTS = 3;
+const DEFAULT_SETTINGS = { bar: 'normal', panel: 1 };
 
 function loadSettings() {
+  let saved;
   try {
-    return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY)) };
+    saved = { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY)) };
   } catch {
     return { ...DEFAULT_SETTINGS };
   }
+  // A layout that no longer exists falls back to the default
+  if (!(saved.panel >= 1 && saved.panel <= PANEL_LAYOUTS)) saved.panel = DEFAULT_SETTINGS.panel;
+  return saved;
 }
 
 const settings = loadSettings();
@@ -547,6 +566,10 @@ function applySettings() {
   for (const button of el.settingBar.querySelectorAll('button')) {
     button.classList.toggle('chosen', button.dataset.value === settings.bar);
   }
+  for (let n = 1; n <= PANEL_LAYOUTS; n++) el.panel.classList.toggle(`panel-${n}`, n === settings.panel);
+  for (const button of el.settingPanel.querySelectorAll('button')) {
+    button.classList.toggle('chosen', Number(button.dataset.value) === settings.panel);
+  }
 }
 
 function showSettings() {
@@ -556,6 +579,10 @@ function showSettings() {
 
 function toggleBarMode() {
   changeSetting('bar', settings.bar === 'extended' ? 'normal' : 'extended');
+}
+
+function nextPanelLayout() {
+  changeSetting('panel', (settings.panel % PANEL_LAYOUTS) + 1);
 }
 
 // ---------- Stats screen ----------
@@ -838,6 +865,8 @@ function releasePending(prepared) {
 function renderHud() {
   const hearts = '❤️'.repeat(state.lives) + '🖤'.repeat(START_LIVES - state.lives);
   el.lives.forEach((node) => { node.textContent = hearts; });
+  // Shields ("second chance") are not in the game yet; state.shields is set by hand to test
+  el.shields.textContent = '🛡️'.repeat(state.shields ?? 0);
   el.gold.forEach((node) => { node.textContent = state.gold; });
   el.hudFloor.forEach((node) => { node.textContent = `Этаж ${state.floor}`; });
 }
@@ -1376,12 +1405,21 @@ el.settingBar.addEventListener('click', (event) => {
   const button = event.target.closest('button');
   if (button) changeSetting('bar', button.dataset.value);
 });
-// F switches the bar mode on a computer; event.code is the key itself, so it also works
-// with the Russian layout (where it types А).
+el.settingPanel.addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (button) changeSetting('panel', Number(button.dataset.value));
+});
+el.exit.addEventListener('click', () => {
+  if (confirm('Выйти в меню? Забег закончится.')) showMenu();
+});
+// On a computer F switches the bar mode and G the top panel layout; event.code is the
+// key itself, so they also work with the Russian layout (where they type А and П).
+const KEY_ACTIONS = { KeyF: toggleBarMode, KeyG: nextPanelLayout };
 document.addEventListener('keydown', (event) => {
-  if (event.code !== 'KeyF' || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+  const action = KEY_ACTIONS[event.code];
+  if (!action || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
   if (event.target.closest?.('input, textarea, select, [contenteditable]')) return;
-  toggleBarMode();
+  action();
 });
 applySettings();
 el.statsBack.addEventListener('click', showMenu);

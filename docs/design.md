@@ -110,6 +110,21 @@ Two bar modes (2026-12-17):
   them, the keeper in the middle, gold in the top right corner with the topic titles
   under it. A separate line for hearts and gold above the keeper was tried and rejected:
   it took height from the picture. (2026-12-17)
+- The top panel holds: the progress bar, the keeper, topic titles, buff / debuff badges,
+  room for hearts and shields, gold, an exit-to-menu button. Layouts are being compared;
+  they are switched on the settings screen or with the G key. (2026-12-17)
+- The progress bar always spans the full width; layouts with a shorter bar were dropped.
+  (2026-12-17)
+- The exit button sits on the right (a layout with it on the left was dropped) and is
+  square with rounded corners in every layout. (2026-12-17)
+- Layouts kept, built 2026-12-17 (2–3 my own choices, not discussed): 2 keeper in the
+  middle, 3 keeper on the left, 1 (the default) from the owner's mockup:
+  keeper on the left; hearts, shields and gold in three lines beside it; topics in
+  capitals in the middle, all lines the same size; a square exit button top right with
+  badges on dark tiles under it; no floor label. Shields show as 🛡️ but do not exist in
+  the game yet. Exit asks for confirmation, then ends the run.
+- Topic lines are coloured by category type (topic blue, era/place brown, layer/world
+  purple), in every layout. (2026-12-17)
 - iPhone Home Screen app: no blur under the clock bar. A translucent bar blurred the top
   of the game even with extra room, and an opaque `black` bar still blurred.
   (2026-12-17)
@@ -125,10 +140,10 @@ Two bar modes (2026-12-17):
   larger version was rejected). With more than one, the rest are smaller subtitles under
   the first. The counter (questions left) sits right of the name. Not above the question
   text (rejected). (2026-12-16)
-- Buffs and debuffs stay badges (not text); they are shown on the picture. (2026-12-16)
+- Buffs and debuffs stay badges (not text). (2026-12-16) First on the picture; since
+  2026-12-17 in the top panel.
 - Built 2026-12-16 with my own choices, not discussed: title up to 20px, subtitles up to
-  14px; badges in a column in the top right corner of the picture. The talk and event
-  screens still show all effects as small badges.
+  14px. The talk and event screens still show all effects as small badges.
 
 ## Choices and the timer
 

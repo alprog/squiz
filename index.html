@@ -45,6 +45,14 @@
             <button type="button" data-value="extended">Расширенный</button>
           </div>
         </div>
+        <div class="setting">
+          <div class="setting-label">Верхняя панель <span class="setting-hint">(на ПК: клавиша G)</span></div>
+          <div id="setting-panel" class="setting-options">
+            <button type="button" data-value="1">1</button>
+            <button type="button" data-value="2">2</button>
+            <button type="button" data-value="3">3</button>
+          </div>
+        </div>
       </div>
       <button id="settings-back" type="button" class="secondary">В меню</button>
     </section>
@@ -98,13 +106,16 @@
     </section>
 
     <section id="screen-game" class="screen game" hidden>
-      <!-- Top row: lives and the floor on the left, the floor keeper in the middle,
-           gold and the topic titles on the right -->
-      <header class="top">
-        <div class="top-left">
+      <!-- Top panel: every part has its own grid area; the panel-N class (settings, key G)
+           picks one of the layouts in style.css -->
+      <header id="panel" class="panel">
+        <button id="exit" type="button" class="panel-exit" aria-label="Выйти в меню">✕</button>
+        <div class="panel-vitals">
           <div id="lives" class="lives" aria-label="Жизни"></div>
-          <div class="hud-floor"></div>
+          <div id="shields" class="shields" aria-label="Щиты"></div>
         </div>
+        <div class="panel-gold gold" aria-label="Золото">🪙 <span id="gold">0</span></div>
+        <div class="panel-floor hud-floor"></div>
         <section class="enemy">
           <img id="enemy-image" class="enemy-image" alt="">
           <div class="enemy-side">
@@ -115,18 +126,14 @@
             </div>
           </div>
         </section>
-        <div class="top-right">
-          <div class="gold" aria-label="Золото">🪙 <span id="gold">0</span></div>
-          <div class="effects" aria-label="Эффекты"></div>
-        </div>
+        <!-- Topic titles and the buff / debuff badges -->
+        <div class="panel-topics effects" aria-label="Темы"></div>
+        <div class="panel-badges effects" aria-label="Эффекты"></div>
+        <div id="enemy-progress" class="enemy-bar" aria-label="Вопросы этажа"></div>
       </header>
-
-      <div id="enemy-progress" class="enemy-bar" aria-label="Вопросы этажа"></div>
 
       <div class="picture">
         <img id="picture" alt="">
-        <!-- Badges of the active buffs and debuffs, over the picture -->
-        <div class="effects" aria-label="Эффекты"></div>
       </div>
 
       <div class="bar timer-bar"><div id="timer" class="bar-fill"></div></div>
