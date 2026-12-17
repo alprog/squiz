@@ -91,6 +91,9 @@ The game will have several kinds of questions. (2026-12-16)
      and green or red like an answer option; the right answer is not shown (owner, 2026-12-17). For now the last question of floor 1 is always typed (layout `kinds`).
      Game screen blocks carry `data-kind` (question kinds); `setQuestionKind` shows only
      the current kind's blocks.
+   - The iOS keyboard shifts the screen up (the field is at the bottom). Shrinking the
+     fixedFrame to the visual viewport (v0.2.5) worked poorly on the iPhone and was
+     rolled back (owner, 2026-12-17). The dice does not focus the field.
 3. **Scouted question**: usually a hard question. Intel is shown for two candidate
    questions, and the player picks which one to answer. (2026-12-16)
    Scouting kinds:

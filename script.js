@@ -1479,28 +1479,6 @@ el.exit.addEventListener('click', () => {
 // key itself, so they also work with the Russian layout (where they type А and П).
 const KEY_ACTIONS = { KeyF: toggleBarMode, KeyG: nextPanelLayout };
 // No pinch zoom: iOS Safari ignores user-scalable=no, but obeys a cancelled gesture event
-// The iOS keyboard lies over the page and scrolls it to show the field. Instead, the
-// fixedFrame follows the visual viewport: it shrinks to the area above the keyboard (the
-// picture gives up its height) and stays where the user sees it.
-// The keyboard is taken as open when the viewport is much lower than the tallest seen at
-// this width (the width changes when the phone is turned).
-let fullViewport = { width: 0, height: 0 };
-function fitToViewport() {
-  const vv = window.visualViewport;
-  if (!vv) return;
-  if (vv.width !== fullViewport.width) fullViewport = { width: vv.width, height: 0 };
-  fullViewport.height = Math.max(fullViewport.height, vv.height);
-  const root = document.documentElement;
-  root.style.setProperty('--vv-height', `${vv.height}px`);
-  root.style.setProperty('--vv-top', `${vv.offsetTop}px`);
-  root.classList.toggle('keyboard', fullViewport.height - vv.height > 120);
-}
-if (window.visualViewport) {
-  visualViewport.addEventListener('resize', fitToViewport);
-  visualViewport.addEventListener('scroll', fitToViewport);
-  fitToViewport();
-}
-
 for (const type of ['gesturestart', 'gesturechange']) {
   document.addEventListener(type, (event) => event.preventDefault(), { passive: false });
 }

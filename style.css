@@ -64,11 +64,6 @@ button {
 .fixed-frame {
   position: fixed;
   inset: 0;
-  /* Follows the visual viewport: with the keyboard open the frame shrinks to the area above
-     it (the vars are set in script.js, see fitToViewport) */
-  top: var(--vv-top, 0);
-  bottom: auto;
-  height: var(--vv-height, 100%);
   max-width: 480px;
   margin: 0 auto;
   background-color: var(--surface);
@@ -83,11 +78,6 @@ button {
   flex-direction: column;
   gap: var(--gap);
   padding: 0 0.75rem calc(var(--gap) + env(safe-area-inset-bottom));
-}
-
-/* With the keyboard open the home-indicator gap is under the keyboard */
-.keyboard .screen {
-  padding-bottom: var(--gap);
 }
 
 .screen[hidden] {
