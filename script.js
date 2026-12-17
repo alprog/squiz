@@ -5,10 +5,20 @@ const PIXABAY_KEY = '59180638-467b747d807c9e1e31d1c5dbb';
 const PIXABAY_URL = 'https://pixabay.com/api/';
 
 const START_LIVES = 3;
+// For now (owner, 2026-12-18): a wrong answer costs no heart, the run never ends by
+// errors; the top panel shows one heart and ∞. Set to false to bring the hearts back.
+const INFINITE_LIVES = true;
 const ANSWER_TIME_MS = 20000;
-// The timer bar stays green until this share of the time is left,
-// then turns yellow, orange and finally red.
+// The timer bar stays a neutral colour (the palette's --muted) until this share of the time
+// is left, then turns yellow (the palette's --gold) and is fully bright red from
+// TIMER_RED_SHARE on.
 const TIMER_WARN_SHARE = 0.5;
+const TIMER_RED_SHARE = 0.2;
+const TIMER_COLOURS = [
+  [185, 166, 143], // --muted #b9a68f, at half the time
+  [255, 210, 122], // --gold #ffd27a, halfway between
+  [255, 32, 32], // bright red, from TIMER_RED_SHARE on
+];
 const EXTRA_TIME_MS = 10000;
 const NEXT_DELAY_CORRECT_MS = 1200;
 const NEXT_DELAY_WRONG_MS = 2200;
@@ -80,6 +90,7 @@ const el = {
   picture: document.getElementById('picture'),
   pairPictures: [document.getElementById('pair-picture-0'), document.getElementById('pair-picture-1')],
   pairYears: document.querySelectorAll('.pair-year'),
+  trainBadges: document.getElementById('train-badges'),
   middlePanel: document.querySelector('.middle-panel'),
   timer: document.getElementById('timer'),
   question: document.getElementById('question'),
@@ -325,66 +336,26 @@ function effectStyle(effect) {
   return effect.powerUnit === 'category' ? 'topic' : effect.kind;
 }
 
-// Topics (category effects) are shown as titles in the game's top row; the other effects
-// are badges on the picture. The talk and event screens show every effect as a badge.
+// Topics (category effects, the trains) are shown as pills on the question's picture; the
+// other effects are badges in the game's top row. The talk and event screens show every
+// effect as a badge.
 function isTopicEffect(active) {
   return EFFECT_BY_ID[active.id].powerUnit === 'category';
 }
 
-// Titles: the first topic is the title, any others are smaller subtitles under it.
-function renderTopicTitles(node, topics) {
-  const lines = topics.map((active, index) => {
+// The running trains as pills, one under another, coloured by category type (as the train
+// frames on the bar). No count of questions left: it is in the tooltip only.
+function renderTrainBadges(topics) {
+  el.trainBadges.replaceChildren(...topics.map((active) => {
     const effect = EFFECT_BY_ID[active.id];
-    const line = document.createElement('div');
-    // The colour follows the category type, as the train frames: fx-topic, fx-era, …
-    const type = CATEGORY_BY_ID[active.power]?.type ?? 'topic';
-    line.className = `fx-line ${index === 0 ? 'fx-title' : 'fx-sub'} fx-${type}`;
-    line.title = `${effect.name}: ${effect.description} Осталось вопросов: ${active.left}`;
-    // The text sits in its own box, so its full width can be measured
-    const text = document.createElement('span');
-    text.className = 'fx-text';
-    const name = document.createElement('span');
-    name.textContent = CATEGORY_BY_ID[active.power]?.name ?? effect.name;
-    const left = document.createElement('span');
-    left.className = 'fx-left';
-    left.textContent = active.left;
-    text.append(name, left);
-    line.append(text);
-    return line;
-  });
-  node.replaceChildren(...lines);
-  fitTopicTitles(node);
+    const category = CATEGORY_BY_ID[active.power];
+    const badge = document.createElement('span');
+    badge.className = `train-badge fx-${category?.type ?? 'topic'}`;
+    badge.textContent = category?.name ?? effect.name;
+    badge.title = `${effect.name}: ${effect.description} Осталось вопросов: ${active.left}`;
+    return badge;
+  }));
 }
-
-// Font sizes (px): the largest allowed, smaller when the line does not fit the width.
-// A panel layout may change the maximums with --fx-title-max and --fx-sub-max.
-const TITLE_FONT_MAX = 20;
-const SUBTITLE_FONT_MAX = 14;
-
-function cssPixels(node, name, fallback) {
-  return parseFloat(getComputedStyle(node).getPropertyValue(name)) || fallback;
-}
-
-function fitTopicTitles(node) {
-  const width = node.clientWidth;
-  if (!width) return; // hidden; the resize observer fits it once shown
-  const titleMax = cssPixels(node, '--fx-title-max', TITLE_FONT_MAX);
-  const subMax = cssPixels(node, '--fx-sub-max', SUBTITLE_FONT_MAX);
-  for (const line of node.children) {
-    const text = line.firstChild;
-    let size = line.classList.contains('fx-title') ? titleMax : subMax;
-    line.style.fontSize = `${size}px`;
-    // A few passes: the width does not scale exactly with the font (rounding)
-    for (let pass = 0; pass < 5 && text.getBoundingClientRect().width > width; pass++) {
-      size *= (width / text.getBoundingClientRect().width) * 0.98;
-      line.style.fontSize = `${size}px`;
-    }
-  }
-}
-
-const topicTitleObserver = new ResizeObserver((entries) => {
-  for (const entry of entries) fitTopicTitles(entry.target);
-});
 
 function effectBadge(active) {
   const effect = EFFECT_BY_ID[active.id];
@@ -404,12 +375,9 @@ function effectBadge(active) {
 }
 
 function renderEffects() {
-  const topics = state.effects.filter(isTopicEffect);
+  renderTrainBadges(state.effects.filter(isTopicEffect));
   el.effects.forEach((node) => {
-    if (node.classList.contains('top-panel-topics')) {
-      renderTopicTitles(node, topics);
-      topicTitleObserver.observe(node); // observing again is a no-op
-    } else if (node.classList.contains('top-panel-badges')) {
+    if (node.classList.contains('top-panel-badges')) {
       node.replaceChildren(...state.effects.filter((active) => !isTopicEffect(active)).map(effectBadge));
     } else {
       node.replaceChildren(...state.effects.map(effectBadge));
@@ -950,7 +918,7 @@ function releasePending(prepared) {
 // ---------- Rendering ----------
 
 function renderHud() {
-  const hearts = '❤️'.repeat(state.lives) + '🖤'.repeat(START_LIVES - state.lives);
+  const hearts = INFINITE_LIVES ? '❤️∞' : '❤️'.repeat(state.lives) + '🖤'.repeat(START_LIVES - state.lives);
   el.lives.forEach((node) => { node.textContent = hearts; });
   // Shields ("second chance") are not in the game yet; state.shields is set by hand to test
   el.shields.textContent = '🛡️'.repeat(state.shields ?? 0);
@@ -1056,8 +1024,14 @@ function tick() {
 // share: part of the time left, 1 … 0. The bar shrinks from both ends towards the centre.
 function renderTimer(share) {
   el.timer.style.width = `${share * 100}%`;
-  const hue = 130 * Math.min(1, share / TIMER_WARN_SHARE); // 130 green … 60 yellow … 30 orange … 0 red
-  el.timer.style.background = `hsl(${hue}, 75%, 60%)`;
+  // 0 calm … 1 red, along the colour stops
+  const calm = clamp((share - TIMER_RED_SHARE) / (TIMER_WARN_SHARE - TIMER_RED_SHARE), 0, 1);
+  const warn = (1 - calm) * (TIMER_COLOURS.length - 1);
+  const step = Math.min(Math.floor(warn), TIMER_COLOURS.length - 2);
+  const from = TIMER_COLOURS[step];
+  const to = TIMER_COLOURS[step + 1];
+  const rgb = from.map((value, i) => Math.round(value + (to[i] - value) * (warn - step)));
+  el.timer.style.background = `rgb(${rgb.join(', ')})`;
 }
 
 function stopTimer() {
@@ -1271,7 +1245,7 @@ function scoreRound(isCorrect, reaction) {
   } else if (activeEffect('shield')) {
     // The shield takes the hit and breaks.
     state.effects = state.effects.filter((active) => active.id !== 'shield');
-  } else {
+  } else if (!INFINITE_LIVES) {
     state.lives--;
   }
   tickEffects();

@@ -95,6 +95,10 @@ Agreed one by one with the owner (2026-12-17).
 
 ## Run
 
+- For now hearts are infinite (owner, 2026-12-18): a wrong answer costs no heart and the
+  run does not end by errors; the top panel shows ❤️∞. Switch: `INFINITE_LIVES` in
+  `script.js`. A shield still breaks on a wrong answer.
+
 - Runs are generated dynamically: balance question difficulty and vary categories. (2026-12-16)
 - Error budget under consideration: a successful run is 10 rounds × 10 questions = 100;
   about 15 errors allowed (1 in 7), maybe more. The average run is shorter. (2026-12-16)
@@ -264,17 +268,33 @@ Two bar modes (2026-12-17):
 
 ## Effects on the question screen
 
-- Topics (trains) are shown as text titles in the free space right of the keeper
+- (Replaced 2026-12-18 by pills on the picture, see below.) Topics (trains) are shown as
+  text titles in the free space right of the keeper
   (now under the gold), centred. Small: the font fits the width, up to a modest maximum (an earlier, much
   larger version was rejected). With more than one, the rest are smaller subtitles under
   the first. The counter (questions left) sits right of the name. Not above the question
   text (rejected). (2026-12-16)
 - Buffs and debuffs stay badges (not text). (2026-12-16) First on the picture; since
   2026-12-17 in the top panel.
+- **Since 2026-12-18 (owner):** the running trains are shown as pills at the top centre
+  of the picture, one under another, like the mini-game's years, in place of the topic
+  titles in the topPanel (removed). No count of questions left on the pill (owner); it is
+  only in the tooltip. Text and border in the type's colour (topic blue, era/place brown,
+  layer/world purple) on the dark surface; shown for regular and typed questions, not on
+  the mini-game's two pictures (my choice). The question's own categories were shown
+  there first for a moment and replaced (owner, 2026-12-18).
 - Built 2026-12-16 with my own choices, not discussed: title up to 20px, subtitles up to
   14px. The talk and event screens still show all effects as small badges.
 
 ## Choices and the timer
+
+- The answer time is 20 seconds (`ANSWER_TIME_MS`); 15 was tried and taken back (owner,
+  2026-12-18).
+
+- The timer bar is a neutral colour, the palette's `--muted` (beige), not green; from half
+  the time left it turns yellow (`--gold`, at 35%) and is fully bright red from 20% left
+  (owner, 2026-12-17/18: no green, through yellow, full red at 20%; the colours were my
+  choice).
 
 - Choices (topic for a train, trap curse, shop, path) happen before the next question
   starts, so the timer is not running then. (2026-12-16)
