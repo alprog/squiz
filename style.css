@@ -934,8 +934,7 @@ button {
   }
 }
 
-/* Typed answer: the field and the send button in one row; the right answer under them
-   after a wrong one */
+/* Typed answer: the field and the send button in one row */
 .typed-form {
   margin: auto 0;
   display: grid;
@@ -945,37 +944,49 @@ button {
 
 .typed-input {
   min-width: 0;
-  padding: 0.75rem;
+  min-height: 3rem;
+  padding: 0.5rem 0.625rem;
   border: 2px solid var(--border);
   border-radius: 10px;
   background: var(--panel);
   color: var(--text);
   font: inherit;
-  font-size: 1.125rem; /* at least 16px, or iOS zooms in on focus */
+  font-size: 1rem; /* at least 16px, or iOS zooms in on focus */
+  line-height: 1.2;
+  text-align: center;
 }
 
 .typed-input:focus {
   outline: none;
-  border-color: var(--gold);
+  border-color: var(--accent);
+}
+
+/* After sending: inactive, coloured like a chosen answer option. iOS dims a disabled
+   field, so the colours are set again. */
+.typed-input:disabled {
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
 }
 
 .typed-input.correct {
   border-color: var(--good);
+  background: var(--good-bg);
+  color: var(--good);
 }
 
 .typed-input.wrong {
   border-color: var(--bad);
+  background: var(--bad-bg);
+  color: var(--bad);
 }
 
 .typed-send {
   padding: 0 1rem;
 }
 
-.typed-correct {
-  grid-column: 1 / -1;
-  text-align: center;
-  color: var(--good);
-  font-weight: 700;
+.typed-send:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 /* Blocks of other question kinds are hidden (setQuestionKind in script.js) */

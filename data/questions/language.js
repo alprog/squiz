@@ -684,19 +684,6 @@ QUESTIONS.language = [
   },
   {
     knownBy: 85,
-    categories: ['language', 'abstract'],
-    question: 'Что значит «попасть пальцем в небо»?',
-    tags: ['idiom', 'finger', 'sky'],
-    correct: 'Ошибиться',
-    typed: true,
-    wrong: {
-      1: ['Взлететь', 'Указать на звезду', 'Подрасти'],
-      2: ['Угадать', 'Победить', 'Разбогатеть'],
-      3: ['Разозлиться', 'Удивиться', 'Испугаться'],
-    },
-  },
-  {
-    knownBy: 85,
     categories: ['language', 'myths', 'abstract'],
     question: 'Что значит «ахиллесова пята»?',
     tags: ['idiom', 'heel'],

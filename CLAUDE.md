@@ -36,6 +36,8 @@ Content (questions, events, UI text) is in Russian; code and comments are in Eng
 - Wrong options: level 1 absurd, level 2 sensible, level 3 tricky; three each.
 - Culture layer (high / folk / mass / geek) only where culture applies; never list `foreign`.
 - Avoid sensitive Russian politics after 2000.
+- Never add a question listed in `docs/rejected-questions.md` (in any wording); when the
+  owner removes a question for good, add it there.
 - Delete questions only for strong reasons: duplicates, objectively bad questions, too many
   of the same template. Never just for being hard.
 

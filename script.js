@@ -86,7 +86,6 @@ const el = {
   typedForm: document.getElementById('typed-form'),
   typedInput: document.getElementById('typed-input'),
   typedSend: document.getElementById('typed-send'),
-  typedCorrect: document.getElementById('typed-correct'),
   abilities: document.querySelectorAll('.ability'),
   effects: document.querySelectorAll('.effects'),
   gameOver: document.getElementById('game-over'),
@@ -975,8 +974,10 @@ function renderAbilities() {
     const count = state.abilities[name];
     // The number of charges is shown only when there are several.
     button.querySelector('.ability-count').textContent = count > 1 ? count : '';
-    // The torch is useless without a debuff to lift.
-    const useless = name === 'torch' && !strongestDebuff();
+    // The torch is useless without a debuff to lift; a typed answer has no options to
+    // halve and no timer to extend.
+    const useless = (name === 'torch' && !strongestDebuff())
+      || (current?.kind === 'typed' && (name === 'half' || name === 'time'));
     button.disabled = !current || current.answered || count === 0 || useless;
   }
 }
@@ -1071,7 +1072,6 @@ function nextQuestion() {
     el.typedInput.disabled = false;
     el.typedInput.classList.remove('correct', 'wrong');
     el.typedSend.disabled = false;
-    el.typedCorrect.hidden = true;
   }
   const count = answerCount();
   let texts = pickAnswers(question, count, answerBias());
@@ -1161,11 +1161,7 @@ function finishTyped(text) {
   const isCorrect = isTypedCorrect(text, current.question);
   el.typedInput.disabled = true;
   el.typedSend.disabled = true;
-  el.typedInput.classList.add(isCorrect ? 'correct' : 'wrong');
-  if (!isCorrect) {
-    el.typedCorrect.textContent = current.question.correct;
-    el.typedCorrect.hidden = false;
-  }
+  el.typedInput.classList.add(isCorrect ? 'correct' : 'wrong'); // the right answer is not shown
   scoreRound(isCorrect, isCorrect ? 'correct' : 'wrong');
 }
 
@@ -1437,7 +1433,7 @@ const ABILITIES = {
       current.deadline += debuff.power * 1000;
       current.time += debuff.power * 1000;
     }
-    if (debuff.id === 'thimblerig') {
+    if (debuff.id === 'thimblerig' && current.kind === 'regular') {
       shuffle(wrongButtons()).slice(0, debuff.power).forEach((b) => b.classList.add('removed'));
     }
     renderEffects();
