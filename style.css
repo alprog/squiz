@@ -86,14 +86,6 @@ body:has(#screen-event:not([hidden])) .status-strip {
   background-image: var(--glow-event);
 }
 
-/* TEST: a plain black strip, 6px tall (12px before), to see if iOS still fills the clock
-   bar instead of blurring. iOS fills the bar with the background-color (tested: red gave
-   a red bar). */
-.status-strip {
-  background-color: #000 !important;
-  background-image: none !important;
-}
-
 button {
   font: inherit;
   color: inherit;
