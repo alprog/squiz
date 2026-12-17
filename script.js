@@ -78,6 +78,7 @@ const el = {
   enemyProgress: document.getElementById('enemy-progress'),
   enemySpeech: document.getElementById('enemy-speech'),
   picture: document.getElementById('picture'),
+  pairPictures: [document.getElementById('pair-picture-0'), document.getElementById('pair-picture-1')],
   middlePanel: document.querySelector('.middle-panel'),
   timer: document.getElementById('timer'),
   question: document.getElementById('question'),
@@ -848,12 +849,17 @@ function prepareQuestion(ahead = 0) {
 function makePending(ahead, category, avoid) {
   const speakerAt = speakerLevel(ahead);
   const kind = questionKind(ahead);
+  if (kind === 'compare') {
+    const pair = pickEventPair();
+    return { speaker: speakerAt, category, kind, pair, photos: Promise.all(pair.map((event) => preloadPhoto(event.tags))) };
+  }
   const question = pickQuestion(randomQuestionLevel(speakerAt), category, avoid, kind === 'typed');
   return { speaker: speakerAt, category, kind, question, photo: preloadPhoto(question.tags) };
 }
 
 // ---------- Question kinds ----------
-// regular: choose one of the options against the timer; typed: type the answer, no timer.
+// regular: choose one of the options against the timer; typed: type the answer, no timer;
+// compare: the "which came first" mini-game, two events against the timer.
 // The floor layout sets the kind of each question (layout.kinds).
 
 // The kind of the question `ahead` questions from now.
@@ -865,6 +871,52 @@ function questionKind(ahead = 0) {
 function setQuestionKind(kind) {
   el.screens.game.dataset.kind = kind;
   for (const block of el.kindBlocks) block.hidden = !block.dataset.kind.split(' ').includes(kind);
+}
+
+// ---------- Mini-game: which came first ----------
+
+const ALL_EVENTS = window.EVENTS ?? [];
+const COMPARE_QUESTION = 'Что было раньше?';
+
+// How far apart in years the two events may be, by the era of the first one: close
+// enough to be a real question, never the same year.
+function pairGap(year) {
+  if (year >= 1900) return [1, 15];
+  if (year >= 1700) return [3, 40];
+  return [20, 300];
+}
+
+function eventTopic(event) {
+  return event.categories.find((id) => CATEGORY_BY_ID[id]?.type === 'topic');
+}
+
+// Two events of different years, in random order: within the era's gap window and from
+// different topics where possible; events not shown in this run first.
+function pickEventPair() {
+  const fresh = ALL_EVENTS.filter((event) => !state.usedEvents.has(event));
+  const pool = fresh.length >= 2 ? fresh : ALL_EVENTS;
+  let pair = null;
+  for (let tries = 0; tries < 50 && !pair; tries++) {
+    const first = randomItem(pool);
+    const [min, max] = pairGap(first.year);
+    const near = pool.filter((event) => {
+      const gap = Math.abs(event.year - first.year);
+      return gap >= min && gap <= max;
+    });
+    const otherTopic = near.filter((event) => eventTopic(event) !== eventTopic(first));
+    const choices = otherTopic.length ? otherTopic : near;
+    if (choices.length) pair = [first, randomItem(choices)];
+  }
+  if (!pair) {
+    const first = randomItem(pool);
+    pair = [first, randomItem(pool.filter((event) => event.year !== first.year))];
+  }
+  pair.forEach((event) => state.usedEvents.add(event));
+  return shuffle(pair);
+}
+
+function formatYear(year) {
+  return year < 0 ? `${-year} г. до н. э.` : `${year} г.`;
 }
 
 // Typed answer: exactly the answer, in any letter case.
@@ -885,7 +937,8 @@ function dropPending() {
 }
 
 function releasePending(prepared) {
-  state.used.delete(prepared.question);
+  if (prepared.question) state.used.delete(prepared.question);
+  prepared.pair?.forEach((event) => state.usedEvents.delete(event));
 }
 
 // ---------- Rendering ----------
@@ -975,9 +1028,10 @@ function renderAbilities() {
     // The number of charges is shown only when there are several.
     button.querySelector('.ability-count').textContent = count > 1 ? count : '';
     // The torch is useless without a debuff to lift; a typed answer has no options to
-    // halve and no timer to extend.
+    // halve and no timer to extend; the mini-game's two options cannot be halved.
     const useless = (name === 'torch' && !strongestDebuff())
-      || (current?.kind === 'typed' && (name === 'half' || name === 'time'));
+      || (current?.kind === 'typed' && (name === 'half' || name === 'time'))
+    || (current?.kind === 'compare' && name === 'half');
     button.disabled = !current || current.answered || count === 0 || useless;
   }
 }
@@ -1029,6 +1083,7 @@ function startRun(floor = 1) {
     lastKinds: [], // kinds of the events laid out so far
     lengthDebt: 0, // how many questions the floors so far were longer than their average
     used: new Set(),
+    usedEvents: new Set(), // events shown in the mini-game in this run
   };
   state.layout = makeFloorLayout();
   pending = null;
@@ -1063,12 +1118,61 @@ function nextQuestion({ focus = true } = {}) {
     dropPending();
     prepareQuestion();
   }
-  const { question, photo, kind } = pending;
+  const { question, photo, kind, pair, photos } = pending;
   speaker = pending.speaker;
   pending = null;
 
   setQuestionKind(kind);
+  el.middlePanel.classList.add('loading');
+  if (kind === 'compare') {
+    showPair(pair, photos, id);
+  } else {
+    showQuestion(question, photo, kind, id);
+  }
+  renderTimer(1);
+  renderHud();
+  renderEffects();
+  renderEnemy();
+
+  const time = answerTime();
+  current = { question, pair, kind, answered: false, time, deadline: Date.now() + time, roundId: id };
+  prepareQuestion(1);
+  renderAbilities();
+  say('ask');
+  if (kind === 'typed') {
+    if (focus) el.typedInput.focus(); // opens the keyboard where the browser allows it
+  } else {
+    tick();
+  }
+}
+
+// The mini-game: the question, a wide button and a picture per event (the left picture
+// goes with the top button).
+function showPair(pair, photos, id) {
+  el.question.textContent = COMPARE_QUESTION;
+  const earliest = Math.min(...pair.map((event) => event.year));
+  const buttons = pair.map((event) => {
+    const button = answerButton(event.event, event.year === earliest);
+    button.dataset.year = formatYear(event.year);
+    return button;
+  });
+  el.answers.classList.remove('many');
+  el.answers.classList.add('pair');
+  el.answers.replaceChildren(...buttons);
+  pair.forEach((event, i) => {
+    el.pairPictures[i].removeAttribute('src');
+    el.pairPictures[i].alt = event.tags.join(', ');
+  });
+  photos.then((urls) => {
+    if (id !== roundId) return;
+    urls.forEach((url, i) => { if (url) el.pairPictures[i].src = url; });
+    el.middlePanel.classList.remove('loading');
+  });
+}
+
+function showQuestion(question, photo, kind, id) {
   el.question.textContent = question.question;
+  el.answers.classList.remove('pair');
   if (kind === 'typed') {
     el.typedInput.value = '';
     el.typedInput.disabled = false;
@@ -1095,29 +1199,12 @@ function nextQuestion({ focus = true } = {}) {
   el.answers.replaceChildren(...buttons);
   el.picture.removeAttribute('src');
   el.picture.alt = question.tags.join(', ');
-  renderTimer(1);
-  el.middlePanel.classList.add('loading');
-  renderHud();
-  renderEffects();
-  renderEnemy();
-  renderAbilities();
 
   photo.then((url) => {
     if (id !== roundId) return;
     if (url) el.picture.src = url;
     el.middlePanel.classList.remove('loading');
   });
-
-  const time = answerTime();
-  current = { question, kind, answered: false, time, deadline: Date.now() + time, roundId: id };
-  prepareQuestion(1);
-  renderAbilities();
-  say('ask');
-  if (kind === 'typed') {
-    if (focus) el.typedInput.focus(); // opens the keyboard where the browser allows it
-  } else {
-    tick();
-  }
 }
 
 // button is null when time ran out.
@@ -1149,6 +1236,13 @@ function finishRound(button) {
     if (isRight(other)) {
       other.classList.add('correct');
     }
+    // The mini-game shows the year of each event after the answer
+    if (other.dataset.year) {
+      const year = document.createElement('span');
+      year.className = 'year';
+      year.textContent = other.dataset.year;
+      other.append(year);
+    }
   }
   if (button && !isCorrect) {
     button.classList.add('wrong');
@@ -1176,7 +1270,7 @@ function scoreRound(isCorrect, reaction) {
 
   state.progress++;
   state.results.push(isCorrect);
-  recordAnswer(question, isCorrect);
+  if (question) recordAnswer(question, isCorrect); // the mini-game is not in the question stats
   if (isCorrect) {
     state.gold += goldReward();
   } else if (activeEffect('shield')) {
@@ -1291,9 +1385,13 @@ function makeFloorLayout() {
     after += length;
     events.push({ after, kind: drawEventKind(), hidden: Math.random() < HIDDEN_EVENT_CHANCE });
   }
-  // kinds: the question kind by index. For now the first floor always ends with a typed answer.
+  // kinds: the question kind by index. For now the first floor always has the mini-game
+  // second and ends with a typed answer.
   const kinds = Array(questions).fill('regular');
-  if (state.floor === 1) kinds[questions - 1] = 'typed';
+  if (state.floor === 1) {
+    kinds[1] = 'compare';
+    kinds[questions - 1] = 'typed';
+  }
   // icons: special icons by question index (none yet; for special question types)
   return { id: ++layoutId, questions, events, kinds, icons: [] };
 }

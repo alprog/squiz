@@ -7,7 +7,7 @@
        with it iOS 26 blurs the top of the page (see .fixed-frame in style.css) -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>Squiz — викторина</title>
-  <link rel="stylesheet" href="style.css?v=0.2.8">
+  <link rel="stylesheet" href="style.css?v=0.2.9">
 </head>
 <body>
   <!-- One page, several screens: only one .screen is visible at a time. -->
@@ -17,7 +17,7 @@
         <h1 class="logo">Squiz</h1>
         <p class="tagline">Десять этажей. Десять хранителей. Три жизни.</p>
       </div>
-      <img class="menu-cover" src="cover.jpg?v=0.2.8" alt="Десять хранителей этажей">
+      <img class="menu-cover" src="cover.jpg?v=0.2.9" alt="Десять хранителей этажей">
       <div class="record">
         <div class="record-label">Ваш рекорд</div>
         <div id="record" class="record-value"></div>
@@ -31,7 +31,7 @@
         <button id="debug-start" type="button" class="secondary">Старт с этажа</button>
       </div>
       <!-- Game version: raise it by hand with each release -->
-      <div class="version">v0.2.8</div>
+      <div class="version">v0.2.9</div>
     </section>
 
     <section id="settings-screen" class="screen settings-screen" hidden>
@@ -131,17 +131,23 @@
 
       <!-- middlePanel and bottomPanel: blocks marked data-kind are shown only for those
            question kinds (setQuestionKind in script.js); unmarked blocks are always shown -->
-      <!-- middlePanel: only the picture, which stretches to fill the free height -->
+      <!-- middlePanel: only the picture, which stretches to fill the free height; the
+           "which came first" mini-game shows two pictures side by side, one per event -->
       <div class="middle-panel">
-        <img id="picture" alt="">
+        <img id="picture" alt="" data-kind="regular typed">
+        <div class="pair-pictures" data-kind="compare">
+          <img id="pair-picture-0" alt="">
+          <img id="pair-picture-1" alt="">
+        </div>
       </div>
 
       <!-- bottomPanel: the timer, the question, the answers and the hints -->
       <div class="bottom-panel">
-        <div class="bar timer-bar" data-kind="regular"><div id="timer" class="bar-fill"></div></div>
+        <div class="bar timer-bar" data-kind="regular compare"><div id="timer" class="bar-fill"></div></div>
 
         <h2 id="question" class="question"></h2>
-        <div id="answers" class="answers" data-kind="regular"></div>
+        <!-- Answer options; in the mini-game two wide buttons, one per event -->
+        <div id="answers" class="answers" data-kind="regular compare"></div>
 
         <!-- Typed answer: the player types the answer on the system keyboard -->
         <form id="typed-form" class="typed-form" data-kind="typed" autocomplete="off">
@@ -152,7 +158,7 @@
         </form>
 
         <!-- Hints, at the very bottom of the screen -->
-        <nav class="abilities" data-kind="regular typed" aria-label="Способности">
+        <nav class="abilities" data-kind="regular typed compare" aria-label="Способности">
           <button type="button" class="ability" data-ability="half" aria-label="50/50" title="50/50"><svg class="ability-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span class="ability-count">2</span></button>
           <button type="button" class="ability" data-ability="time" aria-label="+10 секунд" title="+10 секунд"><svg class="ability-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M10 2h4M12 2v3"/></svg><span class="ability-count">1</span></button>
           <button type="button" class="ability" data-ability="swap" aria-label="Сменить вопрос" title="Сменить вопрос"><svg class="ability-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="ability-count">1</span></button>
@@ -174,45 +180,46 @@
     </section>
   </main>
 
-  <script src="data/levels.js?v=0.2.8"></script>
-  <script src="data/scenes.js?v=0.2.8"></script>
-  <script src="data/categories.js?v=0.2.8"></script>
-  <script src="data/effects.js?v=0.2.8"></script>
-  <script src="data/answer-mix.js?v=0.2.8"></script>
-  <script src="data/questions/physics.js?v=0.2.8"></script>
-  <script src="data/questions/chemistry.js?v=0.2.8"></script>
-  <script src="data/questions/biology.js?v=0.2.8"></script>
-  <script src="data/questions/astronomy.js?v=0.2.8"></script>
-  <script src="data/questions/medicine.js?v=0.2.8"></script>
-  <script src="data/questions/animals.js?v=0.2.8"></script>
-  <script src="data/questions/countries.js?v=0.2.8"></script>
-  <script src="data/questions/nature.js?v=0.2.8"></script>
-  <script src="data/questions/history-ancient.js?v=0.2.8"></script>
-  <script src="data/questions/history-medieval.js?v=0.2.8"></script>
-  <script src="data/questions/history-modernAge.js?v=0.2.8"></script>
-  <script src="data/questions/history-century20.js?v=0.2.8"></script>
-  <script src="data/questions/history-century21.js?v=0.2.8"></script>
-  <script src="data/questions/literature.js?v=0.2.8"></script>
-  <script src="data/questions/cinema.js?v=0.2.8"></script>
-  <script src="data/questions/music.js?v=0.2.8"></script>
-  <script src="data/questions/games.js?v=0.2.8"></script>
-  <script src="data/questions/painting.js?v=0.2.8"></script>
-  <script src="data/questions/sculpture.js?v=0.2.8"></script>
-  <script src="data/questions/architecture.js?v=0.2.8"></script>
-  <script src="data/questions/food.js?v=0.2.8"></script>
-  <script src="data/questions/holidays.js?v=0.2.8"></script>
-  <script src="data/questions/language.js?v=0.2.8"></script>
-  <script src="data/questions/religion.js?v=0.2.8"></script>
-  <script src="data/questions/myths.js?v=0.2.8"></script>
-  <script src="data/questions/superstitions.js?v=0.2.8"></script>
-  <script src="data/questions/celebrities.js?v=0.2.8"></script>
-  <script src="data/questions/professions.js?v=0.2.8"></script>
-  <script src="data/questions/money.js?v=0.2.8"></script>
-  <script src="data/questions/sport.js?v=0.2.8"></script>
-  <script src="data/questions/transport.js?v=0.2.8"></script>
-  <script src="data/questions/computers.js?v=0.2.8"></script>
-  <script src="data/questions/cosmonautics.js?v=0.2.8"></script>
-  <script src="data/questions/inventions.js?v=0.2.8"></script>
-  <script src="script.js?v=0.2.8"></script>
+  <script src="data/levels.js?v=0.2.9"></script>
+  <script src="data/scenes.js?v=0.2.9"></script>
+  <script src="data/categories.js?v=0.2.9"></script>
+  <script src="data/effects.js?v=0.2.9"></script>
+  <script src="data/answer-mix.js?v=0.2.9"></script>
+  <script src="data/events/events.js?v=0.2.9"></script>
+  <script src="data/questions/physics.js?v=0.2.9"></script>
+  <script src="data/questions/chemistry.js?v=0.2.9"></script>
+  <script src="data/questions/biology.js?v=0.2.9"></script>
+  <script src="data/questions/astronomy.js?v=0.2.9"></script>
+  <script src="data/questions/medicine.js?v=0.2.9"></script>
+  <script src="data/questions/animals.js?v=0.2.9"></script>
+  <script src="data/questions/countries.js?v=0.2.9"></script>
+  <script src="data/questions/nature.js?v=0.2.9"></script>
+  <script src="data/questions/history-ancient.js?v=0.2.9"></script>
+  <script src="data/questions/history-medieval.js?v=0.2.9"></script>
+  <script src="data/questions/history-modernAge.js?v=0.2.9"></script>
+  <script src="data/questions/history-century20.js?v=0.2.9"></script>
+  <script src="data/questions/history-century21.js?v=0.2.9"></script>
+  <script src="data/questions/literature.js?v=0.2.9"></script>
+  <script src="data/questions/cinema.js?v=0.2.9"></script>
+  <script src="data/questions/music.js?v=0.2.9"></script>
+  <script src="data/questions/games.js?v=0.2.9"></script>
+  <script src="data/questions/painting.js?v=0.2.9"></script>
+  <script src="data/questions/sculpture.js?v=0.2.9"></script>
+  <script src="data/questions/architecture.js?v=0.2.9"></script>
+  <script src="data/questions/food.js?v=0.2.9"></script>
+  <script src="data/questions/holidays.js?v=0.2.9"></script>
+  <script src="data/questions/language.js?v=0.2.9"></script>
+  <script src="data/questions/religion.js?v=0.2.9"></script>
+  <script src="data/questions/myths.js?v=0.2.9"></script>
+  <script src="data/questions/superstitions.js?v=0.2.9"></script>
+  <script src="data/questions/celebrities.js?v=0.2.9"></script>
+  <script src="data/questions/professions.js?v=0.2.9"></script>
+  <script src="data/questions/money.js?v=0.2.9"></script>
+  <script src="data/questions/sport.js?v=0.2.9"></script>
+  <script src="data/questions/transport.js?v=0.2.9"></script>
+  <script src="data/questions/computers.js?v=0.2.9"></script>
+  <script src="data/questions/cosmonautics.js?v=0.2.9"></script>
+  <script src="data/questions/inventions.js?v=0.2.9"></script>
+  <script src="script.js?v=0.2.9"></script>
 </body>
 </html>
