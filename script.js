@@ -70,7 +70,7 @@ const el = {
   talkSpeech: document.getElementById('talk-speech'),
   talkReplies: document.getElementById('talk-replies'),
   lives: document.querySelectorAll('.lives'),
-  gold: document.querySelectorAll('#gold, .talk-gold, .event-gold'),
+  gold: document.querySelectorAll('#gold'),
   hudFloor: document.querySelectorAll('.hud-floor'),
   enemyImage: document.getElementById('enemy-image'),
   enemyName: document.getElementById('enemy-name'),
@@ -1415,6 +1415,11 @@ el.exit.addEventListener('click', () => {
 // On a computer F switches the bar mode and G the top panel layout; event.code is the
 // key itself, so they also work with the Russian layout (where they type А and П).
 const KEY_ACTIONS = { KeyF: toggleBarMode, KeyG: nextPanelLayout };
+// No pinch zoom: iOS Safari ignores user-scalable=no, but obeys a cancelled gesture event
+for (const type of ['gesturestart', 'gesturechange']) {
+  document.addEventListener(type, (event) => event.preventDefault(), { passive: false });
+}
+
 document.addEventListener('keydown', (event) => {
   const action = KEY_ACTIONS[event.code];
   if (!action || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;

@@ -7,14 +7,13 @@ to any section; each decision carries the date it was made.
 
 - **iOS panel** («iOS-панель»): the iPhone's system bar with the clock and battery at the
   top of the screen. Used in every conversation and in these notes (2026-12-17).
-- **marginPanel**: our fixed block at the top edge of the page, right under the iOS panel;
-  it gives the iOS panel its colour and stops the blur. On every screen. In code
-  `.margin-panel`, its height `--margin-panel`. Called "the strip" in older notes
-  (2026-12-17).
+- **marginPanel** (removed 2026-12-17): our former fixed 6px block at the top edge, right
+  under the iOS panel, that gave the iOS panel its colour. Called "the strip" in older
+  notes. Replaced by the fixedFrame.
 - **fixedFrame**: a fixed, opaque block over the whole window, always shown; all screens
   lie in it and are shown and hidden inside it. In code `.fixed-frame` (the `main`
-  element). Being tried in place of the marginPanel (2026-12-17).
-- The game screen, top to bottom, under the marginPanel (2026-12-17):
+  element). Replaced the marginPanel (2026-12-17).
+- The game screen, top to bottom, from the top edge (2026-12-17):
   - **topPanel**: the keeper, hearts, gold, topics, badges, exit, the floor bar (the part
     with the three layouts);
   - **middlePanel**: only the picture, which stretches to fill the free height;
@@ -168,10 +167,11 @@ Two bar modes (2026-12-17):
 - Tested on the iPhone (v0.2.0, 2026-12-17): every screen a fixed, opaque block over the
   whole window, marginPanel hidden. No blur, but the iOS panel's colour flickers on screen
   changes: the shown screen is swapped and fades in from transparent.
-- Being tried (2026-12-17, owner's idea): one fixedFrame that is never hidden, with the
-  screens inside it; the marginPanel stays hidden.
+- **Decided (v0.2.1, tested on the iPhone, 2026-12-17):** one fixedFrame that is never
+  hidden, with the screens inside it (owner's idea). No blur, no flicker, the iOS panel
+  takes the fixedFrame's colour. The marginPanel was removed from the code.
 - Rule: a screen's background glow must not reach the iOS panel: it dies out by the
-  top edge of the page. It may cover the marginPanel, which repeats the screen's glow. On the
+  top edge of the page. On the
   game screen the glow is an ellipse 260px wide and 140px tall (radii), centred 140px
   down, so it dies out at the top edge; chosen by the owner from three widths
   (2026-12-17).

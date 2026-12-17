@@ -26,9 +26,8 @@
   --era: #c98a55; /* era and place trains */
   --layer: #b48cff; /* culture layer and world trains */
   --gap: 0.5rem;
-  --margin-panel: 6px; /* height of the .margin-panel on the top edge (3px brought the blur back) */
-  /* Glows of the screen backgrounds. Rule: a glow dies out by the top edge, so the clock
-     bar above it (plain colour) joins without a seam; the .margin-panel repeats it */
+  /* Glows of the screen backgrounds. Rule: a glow dies out by the top edge, so the iOS
+     panel above it (plain colour, see .fixed-frame) joins without a seam */
   --glow-talk: radial-gradient(circle at 50% 42%, rgba(240, 169, 46, 0.22), transparent 62%);
   --glow-game: radial-gradient(ellipse 260px 140px at 50% 140px, rgba(240, 169, 46, 0.18), transparent);
   --glow-event: radial-gradient(circle at 50% 40%, rgba(240, 169, 46, 0.18), transparent 60%);
@@ -45,47 +44,10 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* No rubber-band stretch at the top edge */
+/* No rubber-band stretch at the top edge; no double-tap zoom (and no tap delay) */
 html {
   overscroll-behavior-y: none;
-}
-
-/* iOS 26 blurs the page under the iOS panel unless a fixed, opaque element at least 90%
-   of the screen wide sits at the top edge; then the bar takes that element's colour.
-   6px tall is enough (tested on the iPhone); iOS takes its background-color, not its pixels.
-   As wide as the game column, which is the whole width on a phone.
-   It looks like a piece of the screen under it: the same background colour (that is what
-   iOS gives the iOS panel) and the same glow, sized to the whole screen and cut to the
-   margin panel's height. Glows die out by the top edge, so the iOS panel joins without a seam.
-   The screens start at the top edge and leave room for it. */
-.margin-panel {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 10;
-  max-width: 480px;
-  height: var(--margin-panel);
-  margin: 0 auto;
-  background-color: var(--surface);
-  background-repeat: no-repeat;
-  background-position: top center;
-  background-size: 100% 100vh;
-  background-size: 100% 100dvh;
-  /* No pointer-events: none: iOS finds the margin panel by hit-testing the top edge */
-}
-
-/* The margin panel takes the glow of the screen that is shown */
-body:has(#screen-talk:not([hidden])) .margin-panel {
-  background-image: var(--glow-talk);
-}
-
-body:has(#screen-game:not([hidden])) .margin-panel {
-  background-image: var(--glow-game);
-}
-
-body:has(#screen-event:not([hidden])) .margin-panel {
-  background-image: var(--glow-event);
+  touch-action: manipulation;
 }
 
 button {
@@ -94,9 +56,11 @@ button {
 }
 
 /* fixedFrame: a fixed, opaque block over the whole window (up to 480px wide), always shown.
-   iOS gives the iOS panel its background colour. The screens lie in it and are shown and
-   hidden inside it, so the frame itself never changes and the iOS panel does not flicker.
-   TEST: replaces the .margin-panel, which is hidden. */
+   iOS 26 blurs the page under the iOS panel unless a fixed, opaque, near full-width element
+   sits at the top edge; then the iOS panel takes that element's background-color (not its
+   pixels, so screen glows must die out by the top edge). The screens lie in the frame and
+   are shown and hidden inside it, so the frame never changes and the iOS panel does not
+   flicker (tested on the iPhone; fixed screens flickered as they faded in). */
 .fixed-frame {
   position: fixed;
   inset: 0;
@@ -114,10 +78,6 @@ button {
   flex-direction: column;
   gap: var(--gap);
   padding: 0 0.75rem calc(var(--gap) + env(safe-area-inset-bottom));
-}
-
-.margin-panel {
-  display: none; /* TEST */
 }
 
 .screen[hidden] {
@@ -204,6 +164,11 @@ button {
 
 .talk .hud {
   align-self: stretch;
+}
+
+/* The talk and event screens' hud holds only the floor, in the middle column */
+.hud > .hud-floor {
+  grid-column: 2;
 }
 
 .talk-floor {
