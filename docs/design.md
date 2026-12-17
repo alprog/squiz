@@ -84,6 +84,12 @@ The game will have several kinds of questions. (2026-12-16)
      indeclinable names, adverbs). 3855 of 6787 questions. Found with a morphology
      analyser (pymorphy3); doubtful cases checked by hand against the question.
      `tools/add-questions.js` does not set the flag yet.
+   - Built 2026-12-17 (first version): the system keyboard, a text field and a send button
+     in the bottomPanel; the picture stays; no timer, no hints. Only the exact answer counts,
+     in any letter case (spaces around it are ignored). After a wrong answer the right one
+     is shown. For now the last question of floor 1 is always typed (layout `kinds`).
+     Game screen blocks carry `data-kind` (question kinds); `setQuestionKind` shows only
+     the current kind's blocks.
 3. **Scouted question**: usually a hard question. Intel is shown for two candidate
    questions, and the player picks which one to answer. (2026-12-16)
    Scouting kinds:

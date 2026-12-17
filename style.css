@@ -934,6 +934,55 @@ button {
   }
 }
 
+/* Typed answer: the field and the send button in one row; the right answer under them
+   after a wrong one */
+.typed-form {
+  margin: auto 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--gap);
+}
+
+.typed-input {
+  min-width: 0;
+  padding: 0.75rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.125rem; /* at least 16px, or iOS zooms in on focus */
+}
+
+.typed-input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.typed-input.correct {
+  border-color: var(--good);
+}
+
+.typed-input.wrong {
+  border-color: var(--bad);
+}
+
+.typed-send {
+  padding: 0 1rem;
+}
+
+.typed-correct {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--good);
+  font-weight: 700;
+}
+
+/* Blocks of other question kinds are hidden (setQuestionKind in script.js) */
+[data-kind][hidden] {
+  display: none;
+}
+
 /* Abilities: quick access panel */
 .abilities {
   flex: none;

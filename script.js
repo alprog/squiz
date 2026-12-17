@@ -82,6 +82,11 @@ const el = {
   timer: document.getElementById('timer'),
   question: document.getElementById('question'),
   answers: document.getElementById('answers'),
+  kindBlocks: document.querySelectorAll('#game-screen [data-kind]'),
+  typedForm: document.getElementById('typed-form'),
+  typedInput: document.getElementById('typed-input'),
+  typedSend: document.getElementById('typed-send'),
+  typedCorrect: document.getElementById('typed-correct'),
   abilities: document.querySelectorAll('.ability'),
   effects: document.querySelectorAll('.effects'),
   gameOver: document.getElementById('game-over'),
@@ -202,8 +207,11 @@ function pickAnswers(question, count, bias) {
 
 // category: only questions of this category (or group), if it has any of that level.
 // avoid: no questions of these categories, if that leaves any.
-function pickQuestion(level, category, avoid = []) {
-  const ofLevel = allQuestions.filter((q) => q.difficulty === level);
+// typed: only questions marked for a typed answer (typed: true), if there are any.
+function pickQuestion(level, category, avoid = [], typed = false) {
+  const leveled = allQuestions.filter((q) => q.difficulty === level);
+  const typedOnly = typed ? leveled.filter((q) => q.typed) : [];
+  const ofLevel = typedOnly.length ? typedOnly : leveled;
   const allowed = ofLevel.filter((q) => !avoid.some((id) => inCategory(q, id)));
   const ofCategory = (allowed.length ? allowed : ofLevel)
     .filter((q) => category === undefined || inCategory(q, category));
@@ -840,8 +848,29 @@ function prepareQuestion(ahead = 0) {
 // and starts downloading its photo.
 function makePending(ahead, category, avoid) {
   const speakerAt = speakerLevel(ahead);
-  const question = pickQuestion(randomQuestionLevel(speakerAt), category, avoid);
-  return { speaker: speakerAt, category, question, photo: preloadPhoto(question.tags) };
+  const kind = questionKind(ahead);
+  const question = pickQuestion(randomQuestionLevel(speakerAt), category, avoid, kind === 'typed');
+  return { speaker: speakerAt, category, kind, question, photo: preloadPhoto(question.tags) };
+}
+
+// ---------- Question kinds ----------
+// regular: choose one of the options against the timer; typed: type the answer, no timer.
+// The floor layout sets the kind of each question (layout.kinds).
+
+// The kind of the question `ahead` questions from now.
+function questionKind(ahead = 0) {
+  return state.layout?.kinds[state.progress + ahead] ?? 'regular';
+}
+
+// The game screen shows only the blocks of this kind (data-kind lists kinds, space-separated).
+function setQuestionKind(kind) {
+  el.screens.game.dataset.kind = kind;
+  for (const block of el.kindBlocks) block.hidden = !block.dataset.kind.split(' ').includes(kind);
+}
+
+// Typed answer: exactly the answer, in any letter case.
+function isTypedCorrect(text, question) {
+  return text.trim().toLowerCase() === question.correct.toLowerCase();
 }
 
 // The main topic of a question: its first topic category.
@@ -1026,15 +1055,24 @@ function nextQuestion() {
   current = null;
   moodImage = null;
 
-  if (!pending || pending.speaker !== speakerLevel() || pending.category !== activeEffect('topic')?.power) {
+  if (!pending || pending.speaker !== speakerLevel() || pending.category !== activeEffect('topic')?.power
+    || pending.kind !== questionKind()) {
     dropPending();
     prepareQuestion();
   }
-  const { question, photo } = pending;
+  const { question, photo, kind } = pending;
   speaker = pending.speaker;
   pending = null;
 
+  setQuestionKind(kind);
   el.question.textContent = question.question;
+  if (kind === 'typed') {
+    el.typedInput.value = '';
+    el.typedInput.disabled = false;
+    el.typedInput.classList.remove('correct', 'wrong');
+    el.typedSend.disabled = false;
+    el.typedCorrect.hidden = true;
+  }
   const count = answerCount();
   let texts = pickAnswers(question, count, answerBias());
   // Подвох: an extra "no correct answer" option; sometimes the correct answer is swapped
@@ -1069,11 +1107,15 @@ function nextQuestion() {
   });
 
   const time = answerTime();
-  current = { question, answered: false, time, deadline: Date.now() + time, roundId: id };
+  current = { question, kind, answered: false, time, deadline: Date.now() + time, roundId: id };
   prepareQuestion(1);
   renderAbilities();
   say('ask');
-  tick();
+  if (kind === 'typed') {
+    el.typedInput.focus(); // opens the keyboard where the browser allows it
+  } else {
+    tick();
+  }
 }
 
 // button is null when time ran out.
@@ -1098,7 +1140,6 @@ function finishRound(button) {
   current.answered = true;
   stopTimer();
 
-  const { question } = current;
   const isCorrect = button !== null && isRight(button);
 
   for (const other of el.answers.children) {
@@ -1110,8 +1151,29 @@ function finishRound(button) {
   if (button && !isCorrect) {
     button.classList.add('wrong');
   }
+  scoreRound(isCorrect, isCorrect ? 'correct' : button ? 'wrong' : 'timeout');
+}
 
-  say(isCorrect ? 'correct' : button ? 'wrong' : 'timeout');
+// A typed answer was sent.
+function finishTyped(text) {
+  if (!current || current.answered) return;
+  current.answered = true;
+  const isCorrect = isTypedCorrect(text, current.question);
+  el.typedInput.disabled = true;
+  el.typedSend.disabled = true;
+  el.typedInput.classList.add(isCorrect ? 'correct' : 'wrong');
+  if (!isCorrect) {
+    el.typedCorrect.textContent = current.question.correct;
+    el.typedCorrect.hidden = false;
+  }
+  scoreRound(isCorrect, isCorrect ? 'correct' : 'wrong');
+}
+
+// The answer is in: the keeper's reaction, gold or a lost heart, then the next step.
+// reaction: 'correct', 'wrong' or 'timeout'.
+function scoreRound(isCorrect, reaction) {
+  const { question } = current;
+  say(reaction);
   moodImage = randomItem(moodPictures(LEVELS[speaker - 1], isCorrect ? 'win' : 'lose'));
 
   state.progress++;
@@ -1231,8 +1293,11 @@ function makeFloorLayout() {
     after += length;
     events.push({ after, kind: drawEventKind(), hidden: Math.random() < HIDDEN_EVENT_CHANCE });
   }
+  // kinds: the question kind by index. For now the first floor always ends with a typed answer.
+  const kinds = Array(questions).fill('regular');
+  if (state.floor === 1) kinds[questions - 1] = 'typed';
   // icons: special icons by question index (none yet; for special question types)
-  return { id: ++layoutId, questions, events, icons: [] };
+  return { id: ++layoutId, questions, events, kinds, icons: [] };
 }
 
 // The next event kind from the bag: the run never starts with a curse,
@@ -1438,6 +1503,10 @@ el.resetYes.addEventListener('click', () => {
   el.resetConfirm.hidden = true;
   resetProgress();
   showStats();
+});
+el.typedForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (current?.kind === 'typed' && el.typedInput.value.trim()) finishTyped(el.typedInput.value);
 });
 el.restart.addEventListener('click', () => startRun(state.startFloor));
 el.toMenu.addEventListener('click', () => {
