@@ -798,18 +798,6 @@ QUESTIONS.holidays = [
   {
     knownBy: 85,
     categories: ['holidays', 'cis', 'real', 'folk'],
-    question: 'Чётное или нечётное число цветов дарят по обычаю на праздник?',
-    tags: ['flowers', 'number', 'custom'],
-    correct: 'Нечётное',
-    wrong: {
-      1: ['Миллион', 'Ноль', 'Отрицательное'],
-      2: ['Чётное', 'Любое', 'Дюжину'],
-      3: ['Кратное трём', 'Простое', 'Только одно'],
-    },
-  },
-  {
-    knownBy: 85,
-    categories: ['holidays', 'cis', 'real', 'folk'],
     question: 'Кого по обычаю первым впускают в новый дом?',
     tags: ['first', 'new house', 'custom'],
     correct: 'Кошку',
