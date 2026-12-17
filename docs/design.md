@@ -135,6 +135,10 @@ Two bar modes (2026-12-17):
 - The strip is black and on every screen (2026-12-17). Every screen starts below it
   (`.screen` is inset by the strip height), so no screen draws under it or needs its own
   room for it.
+- Tested on the iPhone (v0.4, v0.5, 2026-12-17): a 3px strip brings the blur back, so it
+  stays 12px. A 12px strip with an opaque picture over a red `background-color` gave a red
+  clock bar and no blur: iOS takes the strip's `background-color`, not its pixels. The
+  picture on the strip does not hurt.
 
 ## Effects on the question screen
 

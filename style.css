@@ -26,7 +26,7 @@
   --era: #c98a55; /* era and place trains */
   --layer: #b48cff; /* culture layer and world trains */
   --gap: 0.5rem;
-  --strip: 12px; /* height of the .status-strip on the top edge */
+  --strip: 6px; /* height of the .status-strip on the top edge (TEST: 6px, was 12px) */
   /* Glows of the screen backgrounds; the .status-strip repeats the top of the same image */
   --glow-talk: radial-gradient(circle at 50% 42%, rgba(240, 169, 46, 0.22), transparent 62%);
   --glow-game: radial-gradient(ellipse at 50% 0, rgba(240, 169, 46, 0.14), transparent 45%);
@@ -86,13 +86,12 @@ body:has(#screen-event:not([hidden])) .status-strip {
   background-image: var(--glow-event);
 }
 
-/* TEST: the strip shows the top of an opaque picture on every screen, over a red colour.
-   Red clock bar: iOS reads background-color; picture in the bar: it reads pixels. */
+/* TEST: a plain black strip, 6px tall (12px before), to see if iOS still fills the clock
+   bar instead of blurring. iOS fills the bar with the background-color (tested: red gave
+   a red bar). */
 .status-strip {
-  background-color: #f00 !important;
-  background-image: url('cover.jpg?v=0.5') !important;
-  background-size: 100% auto !important;
-  background-position: top center !important;
+  background-color: #000 !important;
+  background-image: none !important;
 }
 
 button {
