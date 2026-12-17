@@ -204,10 +204,12 @@ Two bar modes (2026-12-17):
 - Every category and group has a flat SVG icon in `icons/categories/`, chosen one by one
   with the owner (2026-12-17); alternatives stay in the folder with a suffix
   (`ancient-colosseum.svg` …). In `data/categories.js` `icon` is the SVG (shown in the
-  game) and `logo` the old large painted PNG, kept (owner, 2026-12-17).
-- The 10 floor characters have flat SVG heads in `icons/characters/NN.svg`, field `icon`
-  in `data/levels.js` (owner, 2026-12-17): no scarves; the octopus has a moustache and
-  beard and no mouth. Shown next to the levels in the stats (owner, 2026-12-17).
+  stats) and `logo` the old large painted PNG, still shown on the choice screen and on
+  badges (owner, 2026-12-17).
+- The 10 floor characters have flat SVG icons in `icons/characters/NN.svg`, field `icon`
+  in `data/levels.js` (owner, 2026-12-17): whole animals, mostly in side view, like classic
+  animal icons (heads only were tried first and kept as `NN-face.svg`); no scarves; the
+  octopus has a moustache and beard and no mouth. Shown next to the levels in the stats (owner, 2026-12-17).
 
 ## Question screen top row
 

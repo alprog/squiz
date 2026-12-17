@@ -7,8 +7,8 @@
 // A category may exist before its questions are written.
 // A group is a category with `members`: ids of categories of the same type, or of other groups.
 // Questions never list a group; a question is in a group if it is in any of its members.
-// icon: our small flat SVG (icons/categories/<id>.svg), shown in the game.
-// logo: the large painted picture (categories/*.png), kept for later use.
+// icon: our small flat SVG (icons/categories/<id>.svg), shown in the stats.
+// logo: the large painted picture (categories/*.png), on the choice screen and on badges.
 const CATEGORY_TYPES = [
   {
     id: 'topic',

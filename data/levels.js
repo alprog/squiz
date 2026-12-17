@@ -6,7 +6,7 @@
 //   the exact number and where the events go are random for each run (see makeFloorLayout in script.js).
 // image: the default portrait; after an answer it turns to *_win (right) or *_lose (wrong)
 //   until the next question. moods lists extra variants for a mood (one is picked at random).
-// icon: the character's small flat SVG head (icons/characters/NN.svg), shown in the stats.
+// icon: the character's small flat SVG figure (icons/characters/NN.svg), shown in the stats.
 // Greetings and farewells are story scenes: see data/scenes.js.
 // phrases: in-game lines — ask (new question), correct / wrong (player's answer), timeout.
 const LEVELS = [

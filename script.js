@@ -393,8 +393,8 @@ function effectBadge(active) {
   item.className = `effect ${effectStyle(effect)}`;
   item.title = `${effect.name}${power ? ` (${power})` : ''}: ${effect.description} Осталось вопросов: ${active.left}`;
   const icon = document.createElement('img');
-  // A category effect shows the icon of its category.
-  icon.src = effect.powerUnit === 'category' ? CATEGORY_BY_ID[active.power]?.icon ?? effect.icon : effect.icon;
+  // A category effect shows the large painted logo of its category.
+  icon.src = effect.powerUnit === 'category' ? CATEGORY_BY_ID[active.power]?.logo ?? effect.icon : effect.icon;
   icon.alt = effect.name;
   const left = document.createElement('span');
   left.className = 'effect-left';
@@ -1443,7 +1443,7 @@ function renderOffer(offer, offers) {
   button.className = `event-option ${effectStyle(effect)}`;
 
   const icon = document.createElement('img');
-  icon.src = category?.icon ?? effect.icon;
+  icon.src = category?.logo ?? effect.icon; // the large painted picture, not the SVG icon
   icon.alt = '';
   const name = document.createElement('span');
   name.className = 'event-option-name';
