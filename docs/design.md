@@ -132,13 +132,15 @@ Two bar modes (2026-12-17):
   meta tag, and a fixed solid strip (12px, the game background colour) at the top edge.
   iOS 26 fills the clock bar with the colour of such a strip instead of blurring (rules
   from github.com/rexdotsh/ios-pwa-top-blur). The Home Screen icon must be re-added.
-- The strip is black and on every screen (2026-12-17). Every screen starts below it
-  (`.screen` is inset by the strip height), so no screen draws under it or needs its own
-  room for it.
-- Tested on the iPhone (v0.4, v0.5, 2026-12-17): a 3px strip brings the blur back, so it
-  stays 12px. A 12px strip with an opaque picture over a red `background-color` gave a red
-  clock bar and no blur: iOS takes the strip's `background-color`, not its pixels. The
-  picture on the strip does not hurt.
+- Tested on the iPhone (v0.4–v0.7, 2026-12-17): a 3px strip brings the blur back; 6px is
+  enough (no blur). A strip with an opaque picture over a red `background-color` gave a red
+  clock bar: iOS takes the strip's `background-color`, not its pixels; a picture on the
+  strip does not hurt.
+- The strip is 6px, on every screen, in the screens' background colour (2026-12-17).
+  Screens start at the top edge and leave room for it. The clock bar gets only a plain
+  colour, so a glow cut at its edge looked poor; instead every screen is plain background
+  colour at its top edge: the game screen's glow fades in over the first 40px. Being
+  tried against a black bar (owner's choice pending).
 
 ## Effects on the question screen
 
