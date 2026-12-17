@@ -7,6 +7,9 @@ Content (questions, events, UI text) is in Russian; code and comments are in Eng
 
 - Never commit or push on your own. The owner commits; commit only on an explicit command
   («комит и пуш», «закомить»), and one command covers one commit.
+  «куш» is short for «комит и пуш» and means exactly the same, version step included.
+  «мажорный куш» / «мажорный комит и пуш»: the same, but raise the middle number by one
+  and set the last to 0 (v0.1.4 → v0.2.0).
 - On every «комит и пуш», raise the last number of the version shown on the main menu by
   one (`index.html`, `.version`: v0.1.1 → v0.1.2 → v0.1.3 …) and include it in that commit.
   The version is three numbers since 2026-12-17; v0.8 is followed by v0.1.1.

@@ -105,14 +105,23 @@ button {
   overflow: hidden;
 }
 
+/* TEST: every screen is a fixed, opaque block over the whole window, so iOS gives the iOS
+   panel its background colour by itself; the .margin-panel is hidden. Was: absolute in
+   .app, with padding-top var(--margin-panel). */
 .screen {
-  position: absolute;
+  position: fixed;
   inset: 0;
+  max-width: 480px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: var(--gap);
-  /* On top: room for the .margin-panel, which covers the edge */
-  padding: var(--margin-panel) 0.75rem calc(var(--gap) + env(safe-area-inset-bottom));
+  background-color: var(--surface);
+  padding: 0 0.75rem calc(var(--gap) + env(safe-area-inset-bottom));
+}
+
+.margin-panel {
+  display: none; /* TEST */
 }
 
 .screen[hidden] {
@@ -350,17 +359,6 @@ button {
 /* Game: a faint glow behind the top panel; it dies out at the top edge */
 .game {
   background: var(--glow-game), var(--surface);
-}
-
-/* TEST: the topPanel starts at the top edge and lies over the marginPanel, to see what
-   iOS does when game elements cover the marginPanel */
-.game {
-  padding-top: 0;
-}
-
-.game .top-panel {
-  position: relative;
-  z-index: 11;
 }
 
 /* Game top panel: the keeper, lives and shields, gold, the floor, the exit button, topic
