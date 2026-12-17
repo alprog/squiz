@@ -851,16 +851,44 @@ button {
   height: 100%;
 }
 
-.pair-pictures > img {
+.pair-picture {
+  position: relative;
+  min-width: 0;
+}
+
+.pair-picture > img {
   display: block;
   width: 100%;
   height: 100%;
-  min-width: 0;
   object-fit: cover;
 }
 
-.pair-pictures > img:not([src]) {
+.pair-picture > img:not([src]) {
   visibility: hidden;
+}
+
+/* The event's year, shown on its picture after the answer (over it, so nothing moves) */
+.pair-year {
+  position: absolute;
+  left: 50%;
+  bottom: 0.5rem;
+  transform: translateX(-50%);
+  padding: 0.25rem 0.625rem;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pair-year.correct {
+  border-color: var(--good);
+  color: var(--good);
+}
+
+.pair-year.wrong {
+  border-color: var(--bad);
+  color: var(--bad);
 }
 
 /* While the photo is loading the frame shimmers; the question is already shown */
@@ -918,14 +946,6 @@ button {
 /* "Which came first": two wide buttons, one under the other */
 .answers.pair {
   grid-template-columns: 1fr;
-}
-
-/* The year of the event, shown after the answer */
-.answers .year {
-  display: block;
-  margin-top: 0.125rem;
-  font-size: 0.875rem;
-  font-weight: 700;
 }
 
 /* Подвох: "no correct answer" takes a whole row */

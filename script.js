@@ -79,6 +79,7 @@ const el = {
   enemySpeech: document.getElementById('enemy-speech'),
   picture: document.getElementById('picture'),
   pairPictures: [document.getElementById('pair-picture-0'), document.getElementById('pair-picture-1')],
+  pairYears: document.querySelectorAll('.pair-year'),
   middlePanel: document.querySelector('.middle-panel'),
   timer: document.getElementById('timer'),
   question: document.getElementById('question'),
@@ -1152,14 +1153,16 @@ function showPair(pair, photos, id) {
   el.question.textContent = COMPARE_QUESTION;
   const earliest = Math.min(...pair.map((event) => event.year));
   const buttons = pair.map((event) => {
-    const button = answerButton(event.event, event.year === earliest);
-    button.dataset.year = formatYear(event.year);
-    return button;
+    return answerButton(event.event, event.year === earliest);
   });
   el.answers.classList.remove('many');
   el.answers.classList.add('pair');
   el.answers.replaceChildren(...buttons);
   pair.forEach((event, i) => {
+    // The year shows on the event's picture after the answer (revealYears)
+    el.pairYears[i].hidden = true;
+    el.pairYears[i].textContent = formatYear(event.year);
+    el.pairYears[i].className = `pair-year ${event.year === earliest ? 'correct' : 'wrong'}`;
     el.pairPictures[i].removeAttribute('src');
     el.pairPictures[i].alt = event.tags.join(', ');
   });
@@ -1236,17 +1239,11 @@ function finishRound(button) {
     if (isRight(other)) {
       other.classList.add('correct');
     }
-    // The mini-game shows the year of each event after the answer
-    if (other.dataset.year) {
-      const year = document.createElement('span');
-      year.className = 'year';
-      year.textContent = other.dataset.year;
-      other.append(year);
-    }
   }
   if (button && !isCorrect) {
     button.classList.add('wrong');
   }
+  if (current.kind === 'compare') el.pairYears.forEach((year) => { year.hidden = false; });
   scoreRound(isCorrect, isCorrect ? 'correct' : button ? 'wrong' : 'timeout');
 }
 

@@ -261,8 +261,9 @@ Two bar modes (2026-12-17):
 - Built 2026-12-17 (first version), question kind `compare`; for now the second question
   of floor 1 is always the mini-game (owner). My own choices, not discussed: the left
   picture goes with the top button; the usual timer runs; 50/50 is inactive (two
-  options), +time, the dice (a new pair) and the torch work; after the answer each button
-  shows its event's year; right and wrong count like a question (gold, a heart), but the
+  options), +time, the dice (a new pair) and the torch work; after the answer each picture
+  shows its event's year in a green or red pill at the bottom, over the picture (the
+  year must not be added to the button: it made the layout jump; owner, 2026-12-17); right and wrong count like a question (gold, a heart), but the
   mini-game is not in the question stats. Pairs: the gap window of the first event's era
   (after 1900: 1–15 years, 1700–1900: 3–40, before: 20–300), from different topics where
   possible, never the same year, no event twice in a run; `knownBy` is not used yet.
