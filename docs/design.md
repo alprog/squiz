@@ -132,6 +132,9 @@ Two bar modes (2026-12-17):
   meta tag, and a fixed solid strip (12px, the game background colour) at the top edge.
   iOS 26 fills the clock bar with the colour of such a strip instead of blurring (rules
   from github.com/rexdotsh/ios-pwa-top-blur). The Home Screen icon must be re-added.
+- The strip is black and on every screen (2026-12-17). Every screen starts below it
+  (`.screen` is inset by the strip height), so no screen draws under it or needs its own
+  room for it.
 
 ## Effects on the question screen
 
