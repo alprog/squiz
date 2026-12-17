@@ -693,18 +693,6 @@ window.QUESTIONS = window.QUESTIONS || {};
   },
   {
     knownBy: 70,
-    categories: ['history', 'ancient', 'real'],
-    question: 'Жили ли первобытные люди одновременно с динозаврами?',
-    tags: ['dinosaurs', 'cavemen'],
-    correct: 'Нет',
-    wrong: {
-      1: ['Да, ездили на них', 'Да, держали дома', 'Да, дружили'],
-      2: ['Да, охотились на них', 'Да, недолго', 'Да, в Африке'],
-      3: ['Только с последними', 'Только на островах', 'Да, в ледниковый период'],
-    },
-  },
-  {
-    knownBy: 70,
     categories: ['history', 'religion', 'ancient', 'africa', 'real'],
     question: 'Зачем египтяне делали из умерших мумии?',
     tags: ['egypt', 'mummy'],

@@ -858,18 +858,6 @@ QUESTIONS.physics = [
   // Known by 80%
   {
     knownBy: 80,
-    categories: ['physics', 'real'],
-    question: 'Можно ли услышать взрыв в открытом космосе?',
-    tags: ['space', 'explosion'],
-    correct: 'Нет',
-    wrong: {
-      1: ['Только ночью', 'Если очень хочется', 'По праздникам'],
-      2: ['Да', 'Иногда', 'Только рядом'],
-      3: ['Еле слышно', 'С задержкой', 'Только эхо'],
-    },
-  },
-  {
-    knownBy: 80,
     categories: ['physics', 'ancient', 'europe', 'real'],
     question: 'Кто сказал: «Дайте мне точку опоры, и я переверну Землю»?',
     tags: ['lever', 'earth'],
