@@ -11,6 +11,9 @@ to any section; each decision carries the date it was made.
   it gives the iOS panel its colour and stops the blur. On every screen. In code
   `.margin-panel`, its height `--margin-panel`. Called "the strip" in older notes
   (2026-12-17).
+- **fixedFrame**: a fixed, opaque block over the whole window, always shown; all screens
+  lie in it and are shown and hidden inside it. In code `.fixed-frame` (the `main`
+  element). Being tried in place of the marginPanel (2026-12-17).
 - The game screen, top to bottom, under the marginPanel (2026-12-17):
   - **topPanel**: the keeper, hearts, gold, topics, badges, exit, the floor bar (the part
     with the three layouts);
@@ -162,10 +165,11 @@ Two bar modes (2026-12-17):
 - Tested on the iPhone (v0.1.4, 2026-12-17): the topPanel lying over the marginPanel
   (starting at the top edge, higher z-index) works fine: no blur, the iOS panel keeps
   the colour.
-- Being tried (2026-12-17, not yet checked on the phone): every screen is a fixed,
-  opaque block over the whole window, so iOS takes the iOS panel's colour from the
-  screen itself; the marginPanel is hidden. Unknown whether iOS accepts an element as
-  tall as the window.
+- Tested on the iPhone (v0.2.0, 2026-12-17): every screen a fixed, opaque block over the
+  whole window, marginPanel hidden. No blur, but the iOS panel's colour flickers on screen
+  changes: the shown screen is swapped and fades in from transparent.
+- Being tried (2026-12-17, owner's idea): one fixedFrame that is never hidden, with the
+  screens inside it; the marginPanel stays hidden.
 - Rule: a screen's background glow must not reach the iOS panel: it dies out by the
   top edge of the page. It may cover the marginPanel, which repeats the screen's glow. On the
   game screen the glow is an ellipse 260px wide and 140px tall (radii), centred 140px

@@ -93,30 +93,26 @@ button {
   color: inherit;
 }
 
-/* The app is one portrait column; each screen fills it completely. */
-.app {
-  position: relative;
-  width: 100%;
-  max-width: 480px;
-  height: 100vh;
-  height: 100dvh;
-  margin: 0 auto;
-  background: var(--surface);
-  overflow: hidden;
-}
-
-/* TEST: every screen is a fixed, opaque block over the whole window, so iOS gives the iOS
-   panel its background colour by itself; the .margin-panel is hidden. Was: absolute in
-   .app, with padding-top var(--margin-panel). */
-.screen {
+/* fixedFrame: a fixed, opaque block over the whole window (up to 480px wide), always shown.
+   iOS gives the iOS panel its background colour. The screens lie in it and are shown and
+   hidden inside it, so the frame itself never changes and the iOS panel does not flicker.
+   TEST: replaces the .margin-panel, which is hidden. */
+.fixed-frame {
   position: fixed;
   inset: 0;
   max-width: 480px;
   margin: 0 auto;
+  background-color: var(--surface);
+  overflow: hidden;
+}
+
+/* Each screen fills the fixedFrame completely */
+.screen {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   gap: var(--gap);
-  background-color: var(--surface);
   padding: 0 0.75rem calc(var(--gap) + env(safe-area-inset-bottom));
 }
 
