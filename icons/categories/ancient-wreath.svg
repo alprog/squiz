@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- Ancient world: a laurel wreath -->
+  <g fill="#4CC38A">
+    <ellipse cx="9" cy="27" rx="2.2" ry="4" transform="rotate(-60 9 27)"/>
+    <ellipse cx="6" cy="21" rx="2.2" ry="4" transform="rotate(-25 6 21)"/>
+    <ellipse cx="5.5" cy="14.5" rx="2.2" ry="4" transform="rotate(5 5.5 14.5)"/>
+    <ellipse cx="8" cy="8.5" rx="2.2" ry="4" transform="rotate(35 8 8.5)"/>
+    <ellipse cx="27" cy="27" rx="2.2" ry="4" transform="rotate(60 27 27)"/>
+    <ellipse cx="30" cy="21" rx="2.2" ry="4" transform="rotate(25 30 21)"/>
+    <ellipse cx="30.5" cy="14.5" rx="2.2" ry="4" transform="rotate(-5 30.5 14.5)"/>
+    <ellipse cx="28" cy="8.5" rx="2.2" ry="4" transform="rotate(-35 28 8.5)"/>
+  </g>
+  <path d="M14 31c-6-2-10-7.5-10-14 0-3 1-6 2.5-8.3M22 31c6-2 10-7.5 10-14 0-3-1-6-2.5-8.3" fill="none" stroke="#2E9E68" stroke-width="1.4"/>
+  <path d="M14 31l4-2 4 2-2 3h-4z" fill="#F4B42F"/>
+</svg>

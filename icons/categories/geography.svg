@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- Geography: a folded map with a pin -->
+  <path d="M3 9l10-3 10 3 10-3v21l-10 3-10-3-10 3z" fill="#E8DFC4"/>
+  <path d="M13 6v21l10 3V9z" fill="#D4C9A8"/>
+  <path d="M4 18c3-1 5 1 8 0s3-4 7-3 4 4 7 3 4-2 6-2v7c-3 0-5 2-8 1s-4-3-7-2-5 4-8 2-3 0-5 1z" fill="#4CC38A" opacity=".8"/>
+  <path d="M7 12c2 1 4 0 5 2" stroke="#5DADEC" stroke-width="1.2" fill="none"/>
+  <path d="M25 3a5 5 0 0 1 5 5c0 4-5 9-5 9s-5-5-5-9a5 5 0 0 1 5-5z" fill="#E8505B"/>
+  <circle cx="25" cy="8" r="2" fill="#F7F3EA"/>
+</svg>

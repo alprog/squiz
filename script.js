@@ -12,7 +12,7 @@ const TIMER_WARN_SHARE = 0.5;
 const EXTRA_TIME_MS = 10000;
 const NEXT_DELAY_CORRECT_MS = 1200;
 const NEXT_DELAY_WRONG_MS = 2200;
-const START_ABILITIES = { half: 2, time: 1, swap: 1, torch: 1 };
+const START_ABILITIES = { half: 2, time: 1, swap: 1 };
 const RECORD_KEY = 'squiz.record';
 const STATS_KEY = 'squiz.stats';
 const SETTINGS_KEY = 'squiz.settings';
@@ -618,6 +618,7 @@ function renderStats() {
 
   const levelRows = LEVELS.map((level, i) => ({
     name: `${i + 1}. ${level.character}`,
+    icon: level.icon,
     entry: stats.levels[i + 1],
     questions: allQuestions.filter((q) => q.difficulty === i + 1),
   }));
@@ -920,8 +921,9 @@ function formatYear(year) {
   return year < 0 ? `${-year} г. до н. э.` : `${year} г.`;
 }
 
-// The floor bar's icon for a question kind (shown in the extended bar)
-const KIND_ICONS = { compare: '⏳' };
+// The floor bar's icon for a question kind (shown in the extended bar): our own SVG
+// pictures in icons/, so they look the same on every device (emoji differ by system)
+const KIND_ICONS = { compare: 'icons/scales.svg', typed: 'icons/pencil.svg' };
 
 // Typed answer: exactly the answer, in any letter case.
 function isTypedCorrect(text, question) {
@@ -982,7 +984,7 @@ function renderEnemy() {
 
 // One segment per question of the floor, green for a right answer and red for a wrong one.
 // Events between questions are not marked: the bar shows only the floor's questions.
-// Special icons (layout.icons[i], an emoji) are shown only in the extended bar.
+// Special icons (layout.icons[i], an image path) are shown only in the extended bar.
 function renderFloorBar() {
   const { layout } = state;
   if (el.enemyProgress.dataset.layout !== String(layout.id)) {
@@ -998,19 +1000,19 @@ function renderFloorBar() {
   el.enemyProgress.querySelectorAll('.segment').forEach((segment, i) => {
     segment.classList.toggle('right', state.results[i] === true);
     segment.classList.toggle('wrong', state.results[i] === false);
-    const mark = layout.icons[i];
+    const src = layout.icons[i];
     let icon = segment.querySelector('.segment-icon');
-    if (!mark) {
+    if (!src) {
       icon?.remove();
       return;
     }
     if (!icon) {
-      icon = document.createElement('span');
+      icon = document.createElement('img');
       icon.className = 'segment-icon';
-      icon.setAttribute('aria-hidden', 'true');
+      icon.alt = '';
       segment.append(icon);
     }
-    icon.textContent = mark;
+    if (icon.getAttribute('src') !== src) icon.src = src;
   });
 }
 
@@ -1031,19 +1033,12 @@ function renderAbilities() {
     const count = state.abilities[name];
     // The number of charges is shown only when there are several.
     button.querySelector('.ability-count').textContent = count > 1 ? count : '';
-    // The torch is useless without a debuff to lift; a typed answer has no options to
-    // halve and no timer to extend; the mini-game's two options cannot be halved.
-    const useless = (name === 'torch' && !strongestDebuff())
-      || (current?.kind === 'typed' && (name === 'half' || name === 'time'))
+    // A typed answer has no options to halve and no timer to extend; the mini-game's two
+    // options cannot be halved.
+    const useless = (current?.kind === 'typed' && (name === 'half' || name === 'time'))
     || (current?.kind === 'compare' && name === 'half');
     button.disabled = !current || current.answered || count === 0 || useless;
   }
-}
-
-function strongestDebuff() {
-  return state.effects
-    .filter((active) => EFFECT_BY_ID[active.id].kind === 'debuff')
-    .sort((a, b) => b.left - a.left)[0];
 }
 
 // ---------- Timer ----------
@@ -1392,7 +1387,7 @@ function makeFloorLayout() {
     kinds[1] = 'compare';
     kinds[questions - 1] = 'typed';
   }
-  // icons: special icons (emoji) by question index, for special question kinds
+  // icons: special icons (image paths) by question index, for special question kinds
   const icons = kinds.map((kind) => KIND_ICONS[kind]);
   return { id: ++layoutId, questions, events, kinds, icons };
 }
@@ -1523,21 +1518,6 @@ const ABILITIES = {
   // Replaces the question with another one; the floor does not move on.
   swap() {
     nextQuestion({ focus: false });
-  },
-  // Lifts the debuff with the most questions left. What it already did to the current
-  // question is undone where possible: lost seconds come back, extra options disappear.
-  torch() {
-    const debuff = strongestDebuff();
-    if (!debuff) return;
-    state.effects = state.effects.filter((active) => active !== debuff);
-    if (debuff.id === 'lessTime') {
-      current.deadline += debuff.power * 1000;
-      current.time += debuff.power * 1000;
-    }
-    if (debuff.id === 'thimblerig' && current.kind === 'regular') {
-      shuffle(wrongButtons()).slice(0, debuff.power).forEach((b) => b.classList.add('removed'));
-    }
-    renderEffects();
   },
 };
 

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- Ancient world: temple of Zeus, a lightning bolt in the pediment, one column broken -->
+  <path d="M3 11.5L18 4l15 7.5z" fill="#F4B42F"/>
+  <path d="M19.5 5.5l-3.5 4h2.5l-2 4 4.5-5h-2.5z" fill="#5DADEC"/>
+  <rect x="3" y="11.5" width="30" height="3" fill="#C98A1B"/>
+  <g fill="#F4B42F">
+    <rect x="5" y="15.5" width="3.2" height="14"/>
+    <rect x="11.3" y="15.5" width="3.2" height="14"/>
+    <rect x="17.6" y="15.5" width="3.2" height="14"/>
+    <path d="M23.9 18.5l1.6-1 1.6 1.5v10.5h-3.2z"/>
+    <rect x="27.8" y="15.5" width="3.2" height="2.5"/>
+    <path d="M27.8 23l1.5-1 1.7.8v6.7h-3.2z"/>
+  </g>
+  <rect x="2" y="29.5" width="32" height="2" fill="#C98A1B"/>
+  <rect x="1" y="31.5" width="34" height="2" rx="1" fill="#E0951A"/>
+</svg>

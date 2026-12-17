@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- High culture: a top hat and a bow tie -->
+  <path d="M9 4h18l-1.5 18h-15z" fill="#3B3F4A"/>
+  <rect x="10.2" y="16" width="15.6" height="3.5" fill="#E8505B"/>
+  <ellipse cx="18" cy="22.5" rx="15" ry="3" fill="#2B2E36"/>
+  <ellipse cx="18" cy="4" rx="9" ry="1.6" fill="#2B2E36"/>
+  <path d="M18 30l-7-3.5v7zM18 30l7-3.5v7z" fill="#E8505B"/>
+  <rect x="16.3" y="28.3" width="3.4" height="3.4" rx="1" fill="#B83A44"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- CIS: Saint Basil's Cathedral with striped onion domes -->
+  <defs>
+    <pattern id="s1" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="3.2" height="3.2" fill="#4CC38A"/><rect width="1.6" height="3.2" fill="#F4B42F"/></pattern>
+    <pattern id="s2" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="3.2" height="3.2" fill="#E8505B"/><rect width="1.6" height="3.2" fill="#F7F3EA"/></pattern>
+    <pattern id="s3" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="3.2" height="3.2" fill="#5DADEC"/><rect width="1.6" height="3.2" fill="#F7F3EA"/></pattern>
+    <pattern id="s4" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="3.2" height="3.2" fill="#F4B42F"/><rect width="1.6" height="3.2" fill="#E8505B"/></pattern>
+  </defs>
+  <path d="M15.3 25L18 5.5l2.7 19.5z" fill="#E8505B"/>
+  <path d="M16.6 15h2.8M16 19h4" stroke="#F7F3EA" stroke-width="1"/>
+  <path d="M16.3 6.5C16.3 4.3 17.728 4.02 18 2.5C18.272 4.02 19.7 4.3 19.7 6.5Z" fill="#F4B42F"/>
+  <path d="M18 2.5v-1.5" stroke="#F4B42F" stroke-width="1"/>
+  <rect x="4.25" y="18.5" width="4.5" height="6.5" fill="#F7F3EA"/>
+  <path d="M2.75 18.5C2.75 13.274999999999999 5.9 12.61 6.5 9C7.1 12.61 10.25 13.274999999999999 10.25 18.5Z" fill="url(#s1)"/>
+  <path d="M6.5 9v-2" stroke="#F4B42F" stroke-width="1"/>
+  <rect x="27.25" y="18.5" width="4.5" height="6.5" fill="#F7F3EA"/>
+  <path d="M25.75 18.5C25.75 13.274999999999999 28.9 12.61 29.5 9C30.1 12.61 33.25 13.274999999999999 33.25 18.5Z" fill="url(#s3)"/>
+  <path d="M29.5 9v-2" stroke="#F4B42F" stroke-width="1"/>
+  <rect x="9.1" y="23" width="4.8" height="2" fill="#F7F3EA"/>
+  <path d="M7.5 23C7.5 17.225 10.86 16.490000000000002 11.5 12.5C12.14 16.490000000000002 15.5 17.225 15.5 23Z" fill="url(#s2)"/>
+  <path d="M11.5 12.5v-2" stroke="#F4B42F" stroke-width="1"/>
+  <rect x="22.1" y="23" width="4.8" height="2" fill="#F7F3EA"/>
+  <path d="M20.5 23C20.5 17.225 23.86 16.490000000000002 24.5 12.5C25.14 16.490000000000002 28.5 17.225 28.5 23Z" fill="url(#s4)"/>
+  <path d="M24.5 12.5v-2" stroke="#F4B42F" stroke-width="1"/>
+  <rect x="2" y="25" width="32" height="8" fill="#C94A3F"/>
+  <path d="M2 27.3h32" stroke="#F7F3EA" stroke-width="0.9"/>
+  <path d="M16 33v-3.5a2 2 0 0 1 4 0V33z" fill="#3B2A20"/>
+  <rect x="1" y="33" width="34" height="1.8" rx=".9" fill="#9AA4B1"/>
+</svg>

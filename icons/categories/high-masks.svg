@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- High culture: the theatre masks of comedy and tragedy -->
+  <path d="M3 6c4-2 9-2.5 14-1.5 0 7-1 13-7 15.5C5 18.5 3 13 3 6z" fill="#F4B42F"/>
+  <path d="M6.5 9.5c1-.8 2.5-.8 3.5 0M12 9c1-.8 2.5-.6 3.3.3" stroke="#3B2A20" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+  <path d="M7 14c2 2.5 6 2.3 8-.5-2.5.8-5.5 1-8 .5z" fill="#3B2A20"/>
+  <path d="M33 13c-4-2-9-2.5-14-1.5 0 7 1 13 7 15.5 5-1.5 7-7 7-14z" fill="#5DADEC"/>
+  <path d="M22 16.5c1 .8 2.5.8 3.5 0M27.5 16.3c1 .8 2.5.6 3.3-.3" stroke="#1F4E73" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+  <path d="M22.5 23c2-2.5 6-2.3 8 .5-2.5-.8-5.5-1-8-.5z" fill="#1F4E73"/>
+  <path d="M10 20c0 4 1 7 2 9M26 27c0 2-.5 4-1.5 5.5" stroke="#E8505B" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+</svg>

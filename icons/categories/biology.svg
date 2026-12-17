@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- Biology: a DNA double helix -->
+  <g stroke="#C9B8E8" stroke-width="2" stroke-linecap="round">
+    <path d="M12.5 6h11M10.5 12h15M10.5 24h15M12.5 30h11"/>
+  </g>
+  <path d="M9 2c0 8 18 8 18 16S9 26 9 34" fill="none" stroke="#5DADEC" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M27 2c0 8-18 8-18 16s18 8 18 16" fill="none" stroke="#F06A8A" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

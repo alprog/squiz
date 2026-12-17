@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- Professions: a briefcase -->
+  <path d="M13 9V7a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v2h-2.6V7c0-.3-.2-.5-.5-.5h-3.8c-.3 0-.5.2-.5.5v2z" fill="#6B3A15"/>
+  <rect x="3" y="9" width="30" height="23" rx="3" fill="#8B4F1E"/>
+  <path d="M3 12a3 3 0 0 1 3-3h24a3 3 0 0 1 3 3v6H3z" fill="#A0612B"/>
+  <rect x="15" y="16" width="6" height="5" rx="1" fill="#F4B42F"/>
+</svg>

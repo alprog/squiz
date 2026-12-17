@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- Europe: the Eiffel tower -->
+  <path d="M18 1v3" stroke="#7A5230" stroke-width="1.2"/>
+  <path d="M16.6 4h2.8l.9 8h-4.6z" fill="#A0703F"/>
+  <rect x="14.5" y="12" width="7" height="1.8" fill="#7A5230"/>
+  <path d="M15.2 13.8h5.6l1.6 8h-8.8z" fill="#A0703F"/>
+  <rect x="12" y="21.8" width="12" height="2" fill="#7A5230"/>
+  <path d="M12.8 23.8h10.4L29 34h-5.5c-1-4.5-3-7-5.5-7s-4.5 2.5-5.5 7H7z" fill="#A0703F"/>
+  <path d="M17 6.5h2M16.5 9.5h3M16 16.5h4M15.5 19.5h5" stroke="#7A5230" stroke-width=".8"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- Language and words: a speech bubble with the letters АБ -->
+  <path d="M6 4h24a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H16l-7 6v-6H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="#5DADEC"/>
+  <path d="M7.5 21.5 12 9h2.4l4.5 12.5h-2.7l-1-3h-4.6l-1 3zm4.3-5.3h3.2L13.2 11z" fill="#FFFFFF"/>
+  <path d="M21 9h7.5v2.2h-5V14h1.6c2.8 0 4.4 1.4 4.4 3.7 0 2.4-1.6 3.8-4.4 3.8H21zm2.5 7.2v3.1h1.7c1.3 0 2-.5 2-1.6 0-1-.7-1.5-2-1.5z" fill="#FFFFFF"/>
+</svg>

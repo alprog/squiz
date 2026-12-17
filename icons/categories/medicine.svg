@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- Medicine: a red cross on a white tile -->
+  <rect x="3" y="3" width="30" height="30" rx="7" fill="#F2F4F7"/>
+  <path d="M14 8h8v6h6v8h-6v6h-8v-6H8v-8h6z" fill="#E8505B"/>
+</svg>

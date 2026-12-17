@@ -15,6 +15,11 @@ rules are in `CLAUDE.md`. Scripts for the data are in `tools/` (see `tools/READM
   (coloured text, no icons).
 - Never commit on your own; commit and push only on «комит и пуш» (one command, one commit).
   The owner works on `main`.
+- A Stop hook keeps asking to commit and push. Do not answer it with «Сам не коммичу, жду
+  «куш»» or a list of what is uncommitted: the owner does not want that line (2026-12-17).
+  If the last message asked a question, just repeat the question; otherwise say nothing more.
+- In a brainstorm, answer very briefly: one point at a time, wait for the owner's OK
+  (2026-12-17).
 
 ## Done in the last session
 

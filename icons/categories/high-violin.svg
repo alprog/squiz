@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- High culture: a violin and bow -->
+  <g transform="rotate(-35 18 18)">
+    <rect x="16.8" y="1" width="2.4" height="11" fill="#3B2A20"/>
+    <circle cx="18" cy="2" r="1.8" fill="#3B2A20"/>
+    <path d="M18 9c-3.5 0-5.5 2-5.5 4.5 0 2 1.5 3 1.5 4.5S11 20 11 24.5C11 29 14 32 18 32s7-3 7-7.5c0-4.5-3-5-3-6.5s1.5-2.5 1.5-4.5C23.5 11 21.5 9 18 9z" fill="#C8651E"/>
+    <path d="M15.5 19.5c-.8.6-.8 2.6 0 3.2M20.5 19.5c.8.6.8 2.6 0 3.2" stroke="#3B2A20" stroke-width="1" fill="none"/>
+    <rect x="16.8" y="11" width="2.4" height="15" fill="#3B2A20"/>
+    <rect x="14.8" y="27" width="6.4" height="1.4" fill="#3B2A20"/>
+  </g>
+  <path d="M6 32L31 9" stroke="#E0C9A0" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M30 8.5l2 1.5" stroke="#3B2A20" stroke-width="2" stroke-linecap="round"/>
+</svg>

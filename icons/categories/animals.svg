@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- Animals: a paw print -->
+  <g fill="#C98A1B">
+    <path d="M18 17c4.5 0 10 6.5 10 11 0 3-2.4 4.5-5 4.5-2 0-3.2-1-5-1s-3 1-5 1c-2.6 0-5-1.5-5-4.5 0-4.5 5.5-11 10-11z"/>
+    <ellipse cx="6.5" cy="15" rx="3.4" ry="4.4" transform="rotate(-20 6.5 15)"/>
+    <ellipse cx="13" cy="7.5" rx="3.4" ry="4.6" transform="rotate(-8 13 7.5)"/>
+    <ellipse cx="23" cy="7.5" rx="3.4" ry="4.6" transform="rotate(8 23 7.5)"/>
+    <ellipse cx="29.5" cy="15" rx="3.4" ry="4.4" transform="rotate(20 29.5 15)"/>
+  </g>
+</svg>

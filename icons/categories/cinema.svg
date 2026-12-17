@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- Cinema: a clapperboard -->
+  <rect x="3" y="14" width="30" height="19" rx="2" fill="#3B3F4A"/>
+  <path d="M3 14h30v5H3z" fill="#F2F4F7"/>
+  <path d="M7 14h4l-2 5H5zM15 14h4l-2 5h-4zM23 14h4l-2 5h-4z" fill="#3B3F4A"/>
+  <g transform="rotate(-16 3 14)">
+    <rect x="3" y="9" width="30" height="5" rx="1" fill="#F2F4F7"/>
+    <path d="M7 9h4l-2 5H5zM15 9h4l-2 5h-4zM23 9h4l-2 5h-4z" fill="#3B3F4A"/>
+  </g>
+  <path d="M8 24h20M8 28h13" stroke="#6E7585" stroke-width="2" stroke-linecap="round"/>
+</svg>

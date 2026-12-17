@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- Pencil: the typed answer -->
+  <g transform="rotate(-45 18 18)">
+    <path d="M8.5 13.5 1.5 18l7 4.5z" fill="#F5D6A8"/>
+    <path d="M4.2 16.3 1.5 18l2.7 1.7z" fill="#3B3B3B"/>
+    <rect x="8.5" y="13.5" width="18" height="9" fill="#F4B42F"/>
+    <rect x="8.5" y="18" width="18" height="4.5" fill="#E0951A"/>
+    <rect x="26.5" y="13.5" width="3" height="9" fill="#B8BEC6"/>
+    <rect x="29" y="13.5" width="5" height="9" rx="2" fill="#F08A9A"/>
+  </g>
+</svg>

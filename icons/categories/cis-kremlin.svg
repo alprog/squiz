@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- CIS: a Kremlin tower with a red star -->
+  <path d="M18 2.5l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="#E8505B"/>
+  <path d="M18 9l-3.5 8h7z" fill="#4CC38A"/>
+  <rect x="14" y="17" width="8" height="4" fill="#C94A3F"/>
+  <circle cx="18" cy="19" r="1.4" fill="#F7F3EA"/>
+  <path d="M13 21h10v2H13z" fill="#F7F3EA"/>
+  <rect x="11" y="23" width="14" height="10" fill="#C94A3F"/>
+  <path d="M15.5 33v-4.5a2.5 2.5 0 0 1 5 0V33z" fill="#3B2A20"/>
+  <path d="M3 27h8v6H3zM25 27h8v6h-8z" fill="#B23A31"/>
+  <path d="M3 27v-2h1.5v2h1.5v-2h1.5v2H9v-2h2v2M25 27v-2h1.5v2H28v-2h1.5v2H31v-2h2v2" fill="#B23A31"/>
+  <rect x="1" y="33" width="34" height="1.8" rx=".9" fill="#9AA4B1"/>
+</svg>

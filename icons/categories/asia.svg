@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- Asia: a pagoda -->
+  <path d="M18 1v4" stroke="#C98A1B" stroke-width="1.4"/>
+  <path d="M8 9c3 0 6-1.5 10-4 4 2.5 7 4 10 4l-1.5 1.5h-17z" fill="#3B3F4A"/>
+  <rect x="12" y="10.5" width="12" height="4" fill="#E8505B"/>
+  <path d="M5 17.5c4 0 8-1.5 13-3 5 1.5 9 3 13 3L29.5 19h-23z" fill="#3B3F4A"/>
+  <rect x="10" y="19" width="16" height="5" fill="#E8505B"/>
+  <path d="M2 27c5 0 10-1.5 16-3 6 1.5 11 3 16 3l-1.5 1.5h-29z" fill="#3B3F4A"/>
+  <rect x="8" y="28.5" width="20" height="4.5" fill="#E8505B"/>
+  <path d="M16 33v-3.5h4V33z" fill="#3B2A20"/>
+  <path d="M14.5 12h2v2h-2zM19.5 12h2v2h-2zM13 20.5h2.5v2H13zM20.5 20.5H23v2h-2.5z" fill="#F4B42F"/>
+</svg>

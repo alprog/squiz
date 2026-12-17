@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- Fiction: a magic wand with sparkles -->
+  <path d="M5 32L22 15" stroke="#3B3F4A" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M19.5 17.5L22 15" stroke="#F7F3EA" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M25 3l1.8 4.6 4.7.4-3.6 3 1.2 4.7L25 13.1l-4.1 2.6 1.2-4.7-3.6-3 4.7-.4z" fill="#F4B42F"/>
+  <path d="M10 6l.9 2.1 2.1.9-2.1.9L10 12l-.9-2.1L7 9l2.1-.9z" fill="#B58CF0"/>
+  <path d="M30 21l.7 1.6 1.6.7-1.6.7L30 25.6l-.7-1.6-1.6-.7 1.6-.7z" fill="#5DADEC"/>
+  <circle cx="16" cy="10" r="1" fill="#F4B42F"/>
+  <circle cx="27" cy="18.5" r="1" fill="#E8505B"/>
+</svg>

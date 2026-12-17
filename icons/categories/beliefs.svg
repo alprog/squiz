@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- Beliefs: a lit candle -->
+  <path d="M18 3c3 3 4.5 5.5 4.5 8a4.5 4.5 0 0 1-9 0c0-2.5 1.5-5 4.5-8z" fill="#F4B42F"/>
+  <path d="M18 7.5c1.5 1.5 2 2.8 2 4a2 2 0 0 1-4 0c0-1.2.5-2.5 2-4z" fill="#F7F3EA"/>
+  <path d="M18 15.5v2" stroke="#3B2A20" stroke-width="1"/>
+  <rect x="13" y="17" width="10" height="14" rx="1.5" fill="#F7F3EA"/>
+  <path d="M15 17v4c0 1 1 1 1 0v-4" fill="#E8E1D2"/>
+  <ellipse cx="18" cy="32" rx="9" ry="2.5" fill="#C98A1B"/>
+</svg>

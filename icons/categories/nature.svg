@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- Physical geography: mountains with snow and the sun -->
+  <circle cx="27.5" cy="8" r="4.5" fill="#F4B42F"/>
+  <path d="M22 13l12 18H10z" fill="#5B6B85"/>
+  <path d="M22 13l3.6 5.4-2-1-1.6 1.6-1.6-1.6-2 1z" fill="#F2F4F7"/>
+  <path d="M13 7l13 24H0z" fill="#7C8CA6"/>
+  <path d="M13 7l4.3 8-2.4-1.2-1.9 1.8-1.9-1.8-2.4 1.2z" fill="#F2F4F7"/>
+  <rect x="0" y="30" width="36" height="3" rx="1.5" fill="#4CC38A"/>
+</svg>

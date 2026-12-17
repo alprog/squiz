@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- Architecture: a house drawn on a plan, with a drafting compass over it -->
+  <rect x="2" y="27" width="32" height="6" rx="1.5" fill="#5DADEC"/>
+  <path d="M3 30.5h30" stroke="#E8F4FC" stroke-width="0.8" stroke-dasharray="2 1.5"/>
+  <path d="M4 27V16l9-7 9 7v11z" fill="#E8F4FC"/>
+  <path d="M2.5 17L13 8.5 23.5 17" fill="none" stroke="#2F7FC1" stroke-width="2.2" stroke-linejoin="round"/>
+  <rect x="7" y="19" width="4" height="4" fill="#5DADEC"/>
+  <rect x="15" y="19" width="4" height="8" fill="#5DADEC"/>
+  <g transform="translate(2 0) rotate(8 27 6)">
+    <path d="M27 6l-4.5 20" stroke="#9AA4B1" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M27 6l4.5 20" stroke="#9AA4B1" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M22.5 26l-.6 2.5M31.5 26l.4 2.3" stroke="#3B2A20" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M24.2 18h5.6" stroke="#C98A1B" stroke-width="1.6"/>
+    <circle cx="27" cy="6" r="2.6" fill="#F4B42F"/>
+    <rect x="26.2" y="1.2" width="1.6" height="3" rx=".6" fill="#C98A1B"/>
+  </g>
+</svg>

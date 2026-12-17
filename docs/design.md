@@ -41,6 +41,58 @@ to any section; each decision carries the date it was made.
 - Many mechanics are fine: the player meets them one at a time, at the moment they happen
   ("this kind of question", "this action"), not all at once. (2026-12-16)
 
+## Balance rules
+
+Agreed one by one with the owner (2026-12-17).
+
+1. **One error budget for the whole run; each floor has a price in hearts.** Hearts do not
+   come back between floors. A floor's price is how many hearts it eats on average (its
+   expected number of errors). A run is won if the floors' prices add up to less than
+   the hearts the player has. The starting number of hearts can be raised between runs:
+   that is the auto-balance (a weaker player buys more hearts). Bonuses (hints, shields,
+   buffs) are also counted in hearts: how many errors they save on average.
+2. **Hint values in hearts** (owner, 2026-12-17): the dice is worth 0.5 heart, 50/50 is
+   worth 0.25. Reasoning: a hint is used when the player does not know the answer. With 4
+   options an unknown answer is an error 3 times in 4 (0.75); 50/50 leaves 2 options
+   (0.5), so it saves 0.25 on any floor (less with more options: 6 → 0.17, 8 → 0.13). The
+   dice swaps that 0.75 for the price of a new question of the same level, c = 0.75 ·
+   (1 − knownBy): it saves 0.75 − c, from 0.68 at knownBy 90 to 0.38 at 50, about 0.5 on
+   the main floors.
+
+### How the prices are calculated (notes, 2026-12-17)
+
+- **Price of a question**: the chance to get it wrong, in hearts. k is `knownBy` as a share
+  (0.8, not 80). The share 1 − k does not know the answer and guesses.
+  - Regular question, n options: (1 − k) · (1 − 1/n); with the default 4 options
+    0.75 · (1 − k).
+  - Typed answer: 1 − k (no guessing), always 4/3 of the 4-option price.
+  - Mini-game "which came first" (2 options, k of the event): (1 − k) / 2.
+- **Price of a floor or a round**: the sum of its questions' prices (expected errors add
+  up). Bonuses and hints are subtracted from it.
+- Prices by `knownBy` (4 options / typed):
+
+  | knownBy | 99 | 95 | 90 | 85 | 80 | 75 | 70 | 65 | 60 | 55 | 50 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | 4 options | 0.008 | 0.038 | 0.075 | 0.113 | 0.15 | 0.188 | 0.225 | 0.263 | 0.3 | 0.338 | 0.375 |
+  | typed | 0.01 | 0.05 | 0.1 | 0.15 | 0.2 | 0.25 | 0.3 | 0.35 | 0.4 | 0.45 | 0.5 |
+
+  | knownBy | 45 | 40 | 35 | 30 | 25 | 20 | 15 | 10 | 5 | 1 |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | 4 options | 0.413 | 0.45 | 0.488 | 0.525 | 0.563 | 0.6 | 0.638 | 0.675 | 0.713 | 0.743 |
+  | typed | 0.55 | 0.6 | 0.65 | 0.7 | 0.75 | 0.8 | 0.85 | 0.9 | 0.95 | 0.99 |
+
+- **Hint value**: a hint is used on a question the player does not know, so its value
+  is the error it removes there. 50/50: 0.75 → 0.5 with 4 options. The dice: 0.75 → the
+  price of a new question of the same level:
+
+  | Mean knownBy of the level | 90 | 80 | 65 | 50 | 35 |
+  |---|---|---|---|---|---|
+  | Dice saves, hearts | 0.68 | 0.6 | 0.49 | 0.38 | 0.26 |
+
+- Limits of the model: these are upper estimates for the dice (a player may not swap a
+  question they wrongly think they know) and lower ones for 50/50 (a player torn between
+  two options gains more). `knownBy` is for adults in general; the family may know more.
+
 ## Run
 
 - Runs are generated dynamically: balance question difficulty and vary categories. (2026-12-16)
@@ -86,7 +138,7 @@ The game will have several kinds of questions. (2026-12-16)
      `tools/add-questions.js` does not set the flag yet.
    - Built 2026-12-17 (first version): the system keyboard, a text field and a send button
      in the bottomPanel; the picture stays; no timer. The hints panel stays (owner, 2026-12-17):
-     50/50 and +time are inactive there, the dice and the torch work. Only the exact answer counts,
+     50/50 and +time are inactive there, the dice works. Only the exact answer counts,
      in any letter case (spaces around it are ignored). After sending, the field is inactive
      and green or red like an answer option; the right answer is not shown (owner, 2026-12-17). For now the last question of floor 1 is always typed (layout `kinds`).
      Game screen blocks carry `data-kind` (question kinds); `setQuestionKind` shows only
@@ -143,8 +195,19 @@ Two bar modes (2026-12-17):
   for hard games. Nothing else differs.
 - Switched on a settings screen (opened from the menu) or with the F key on a computer.
   The choice is kept in the browser.
-- Built 2026-12-17: the floor layout has `icons` (an emoji by question index, from the
-  question kind: `KIND_ICONS` in `script.js`); so far only the mini-game has one (⏳).
+- Built 2026-12-17: the floor layout has `icons` (an image path by question index, from
+  the question kind: `KIND_ICONS` in `script.js`); the mini-game has scales, the typed
+  question a pencil (owner, 2026-12-17).
+- Icons are our own flat SVG pictures in `icons/` (owner, 2026-12-17), not emoji: emoji
+  look different on every system, and some (a treasure chest) do not exist. Drawn so far:
+  `scales.svg`, `pencil.svg`, `chest.svg` (for a prize; not used yet).
+- Every category and group has a flat SVG icon in `icons/categories/`, chosen one by one
+  with the owner (2026-12-17); alternatives stay in the folder with a suffix
+  (`ancient-colosseum.svg` …). In `data/categories.js` `icon` is the SVG (shown in the
+  game) and `logo` the old large painted PNG, kept (owner, 2026-12-17).
+- The 10 floor characters have flat SVG heads in `icons/characters/NN.svg`, field `icon`
+  in `data/levels.js` (owner, 2026-12-17): no scarves; the octopus has a moustache and
+  beard and no mouth. Shown next to the levels in the stats (owner, 2026-12-17).
 
 ## Question screen top row
 
@@ -222,11 +285,12 @@ Two bar modes (2026-12-17):
 ## Shop
 
 - There will be a shop card where the player buys consumables (abilities such as
-  `half`, `time`, `swap`, `torch`) for gold. (2026-12-16)
+  `half`, `time`, `swap`) for gold. (2026-12-16)
 - The shop mechanic must exist; where it sits is to be found by trying. (2026-12-16)
 
 ## Consumables
 
+- The torch (lifted the strongest debuff) was removed: not interesting (owner, 2026-12-17).
 - 4 active consumables, in the slots where the hint buttons are now. Dice is one of them;
   the other three are not chosen yet. (2026-12-16)
 
@@ -261,13 +325,13 @@ Two bar modes (2026-12-17):
 - Built 2026-12-17 (first version), question kind `compare`; for now the second question
   of floor 1 is always the mini-game (owner). My own choices, not discussed: the left
   picture goes with the top button; the usual timer runs; 50/50 is inactive (two
-  options), +time, the dice (a new pair) and the torch work; after the answer each picture
+  options), +time and the dice (a new pair) work; after the answer each picture
   shows its event's year in a green or red pill at the bottom, over the picture (the
   year must not be added to the button: it made the layout jump; owner, 2026-12-17); right and wrong count like a question (gold, a heart), but the
   mini-game is not in the question stats. Pairs: the gap window of the first event's era
   (after 1900: 1–15 years, 1700–1900: 3–40, before: 20–300), from different topics where
   possible, never the same year, no event twice in a run; `knownBy` is not used yet.
-  Its floor-bar icon is ⏳ (owner, 2026-12-17), shown in the extended bar.
+  Its floor-bar icon is the scales (owner, 2026-12-17; ⏳ before), shown in the extended bar.
 - Interest comes from a non-obvious answer, not the topic: events close in time from
   different areas, or a counter-intuitive order (fax before the telephone). Comparing
   the invention of cinema with the fall of Rome is boring. (2026-12-16)
@@ -294,7 +358,7 @@ Two bar modes (2026-12-17):
   assortment (fixed or random)? Can it sell buffs too?
 - Active consumables: which three join the dice? Likely a bomb that does 50/50 (the
   current `half`) (2026-12-16, not final). For the other two even the mechanics are open
-  (candidates: the current `time`, `torch`; a picture hint; an "audience poll"; a
+  (candidates: the current `time`; a picture hint; an "audience poll"; a
   "topic" consumable that starts a topic train on demand, idea of 2026-12-16). Questions
   follow each other with no pause, so the topic consumable would be used during a
   question and replace it, like the dice; the topic choice comes before the new question

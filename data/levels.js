@@ -6,6 +6,7 @@
 //   the exact number and where the events go are random for each run (see makeFloorLayout in script.js).
 // image: the default portrait; after an answer it turns to *_win (right) or *_lose (wrong)
 //   until the next question. moods lists extra variants for a mood (one is picked at random).
+// icon: the character's small flat SVG head (icons/characters/NN.svg), shown in the stats.
 // Greetings and farewells are story scenes: see data/scenes.js.
 // phrases: in-game lines — ask (new question), correct / wrong (player's answer), timeout.
 const LEVELS = [
@@ -17,6 +18,7 @@ const LEVELS = [
     knownBy: 99,
     questions: [4, 6],
     image: 'characters/01_default.png',
+    icon: 'icons/characters/01.svg',
     phrases: {
       ask: ['Гав! Вопрос!', 'Апорт! То есть… отвечай!', 'Я забыл ответ. А ты?', 'Гав-гав! Ну?'],
       correct: ['Гав! Молодец!', 'Ура! А что мы делаем?', 'Хвост сам виляет!', 'Хороший человек!'],
@@ -32,6 +34,7 @@ const LEVELS = [
     knownBy: 90,
     questions: [6, 8],
     image: 'characters/02_default.png',
+    icon: 'icons/characters/02.svg',
     phrases: {
       ask: ['Ух ты, новая печать!', 'А эту как снимать?', 'Я бы ни за что не догадался. А ты?', 'Покажи, как ты это делаешь!'],
       correct: ['Ва-а-ау! Откуда ты знаешь?!', 'Ты самый лучший скаут!', 'Я тоже так хочу научиться!', 'Ух ты! Печать треснула!'],
@@ -47,6 +50,7 @@ const LEVELS = [
     knownBy: 80,
     questions: [8, 12],
     image: 'characters/03_default.png',
+    icon: 'icons/characters/03.svg',
     phrases: {
       ask: ['Так, сейчас… где-то тут было…', 'Это есть в конспекте! Кажется.', 'Ой, а это я не дописала…', 'Вы знаете? Я — почти.'],
       correct: ['Ой, правильно! Записываю!', 'Ура! То есть… кхм, верно.', 'Я так и думала! Почти.', 'Пять! Ой, это же не экзамен…'],
@@ -62,6 +66,7 @@ const LEVELS = [
     knownBy: 65,
     questions: [8, 12],
     image: 'characters/04_default.png',
+    icon: 'icons/characters/04.svg',
     phrases: {
       ask: ['Ух, интересная! Как думаешь?', 'Копаем глубже!', 'Вот это задачка! Давай!', 'А если вот так зайти?'],
       correct: ['Да-а-а! Докопались!', 'Вот это я понимаю!', 'Обожаю, когда получается!', 'Ещё! Давай ещё!'],
@@ -77,6 +82,7 @@ const LEVELS = [
     knownBy: 50,
     questions: [8, 12],
     image: 'characters/05_default.png',
+    icon: 'icons/characters/05.svg',
     phrases: {
       ask: ['Ну-ка, удиви меня.', 'Эта с подвохом, дорогуша.', 'Покажи, какой ты умный.', 'Я смотрю, дорогуша.'],
       correct: ['Мм, а ты интересный.', 'Неплохо, дорогуша. Очень неплохо.', 'Умеешь произвести впечатление.', 'Ловко. Мне нравится.'],
@@ -92,6 +98,7 @@ const LEVELS = [
     knownBy: 35,
     questions: [8, 12],
     image: 'characters/06_default.png',
+    icon: 'icons/characters/06.svg',
     phrases: {
       ask: ['Так, напарник, следующая.', 'Что думаешь? Я пока в тупике.', 'Держим темп, напарник.', 'Ну-ка, разберём эту.'],
       correct: ['Норм поработали!', 'Вот это командная работа.', 'Чётко, напарник.', 'Есть! Идём дальше.'],
@@ -107,6 +114,7 @@ const LEVELS = [
     knownBy: 25,
     questions: [8, 12],
     image: 'characters/07_default.png',
+    icon: 'icons/characters/07.svg',
     phrases: {
       ask: ['Следующая печать.', 'Сосредоточься.', 'Докладывай.', 'Работаем.'],
       correct: ['Принято.', 'Чисто.', 'Хорошо. Дальше.', 'Печать поддаётся.'],
@@ -122,6 +130,7 @@ const LEVELS = [
     knownBy: 15,
     questions: [7, 10],
     image: 'characters/08_default.png',
+    icon: 'icons/characters/08.svg',
     phrases: {
       ask: ['Внимательно, пожалуйста.', 'Не торопитесь. Думайте.', 'Следующий вопрос.', 'Соберитесь, это важно.'],
       correct: ['Верно. Хорошая работа.', 'Отлично. Продолжайте.', 'Именно так.', 'Я знала, что вы справитесь.'],
@@ -137,6 +146,7 @@ const LEVELS = [
     knownBy: 5,
     questions: [7, 10],
     image: 'characters/09_default.png',
+    icon: 'icons/characters/09.svg',
     phrases: {
       ask: ['Не спеши, друг мой.', 'Ты знаешь больше, чем думаешь.', 'Прислушайся к себе.', 'Эта печать стара, как море.'],
       correct: ['Я горжусь тобой.', 'Вот видишь. Ты сильнее, чем думаешь.', 'Хорошо, друг мой. Очень хорошо.', 'Печать дрогнула. Молодец.'],
@@ -152,6 +162,7 @@ const LEVELS = [
     knownBy: 1,
     questions: [7, 10],
     image: 'characters/10_default.png',
+    icon: 'icons/characters/10.svg',
     moods: { win: ['characters/10_win.png', 'characters/10_win2.png'] },
     phrases: {
       ask: ['Ответь, если посмеешь.', 'Этого не знает никто, кроме меня.', 'Узри своё бессилие.', 'Шар шепчет мне: ты ошибёшься.'],

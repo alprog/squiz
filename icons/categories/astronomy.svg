@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- Astronomy: a ringed planet and a star -->
+  <defs>
+    <clipPath id="front"><rect x="0" y="19" width="36" height="17"/></clipPath>
+  </defs>
+  <g transform="rotate(-20 18 19)">
+    <ellipse cx="18" cy="19" rx="16" ry="4.8" fill="none" stroke="#C98A1B" stroke-width="2.4"/>
+    <circle cx="18" cy="19" r="9.5" fill="#F4B42F"/>
+    <path d="M10.5 15h15M10 23h16" stroke="#E0951A" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="18" cy="19" rx="16" ry="4.8" fill="none" stroke="#C98A1B" stroke-width="2.4" clip-path="url(#front)"/>
+  </g>
+  <path d="M6.5 2.5l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#FFE07A"/>
+</svg>

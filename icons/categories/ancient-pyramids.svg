@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- Ancient world: the pyramids and the sun -->
+  <circle cx="28" cy="8" r="4.5" fill="#FF9A3C"/>
+  <path d="M25 15l10 16H15z" fill="#C98A1B"/>
+  <path d="M25 15l10 16h-6z" fill="#A86F12"/>
+  <path d="M13 6l13 25H0z" fill="#F4B42F"/>
+  <path d="M13 6l13 25h-8z" fill="#E0951A"/>
+  <rect x="0" y="30.5" width="36" height="3" rx="1.5" fill="#E0B880"/>
+</svg>

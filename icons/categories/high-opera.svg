@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- High culture: opera glasses with a handle -->
+  <path d="M18 20L25 34" stroke="#C98A1B" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="5" y="8" width="11" height="13" rx="2" fill="#E8505B"/>
+  <rect x="20" y="8" width="11" height="13" rx="2" fill="#E8505B"/>
+  <rect x="14" y="10" width="8" height="5" fill="#C98A1B"/>
+  <ellipse cx="10.5" cy="8" rx="5.5" ry="1.8" fill="#F4B42F"/>
+  <ellipse cx="25.5" cy="8" rx="5.5" ry="1.8" fill="#F4B42F"/>
+  <circle cx="10.5" cy="24" r="5.5" fill="#F4B42F"/>
+  <circle cx="25.5" cy="24" r="5.5" fill="#F4B42F"/>
+  <circle cx="10.5" cy="24" r="3.8" fill="#5DADEC"/>
+  <circle cx="25.5" cy="24" r="3.8" fill="#5DADEC"/>
+  <path d="M8.5 22.5a2.5 2.5 0 0 1 2.5-1.5M23.5 22.5a2.5 2.5 0 0 1 2.5-1.5" stroke="#E8F4FC" stroke-width="1" fill="none"/>
+</svg>

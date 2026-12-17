@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- Holidays and traditions: a festive cake with candles -->
+  <rect x="5" y="18" width="26" height="13" rx="2" fill="#F06A8A"/>
+  <path d="M5 21c2.2 0 2.2 2.5 4.3 2.5S11.6 21 13.7 21s2.2 2.5 4.3 2.5 2.2-2.5 4.3-2.5 2.2 2.5 4.3 2.5S28.8 21 31 21v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z" fill="#FBF6EC"/>
+  <rect x="3" y="30" width="30" height="3" rx="1.5" fill="#DCE3EB"/>
+  <rect x="10.5" y="10" width="2.4" height="8" fill="#5DADEC"/>
+  <rect x="16.8" y="10" width="2.4" height="8" fill="#4CC38A"/>
+  <rect x="23.1" y="10" width="2.4" height="8" fill="#F4B42F"/>
+  <path d="M11.7 4.5c1.6 1.6 1.8 3 .9 3.8s-2.7.2-2.3-1.2c.2-.8.7-1.5 1.4-2.6zM18 4.5c1.6 1.6 1.8 3 .9 3.8s-2.7.2-2.3-1.2c.2-.8.7-1.5 1.4-2.6zM24.3 4.5c1.6 1.6 1.8 3 .9 3.8s-2.7.2-2.3-1.2c.2-.8.7-1.5 1.4-2.6z" fill="#FF9A3C"/>
+</svg>

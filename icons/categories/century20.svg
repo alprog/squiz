@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- 20th century: monumental gold digits 20 with searchlights -->
+  <g fill="#CFE8FA" opacity="0.4">
+    <path d="M9 30L1 1h5z"/><path d="M27 30L35 1h-5z"/><path d="M15 30L11 1h3z"/><path d="M21 30L25 1h-3z"/>
+  </g>
+  <g transform="translate(8.67 9.20) scale(1.35)" fill="#9C6312" fill-rule="evenodd"><path transform="translate(0 0)" d="M0 0H7V6H2V9H7V11H0V5H5V2H0Z"/><path transform="translate(8.6 0)" d="M0 0H7V11H0ZM2 2V9H5V2Z"/></g>
+  <g transform="translate(7.47 8.00) scale(1.35)" fill="#F4B42F" fill-rule="evenodd"><path transform="translate(0 0)" d="M0 0H7V6H2V9H7V11H0V5H5V2H0Z"/><path transform="translate(8.6 0)" d="M0 0H7V11H0ZM2 2V9H5V2Z"/></g>
+  <path d="M4 25h28l-2 4H6z" fill="#C98A1B"/>
+  <rect x="2" y="29" width="32" height="4" rx="1" fill="#9C6312"/>
+</svg>
