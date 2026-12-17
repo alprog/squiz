@@ -26,7 +26,7 @@
   --era: #c98a55; /* era and place trains */
   --layer: #b48cff; /* culture layer and world trains */
   --gap: 0.5rem;
-  --strip: 12px; /* height of the .status-strip on the top edge */
+  --strip: 3px; /* height of the .status-strip on the top edge (TEST: 3px red, was 12px black) */
   --keeper: clamp(88px, 13vh, 116px); /* height of the game's top row with the floor keeper */
 }
 
@@ -60,7 +60,7 @@ html {
   max-width: 480px;
   height: var(--strip);
   margin: 0 auto;
-  background-color: #000;
+  background-color: #f00; /* TEST: red to see how it meets the clock bar; was #000 */
   /* No pointer-events: none: iOS finds the strip by hit-testing the top edge */
 }
 
@@ -115,11 +115,11 @@ button {
   text-align: center;
 }
 
-/* Version in the bottom right corner of the menu; out of the flow, so the layout does not move */
+/* Version in the top right corner of the menu; out of the flow, so the layout does not move */
 .version {
   position: absolute;
+  top: 0.375rem;
   right: 0.75rem;
-  bottom: calc(0.375rem + env(safe-area-inset-bottom));
   font-size: 0.75rem;
   color: var(--muted);
   opacity: 0.7;
