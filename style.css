@@ -231,6 +231,77 @@ button {
   margin-top: auto;
 }
 
+/* New character: the four avatars in a row, then the name field and «Создать» */
+.create-screen {
+  align-items: center;
+  gap: 1.25rem;
+  padding-top: 1.5rem;
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  background: var(--surface);
+  text-align: center;
+}
+
+.create-title {
+  margin: 0;
+  color: var(--gold);
+}
+
+.create-avatars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  width: 100%;
+}
+
+/* The sprites' own cream behind them, as on the hero card */
+.create-avatar {
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  background: #fdf0e0;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.create-avatar img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+}
+
+.create-avatar.chosen {
+  border-color: var(--gold);
+}
+
+.create-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.create-form[hidden] {
+  display: none;
+}
+
+.create-name {
+  min-height: 3rem;
+  padding: 0.5rem 0.625rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.125rem; /* at least 16px, or iOS zooms in on focus */
+  text-align: center;
+}
+
+.create-name:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
 /* Talk: the floor's character is shown large before the fight, lit by a warm glow */
 .talk-screen {
   align-items: center;

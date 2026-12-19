@@ -314,11 +314,17 @@ Draft conclusions (not agreed):
 - **Hero screen** (owner, 2026-12-19; `hero-screen`): «Играть» in the menu opens it; it
   shows the character, the name, the level, an XP bar with «XP in this level / XP to the
   next» and the button «Начать забег» (and «В меню», my choice). A profile has a
-  `character` (billy, johny, rita, sara); there is no way to choose it yet, so every
-  profile is billy for now (my choice). Layout from the owner's mockup (2026-12-19): the
+  `character` (billy, johny, rita, sara), chosen on the new-character screen; «Игрок» made
+  from the old stats is billy (my choice). Layout from the owner's mockup (2026-12-19): the
   portrait on a cream card on the left, about 60% of the screen tall; the name, level and
   XP on the right; the buttons at the bottom. The card is half the width, a little wider
   for a wide sprite (level 10), so every stage is drawn at the same scale (my choice). «Заново» after a run and the debug start skip the screen.
+- **New character** (owner, 2026-12-19; `create-screen`): with no profile the menu has only
+  «Новая игра» (no record, no «Играть»). It opens the new-character screen: the four
+  avatars in a row (their level 1 pictures); choosing one shows the name field. «Создать»
+  (active once a name is typed; up to 20 letters, my choice) makes the profile and opens the
+  hero screen (my choice). Without a saved profile the old stats and record still become
+  «Игрок»; with none of them there is no profile.
 - **XP besides gold** (owner, 2026-12-19): a right answer gives exactly as much XP as gold
   (owner, 2026-12-19).
   Gold is spent in the shop during the run; XP stays between runs (for the permanent

@@ -62,7 +62,13 @@ const el = {
     stats: document.getElementById('stats-screen'),
     settings: document.getElementById('settings-screen'),
     hero: document.getElementById('hero-screen'),
+    create: document.getElementById('create-screen'),
   },
+  newGame: document.getElementById('new-game'),
+  createAvatars: document.getElementById('create-avatars'),
+  createForm: document.getElementById('create-form'),
+  createName: document.getElementById('create-name'),
+  createDone: document.getElementById('create-done'),
   heroPortrait: document.getElementById('hero-portrait'),
   heroName: document.getElementById('hero-name'),
   heroLevel: document.getElementById('hero-level'),
@@ -70,14 +76,12 @@ const el = {
   heroXpText: document.getElementById('hero-xp-text'),
   heroStart: document.getElementById('hero-start'),
   heroBack: document.getElementById('hero-back'),
-  openSettings: document.getElementById('open-settings'),
   settingsBack: document.getElementById('settings-back'),
   settingBar: document.getElementById('setting-bar'),
   settingPanel: document.getElementById('setting-panel'),
   topPanel: document.getElementById('top-panel'),
   exit: document.getElementById('exit'),
   shields: document.getElementById('shields'),
-  openStats: document.getElementById('open-stats'),
   statsBody: document.getElementById('stats-body'),
   statsBack: document.getElementById('stats-back'),
   statsReset: document.getElementById('stats-reset'),
@@ -410,8 +414,9 @@ function renderEffects() {
 //   lives, abilities: the hearts and hints a run starts with (they grow with the level),
 //   stats: see Stats below,
 //   record: the best run, { gold, floor, won }, or null }.
-// The first profile is made from the stats and record kept before profiles (STATS_KEY,
-// RECORD_KEY); those old keys are left as they were.
+// With no profile saved, the first one is made from the stats and record kept before
+// profiles (STATS_KEY, RECORD_KEY), if there are any; those old keys are left as they were.
+// Otherwise there is no profile (current: null) until the player makes one (owner, 2026-12-19).
 
 // XP to reach level 2 and level 3 (owner, 2026-12-19, the run model on floors.html).
 const LEVEL_XP = [500, 3000];
@@ -471,9 +476,12 @@ function loadProfiles() {
     if (!saved.list.some((profile) => profile.id === saved.current)) saved.current = saved.list[0].id;
     return saved;
   }
+  const oldStats = readJson(STATS_KEY);
+  const oldRecord = readJson(RECORD_KEY);
+  if (!oldStats && !oldRecord) return { current: null, list: [] };
   const first = newProfile('Игрок');
-  first.stats = { ...newStats(), ...readJson(STATS_KEY) };
-  first.record = readJson(RECORD_KEY);
+  first.stats = { ...newStats(), ...oldStats };
+  first.record = oldRecord;
   return { current: first.id, list: [first] };
 }
 
@@ -488,8 +496,19 @@ function saveProfiles() {
   }
 }
 
+// null while there is no profile.
 function currentProfile() {
-  return profiles.list.find((profile) => profile.id === profiles.current);
+  return profiles.list.find((profile) => profile.id === profiles.current) ?? null;
+}
+
+// Makes a profile and makes it the current one.
+function addProfile(name, character) {
+  const profile = newProfile(name, character);
+  profiles.list.push(profile);
+  profiles.current = profile.id;
+  stats = profile.stats;
+  saveProfiles();
+  return profile;
 }
 
 // XP needed to go from level − 1 to level.
@@ -543,7 +562,7 @@ function saveRecord(run) {
 //   categories: { [category or group id]: [asked, correct] },
 //   maxFloor, seenScenes }.
 
-let stats = currentProfile().stats;
+let stats = currentProfile()?.stats ?? newStats();
 
 // Forgets the current profile's stats and record (its level, XP, hearts and hints stay).
 function resetProgress() {
@@ -612,10 +631,49 @@ function leaveRound() {
   current = null;
 }
 
+// With no profile the menu has only «Новая игра».
 function showMenu() {
   leaveRound();
-  el.record.textContent = describeRecord(loadRecord());
+  const hasProfile = Boolean(currentProfile());
+  el.record.parentElement.hidden = !hasProfile;
+  el.play.hidden = !hasProfile;
+  el.newGame.hidden = hasProfile;
+  if (hasProfile) el.record.textContent = describeRecord(loadRecord());
   showScreen('menu');
+}
+
+// ---------- New character ----------
+// The four avatars in a row (their level 1 pictures); choosing one shows the name field.
+
+let chosenCharacter = null;
+
+function showCreate() {
+  chosenCharacter = null;
+  el.createAvatars.replaceChildren(...CHARACTERS.map((character) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'create-avatar';
+    button.dataset.character = character;
+    const img = document.createElement('img');
+    img.src = portraitSrc({ character, level: 1 });
+    img.alt = '';
+    button.append(img);
+    button.addEventListener('click', () => chooseCharacter(character));
+    return button;
+  }));
+  el.createForm.hidden = true;
+  el.createName.value = '';
+  el.createDone.disabled = true;
+  showScreen('create');
+}
+
+function chooseCharacter(character) {
+  chosenCharacter = character;
+  for (const button of el.createAvatars.children) {
+    button.classList.toggle('chosen', button.dataset.character === character);
+  }
+  el.createForm.hidden = false;
+  el.createName.focus();
 }
 
 // ---------- Hero screen ----------
@@ -1846,6 +1904,17 @@ for (const button of el.abilities) {
 }
 
 el.play.addEventListener('click', showHero);
+el.newGame.addEventListener('click', showCreate);
+el.createName.addEventListener('input', () => {
+  el.createDone.disabled = !el.createName.value.trim();
+});
+el.createForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const name = el.createName.value.trim();
+  if (!name || !chosenCharacter) return;
+  addProfile(name, chosenCharacter);
+  showHero();
+});
 el.heroStart.addEventListener('click', () => startRun());
 el.heroBack.addEventListener('click', showMenu);
 
@@ -1856,8 +1925,6 @@ if (DEBUG) {
   el.debugStart.addEventListener('click', () => startRun(Number(el.debugFloor.value)));
   el.debug.hidden = false;
 }
-el.openStats.addEventListener('click', showStats);
-el.openSettings.addEventListener('click', showSettings);
 el.settingsBack.addEventListener('click', showMenu);
 el.settingBar.addEventListener('click', (event) => {
   const button = event.target.closest('button');
