@@ -325,11 +325,13 @@ Draft conclusions (not agreed):
   XP up to the next level, with its heart and hints (owner, 2026-12-19); always shown (my
   choice).
   Also on the hero screen (owner, 2026-12-19): the rank by level, in one line with the level
-  («Уровень 1 · Новичок», owner, 2026-12-19), the hearts
+  («Уровень 1 · Новичок», owner, 2026-12-19; the rank in orange), the hearts
   and the hints a run starts with (each hint's icon and count, dim at 0), the number of runs
-  and the best floor reached (`maxFloor`, «—» before the first). Ranks, my words: Новичок,
-  Ученик, Следопыт, Знаток, Эрудит, Мудрец, Магистр, Профессор, Академик, Легенда (level 10
-  and on; `HERO_TITLES`). Look (owner asked for a glow, 2026-12-19; the rest my
+  and the best floor reached (`maxFloor`, «—» before the first). Ranks (owner, 2026-12-19; my
+  first list, Новичок … Легенда, replaced): Новичок, Ученик, Любитель, Бывалый, Знаток,
+  Эрудит, Эксперт, Ветеран, Мастер, Магистр (level 10 and on; `HERO_TITLES`). Ветеран was
+  my pick for the tenth (owner agreed): levels come from runs, and it is about long play,
+  next to Эксперт and Мастер, which are about skill. Look (owner asked for a glow, 2026-12-19; the rest my
   choice): a warm glow behind the character (inside the portrait's box, so it never
   reaches the iOS panel); the hearts and hints on a tile (its label «В забег» removed,
   owner, 2026-12-19); runs and the best floor

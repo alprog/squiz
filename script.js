@@ -448,10 +448,10 @@ const LATE_LEVEL_HINTS = ['swap', 'shield', 'half', 'time'];
 // level 10 and above share the last one (owner, 2026-12-19).
 const CHARACTERS = ['billy', 'johny', 'rita', 'sara'];
 const PORTRAIT_STAGES = 10;
-// The rank shown under the name on the hero screen, by level; the last one from there on
-// (my choice of words, 2026-12-19).
-const HERO_TITLES = ['Новичок', 'Ученик', 'Следопыт', 'Знаток', 'Эрудит', 'Мудрец', 'Магистр',
-  'Профессор', 'Академик', 'Легенда'];
+// The rank in the level line on the hero screen, by level; the last one from there on
+// (owner, 2026-12-19).
+const HERO_TITLES = ['Новичок', 'Ученик', 'Любитель', 'Бывалый', 'Знаток', 'Эрудит', 'Эксперт',
+  'Ветеран', 'Мастер', 'Магистр'];
 // The hints on the hero screen, in the game's order.
 const HERO_HINTS = [['half', 'icons/bomb.svg'], ['time', 'icons/hourglass.svg'],
   ['swap', 'icons/dice.svg'], ['shield', 'icons/shield.svg']];
@@ -795,7 +795,10 @@ function showHero() {
   el.heroPortrait.alt = profile.name;
   el.heroName.textContent = profile.name;
   const title = HERO_TITLES[Math.min(profile.level, HERO_TITLES.length) - 1];
-  el.heroLevel.textContent = `Уровень ${profile.level} · ${title}`;
+  const rank = document.createElement('span');
+  rank.className = 'hero-rank';
+  rank.textContent = title;
+  el.heroLevel.replaceChildren(`Уровень ${profile.level} · `, rank);
   el.heroXpFill.style.width = `${Math.min(100, (have / need) * 100)}%`;
   el.heroXpText.textContent = `${have} / ${need} XP`;
   el.heroLives.textContent = `❤️ ${profile.lives}`;

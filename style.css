@@ -346,6 +346,12 @@ button {
   color: var(--muted);
 }
 
+/* The rank in the level line, orange as when it had its own line */
+.hero-rank {
+  font-weight: 600;
+  color: var(--accent);
+}
+
 /* What a run starts with, on a dark tile */
 .hero-kit {
   width: 100%;
