@@ -24,7 +24,8 @@ const TIMER_COLOURS = [
 const HOURGLASS_TIME_MS = 20000;
 const NEXT_DELAY_CORRECT_MS = 1200;
 const NEXT_DELAY_WRONG_MS = 2200;
-const START_ABILITIES = { half: 2, time: 1, swap: 1, shield: 1 };
+// «Начальный уровень» (owner, 2026-12-19): 3 hearts and one of each hint.
+const START_ABILITIES = { half: 1, time: 1, swap: 1, shield: 1 };
 const RECORD_KEY = 'squiz.record';
 const STATS_KEY = 'squiz.stats';
 const SETTINGS_KEY = 'squiz.settings';
@@ -112,6 +113,7 @@ const el = {
   typedInput: document.getElementById('typed-input'),
   typedSend: document.getElementById('typed-send'),
   abilities: document.querySelectorAll('.ability'),
+  abilityPanel: document.querySelector('#game-screen .abilities'),
   effects: document.querySelectorAll('.effects'),
   gameOver: document.getElementById('game-over'),
   gameOverText: document.getElementById('game-over-text'),
@@ -1086,12 +1088,25 @@ function say(kind) {
   el.enemySpeech.classList.add('pop');
 }
 
+// The hint panels are hidden until the run's first hint (none at the start: hidden; the
+// first one bought: shown), then stay even with no hints left (owner, 2026-12-19).
+function updateHintPanels() {
+  if (Object.values(state.abilities).some((count) => count > 0)) state.hadHints = true;
+  el.abilityPanel.classList.toggle('unseen', !state.hadHints);
+  el.shopAbilities.classList.toggle('unseen', !state.hadHints);
+}
+
 function renderAbilities() {
+  updateHintPanels();
   for (const button of el.abilities) {
     const name = button.dataset.ability;
     const count = state.abilities[name];
     // The number of charges is shown only when there are several.
     button.querySelector('.ability-count').textContent = count > 1 ? count : '';
+    // No charges left: an empty slot, without the icon (owner, 2026-12-19); a raised shield
+    // keeps its icon until it is used or the question ends.
+    const raised = name === 'shield' && Boolean(current?.shielded) && !current.answered;
+    button.querySelector('.ability-icon').hidden = count === 0 && !raised;
     // A typed answer has no options to halve and no timer to extend; the mini-game's two
     // options cannot be halved, and a shield there would make the second try a sure win.
     const useless = (current?.kind === 'typed' && (name === 'half' || name === 'time'))
@@ -1146,6 +1161,7 @@ function startRun(floor = 1) {
     abilities: { ...START_ABILITIES },
     effects: [],
     eventCount: 0,
+    hadHints: false, // the hint panels show from the first hint of the run on
     eventBag: [], // kinds of the events still to come in the current bag
     lastKinds: [], // kinds of the events laid out so far
     lengthDebt: 0, // how many questions the floors so far were longer than their average
@@ -1435,16 +1451,20 @@ function showShop(done) {
 
 // The hints the player holds, in the order of the game's hint panel, with their counts.
 function renderShopAbilities() {
+  updateHintPanels();
   el.shopAbilities.replaceChildren(...[...el.abilities].map((button) => {
     const count = state.abilities[button.dataset.ability] ?? 0;
     const item = document.createElement('span');
     item.className = `ability${count ? '' : ' none'}`;
     item.title = button.title;
-    const icon = button.querySelector('.ability-icon').cloneNode();
-    const number = document.createElement('span');
-    number.className = 'ability-count';
-    number.textContent = count;
-    item.append(icon, number);
+    if (count) {
+      const icon = button.querySelector('.ability-icon').cloneNode();
+      icon.hidden = false;
+      const number = document.createElement('span');
+      number.className = 'ability-count';
+      number.textContent = count;
+      item.append(icon, number);
+    }
     return item;
   }));
 }

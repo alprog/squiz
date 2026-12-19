@@ -1053,7 +1053,8 @@ button {
   gap: var(--gap);
 }
 
-.abilities[hidden] {
+.abilities[hidden],
+.abilities.unseen {
   display: none;
 }
 

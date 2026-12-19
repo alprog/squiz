@@ -266,11 +266,35 @@ Draft conclusions (not agreed):
 
 ## Run
 
+- **Run model approved** (owner, 2026-12-19), simulated on `floors.html` (200 players, the
+  defaults there):
+  - each floor has an error budget (expected errors): 1.2, 1.5, 1.8, 2.1, 2.4, 2.8, 3.2,
+    3.6, 4, 4.4; 27 in all;
+  - start: 3 hearts and one of each hint (4.29 hearts);
+  - gold for a right answer = 0.35 × the question's price × 1000 (35 × the floor's budget:
+    42 on floor 1 … 154 on floor 10; ~370 … ~860 a floor); between floors gold buys hearts
+    (1000 = 1 heart); XP = gold;
+  - player levels: each gives +1 heart and +1 hint; level n costs 12 000 × n XP (total
+    12 000, 36 000, 72 000, 120 000, 180 000, 252 000, 336 000 …);
+  - result (median player): floors 1–5 cleared within 4 runs, floor 6 on run 9, 7 on 19,
+    8 on 38, 9 on 64, the win on run ~104 at level 7 (13.5 hearts at the start).
+  Simplified: a question is wrong with chance budget / 10; hints count as hearts by their
+  value; gold buys fractional hearts.
+
 - **A run starts with 1 heart and no hints** (owner, 2026-12-19, for the new run generator).
   The permanent upgrades up to 3 hearts and 1 of each hint are very cheap, so a player gets
-  them after the first runs (owner, 2026-12-19); upgrades past that cost more. In code it is
-  still 3 hearts and hints 2 / 1 / 1 (`START_LIVES`, `START_ABILITIES`).
-- **XP besides gold** (owner, 2026-12-19): a right answer gives XP by the same model as gold.
+  them after the first runs (owner, 2026-12-19); upgrades past that cost more.
+- **«Начальный уровень»** (term, owner, 2026-12-19): 3 hearts and one of each hint (the
+  bomb, the hourglass, the dice, the shield). The game starts a run with it for now
+  (`START_LIVES`, `START_ABILITIES`; the bomb was 2 before).
+- **Permanent progress: player levels with a choice** (owner, 2026-12-19): XP raises the
+  player's level between runs; each level offers 2–3 cards (+1 heart, +1 of a hint at the
+  start) and the player takes one. Picked over a pure XP shop (no second currency, a visible
+  level, a known pace) and over automatic rewards (no choice). Rough pace (my feel): the
+  starting level (3 hearts, one of each hint) after ~10 runs, a level every ~5 runs in the
+  middle and ~7 late; after ~100 runs about 10 hearts and 3 of each hint, enough to win.
+- **XP besides gold** (owner, 2026-12-19): a right answer gives exactly as much XP as gold
+  (owner, 2026-12-19).
   Gold is spent in the shop during the run; XP stays between runs (for the permanent
   upgrades, my reading). The gold model itself is not decided yet.
 
@@ -559,6 +583,10 @@ Two bar modes (2026-12-17):
 - 4 active consumables, in the slots where the hint buttons are now. Dice is one of them;
   the other three are not chosen yet. (2026-12-16)
 
+- The hint panel (in the game and in the shop) is hidden while the run has had no hints;
+  it shows from the first hint bought and stays when they run out; a hint with 0 charges
+  is an empty slot without its icon (a raised shield keeps it until used) (owner,
+  2026-12-19).
 - Hint buttons have flat colour icons, in the style of the bar's scales and pencil
   (owner, 2026-12-17): the dice for `swap`, a bomb for `half` (50/50), an hourglass for
   `time`. Files in `icons/` (`dice.svg`, `bomb.svg`, `hourglass.svg`), loaded as images
