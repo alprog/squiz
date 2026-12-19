@@ -342,12 +342,6 @@ button {
   overflow-wrap: anywhere;
 }
 
-.hero-title {
-  margin-top: -0.5rem;
-  font-weight: 600;
-  color: var(--accent);
-}
-
 .hero-level {
   color: var(--muted);
 }
@@ -363,14 +357,6 @@ button {
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--panel);
-}
-
-.hero-kit-label {
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
 }
 
 .hero-lives {

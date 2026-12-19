@@ -324,13 +324,15 @@ Draft conclusions (not agreed):
   2026-12-19; at the top before). A cheat button «Чит +1» in the top-left corner gives the
   XP up to the next level, with its heart and hints (owner, 2026-12-19); always shown (my
   choice).
-  Also on the hero screen (owner, 2026-12-19): the rank by level under the name, the hearts
+  Also on the hero screen (owner, 2026-12-19): the rank by level, in one line with the level
+  («Уровень 1 · Новичок», owner, 2026-12-19), the hearts
   and the hints a run starts with (each hint's icon and count, dim at 0), the number of runs
   and the best floor reached (`maxFloor`, «—» before the first). Ranks, my words: Новичок,
   Ученик, Следопыт, Знаток, Эрудит, Мудрец, Магистр, Профессор, Академик, Легенда (level 10
   and on; `HERO_TITLES`). Look (owner asked for a glow, 2026-12-19; the rest my
   choice): a warm glow behind the character (inside the portrait's box, so it never
-  reaches the iOS panel); the hearts and hints on a tile «В забег»; runs and the best floor
+  reaches the iOS panel); the hearts and hints on a tile (its label «В забег» removed,
+  owner, 2026-12-19); runs and the best floor
   as two tiles like the stats screen's. «Заново» after a run and the debug start skip the screen.
   «Статистика» left of «В меню» opens the profile's stats (owner, 2026-12-19); the stats
   screen's button is «Назад» and returns to the hero screen (my choice; «В меню» before).
@@ -346,7 +348,10 @@ Draft conclusions (not agreed):
   (`isnet-general-use`, alpha matting), no shadow (owner); leftover cream pockets between
   arms and legs were cleaned by hand. The drawing is moved to the centre of its picture, up and
   down and left and right (owner, 2026-12-19): a small child was at the bottom with empty
-  space above, so the characters sat at different heights on the hero screen. The hero card and the avatar tiles have no cream
+  space above, so the characters sat at different heights on the hero screen.
+  Billy's levels 1–6 are scaled up a little (×1.08 at level 1 down to ×1.01 at level 6;
+  owner, 2026-12-19: he looked too small next to Johny); he stays a little shorter (about
+  15 px of 724). The hero card and the avatar tiles have no cream
   backdrop any more.
 - **XP besides gold** (owner, 2026-12-19): a right answer gives exactly as much XP as gold
   (owner, 2026-12-19).

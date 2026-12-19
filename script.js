@@ -87,7 +87,6 @@ const el = {
   heroBack: document.getElementById('hero-back'),
   heroStats: document.getElementById('hero-stats'),
   heroCheat: document.getElementById('hero-cheat'),
-  heroTitle: document.getElementById('hero-title'),
   heroLives: document.getElementById('hero-lives'),
   heroHints: document.getElementById('hero-hints'),
   heroRuns: document.getElementById('hero-runs'),
@@ -795,10 +794,10 @@ function showHero() {
   el.heroPortrait.src = portraitSrc(profile);
   el.heroPortrait.alt = profile.name;
   el.heroName.textContent = profile.name;
-  el.heroLevel.textContent = `Уровень ${profile.level}`;
+  const title = HERO_TITLES[Math.min(profile.level, HERO_TITLES.length) - 1];
+  el.heroLevel.textContent = `Уровень ${profile.level} · ${title}`;
   el.heroXpFill.style.width = `${Math.min(100, (have / need) * 100)}%`;
   el.heroXpText.textContent = `${have} / ${need} XP`;
-  el.heroTitle.textContent = HERO_TITLES[Math.min(profile.level, HERO_TITLES.length) - 1];
   el.heroLives.textContent = `❤️ ${profile.lives}`;
   el.heroHints.replaceChildren(...HERO_HINTS.map(([name, icon]) => {
     const hint = document.createElement('span');
