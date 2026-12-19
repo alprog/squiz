@@ -117,6 +117,24 @@ Agreed one by one with the owner (2026-12-17).
 
   So the plain table above (pure guessing) is in fact the price of mix 333; with the
   default 321 the real price is about 0.87 of it.
+- **Answer mix table** (owner, 2026-12-19), in `data/answer-mix.js`: levels of the wrong
+  options by the number of options (rows) and the bias (columns −2 нелепые, −1 без хитрых,
+  0 норма, +1 без нелепых, +2 хитрые). Error of one who does not know, by the model above:
+
+  | Options | нелепые | без хитрых | норма | без нелепых | хитрые |
+  |---|---|---|---|---|---|
+  | 2 | `1` 0.12 | `2` 0.38 | `2` 0.38 | `2` 0.38 | `3` 0.50 |
+  | 3 | `11` 0.23 | `12` 0.44 | `13` 0.54 | `23` 0.62 | `33` 0.67 |
+  | 4 | `111` 0.32 | `122` 0.60 | `123` 0.65 | `223` 0.70 | `333` 0.75 |
+  | 5 | `1112` 0.54 | `1222` 0.69 | `1223` 0.72 | `2223` 0.76 | `2333` 0.79 |
+  | 6 | `11122` 0.66 | `11222` 0.71 | `12223` 0.77 | `22333` 0.82 | `22333` 0.82 |
+  | 7 | `111222` 0.73 | `111222` 0.73 | `112233` 0.79 | `222333` 0.84 | `222333` 0.84 |
+  | 8 | `1112223` 0.79 | `1112223` 0.79 | `1122233` 0.82 | `1222333` 0.84 | `1222333` 0.84 |
+
+  Equal cells in a row: that effect changes nothing at that number of options (only 3
+  wrong answers per level). With 7–8 options the whole row spans 0.73–0.84, so the
+  answer-level effects barely matter on top of extra options. The mix 211/332 in the
+  table above is the old one (now 122/223).
 
 ### Debuff "all tricky" by the number of options (DRAFT calculations, 2026-12-18)
 
