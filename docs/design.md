@@ -311,7 +311,7 @@ Draft conclusions (not agreed):
   in turn the dice, the shield, the bomb, the hourglass. A level reached mid-run counts
   from the next run. The stats screen shows the level and XP. The portrait (the character's
   stage in `players/`, one per level, `_10` from level 10 on) matches the level (owner).
-- **Hero screen** (owner, 2026-12-19; `hero-screen`): «Играть» in the menu opens it; it
+- **Hero screen** (owner, 2026-12-19; `hero-screen`): «Продолжить» in the menu (owner, 2026-12-19; «Играть» before) opens it; it
   shows the character, the name, the level, an XP bar with «XP in this level / XP to the
   next» and the button «Начать забег» (and «В меню», my choice). A profile has a
   `character` (billy, johny, rita, sara), chosen on the new-character screen; «Игрок» made
@@ -320,9 +320,9 @@ Draft conclusions (not agreed):
   XP on the right; the buttons at the bottom. The card is half the width, a little wider
   for a wide sprite (level 10), so every stage is drawn at the same scale (my choice). «Заново» after a run and the debug start skip the screen.
 - **New character** (owner, 2026-12-19; `create-screen`): with no profile the menu has only
-  «Новая игра» (no record, no «Играть»). It opens the new-character screen: the four
+  «Новая игра» (no «Продолжить»). It opens the new-character screen: the four
   avatars in a row (their level 1 pictures), each tile as wide as its sprite, no cream
-  left and right (owner, 2026-12-19); choosing one shows the name field. «Создать»
+  left and right (owner, 2026-12-19); choosing one shows the name field, which is not focused (only a tap focuses it) and reads «Введите имя» while empty (owner, 2026-12-19). «Создать»
   (active once a name is typed; up to 20 letters, my choice) makes the profile and opens the
   hero screen (my choice). Without a saved profile the old stats and record still become
   «Игрок»; with none of them there is no profile.
@@ -541,6 +541,22 @@ Two bar modes (2026-12-17):
 - The cover art is shown whole between the title and the controls. The tagline «Десять
   этажей. Десять хранителей. Одна жизнь.» was removed (owner, 2026-12-19). A cover over the
   whole screen was tried the same day and taken back (owner).
+- The record is not shown in the menu (owner, 2026-12-19); the profile still keeps it.
+- With a profile, the character's name and level are written over «Продолжить» (owner,
+  2026-12-19). The cover does not move for it (owner): the text takes no height and sits
+  in the middle of the free space between the picture and the button (owner); with too
+  little space, right above the button, over the picture's bottom edge.
+- **Profiles screen** (owner, 2026-12-19; `profiles-screen`): a ⇄ button right of the name
+  and level in the menu opens it; the name and level stay centred as if it were not there
+  (owner). My choices, not discussed: a row per
+  profile (portrait, name, level), the current one framed in gold; a tap makes it current;
+  «Новый персонаж» opens the new-character screen, which then has «Назад» (not for the
+  very first character). Owner, 2026-12-19: «Новый персонаж» is a plain (secondary) button
+  right under the last character; the main button at the bottom is «Выбрать» (back to the
+  menu with the chosen one; «В меню» before). No renaming yet.
+  Deleting (owner, 2026-12-19): a separate button with a trash icon (`icons/trash.svg`)
+  right of the profile's card (owner), after a confirmation (my choice); if the current profile goes, the first left becomes current; with none left the
+  menu has only «Новая игра».
 
 ## Question screen top row
 

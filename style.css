@@ -128,27 +128,150 @@ button {
   object-fit: contain;
 }
 
-.record {
+/* The profile over «Продолжить»: zero height (the margin takes back the flex gap it adds),
+   the text hangs above, over the space under the cover */
+.menu-profile {
+  position: relative;
+  align-self: stretch;
+  height: 0;
+  margin-bottom: -1rem;
+}
+
+.menu-profile[hidden] {
+  display: none;
+}
+
+.menu-profile-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.25rem;
+}
+
+.menu-profile-name {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: #ffd27a;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* The name and level stay centred as if there were no button; ⇄ hangs right of them */
+.menu-profile-block {
+  position: relative;
+  display: inline-block;
+}
+
+/* ⇄ right of the name and level: opens the profiles */
+.menu-profiles {
+  position: absolute;
+  left: calc(100% + 0.75rem);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(20, 10, 25, 0.6);
+  color: var(--text);
+  font-size: 1.375rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.menu-profile-level {
+  font-size: 0.9375rem;
+  color: #e0cfb4;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+.create-back {
   margin-top: auto;
 }
 
-.record {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid rgba(255, 210, 122, 0.5);
+/* Profiles: one row per character, the current one framed in gold */
+.profiles-screen {
+  gap: 1rem;
+  padding-top: 1.5rem;
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  background: var(--surface);
+  text-align: center;
+}
+
+.profiles-list {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.profiles-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* A row: the profile's card, then a separate trash button right of it */
+.profiles-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* The card: a tap makes the profile current; the current one is framed in gold */
+.profiles-pick {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--border);
   border-radius: 12px;
-  background: rgba(20, 10, 25, 0.6);
-  backdrop-filter: blur(4px);
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
 }
 
-.record-label {
-  font-size: 0.8125rem;
-  color: #e0cfb4;
+.profiles-pick.current {
+  border-color: var(--gold);
 }
 
-.record-value {
-  font-size: 1.25rem;
+/* Trash: deletes the profile after a confirmation */
+.profiles-delete {
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0.5rem;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.profiles-delete img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.profiles-pick img {
+  height: 5rem;
+  width: 2.5rem;
+  object-fit: contain;
+}
+
+.profiles-row-name {
+  font-size: 1.125rem;
   font-weight: 700;
+}
+
+.profiles-row-level {
+  font-size: 0.875rem;
+  color: #e0cfb4;
 }
 
 /* Hero: the player's character before a run (owner's mockup, 2026-12-19): the portrait on

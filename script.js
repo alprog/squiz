@@ -63,13 +63,23 @@ const el = {
     settings: document.getElementById('settings-screen'),
     hero: document.getElementById('hero-screen'),
     create: document.getElementById('create-screen'),
+    profiles: document.getElementById('profiles-screen'),
   },
+  menuProfiles: document.getElementById('menu-profiles'),
+  profilesList: document.getElementById('profiles-list'),
+  profilesNew: document.getElementById('profiles-new'),
+  profilesBack: document.getElementById('profiles-back'),
+  createBack: document.getElementById('create-back'),
   newGame: document.getElementById('new-game'),
   createAvatars: document.getElementById('create-avatars'),
   createForm: document.getElementById('create-form'),
   createName: document.getElementById('create-name'),
   createDone: document.getElementById('create-done'),
   heroPortrait: document.getElementById('hero-portrait'),
+  menuCover: document.getElementById('menu-cover'),
+  menuProfile: document.getElementById('menu-profile'),
+  menuProfileName: document.getElementById('menu-profile-name'),
+  menuProfileLevel: document.getElementById('menu-profile-level'),
   heroName: document.getElementById('hero-name'),
   heroLevel: document.getElementById('hero-level'),
   heroXpFill: document.getElementById('hero-xp-fill'),
@@ -95,7 +105,6 @@ const el = {
   shopGoods: document.getElementById('shop-goods'),
   shopNext: document.getElementById('shop-next'),
   shopAbilities: document.getElementById('shop-abilities'),
-  record: document.getElementById('record'),
   play: document.getElementById('play'),
   debug: document.getElementById('debug'),
   debugFloor: document.getElementById('debug-floor'),
@@ -476,6 +485,8 @@ function loadProfiles() {
     if (!saved.list.some((profile) => profile.id === saved.current)) saved.current = saved.list[0].id;
     return saved;
   }
+  // Every profile deleted: the old keys are not taken again.
+  if (saved) return { current: null, list: [] };
   const oldStats = readJson(STATS_KEY);
   const oldRecord = readJson(RECORD_KEY);
   if (!oldStats && !oldRecord) return { current: null, list: [] };
@@ -499,6 +510,21 @@ function saveProfiles() {
 // null while there is no profile.
 function currentProfile() {
   return profiles.list.find((profile) => profile.id === profiles.current) ?? null;
+}
+
+// Makes the profile the current one.
+function chooseProfile(profile) {
+  profiles.current = profile.id;
+  stats = profile.stats;
+  saveProfiles();
+}
+
+// Forgets the profile; if it was the current one, the first left becomes current.
+function deleteProfile(profile) {
+  profiles.list = profiles.list.filter((other) => other !== profile);
+  if (profiles.current === profile.id) profiles.current = profiles.list[0]?.id ?? null;
+  stats = currentProfile()?.stats ?? newStats();
+  saveProfiles();
 }
 
 // Makes a profile and makes it the current one.
@@ -609,12 +635,6 @@ function recordAnswer(question, isCorrect) {
   saveStats();
 }
 
-function describeRecord(record) {
-  if (!record) return 'Пока нет';
-  const where = record.won ? 'все этажи пройдены' : `этаж ${record.floor}`;
-  return `🪙 ${record.gold} · ${where}`;
-}
-
 // ---------- Screens ----------
 
 function showScreen(name) {
@@ -634,12 +654,33 @@ function leaveRound() {
 // With no profile the menu has only «Новая игра».
 function showMenu() {
   leaveRound();
-  const hasProfile = Boolean(currentProfile());
-  el.record.parentElement.hidden = !hasProfile;
+  const profile = currentProfile();
+  const hasProfile = Boolean(profile);
+  el.menuProfile.hidden = !hasProfile;
+  if (hasProfile) {
+    el.menuProfileName.textContent = profile.name;
+    el.menuProfileLevel.textContent = `Уровень ${profile.level}`;
+  }
   el.play.hidden = !hasProfile;
   el.newGame.hidden = hasProfile;
-  if (hasProfile) el.record.textContent = describeRecord(loadRecord());
   showScreen('menu');
+  placeMenuProfile();
+}
+
+// The name and level sit in the middle of the free space between the cover picture (drawn
+// smaller than its box, object-fit: contain) and «Продолжить»; with too little space, right
+// above the button, over the picture's edge.
+function placeMenuProfile() {
+  if (el.menuProfile.hidden) return;
+  const cover = el.menuCover;
+  const box = cover.getBoundingClientRect();
+  if (!cover.naturalWidth || !box.height) return;
+  const scale = Math.min(box.width / cover.naturalWidth, box.height / cover.naturalHeight);
+  const pictureBottom = box.top + (box.height + cover.naturalHeight * scale) / 2;
+  const buttonTop = el.menuProfile.getBoundingClientRect().top;
+  const text = el.menuProfile.firstElementChild;
+  const bottom = (buttonTop - pictureBottom - text.offsetHeight) / 2;
+  text.style.bottom = `${Math.max(4, bottom)}px`;
 }
 
 // ---------- New character ----------
@@ -648,8 +689,58 @@ function showMenu() {
 
 let chosenCharacter = null;
 
+// One row per profile: portrait, name, level; a tap makes it current (framed in gold), and
+// «Выбрать» goes to the menu.
+function showProfiles() {
+  const current = currentProfile();
+  el.profilesList.replaceChildren(...profiles.list.map((profile) => {
+    const row = document.createElement('div');
+    row.className = 'profiles-row';
+    const pick = document.createElement('button');
+    pick.type = 'button';
+    pick.className = 'profiles-pick';
+    pick.classList.toggle('current', profile === current);
+    const img = document.createElement('img');
+    img.src = portraitSrc(profile);
+    img.alt = '';
+    const text = document.createElement('div');
+    const name = document.createElement('div');
+    name.className = 'profiles-row-name';
+    name.textContent = profile.name;
+    const level = document.createElement('div');
+    level.className = 'profiles-row-level';
+    level.textContent = `Уровень ${profile.level}`;
+    text.append(name, level);
+    pick.append(img, text);
+    pick.addEventListener('click', () => {
+      chooseProfile(profile);
+      showProfiles();
+    });
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'profiles-delete';
+    const trash = document.createElement('img');
+    trash.src = `icons/trash.svg?v=${ASSET_VERSION}`;
+    trash.alt = '';
+    remove.append(trash);
+    remove.setAttribute('aria-label', `Удалить ${profile.name}`);
+    remove.title = 'Удалить';
+    remove.addEventListener('click', () => {
+      if (!confirm(`Удалить персонажа «${profile.name}»? Его уровень и статистика пропадут.`)) return;
+      deleteProfile(profile);
+      if (profiles.list.length) showProfiles();
+      else showMenu();
+    });
+    row.append(pick, remove);
+    return row;
+  }));
+  showScreen('profiles');
+}
+
 function showCreate() {
   chosenCharacter = null;
+  // With profiles there is a way back; the very first character must be made.
+  el.createBack.hidden = profiles.list.length === 0;
   el.createAvatars.replaceChildren(...CHARACTERS.map((character) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -678,7 +769,6 @@ function chooseCharacter(character) {
     button.classList.toggle('chosen', button.dataset.character === character);
   }
   el.createForm.hidden = false;
-  el.createName.focus();
 }
 
 // ---------- Hero screen ----------
@@ -1910,6 +2000,9 @@ for (const button of el.abilities) {
 
 el.play.addEventListener('click', showHero);
 el.newGame.addEventListener('click', showCreate);
+el.menuCover.addEventListener('load', placeMenuProfile);
+window.addEventListener('resize', placeMenuProfile);
+
 el.createName.addEventListener('input', () => {
   el.createDone.disabled = !el.createName.value.trim();
 });
@@ -1920,6 +2013,10 @@ el.createForm.addEventListener('submit', (event) => {
   addProfile(name, chosenCharacter);
   showHero();
 });
+el.menuProfiles.addEventListener('click', showProfiles);
+el.profilesNew.addEventListener('click', showCreate);
+el.profilesBack.addEventListener('click', showMenu);
+el.createBack.addEventListener('click', showProfiles);
 el.heroStart.addEventListener('click', () => startRun());
 el.heroBack.addEventListener('click', showMenu);
 
