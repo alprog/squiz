@@ -4,10 +4,12 @@
 const PIXABAY_KEY = '59180638-467b747d807c9e1e31d1c5dbb';
 const PIXABAY_URL = 'https://pixabay.com/api/';
 
-const START_LIVES = 3;
-// For now (owner, 2026-12-18): a wrong answer costs no heart, the run never ends by
-// errors; the top panel shows one heart and ∞. Set to false to bring the hearts back.
-const INFINITE_LIVES = true;
+// A new profile starts runs with 1 heart and no hints (owner, 2026-12-19, the run model on
+// floors.html); its level adds more (see Profiles).
+const START_LIVES = 1;
+// Debug cheat (owner): with ?infinite in the address a wrong answer costs no heart and the
+// run never ends by errors; the top panel shows one heart and ∞.
+const INFINITE_LIVES = new URLSearchParams(location.search).has('infinite');
 const ANSWER_TIME_MS = 20000;
 // The timer bar stays a neutral colour (the palette's --muted) until this share of the time
 // is left, then turns yellow (the palette's --gold) and is fully bright red from
@@ -24,15 +26,14 @@ const TIMER_COLOURS = [
 const HOURGLASS_TIME_MS = 20000;
 const NEXT_DELAY_CORRECT_MS = 1200;
 const NEXT_DELAY_WRONG_MS = 2200;
-// «Начальный уровень» (owner, 2026-12-19): 3 hearts and one of each hint.
-const START_ABILITIES = { half: 1, time: 1, swap: 1, shield: 1 };
+// No hints for a new profile (owner, 2026-12-19); they are bought in the shop between floors
+// and come with player levels («начальный уровень», 3 hearts and one of each hint, at level 3).
+const START_ABILITIES = { half: 0, time: 0, swap: 0, shield: 0 };
+// Before profiles (2026-12-19) the stats and record were kept under these keys.
 const RECORD_KEY = 'squiz.record';
 const STATS_KEY = 'squiz.stats';
+const PROFILES_KEY = 'squiz.profiles';
 const SETTINGS_KEY = 'squiz.settings';
-// A character sometimes asks a question one level above or below its own.
-const LEVEL_UP_CHANCE = 0.25;
-const LEVEL_DOWN_CHANCE = 0.15;
-
 const MIN_ANSWERS = 2;
 const MAX_ANSWERS = 8;
 const params = new URLSearchParams(location.search);
@@ -60,7 +61,15 @@ const el = {
     shop: document.getElementById('shop-screen'),
     stats: document.getElementById('stats-screen'),
     settings: document.getElementById('settings-screen'),
+    hero: document.getElementById('hero-screen'),
   },
+  heroPortrait: document.getElementById('hero-portrait'),
+  heroName: document.getElementById('hero-name'),
+  heroLevel: document.getElementById('hero-level'),
+  heroXpFill: document.getElementById('hero-xp-fill'),
+  heroXpText: document.getElementById('hero-xp-text'),
+  heroStart: document.getElementById('hero-start'),
+  heroBack: document.getElementById('hero-back'),
   openSettings: document.getElementById('open-settings'),
   settingsBack: document.getElementById('settings-back'),
   settingBar: document.getElementById('setting-bar'),
@@ -193,28 +202,7 @@ let speaker = 1;
 // Portrait of the speaker after an answer ('win' / 'lose' image), or null for the default one.
 let moodImage = null;
 
-// ---------- Helpers ----------
-
-function clamp(value, min, max) {
-  return Math.min(max, Math.max(min, value));
-}
-
-function randomInt([min, max]) {
-  return min + Math.floor(Math.random() * (max - min + 1));
-}
-
-function randomItem(items) {
-  return items[Math.floor(Math.random() * items.length)];
-}
-
-function shuffle(items) {
-  const result = [...items];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
-}
+// Helpers (clamp, randomInt, randomItem, shuffle) are in floor-layout.js.
 
 // ---------- Wrong answers ----------
 // Levels of the wrong answers come from the table in data/answer-mix.js.
@@ -231,21 +219,34 @@ function pickAnswers(question, count, bias) {
   return shuffle([question.correct, ...wrong]);
 }
 
-// category: only questions of this category (or group), if it has any of that level.
+// How far a question's knownBy may be from the wanted one: the window widens step by step
+// until it holds a few questions not asked in this run (2026-12-19).
+const KNOWN_BY_WINDOWS = [2, 4, 7, 12, 20, 100];
+const MIN_CANDIDATES = 3;
+
+// knownBy: the wanted knownBy (the floor layout sets it for every question).
+// categories: the running trains, oldest first: questions in all of them; if there are none,
+// in the newest one alone; if none again, any.
 // avoid: no questions of these categories, if that leaves any.
 // typed: only questions marked for a typed answer (typed: true), if there are any.
-function pickQuestion(level, category, avoid = [], typed = false) {
-  const leveled = allQuestions.filter((q) => q.difficulty === level);
-  const typedOnly = typed ? leveled.filter((q) => q.typed) : [];
-  const ofLevel = typedOnly.length ? typedOnly : leveled;
-  const allowed = ofLevel.filter((q) => !avoid.some((id) => inCategory(q, id)));
-  const ofCategory = (allowed.length ? allowed : ofLevel)
-    .filter((q) => category === undefined || inCategory(q, category));
-  const candidates = ofCategory.length ? ofCategory : ofLevel;
+function pickQuestion(knownBy, categories = [], avoid = [], typed = false) {
+  const typedOnly = typed ? allQuestions.filter((q) => q.typed) : [];
+  const base = typedOnly.length ? typedOnly : allQuestions;
+  const allowed = base.filter((q) => !avoid.some((id) => inCategory(q, id)));
+  const from = allowed.length ? allowed : base;
+  const inAll = from.filter((q) => categories.every((id) => inCategory(q, id)));
+  const inNewest = categories.length ? from.filter((q) => inCategory(q, categories.at(-1))) : [];
+  const candidates = inAll.length ? inAll : inNewest.length ? inNewest : base;
   // Prefer questions not asked in this run, and among them ones never asked before.
-  const fresh = candidates.filter((q) => !state.used.has(q));
-  const unseen = fresh.filter((q) => !wasAsked(q));
-  const pool = unseen.length ? unseen : fresh.length ? fresh : candidates;
+  let pool = candidates;
+  for (const window of KNOWN_BY_WINDOWS) {
+    const near = candidates.filter((q) => Math.abs(q.knownBy - knownBy) <= window);
+    const fresh = near.filter((q) => !state.used.has(q));
+    const unseen = fresh.filter((q) => !wasAsked(q));
+    pool = unseen.length >= MIN_CANDIDATES ? unseen : fresh.length >= MIN_CANDIDATES ? fresh : null;
+    if (pool) break;
+  }
+  pool ??= candidates;
   const question = randomItem(pool);
   state.used.add(question);
   return question;
@@ -259,10 +260,12 @@ const EFFECT_BY_ID = Object.fromEntries(EFFECTS.map((effect) => [effect.id, effe
 
 // Adds an effect; power and duration default to random values within its ranges
 // (a random category with questions for a category effect).
-// The same effect again replaces the old one.
+// The same effect again replaces the old one; category effects (trains) of different
+// categories run side by side.
 function addEffect(id, power, duration) {
   const rolled = rollEffect(id, power, duration);
-  state.effects = state.effects.filter((active) => active.id !== id);
+  const byCategory = EFFECT_BY_ID[id].powerUnit === 'category';
+  state.effects = state.effects.filter((active) => active.id !== id || (byCategory && active.power !== rolled.power));
   state.effects.push({ id, power: rolled.power, left: rolled.duration });
   renderEffects();
 }
@@ -307,13 +310,6 @@ function speakerLevel() {
   return state.floor;
 }
 
-// Difficulty of a question: usually the speaker's level, sometimes one above or below.
-function randomQuestionLevel(base) {
-  const roll = Math.random();
-  const shift = roll < LEVEL_UP_CHANCE ? 1 : roll < LEVEL_UP_CHANCE + LEVEL_DOWN_CHANCE ? -1 : 0;
-  return clamp(base + shift, 1, LEVELS.length);
-}
-
 function answerCount() {
   return clamp(ANSWER_COUNT + effectPower('thimblerig') - effectPower('zoom'), MIN_ANSWERS, MAX_ANSWERS);
 }
@@ -328,8 +324,14 @@ function answerTime() {
   return ANSWER_TIME_MS + (effectPower('moreTime') - effectPower('lessTime')) * 1000;
 }
 
-function goldReward() {
-  const gold = state.floor * Math.max(1, effectPower('rich'));
+// Gold for a right answer: the question's price in hearts (its expected errors, set by the
+// floor layout, effects included) × 1000 × GOLD_TIMES (owner, 2026-12-19, the run model on
+// floors.html: 42 coins on floor 1 … 154 on floor 10 on average). Богач multiplies it,
+// Дырявый мешок divides it. XP is the same amount (player levels are not built yet).
+const GOLD_TIMES = 0.35;
+function goldReward(index) {
+  const price = state.layout.prices[index] ?? 0;
+  const gold = Math.round(GOLD_TIMES * price * COINS_PER_HEART) * Math.max(1, effectPower('rich'));
   return Math.floor(gold / Math.max(1, effectPower('poor')));
 }
 
@@ -345,9 +347,11 @@ function describePower(effect, power) {
   }
 }
 
-// CSS class for the outline colour: buff (green), debuff (red) or topic (blue).
-function effectStyle(effect) {
-  return effect.powerUnit === 'category' ? 'topic' : effect.kind;
+// CSS class for the outline colour: buff (green), debuff (red), topic (blue) or other (brown).
+// A category effect: 'topic' (blue) for a topic, 'other' (brown) for another category type.
+function effectStyle(effect, power) {
+  if (effect.powerUnit !== 'category') return effect.kind;
+  return CATEGORY_BY_ID[power]?.type === 'topic' ? 'topic' : 'other';
 }
 
 // Topics (category effects, the trains) are shown as pills on the question's picture; the
@@ -375,7 +379,7 @@ function effectBadge(active) {
   const effect = EFFECT_BY_ID[active.id];
   const power = active.power ? describePower(effect, active.power) : '';
   const item = document.createElement('div');
-  item.className = `effect ${effectStyle(effect)}`;
+  item.className = `effect ${effectStyle(effect, active.power)}`;
   item.title = `${effect.name}${power ? ` (${power})` : ''}: ${effect.description} Осталось вопросов: ${active.left}`;
   const icon = document.createElement('img');
   // A category effect shows the large painted logo of its category.
@@ -399,65 +403,159 @@ function renderEffects() {
   });
 }
 
+// ---------- Profiles ----------
+// Kept in the browser under PROFILES_KEY: { current: id, list: [profile] }. A profile:
+// { id, name, character: one of CHARACTERS (its pictures are players/<character>_NN.png),
+//   level, xp: the player level and all XP earned (a right answer gives as much XP as gold),
+//   lives, abilities: the hearts and hints a run starts with (they grow with the level),
+//   stats: see Stats below,
+//   record: the best run, { gold, floor, won }, or null }.
+// The first profile is made from the stats and record kept before profiles (STATS_KEY,
+// RECORD_KEY); those old keys are left as they were.
+
+// XP to reach level 2 and level 3 (owner, 2026-12-19, the run model on floors.html).
+const LEVEL_XP = [500, 3000];
+// Each later level costs this × n XP, n = 1, 2, 3 … for levels 4, 5, 6 …
+const LATE_LEVEL_XP = 12000;
+// Levels 2 and 3 give +1 heart and +2 hints each, so level 3 is «начальный уровень» (3 hearts
+// and one of each hint); each later level gives +1 heart and +1 hint (owner, 2026-12-19).
+// Given automatically for now (owner); which hints, and their order later on, is my choice:
+// the dearest first.
+const LEVEL_HINTS = { 2: ['swap', 'half'], 3: ['shield', 'time'] };
+const LATE_LEVEL_HINTS = ['swap', 'shield', 'half', 'time'];
+
+// The player's characters; each has a picture for levels 1–10 (players/billy_01.png …),
+// level 10 and above share the last one (owner, 2026-12-19).
+const CHARACTERS = ['billy', 'johny', 'rita', 'sara'];
+const PORTRAIT_STAGES = 10;
+
+function portraitSrc(profile) {
+  const stage = String(Math.min(profile.level, PORTRAIT_STAGES)).padStart(2, '0');
+  return `players/${profile.character}_${stage}.png?v=${ASSET_VERSION}`;
+}
+
+function newStats() {
+  return { runs: 0, wins: 0, questions: {}, levels: {}, categories: {} };
+}
+
+function newProfile(name, character = CHARACTERS[0]) {
+  return {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    name,
+    character,
+    level: 1,
+    xp: 0,
+    lives: START_LIVES,
+    abilities: { ...START_ABILITIES },
+    stats: newStats(),
+    record: null,
+  };
+}
+
+function readJson(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key));
+  } catch {
+    return null; // broken or unavailable storage
+  }
+}
+
+function loadProfiles() {
+  const saved = readJson(PROFILES_KEY);
+  if (saved?.list?.length) {
+    for (const profile of saved.list) {
+      profile.stats = { ...newStats(), ...profile.stats };
+      profile.abilities = { ...START_ABILITIES, ...profile.abilities };
+      if (!CHARACTERS.includes(profile.character)) profile.character = CHARACTERS[0];
+    }
+    if (!saved.list.some((profile) => profile.id === saved.current)) saved.current = saved.list[0].id;
+    return saved;
+  }
+  const first = newProfile('Игрок');
+  first.stats = { ...newStats(), ...readJson(STATS_KEY) };
+  first.record = readJson(RECORD_KEY);
+  return { current: first.id, list: [first] };
+}
+
+const profiles = loadProfiles();
+saveProfiles();
+
+function saveProfiles() {
+  try {
+    localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles));
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+function currentProfile() {
+  return profiles.list.find((profile) => profile.id === profiles.current);
+}
+
+// XP needed to go from level − 1 to level.
+function levelCost(level) {
+  return level <= 3 ? LEVEL_XP[level - 2] : LATE_LEVEL_XP * (level - 3);
+}
+
+// Total XP at which the level is reached.
+function levelXp(level) {
+  let total = 0;
+  for (let n = 2; n <= level; n++) total += levelCost(n);
+  return total;
+}
+
+// Adds XP to the current profile; every level reached adds its heart and hints at once,
+// for the next run.
+function gainXp(amount) {
+  const profile = currentProfile();
+  profile.xp += amount;
+  while (profile.xp >= levelXp(profile.level + 1)) {
+    profile.level++;
+    profile.lives++;
+    const hints = LEVEL_HINTS[profile.level]
+      ?? [LATE_LEVEL_HINTS[(profile.level - 4) % LATE_LEVEL_HINTS.length]];
+    for (const hint of hints) profile.abilities[hint]++;
+  }
+  saveProfiles();
+}
+
 // ---------- Record ----------
 
-// The best run is kept in the browser: { gold, floor, won }.
+// The profile's best run: { gold, floor, won }.
 function loadRecord() {
-  try {
-    return JSON.parse(localStorage.getItem(RECORD_KEY));
-  } catch {
-    return null;
-  }
+  return currentProfile().record;
 }
 
 // Saves the run if it beats the record (more gold wins). Returns true for a new record.
 function saveRecord(run) {
   const record = loadRecord();
   if (run.gold === 0 || (record && record.gold >= run.gold)) return false;
-  try {
-    localStorage.setItem(RECORD_KEY, JSON.stringify(run));
-  } catch (error) {
-    console.error(error);
-  }
+  currentProfile().record = run;
+  saveProfiles();
   return true;
 }
 
 // ---------- Stats ----------
-// Kept in the browser across runs:
+// The current profile's, across runs:
 // { runs, wins,
 //   questions: { [hash of the question text]: [asked, correct] },
 //   levels: { [difficulty]: [asked, correct] },
-//   categories: { [category or group id]: [asked, correct] } }.
+//   categories: { [category or group id]: [asked, correct] },
+//   maxFloor, seenScenes }.
 
-let stats = loadStats();
+let stats = currentProfile().stats;
 
-function loadStats() {
-  let saved = null;
-  try {
-    saved = JSON.parse(localStorage.getItem(STATS_KEY));
-  } catch {
-    // Broken or unavailable storage: start over.
-  }
-  return { runs: 0, wins: 0, questions: {}, levels: {}, categories: {}, ...saved };
-}
-
-// Forgets all stats and the record.
+// Forgets the current profile's stats and record (its level, XP, hearts and hints stay).
 function resetProgress() {
-  try {
-    localStorage.removeItem(STATS_KEY);
-    localStorage.removeItem(RECORD_KEY);
-  } catch (error) {
-    console.error(error);
-  }
-  stats = loadStats();
+  const profile = currentProfile();
+  profile.stats = newStats();
+  profile.record = null;
+  stats = profile.stats;
+  saveProfiles();
 }
 
 function saveStats() {
-  try {
-    localStorage.setItem(STATS_KEY, JSON.stringify(stats));
-  } catch (error) {
-    console.error(error);
-  }
+  saveProfiles();
 }
 
 // FNV-1a: a short stable id of a question that survives reordering the question files.
@@ -518,6 +616,23 @@ function showMenu() {
   leaveRound();
   el.record.textContent = describeRecord(loadRecord());
   showScreen('menu');
+}
+
+// ---------- Hero screen ----------
+// The player's character before a run: portrait, name, level and XP towards the next level.
+
+function showHero() {
+  const profile = currentProfile();
+  const from = levelXp(profile.level);
+  const need = levelCost(profile.level + 1);
+  const have = profile.xp - from;
+  el.heroPortrait.src = portraitSrc(profile);
+  el.heroPortrait.alt = profile.name;
+  el.heroName.textContent = profile.name;
+  el.heroLevel.textContent = `Уровень ${profile.level}`;
+  el.heroXpFill.style.width = `${Math.min(100, (have / need) * 100)}%`;
+  el.heroXpText.textContent = `${have} / ${need} XP`;
+  showScreen('hero');
 }
 
 // ---------- Settings ----------
@@ -594,6 +709,8 @@ function renderStats() {
   summary.append(
     statTile('Забегов', stats.runs),
     statTile('Побед', stats.wins),
+    statTile('Уровень', currentProfile().level),
+    statTile('Опыт', `${currentProfile().xp}/${levelXp(currentProfile().level + 1)}`),
     statTile('Вопросов', `${asked.length}/${allQuestions.length}`),
     statTile('Верно', answers ? `${percent(correct, answers)}%` : '—'),
   );
@@ -765,6 +882,12 @@ function showSceneLine(scene, index, done) {
 }
 
 function startFloor() {
+  // An event before the floor's first question (a curse that covers the whole floor).
+  const event = state.layout.events.find((e) => e.after === state.progress && !e.done);
+  if (event) {
+    showEvent(event);
+    return;
+  }
   showScreen('game');
   nextQuestion();
 }
@@ -825,20 +948,31 @@ async function preloadPhoto(tags) {
 
 // Picks a question `ahead` questions from now and starts downloading its photo.
 function prepareQuestion(ahead = 0) {
-  pending = makePending(ahead, activeEffect('topic', ahead)?.power);
+  pending = makePending(ahead, activeTopics(ahead));
 }
 
-// Picks a question (of the category, if given; none of the avoided ones, if possible)
+// The categories of the trains that cover the question `ahead` questions from now, oldest first.
+function activeTopics(ahead = 0) {
+  return state.effects.filter((active) => active.id === 'topic' && active.left > ahead).map((active) => active.power);
+}
+
+// Picks a question (of the categories, if given; none of the avoided ones, if possible)
 // and starts downloading its photo.
-function makePending(ahead, category, avoid) {
+function makePending(ahead, categories = [], avoid) {
   const speakerAt = speakerLevel();
   const kind = questionKind(ahead);
   if (kind === 'compare') {
     const pair = pickEventPair();
-    return { speaker: speakerAt, category, kind, pair, photos: Promise.all(pair.map((event) => preloadPhoto(event.tags))) };
+    return { speaker: speakerAt, categories, kind, pair, photos: Promise.all(pair.map((event) => preloadPhoto(event.tags))) };
   }
-  const question = pickQuestion(randomQuestionLevel(speakerAt), category, avoid, kind === 'typed');
-  return { speaker: speakerAt, category, kind, question, photo: preloadPhoto(question.tags) };
+  const knownBy = plannedKnownBy(ahead);
+  const question = pickQuestion(knownBy, categories, avoid, kind === 'typed');
+  return { speaker: speakerAt, categories, kind, knownBy, question, photo: preloadPhoto(question.tags) };
+}
+
+// The knownBy the floor layout wants for the question `ahead` questions from now.
+function plannedKnownBy(ahead = 0) {
+  return state.layout?.knownBy[state.progress + ahead] ?? LEVELS[state.floor - 1].knownBy;
 }
 
 // ---------- Question kinds ----------
@@ -989,11 +1123,6 @@ function checkTyped(text, question) {
   return rights.some((right) => editDistance(answer, right) <= typoLimit(right)) ? 'typo' : null;
 }
 
-// The main topic of a question: its first topic category.
-function mainTopic(question) {
-  return question.categories.find((id) => CATEGORY_BY_ID[id].type === 'topic');
-}
-
 // Forgets the prepared question and returns it to the pool.
 function dropPending() {
   if (!pending) return;
@@ -1010,7 +1139,7 @@ function releasePending(prepared) {
 
 function renderHud() {
   const hearts = INFINITE_LIVES ? '❤️∞'
-    : '❤️'.repeat(state.lives) + '🖤'.repeat(Math.max(0, START_LIVES - state.lives));
+    : '❤️'.repeat(state.lives) + '🖤'.repeat(Math.max(0, state.maxLives - state.lives));
   el.lives.forEach((node) => { node.textContent = hearts; });
   // Shields ("second chance") are not in the game yet; state.shields is set by hand to test
   el.shields.textContent = '🛡️'.repeat(state.shields ?? 0);
@@ -1152,23 +1281,21 @@ function stopTimer() {
 // floor: where the run begins; above 1 only from the debug panel (the prologue is skipped then).
 function startRun(floor = 1) {
   state = {
-    lives: START_LIVES,
+    lives: currentProfile().lives,
+    maxLives: currentProfile().lives, // the black hearts show the ones lost
     gold: START_GOLD,
     floor,
     startFloor: floor, // for «Заново»
     progress: 0,
     results: [], // true / false for each answered question of the floor
-    abilities: { ...START_ABILITIES },
+    abilities: { ...currentProfile().abilities },
     effects: [],
     eventCount: 0,
     hadHints: false, // the hint panels show from the first hint of the run on
-    eventBag: [], // kinds of the events still to come in the current bag
-    lastKinds: [], // kinds of the events laid out so far
-    lengthDebt: 0, // how many questions the floors so far were longer than their average
     used: new Set(),
     usedEvents: new Set(), // events shown in the mini-game in this run
   };
-  state.layout = makeFloorLayout();
+  state.layout = floorLayout();
   pending = null;
   stats.runs++;
   saveStats();
@@ -1196,8 +1323,8 @@ function nextQuestion({ focus = true } = {}) {
   current = null;
   moodImage = null;
 
-  if (!pending || pending.speaker !== speakerLevel() || pending.category !== activeEffect('topic')?.power
-    || pending.kind !== questionKind()) {
+  if (!pending || pending.speaker !== speakerLevel() || pending.categories.join() !== activeTopics().join()
+    || pending.kind !== questionKind() || (pending.question && pending.knownBy !== plannedKnownBy())) {
     dropPending();
     prepareQuestion();
   }
@@ -1379,7 +1506,9 @@ function scoreRound(isCorrect, reaction) {
   if (saved) {
     // no gold
   } else if (isCorrect) {
-    state.gold += goldReward();
+    const reward = goldReward(state.progress - 1); // progress already counts this question
+    state.gold += reward;
+    gainXp(reward); // as much XP as gold
   } else if (activeEffect('shield')) {
     // The shield takes the hit and breaks.
     state.effects = state.effects.filter((active) => active.id !== 'shield');
@@ -1411,14 +1540,14 @@ function afterRound() {
       state.floor++;
       state.progress = 0;
       state.results = [];
-      state.layout = makeFloorLayout();
+      state.layout = floorLayout();
       showShop(showTalk);
     });
     return;
   }
-  const event = layout.events.find((e) => e.after === state.progress);
+  const event = layout.events.find((e) => e.after === state.progress && !e.done);
   if (event) {
-    showEvent(event.kind);
+    showEvent(event);
     return;
   }
   nextQuestion();
@@ -1512,15 +1641,16 @@ function renderShop() {
   }));
 }
 
-// An event in the middle of a floor. For now a placeholder that only lets the player go on;
+// An event in the middle of a floor: the player picks one of its offers;
 // the prepared question is kept, so the floor continues without a wait.
-function showEvent(kind) {
+function showEvent(event) {
   leaveRound();
   state.eventCount++;
-  const { title, text } = EVENT_KINDS[kind];
+  event.done = true;
+  const offers = eventOffers(event); // may change event.type (see categoryOffers)
+  const { title, text } = event.kind === 'topic' ? CHOICE_TEXTS[event.type] : EVENT_KINDS[event.kind];
   el.eventTitle.textContent = title;
   el.eventText.textContent = text;
-  const offers = eventOffers(kind);
   el.eventOptions.replaceChildren(...offers.map((offer) => renderOffer(offer, offers)));
   renderHud();
   renderEffects();
@@ -1528,111 +1658,82 @@ function showEvent(kind) {
 }
 
 // ---------- Events ----------
-// Each floor is laid out when it starts: its length and where the events go are random,
-// and the kind of each event is drawn from a bag (see makeFloorLayout).
+// Each floor is laid out when it starts from its budget in hearts (see makeFloorLayout).
 
 const EVENT_KINDS = {
   curse: { title: 'Подлянка', text: 'Хранитель готовит гадость. Выбери меньшее из зол.' },
   gift: { title: 'Подарок', text: 'Выбери, что взять с собой.' },
-  topic: { title: 'Своя тема', text: 'Выбери категорию для следующих вопросов.' },
 };
+// The choice of a category, by the category type the floor layout drew (CHOICE_TYPES in
+// floor-layout.js); the event kind is 'topic' for all of them.
+const CHOICE_TEXTS = {
+  topic: { title: 'Своя тема', text: 'Выбери тему следующих вопросов.' },
+  era: { title: 'Своё время', text: 'Выбери время следующих вопросов.' },
+  place: { title: 'Своё место', text: 'Выбери место следующих вопросов.' },
+  layer: { title: 'Свой пласт', text: 'Выбери пласт культуры следующих вопросов.' },
+  world: { title: 'Свой мир', text: 'Выбери мир следующих вопросов.' },
+};
+const CATEGORY_TRIES = 8; // questions rolled per offer to find a category not offered yet
 const OFFERS_PER_EVENT = 2; // a left and a right card
 
-// Questions until the next event or the end of the floor.
-function questionsLeftInRound() {
-  const { layout } = state;
-  const roundEnd = layout.events.find((e) => e.after > state.progress)?.after ?? layout.questions;
-  return roundEnd - state.progress;
-}
+// ---------- Floor layout ----------
+// makeFloorLayout (floor-layout.js) builds the floor from its budget; the game adds an id and
+// the bar icons.
 
-// Floor layout.
-const ROUND_LENGTH = [2, 5]; // questions between events (and the floor's start or end)
-const QUESTIONS_PER_ROUND = 3.5; // on average, so 1–3 events per floor
-const EVENT_BAG = ['topic', 'gift', 'curse', 'curse']; // each bag is used up before the next one
-const MAX_CURSES_IN_ROW = 2;
-const HIDDEN_EVENT_CHANCE = 0.25; // shown as a yellow "?" until it happens
 let layoutId = 0;
 
-// { id, questions, events: [{ after, kind, hidden }] } for the current floor.
-function makeFloorLayout() {
-  const [min, max] = LEVELS[state.floor - 1].questions;
-  // A floor longer than average makes the next one lean short, and the other way round,
-  // so the whole run keeps about the same length.
-  const rolls = [randomInt([min, max]), randomInt([min, max])];
-  const questions = state.lengthDebt > 0 ? Math.min(...rolls)
-    : state.lengthDebt < 0 ? Math.max(...rolls) : rolls[0];
-  state.lengthDebt += questions - (min + max) / 2;
-
-  // Cut the floor into rounds of 2–5 questions, at least two of them, so there is an event.
-  const [shortest, longest] = ROUND_LENGTH;
-  const fewest = Math.max(2, Math.ceil(questions / longest));
-  const most = Math.floor(questions / shortest);
-  const count = clamp(Math.round(questions / QUESTIONS_PER_ROUND + Math.random() - 0.5), fewest, most);
-  const rounds = Array(count).fill(shortest);
-  for (let extra = questions - shortest * count; extra > 0; extra--) {
-    const i = randomItem(rounds.map((length, i) => i).filter((i) => rounds[i] < longest));
-    rounds[i]++;
-  }
-
-  const events = [];
-  let after = 0;
-  for (const length of rounds.slice(0, -1)) {
-    after += length;
-    events.push({ after, kind: drawEventKind(), hidden: Math.random() < HIDDEN_EVENT_CHANCE });
-  }
-  // kinds: the question kind by index. For now the first floor always has the mini-game
-  // second and ends with a typed answer.
-  const kinds = Array(questions).fill('regular');
-  if (state.floor === 1) {
-    kinds[1] = 'compare';
-    kinds[questions - 1] = 'typed';
-  }
+function floorLayout() {
+  const layout = makeFloorLayout(state.floor, ANSWER_COUNT);
+  layout.id = ++layoutId;
   // icons: special icons (image paths) by question index, for special question kinds
-  const icons = kinds.map((kind) => KIND_ICONS[kind]);
-  return { id: ++layoutId, questions, events, kinds, icons };
-}
-
-// The next event kind from the bag: the run never starts with a curse,
-// and there are never more than two curses in a row.
-function drawEventKind() {
-  if (!state.eventBag.length) state.eventBag = shuffle([...EVENT_BAG]);
-  const tooManyCurses = state.lastKinds.length === 0
-    || state.lastKinds.slice(-MAX_CURSES_IN_ROW).filter((k) => k === 'curse').length === MAX_CURSES_IN_ROW;
-  let index = tooManyCurses ? state.eventBag.findIndex((k) => k !== 'curse') : 0;
-  if (index < 0) index = 0;
-  const [kind] = state.eventBag.splice(index, 1);
-  state.lastKinds.push(kind);
-  return kind;
+  layout.icons = layout.kinds.map((kind) => KIND_ICONS[kind]);
+  if (DEBUG) {
+    const { kinds, knownBy, prices, events } = layout;
+    console.info(`Floor ${state.floor}: budget ${layout.budget}, spent ${prices.reduce((s, p) => s + p, 0).toFixed(2)}`,
+      kinds.map((kind, i) => `${kind === 'regular' ? '' : `${kind} `}${knownBy[i] ?? ''} (${prices[i].toFixed(3)})`),
+      events.map((e) => `${e.kind} after ${e.after}${e.offers ? `: ${e.offers.map((o) => `${o.id}${o.power ? ` ${o.power}` : ''} ×${o.duration}`).join(' / ')}` : ''}`));
+  }
+  return layout;
 }
 
 // The effects an event offers to choose from: [{ id, power, duration, prepared? }].
-function eventOffers(kind) {
-  if (kind === 'topic') {
-    // Categories differ only in the subject, so both last the same number of questions,
-    // and never past the end of the current round.
-    const duration = Math.min(randomInt(EFFECT_BY_ID.topic.duration), questionsLeftInRound());
-    // First the next questions are rolled, each without the topics of the ones before,
-    // then their main topics are offered. The chosen question is asked next
-    // (its photo is already loading), the others go back to the pool.
-    const offers = [];
-    const taken = [];
-    for (let i = 0; i < OFFERS_PER_EVENT; i++) {
-      const prepared = makePending(0, undefined, taken);
-      const topic = mainTopic(prepared.question);
-      if (taken.includes(topic)) {
-        releasePending(prepared); // no question of another topic at this level
-        continue;
-      }
-      taken.push(topic);
-      prepared.category = topic;
-      offers.push({ ...rollEffect('topic', topic, duration), prepared });
+function eventOffers(event) {
+  if (event.kind !== 'topic') return event.offers;
+  // If there are not two categories of that type among the questions near the wanted knownBy
+  // (and in the running train), another type is tried; a topic last.
+  const others = shuffle(Object.keys(CHOICE_TEXTS).filter((type) => type !== 'topic' && type !== event.type));
+  for (const type of [event.type ?? 'topic', ...others, 'topic']) {
+    const offers = categoryOffers(type, event.duration ?? CHOICE_LENGTH[0]);
+    if (offers.length >= OFFERS_PER_EVENT) {
+      event.type = type;
+      return offers;
     }
-    return offers;
+    for (const offer of offers) releasePending(offer.prepared);
   }
-  const wanted = kind === 'curse' ? 'debuff' : 'buff';
-  return shuffle(EFFECTS.filter((effect) => effect.kind === wanted && effect.powerUnit !== 'category'))
-    .slice(0, OFFERS_PER_EVENT)
-    .map((effect) => rollEffect(effect.id));
+  return [];
+}
+
+// Offers of categories of this type (topic, era, place, layer, world) for the next `duration`
+// questions (the floor layout sets it). First the next questions are rolled, each in the
+// running trains and without the categories of the ones before, then their categories of
+// the type are offered. The chosen question is asked next (its photo is already loading),
+// the others go back.
+function categoryOffers(type, duration) {
+  const running = activeTopics();
+  const offers = [];
+  const taken = [];
+  for (let tries = 0; offers.length < OFFERS_PER_EVENT && tries < CATEGORY_TRIES * OFFERS_PER_EVENT; tries++) {
+    const prepared = makePending(0, running, taken);
+    const category = prepared.question?.categories.find((id) => CATEGORY_BY_ID[id].type === type);
+    if (!category || taken.includes(category) || running.includes(category)) {
+      releasePending(prepared); // no category of that type, or one offered already
+      continue;
+    }
+    taken.push(category);
+    prepared.categories = [...running, category];
+    offers.push({ ...rollEffect('topic', category, duration), prepared });
+  }
+  return offers;
 }
 
 function renderOffer(offer, offers) {
@@ -1640,7 +1741,7 @@ function renderOffer(offer, offers) {
   const category = effect.powerUnit === 'category' ? CATEGORY_BY_ID[offer.power] : null;
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = `event-option ${effectStyle(effect)}`;
+  button.className = `event-option ${effectStyle(effect, offer.power)}`;
 
   const icon = document.createElement('img');
   icon.src = category?.logo ?? effect.icon; // the large painted picture, not the SVG icon
@@ -1744,7 +1845,9 @@ for (const button of el.abilities) {
   });
 }
 
-el.play.addEventListener('click', () => startRun());
+el.play.addEventListener('click', showHero);
+el.heroStart.addEventListener('click', () => startRun());
+el.heroBack.addEventListener('click', showMenu);
 
 el.screens.game.classList.toggle('quiet', !SHOW_ENEMY_SPEECH);
 

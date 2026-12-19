@@ -23,8 +23,7 @@
   --bad: #ff7a6b;
   --bad-bg: rgba(255, 122, 107, 0.2);
   --topic: #6fb3ff;
-  --era: #c98a55; /* era and place trains */
-  --layer: #b48cff; /* culture layer and world trains */
+  --era: #c98a55; /* trains of every category type but topic (owner, 2026-12-19) */
   --gap: 0.5rem;
   /* Glows of the screen backgrounds. Rule: a glow dies out by the top edge, so the iOS
      panel above it (plain colour, see .fixed-frame) joins without a seam */
@@ -122,18 +121,15 @@ button {
   text-shadow: 0 2px 0 #7a3b10, 0 4px 12px rgba(0, 0, 0, 0.6);
 }
 
-.tagline {
-  margin: 0.25rem 0 0;
-  font-size: 0.875rem;
-  color: #f3e6d0;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
-}
-
 .menu-cover {
   flex: 1 1 0;
   min-height: 0;
   width: 100%;
   object-fit: contain;
+}
+
+.record {
+  margin-top: auto;
 }
 
 .record {
@@ -153,6 +149,86 @@ button {
 .record-value {
   font-size: 1.25rem;
   font-weight: 700;
+}
+
+/* Hero: the player's character before a run (owner's mockup, 2026-12-19): the portrait on
+   the left, the name, level and XP on the right, the buttons at the bottom. The card is
+   the sprites' own cream, so the sprite's backdrop blends into it */
+.hero-screen {
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  background: var(--surface);
+}
+
+.hero-top {
+  display: flex;
+  gap: 1.5rem;
+  height: 62%;
+}
+
+/* Half the width, wider for a wide sprite, so every stage is drawn at the same scale */
+.hero-card {
+  flex: 0 0 auto;
+  min-width: 50%;
+  display: flex;
+  justify-content: center;
+  background: #fdf0e0;
+}
+
+.hero-portrait {
+  height: 100%;
+}
+
+.hero-info {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 2rem;
+  text-align: center;
+}
+
+.hero-name {
+  margin: 0;
+  font-size: 2rem;
+  color: var(--gold);
+  overflow-wrap: anywhere;
+}
+
+.hero-level {
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+}
+
+.hero-xp {
+  width: 100%;
+}
+
+.hero-xp-bar {
+  height: 14px;
+  border-radius: 7px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.hero-xp-fill {
+  height: 100%;
+  background: var(--gold);
+  transition: width 0.4s ease-out;
+}
+
+.hero-xp-text {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* The buttons sit at the bottom */
+.hero-screen > #hero-start {
+  margin-top: auto;
 }
 
 /* Talk: the floor's character is shown large before the fight, lit by a warm glow */
@@ -293,6 +369,11 @@ button {
 .effect.topic {
   border-color: var(--topic);
   box-shadow: 0 0 8px var(--topic);
+}
+
+.effect.other {
+  border-color: var(--era);
+  box-shadow: 0 0 8px var(--era);
 }
 
 .effect img {
@@ -509,15 +590,13 @@ button {
   justify-self: end;
 }
 
-/* Train pill colour by category type, as the train frames on the bar (topic: --topic) */
+/* Train pill colour: a topic blue (--topic), every other category type brown (owner,
+   2026-12-19; layer and world were purple) */
 .fx-era,
-.fx-place {
-  color: var(--era);
-}
-
+.fx-place,
 .fx-layer,
 .fx-world {
-  color: var(--layer);
+  color: var(--era);
 }
 
 /* Keeper: two columns that never overlap, the character on the left, speech and info
@@ -863,7 +942,7 @@ button {
   align-items: center;
   gap: 0.25rem;
   pointer-events: none;
-  color: var(--topic); /* topic pills; .fx-era and .fx-layer set their own colour */
+  color: var(--topic); /* topic pills; .fx-era and the like set their own colour */
 }
 
 .train-badge {
@@ -1463,6 +1542,12 @@ button {
 .event-option.topic {
   border-color: var(--topic);
   box-shadow: 0 0 12px rgba(111, 179, 255, 0.25);
+}
+
+/* A choice of another category type (era, place, layer, world) */
+.event-option.other {
+  border-color: var(--era);
+  box-shadow: 0 0 12px rgba(201, 138, 85, 0.25);
 }
 
 /* The icon is the main thing on the card: nearly the card's full width */

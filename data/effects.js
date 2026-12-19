@@ -153,7 +153,7 @@ const EFFECTS = [
     name: 'Своя тема',
     description: 'Вопросы только из одной категории.',
     icon: 'icons/buff.png',
-    duration: [1, 5],
+    duration: [3, 5], // at least 3 (owner, 2026-12-19); the floor layout sets it (CHOICE_LENGTH)
     powerUnit: 'category',
     // Worth 0: the two topics offered may both be good or both bad for the player.
     priceShare: { fixed: 0 },

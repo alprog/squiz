@@ -270,14 +270,18 @@ Draft conclusions (not agreed):
   defaults there):
   - each floor has an error budget (expected errors): 1.2, 1.5, 1.8, 2.1, 2.4, 2.8, 3.2,
     3.6, 4, 4.4; 27 in all;
-  - start: 3 hearts and one of each hint (4.29 hearts);
+  - start: 1 heart, no hints (owner, 2026-12-19; 3 hearts and one of each hint before);
   - gold for a right answer = 0.35 × the question's price × 1000 (35 × the floor's budget:
     42 on floor 1 … 154 on floor 10; ~370 … ~860 a floor); between floors gold buys hearts
     (1000 = 1 heart); XP = gold;
-  - player levels: each gives +1 heart and +1 hint; level n costs 12 000 × n XP (total
-    12 000, 36 000, 72 000, 120 000, 180 000, 252 000, 336 000 …);
-  - result (median player): floors 1–5 cleared within 4 runs, floor 6 on run 9, 7 on 19,
-    8 on 38, 9 on 64, the win on run ~104 at level 7 (13.5 hearts at the start).
+  - player levels: the player starts at level 1 (owner, 2026-12-19). Levels 2 and 3 come
+    fast (500 and 3000 more XP, owner 2026-12-19; 200 / 500 and 400 / 1000 tried before) and give +1 heart and +2 hints
+    each, so level 3 is the «начальный уровень» (3 hearts, 4 hints; owner). Each later level
+    gives +1 heart and +1 hint and costs 12 000 × n XP (n = 1, 2, 3 … for levels 4, 5, 6 …;
+    11 000 was tried and taken back, owner 2026-12-19);
+  - result (median player): level 2 from run 3, level 3 from run 6; floor 1 cleared on
+    run 3, floor 5 on 10, 6 on 15, 7 on 25, 8 on 44, 9 on 68, the win on run ~105
+    (12–14 hearts at the start).
   Simplified: a question is wrong with chance budget / 10; hints count as hearts by their
   value; gold buys fractional hearts.
 
@@ -285,26 +289,88 @@ Draft conclusions (not agreed):
   The permanent upgrades up to 3 hearts and 1 of each hint are very cheap, so a player gets
   them after the first runs (owner, 2026-12-19); upgrades past that cost more.
 - **«Начальный уровень»** (term, owner, 2026-12-19): 3 hearts and one of each hint (the
-  bomb, the hourglass, the dice, the shield). The game starts a run with it for now
-  (`START_LIVES`, `START_ABILITIES`; the bomb was 2 before).
+  bomb, the hourglass, the dice, the shield). The game started a run with it until
+  2026-12-19; now it starts with 1 heart and no hints (the bomb was 2 before).
 - **Permanent progress: player levels with a choice** (owner, 2026-12-19): XP raises the
   player's level between runs; each level offers 2–3 cards (+1 heart, +1 of a hint at the
   start) and the player takes one. Picked over a pure XP shop (no second currency, a visible
   level, a known pace) and over automatic rewards (no choice). Rough pace (my feel): the
   starting level (3 hearts, one of each hint) after ~10 runs, a level every ~5 runs in the
   middle and ~7 late; after ~100 runs about 10 hearts and 3 of each hint, enough to win.
+- **Profiles** (owner, 2026-12-19; built the same day, no profile screen yet): a profile has
+  a name, a level, XP, the hearts and hints a run starts with, its own stats (the questions
+  answered too, so a profile is not shown its own seen questions first) and its record.
+  Settings stay shared. Kept in `squiz.profiles`; the stats and record from before become
+  the first profile «Игрок». A new profile starts from the beginning: level 1, 1 heart,
+  no hints (owner). «Сбросить» on the stats screen clears only the profile's stats and
+  record; its level, XP, hearts and hints stay (my choice).
+  Levels are given automatically for now (owner, 2026-12-19; the card choice later): XP as
+  in the run model (level 2 at 500, level 3 at 3000 more, then 12 000 × n); levels 2 and 3
+  give +1 heart and 2 hints, later levels +1 heart and 1 hint. Which hints is my choice, the
+  dearest first: level 2 the dice and the bomb, level 3 the shield and the hourglass, then
+  in turn the dice, the shield, the bomb, the hourglass. A level reached mid-run counts
+  from the next run. The stats screen shows the level and XP. The portrait (the character's
+  stage in `players/`, one per level, `_10` from level 10 on) matches the level (owner).
+- **Hero screen** (owner, 2026-12-19; `hero-screen`): «Играть» in the menu opens it; it
+  shows the character, the name, the level, an XP bar with «XP in this level / XP to the
+  next» and the button «Начать забег» (and «В меню», my choice). A profile has a
+  `character` (billy, johny, rita, sara); there is no way to choose it yet, so every
+  profile is billy for now (my choice). Layout from the owner's mockup (2026-12-19): the
+  portrait on a cream card on the left, about 60% of the screen tall; the name, level and
+  XP on the right; the buttons at the bottom. The card is half the width, a little wider
+  for a wide sprite (level 10), so every stage is drawn at the same scale (my choice). «Заново» after a run and the debug start skip the screen.
 - **XP besides gold** (owner, 2026-12-19): a right answer gives exactly as much XP as gold
   (owner, 2026-12-19).
   Gold is spent in the shop during the run; XP stays between runs (for the permanent
   upgrades, my reading). The gold model itself is not decided yet.
 
+- **Floor generator from the budget** (owner, 2026-12-19; built the same day,
+  `makeFloorLayout` in `script.js`, `budget` per floor in `data/levels.js`). The floor's
+  budget is spent on:
+  - exactly one special question per floor, the mini-game (0.4) or a typed answer (price
+    1 − k), never the first question;
+  - a curse on every floor: two debuffs to choose from, of two different lengths from 3 to
+    10 questions (owner, 2026-12-19; the long one at least 2 longer, my choice), whose
+    prices (share × length) differ at most 1.25 times; counted as the mean of the two. It
+    may come before the first question and never runs past the floor's end. Curses of 8–10
+    are rare, mostly shorter (owner, 2026-12-19): lengths are drawn with weights (`CURSE`
+    in `floor-layout.js`, my numbers), so the long offer is 5–7 on ~85% of floors and 8–10
+    on ~15%;
+  - a gift on half of the floors: two buffs of different lengths (owner, 2026-12-19; 2–6
+    questions, my choice) and about the same price, like the curse; counted as the mean;
+  - the questions: price p of the norm mix of 4 options, knownBy = 1 − p / 0.651; an effect
+    adds its share to the price of every question it covers.
+  Difficulty peaks: 2 per floor (one in each half), price ×2, the question after a peak
+  ×0.6 (a rest), and a rise of ±15% to the end of the floor; prices are scaled to fit the
+  budget, kept within knownBy 1–99. A question is picked with knownBy within ±2 of the
+  wanted one, the window widening until it has 3 fresh questions. My choices, not
+  discussed: the 50% gift, 2 peaks, ×2 / ×0.6 / ±15%.
+  A category choice on every floor (owner, 2026-12-19; worth 0): usually a topic,
+  sometimes another category type, era, place, culture layer or world (owner). Weights
+  topic 6, the others 1 each (my choice: a topic on ~60% of floors). Titles «Своя тема»,
+  «Своё время», «Своё место», «Свой пласт», «Свой мир» (my choice). The two offers are the
+  categories of that type of two questions near the wanted knownBy; if two different ones
+  are not found, another type is tried, a topic last. A choice lasts at least 3 questions
+  (owner, 2026-12-19): 3–5, set by the layout, and no other event is placed in its first 3
+  questions.
+  Sometimes two choices on a floor (owner, 2026-12-19): on about 3 floors of 10
+  (`TWO_CHOICES_CHANCE` 0.3); one is a topic, the other another type, and they share at
+  least 2 questions (owner). Two trains then run at once: a question is taken from both
+  categories, or from the newer one alone if there is none (my choice); the second choice
+  offers categories among questions of the running train. Replaced: the question level from the floor
+  (±1 at random) and the event bag. On floors 6–10 a peak often reaches knownBy 1.
+  The generator lives in `floor-layout.js` (shared by the game and `runs.html`, a page that
+  lays out a whole run of 10 floors on a button press; owner, 2026-12-19).
 - **Every floor has 10 questions** (owner, 2026-12-19; before 4–6 on floor 1, 6–8 on
   floor 2, 8–12 on floors 3–7, 7–10 on floors 8–10): `questions: [10, 10]` in
   `data/levels.js`. The mini-game and the typed question count among the 10.
 
-- For now hearts are infinite (owner, 2026-12-18): a wrong answer costs no heart and the
-  run does not end by errors; the top panel shows ❤️∞. Switch: `INFINITE_LIVES` in
-  `script.js`. A shield still breaks on a wrong answer.
+- Hearts are finite in the game since 2026-12-19 (owner): a run starts with 1 heart and no
+  hints (`START_LIVES`, `START_ABILITIES`), so the first error ends it; hints and hearts
+  are bought in the shop between floors. Infinite hearts are a debug cheat (owner): with
+  `?infinite` in the address a wrong answer costs no heart and the top panel shows ❤️∞
+  (2026-12-18 to 2026-12-19 they were always on). Since profiles (2026-12-19) a run starts with the
+  profile's hearts and hints, which grow with its level. A shield still breaks on a wrong answer.
 
 - Runs are generated dynamically: balance question difficulty and vary categories. (2026-12-16)
 - Error budget under consideration: a successful run is 10 rounds × 10 questions = 100;
@@ -458,6 +524,12 @@ Two bar modes (2026-12-17):
   animal icons (heads only were tried first and kept as `NN-face.svg`); no scarves; the
   octopus has a moustache and beard and no mouth. Shown next to the levels in the stats (owner, 2026-12-17).
 
+## Menu
+
+- The cover art is shown whole between the title and the controls. The tagline «Десять
+  этажей. Десять хранителей. Одна жизнь.» was removed (owner, 2026-12-19). A cover over the
+  whole screen was tried the same day and taken back (owner).
+
 ## Question screen top row
 
 - One row, as tall as the keeper: hearts in the top left corner with the floor under
@@ -526,6 +598,9 @@ Two bar modes (2026-12-17):
   layer/world purple) on the dark surface; shown for regular and typed questions, not on
   the mini-game's two pictures (my choice). The question's own categories were shown
   there first for a moment and replaced (owner, 2026-12-18).
+- **Since 2026-12-19 (owner):** a topic is blue, every other category type (era, place,
+  culture layer, world) brown, layer and world included (they were purple): on the pills,
+  the effect badges, the choice cards and on `runs.html`.
 - Built 2026-12-16 with my own choices, not discussed: title up to 20px, subtitles up to
   14px. The talk and event screens still show all effects as small badges.
 - The debuff «Гость сверху» (questions from a higher floor for a few questions) was removed
@@ -568,14 +643,15 @@ Two bar modes (2026-12-17):
   (owner, 2026-12-19; the model has no time, and if nobody buys it, that is fine). It sets
   the time left to 20 s, even if the floor's timer was shorter (owner, 2026-12-19; before it
   added 10 s). Not sold
-  yet: the two shields (not built). Gold income is left as it is (owner): to test, start a run with
-  `?gold=5000`. Infinite hearts stay a debug cheat (owner).
+  yet: the two shields (not built). To test the shop, start a run with `?gold=5000`. Infinite hearts stay a debug cheat (owner).
 - The shield («Щит», 350) is sold too since 2026-12-19.
 - **Exchange rate: 1 heart = 1000 coins** (owner, 2026-12-19); `COINS_PER_HEART` in
   `data/prices.js`. Gold effects (Богач, Дырявый мешок) and shop prices are counted by it.
-  Gold income is not yet scaled to it (a correct answer gives as many coins as the floor
-  number, about 300 coins for a whole run); the owner will fix income at the end, after the
-  rest of the balance (2026-12-19).
+  **Gold income by the run model** (owner, 2026-12-19; before: as many coins as the floor
+  number): a right answer gives 0.35 × the question's price × 1000 (`GOLD_TIMES`,
+  `goldReward` in `script.js`), the price being the one the floor layout set for that
+  question, effects included; on average 42 coins an answer on floor 1 … 154 on floor 10,
+  420 … 1540 for a whole floor right. A right answer after the shield gives none.
 
 ## Consumables
 
@@ -616,7 +692,7 @@ Two bar modes (2026-12-17):
   the question stats it counts as a miss (my choice). My choices, not discussed: the timer
   goes on (no restart); time running out is not saved, the shield is then lost; the dice
   after raising it spends the shield. Not on the mini-game (owner, 2026-12-19): with two
-  options the second try is a sure win. Sold in the shop for 350; 1 at the start for testing.
+  options the second try is a sure win. Sold in the shop for 350 (1 at the start for testing until 2026-12-19).
 - On an error a shield gives a **second try** (owner, 2026-12-19): the heart is not lost,
   the chosen wrong option is removed and the player answers the same question again; a
   second error costs a heart. By the model (4 options, mix «норма»): the lasting shield is
@@ -706,10 +782,6 @@ Two bar modes (2026-12-17):
 - Chest questions (idea, 2026-12-16): a special question marked as a chest; buffs come
   from it only if the player opens it (answers correctly). Is a chest harder than usual?
   Is the buff random or chosen? Is the chest visible on the route in advance?
-- How debuffs (more options, trickier options, faster timer…) are given — undecided
-  (2026-12-16). Options: on marked segments of the route (2–4 in a row, avoidable by path
-  choice); one complication for a whole floor; a "trap" segment where the player picks
-  one of two curses (strong and short vs weak and long).
 - How other buffs/debuffs are shown on the bar. Proposed: a thin band under the covered
   segments with the effect icon at its start; not agreed. Its colours must not clash with
   the train frames (blue, brown, purple are taken).

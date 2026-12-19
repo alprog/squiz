@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Squiz — забег</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 1.5rem;
+      background: #1e1220;
+      color: #f3e6d8;
+      font: 15px/1.4 system-ui, sans-serif;
+    }
+    h1 { font-size: 1.4rem; margin: 0 0 1rem; }
+    p { color: #b9a68f; margin: 0 0 0.75rem; max-width: 52rem; }
+    button {
+      padding: 0.5rem 1.2rem; border: 0; border-radius: 10px; background: #ffd27a; color: #1e1220;
+      font: inherit; font-weight: 600; cursor: pointer;
+    }
+    .floor {
+      display: grid;
+      grid-template-columns: 9rem repeat(10, minmax(3.2rem, 1fr));
+      gap: 3px;
+      margin: 0 0 1rem;
+      padding: 0.6rem 0.75rem 0.75rem;
+      border: 1px solid #5a3d4c;
+      border-radius: 12px;
+      max-width: 60rem;
+    }
+    .floor-name { grid-row: 1; display: flex; align-items: center; gap: 0.4rem; font-weight: 600; }
+    .floor-name img { width: 28px; height: 28px; }
+    .floor-name small { display: block; font-weight: 400; color: #b9a68f; }
+    .cell {
+      grid-row: 1;
+      position: relative;
+      padding: 0.3rem 0.2rem;
+      border-radius: 6px;
+      text-align: center;
+      color: #1e1220;
+      font-variant-numeric: tabular-nums;
+    }
+    .cell b { display: block; font-size: 1.1rem; }
+    .cell small { font-size: 0.7rem; opacity: 0.75; }
+    .cell.peak { outline: 2px solid #f3e6d8; }
+    .cell img { position: absolute; top: 2px; right: 2px; width: 16px; height: 16px; }
+    .cell.event-before::before {
+      content: attr(data-event);
+      position: absolute; left: -4px; top: -0.55rem;
+      font-size: 0.7rem; color: #f3e6d8;
+    }
+    .bar {
+      padding: 0.1rem 0.4rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bar.curse { background: #6b2a33; }
+    .bar.gift { background: #2f5a3a; }
+    .bar.topic { background: #2a4170; }
+    .bar.other { background: #6b4a2a; } /* a choice of another category type: brown */
+    .bar-label { grid-column: 1; font-size: 0.75rem; color: #b9a68f; align-self: center; }
+    .legend span { display: inline-block; margin-right: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Генератор забега</h1>
+  <p>10 этажей по 10 вопросов, собранных из бюджета этажа (floor-layout.js), 4 варианта ответа.
+    В клетке: knownBy вопроса и его цена в сердцах. Рамка — пик сложности; ⚖️ и ✏️ — спецвопрос.
+    Под этажом: подлянка и подарок (по два варианта на выбор), выбор категории (тема, время, место, пласт, мир).</p>
+  <p><button id="generate" type="button">Сгенерить ран</button></p>
+  <p id="summary"></p>
+  <div id="run"></div>
+
+  <script src="data/levels.js?v=0.4.0"></script>
+  <script src="data/effects.js?v=0.4.0"></script>
+  <script src="data/prices.js?v=0.4.0"></script>
+  <script src="data/answer-mix.js?v=0.4.0"></script>
+  <script src="floor-layout.js?v=0.4.0"></script>
+  <script>
+    'use strict';
+
+    const KIND_ICONS = { compare: 'icons/scales.svg', typed: 'icons/pencil.svg' };
+    const CHOICE_NAMES = { topic: 'своя тема', era: 'своё время', place: 'своё место', layer: 'свой пласт культуры', world: 'свой мир' };
+    const EVENT_MARKS = { curse: '☠', gift: '🎁', topic: '📚' };
+    const EFFECT_BY_ID = Object.fromEntries(EFFECTS.map((effect) => [effect.id, effect]));
+
+    function effectName({ id, power }) {
+      const effect = EFFECT_BY_ID[id];
+      const sign = id === 'zoom' || id === 'lessTime' ? '−' : '+';
+      const value = power === undefined ? '' : effect.powerUnit === 'seconds' ? ` ${sign}${power} с` : ` ${sign}${power}`;
+      return `${effect.name}${value}`;
+    }
+
+    function percent(share) {
+      return `${share > 0 ? '+' : '−'}${Math.round(Math.abs(share) * 100)}%`;
+    }
+
+    // Green for easy questions, red for hard ones.
+    function cellColour(knownBy) {
+      return `hsl(${Math.round(knownBy * 1.2)}, 55%, 62%)`;
+    }
+
+    function element(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function renderFloor(floor, layout) {
+      const level = LEVELS[floor - 1];
+      const box = element('div', 'floor');
+      const name = element('div', 'floor-name');
+      const icon = element('img');
+      icon.src = level.icon;
+      icon.alt = '';
+      const title = element('div', '', `${floor}. ${level.name}`);
+      const spent = layout.prices.reduce((sum, p) => sum + p, 0);
+      title.append(element('small', '', `бюджет ${level.budget}, потрачено ${spent.toFixed(2)}`));
+      name.append(icon, title);
+      box.append(name);
+
+      layout.kinds.forEach((kind, i) => {
+        const cell = element('div', 'cell');
+        cell.style.gridColumn = i + 2;
+        const known = layout.knownBy[i];
+        if (kind === 'compare') {
+          cell.style.background = '#c9b9a6';
+          cell.append(element('b', '', 'весы'));
+        } else {
+          cell.style.background = cellColour(known);
+          cell.append(element('b', '', known));
+        }
+        cell.append(element('small', '', layout.prices[i].toFixed(2)));
+        if (KIND_ICONS[kind]) {
+          const img = element('img');
+          img.src = KIND_ICONS[kind];
+          img.alt = kind;
+          cell.append(img);
+        }
+        if (layout.peaks.includes(i)) cell.classList.add('peak');
+        const marks = layout.events.filter((e) => e.after === i).map((e) => EVENT_MARKS[e.kind]).join('');
+        if (marks) {
+          cell.classList.add('event-before');
+          cell.dataset.event = marks;
+        }
+        cell.title = kind === 'compare' ? 'Что было раньше' : `knownBy ${known}, цена ${layout.prices[i].toFixed(3)}`;
+        box.append(cell);
+      });
+
+      // One line under the questions for every offer: it spans the questions it covers.
+      let row = 2;
+      const addBar = (label, kind, from, length, text) => {
+        const tag = element('div', 'bar-label', label);
+        tag.style.gridRow = row;
+        const bar = element('div', `bar ${kind}`, text);
+        bar.style.gridRow = row;
+        bar.style.gridColumn = `${from + 2} / span ${length}`;
+        bar.title = text;
+        box.append(tag, bar);
+        row++;
+      };
+      for (const event of layout.events) {
+        if (event.kind === 'curse') {
+          event.offers.forEach((offer, j) => addBar(j ? 'или' : 'подлянка', 'curse', event.after, offer.duration,
+            `${effectName(offer)} ×${offer.duration} (${percent(offer.share)} к цене)`));
+        } else if (event.kind === 'gift') {
+          event.offers.forEach((offer, j) => addBar(j ? 'или' : 'подарок', 'gift', event.after, offer.duration,
+            `${effectName(offer)} ×${offer.duration} (${percent(offer.share)} к цене)`));
+        } else {
+          addBar('выбор', event.type === 'topic' ? 'topic' : 'other', event.after, event.duration, `${CHOICE_NAMES[event.type]} ×${event.duration}`);
+        }
+      }
+      return box;
+    }
+
+    function generate() {
+      const run = document.getElementById('run');
+      run.replaceChildren();
+      let total = 0;
+      let known = 0;
+      let count = 0;
+      LEVELS.forEach((level) => {
+        const layout = makeFloorLayout(level.level);
+        total += layout.prices.reduce((sum, p) => sum + p, 0);
+        for (const k of layout.knownBy) if (k !== undefined) { known += k; count++; }
+        run.append(renderFloor(level.level, layout));
+      });
+      document.getElementById('summary').textContent =
+        `Всего ошибок за забег: ${total.toFixed(2)}. Средний knownBy: ${Math.round(known / count)}.`;
+    }
+
+    document.getElementById('generate').addEventListener('click', generate);
+    generate();
+  </script>
+</body>
+</html>

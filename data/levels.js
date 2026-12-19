@@ -4,6 +4,8 @@
 // knownBy: approximate share of adults (in %) who should know the answer.
 // questions: [min, max] — how many questions the floor lasts (right or wrong, each one counts);
 //   the exact number and where the events go are random for each run (see makeFloorLayout in script.js).
+// budget: the floor's price in hearts, the errors expected on it (owner, 2026-12-19, floors.html);
+//   makeFloorLayout in script.js spends it on the questions, the special question and the events.
 // image: the default portrait; after an answer it turns to *_win (right) or *_lose (wrong)
 //   until the next question. moods lists extra variants for a mood (one is picked at random).
 // icon: the character's small flat SVG figure (icons/characters/NN.svg), shown in the stats.
@@ -17,6 +19,7 @@ const LEVELS = [
     description: 'То, что знают все: хватит бытового опыта.',
     knownBy: 99,
     questions: [10, 10],
+    budget: 1.2,
     image: 'characters/01_default.png',
     icon: 'icons/characters/01.svg',
     phrases: {
@@ -33,6 +36,7 @@ const LEVELS = [
     description: 'Факты на слуху, знакомые по новостям, фильмам и разговорам.',
     knownBy: 90,
     questions: [10, 10],
+    budget: 1.5,
     image: 'characters/02_default.png',
     icon: 'icons/characters/02.svg',
     phrases: {
@@ -49,6 +53,7 @@ const LEVELS = [
     description: 'Школьная база, которую помнят почти все.',
     knownBy: 80,
     questions: [10, 10],
+    budget: 1.8,
     image: 'characters/03_default.png',
     icon: 'icons/characters/03.svg',
     phrases: {
@@ -65,6 +70,7 @@ const LEVELS = [
     description: 'Знания, которые есть у большинства, но не всегда лежат на поверхности.',
     knownBy: 65,
     questions: [10, 10],
+    budget: 2.1,
     image: 'characters/04_default.png',
     icon: 'icons/characters/04.svg',
     phrases: {
@@ -81,6 +87,7 @@ const LEVELS = [
     description: 'Детали, которые многие успели забыть.',
     knownBy: 50,
     questions: [10, 10],
+    budget: 2.4,
     image: 'characters/05_default.png',
     icon: 'icons/characters/05.svg',
     phrases: {
@@ -97,6 +104,7 @@ const LEVELS = [
     description: 'Широкий кругозор: выручает привычка читать и замечать детали.',
     knownBy: 35,
     questions: [10, 10],
+    budget: 2.8,
     image: 'characters/06_default.png',
     icon: 'icons/characters/06.svg',
     phrases: {
@@ -113,6 +121,7 @@ const LEVELS = [
     description: 'Для тех, кто интересуется темой больше обычного.',
     knownBy: 25,
     questions: [10, 10],
+    budget: 3.2,
     image: 'characters/07_default.png',
     icon: 'icons/characters/07.svg',
     phrases: {
@@ -129,6 +138,7 @@ const LEVELS = [
     description: 'Нужно по-настоящему увлекаться темой.',
     knownBy: 15,
     questions: [10, 10],
+    budget: 3.6,
     image: 'characters/08_default.png',
     icon: 'icons/characters/08.svg',
     phrases: {
@@ -145,6 +155,7 @@ const LEVELS = [
     description: 'Для тех, кто глубоко в теме: второстепенные имена, точные даты, внутреннее устройство вещей.',
     knownBy: 5,
     questions: [10, 10],
+    budget: 4,
     image: 'characters/09_default.png',
     icon: 'icons/characters/09.svg',
     phrases: {
@@ -161,6 +172,7 @@ const LEVELS = [
     description: 'Редкие факты, известные очень немногим.',
     knownBy: 1,
     questions: [10, 10],
+    budget: 4.4,
     image: 'characters/10_default.png',
     icon: 'icons/characters/10.svg',
     moods: { win: ['characters/10_win.png', 'characters/10_win2.png'] },

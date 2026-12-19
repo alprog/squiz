@@ -44,7 +44,7 @@
       <p>Золото за верный ответ: цена вопроса × 1000 × множитель. Опыт = золото.</p>
     </div>
     <div>
-      <h2>Уровни: +1 ❤️ и +1 подсказка</h2>
+      <h2>Уровни</h2>
       <table id="levels"></table>
     </div>
   </div>
@@ -54,9 +54,14 @@
   <h1>Симуляция</h1>
   <p id="summary"></p>
   <table id="results"></table>
+  <h2>Уровни игрока</h2>
+  <table id="level-results"></table>
+  <h2>Типичный игрок</h2>
+  <p id="typical-note"></p>
+  <table id="typical"></table>
   </section>
 
-  <script src="data/prices.js?v=0.3.10"></script>
+  <script src="data/prices.js?v=0.4.0"></script>
   <script>
     'use strict';
 
@@ -70,18 +75,29 @@
     // at the start (2026-12-19): from 1.2 to 4.4, 27 in all.
     const budgets = [1.2, 1.5, 1.8, 2.1, 2.4, 2.8, 3.2, 3.6, 4, 4.4];
     const params = {
-      hearts: { name: 'Начальные сердца', value: 3 },
-      hints: { name: `Подсказок каждого вида (набор = ${HINT_SET.toFixed(2)} ❤️)`, value: 1 },
+      hearts: { name: 'Начальные сердца', value: 1 },
+      hints: { name: `Подсказок каждого вида (набор = ${HINT_SET.toFixed(2)} ❤️)`, value: 0 },
       goldTimes: { name: 'Множитель золота', value: 0.35 },
       runs: { name: 'Забегов не больше', value: 500 },
       players: { name: 'Игроков в симуляции', value: 200 },
     };
 
     // Each level of the player: +1 heart and +1 hint (an average one) at the start of a run.
-    const LEVEL_VALUE = 1 + HINT_SET / APPROVED_PRICES.filter((p) => p.group === 'goods').length;
+    const HINT_VALUE = HINT_SET / APPROVED_PRICES.filter((p) => p.group === 'goods').length;
     // XP needed for each next level (not the total): 12 000 × the level, picked so the game is
     // won in about 100 runs at level 7, about 14 hearts at the start (2026-12-19).
-    const levelXp = [12000, 24000, 36000, 48000, 60000, 72000, 84000, 96000, 108000, 120000];
+    // The first two levels come fast and give +1 heart and +2 hints each, so level 3 is the
+    // «начальный уровень» (3 hearts, 4 hints); then 12 000 × n, +1 heart and +1 hint (2026-12-19).
+    const levelXp = [500, 3000, 12000, 24000, 36000, 48000, 60000, 72000, 84000, 96000, 108000, 120000];
+    const levelHearts = levelXp.map(() => 1);
+    const levelHints = levelXp.map((_, i) => (i < 2 ? 2 : 1));
+
+    // Hearts (hints counted by their value) added by the first `level` level-ups.
+    function levelBonus(level) {
+      let bonus = 0;
+      for (let i = 0; i < level; i++) bonus += levelHearts[i] + levelHints[i] * HINT_VALUE;
+      return bonus;
+    }
 
     // The player's level after gathering this much XP.
     function levelOf(totalXp) {
@@ -102,8 +118,8 @@
       levelXp.forEach((step, i) => {
         total += step;
         const row = table.rows[i + 1];
-        row.cells[2].textContent = total;
-        row.cells[3].textContent = (base + (i + 1) * LEVEL_VALUE).toFixed(1);
+        row.cells[4].textContent = total;
+        row.cells[5].textContent = (base + levelBonus(i + 1)).toFixed(1);
       });
     }
 
@@ -141,16 +157,24 @@
 
       const levelTable = document.getElementById('levels');
       const levelHead = levelTable.insertRow();
-      for (const text of ['уровень', 'опыт на уровень', 'опыт всего', '❤️ на старте']) {
+      for (const text of ['уровень', 'опыт на уровень', '+❤️', '+подсказок', 'опыт всего', '❤️ на старте']) {
         const th = document.createElement('th');
         th.textContent = text;
         levelHead.append(th);
       }
       levelXp.forEach((step, i) => {
         const row = levelTable.insertRow();
-        row.insertCell().textContent = i + 1;
+        row.insertCell().textContent = i + 2; // the player starts at level 1
         row.insertCell().append(numberInput(step, (input) => {
           levelXp[i] = Math.max(0, readNumber(input, levelXp[i]));
+          simulate();
+        }));
+        row.insertCell().append(numberInput(levelHearts[i], (input) => {
+          levelHearts[i] = Math.max(0, readNumber(input, levelHearts[i]));
+          simulate();
+        }));
+        row.insertCell().append(numberInput(levelHints[i], (input) => {
+          levelHints[i] = Math.max(0, readNumber(input, levelHints[i]));
           simulate();
         }));
         row.insertCell();
@@ -217,17 +241,24 @@
       const heartsAt = Array.from({ length: FLOORS }, () => []);
       const xpAt = Array.from({ length: FLOORS }, () => []); // XP gathered before that run
       const levelAt = Array.from({ length: FLOORS }, () => []);
+      const levelRun = levelXp.map(() => []); // levelRun[l]: the first run at level l + 1
+      const logs = []; // logs[p]: the floor each run of player p ended on
       for (let p = 0; p < players; p++) {
+        const log = [];
+        logs.push(log);
         let totalXp = 0;
         let best = 0;
         const firsts = Array(FLOORS).fill(Infinity);
         const hearts = Array(FLOORS).fill(Infinity);
         const xps = Array(FLOORS).fill(Infinity);
         const levels = Array(FLOORS).fill(Infinity);
+        const reached = Array(levelXp.length).fill(Infinity); // the run that starts at that level
         for (let run = 1; run <= maxRuns && best < FLOORS; run++) {
           const level = levelOf(totalXp);
-          const start = base + level * LEVEL_VALUE;
+          for (let l = 0; l < level; l++) if (reached[l] === Infinity) reached[l] = run;
+          const start = base + levelBonus(level);
           const { cleared, xp } = playRun(start, random);
+          log.push(Math.min(FLOORS, cleared + 1));
           for (let f = best; f < cleared; f++) {
             firsts[f] = run;
             hearts[f] = start;
@@ -241,6 +272,7 @@
         hearts.forEach((h, f) => heartsAt[f].push(h));
         xps.forEach((x, f) => xpAt[f].push(x));
         levels.forEach((l, f) => levelAt[f].push(l));
+        reached.forEach((run, l) => levelRun[l].push(run));
       }
 
       const rows = firstRun.map((runs, f) => {
@@ -255,23 +287,55 @@
           f + 1,
           budgets[f],
           +budgets.slice(0, f + 1).reduce((sum, b) => sum + b, 0).toFixed(2),
+          Math.round(params.goldTimes.value * Math.min(1, budgets[f] / QUESTIONS_PER_FLOOR) * COINS_PER_HEART),
           show(percentile(sorted, 0.1)),
           show(percentile(sorted, 0.5)),
           show(percentile(sorted, 0.9)),
           `${Math.round((done / players) * 100)}%`,
           Number.isFinite(median) ? median.toFixed(1) : { text: '—', className: 'never' },
-          Number.isFinite(levelMedian) ? levelMedian : { text: '—', className: 'never' },
+          Number.isFinite(levelMedian) ? levelMedian + 1 : { text: '—', className: 'never' },
           Number.isFinite(xpMedian) ? Math.round(xpMedian) : { text: '—', className: 'never' },
         ];
       });
-      fillTable('results', ['этаж', 'ошибок', 'ошибок с начала', 'забег: 10%', 'забег: медиана', 'забег: 90%',
+      fillTable('results', ['этаж', 'ошибок', 'ошибок с начала', 'золота за верный',
+        '10%', 'победа: медиана', '90%',
         `прошли за ${maxRuns}`, '❤️ на старте (медиана)', 'уровень (медиана)', 'опыт (медиана)'], rows);
 
       renderLevels();
 
+      let need = 0;
+      const never = { text: '—', className: 'never' };
+      fillTable('level-results', ['уровень', 'опыт всего', '10%', 'впервые: медиана', '90%'],
+        levelRun.map((runs, l) => {
+          need += levelXp[l];
+          const sorted = [...runs].sort((a, b) => a - b);
+          const show = (run) => (Number.isFinite(run) ? run : never);
+          return [l + 2, need, show(percentile(sorted, 0.1)), show(percentile(sorted, 0.5)),
+            show(percentile(sorted, 0.9))];
+        }));
+
+      // The typical player: the one whose win comes at the median run.
+      const order = logs.map((_, p) => p).sort((a, b) => firstRun[FLOORS - 1][a] - firstRun[FLOORS - 1][b]);
+      const typical = logs[order[Math.floor(players / 2)]];
+      const won = typical.length && Number.isFinite(firstRun[FLOORS - 1][order[Math.floor(players / 2)]]);
+      document.getElementById('typical-note').textContent =
+        `Игрок с медианной победой: этаж, на котором закончился каждый забег`
+        + (won ? ` (последний — победа, ${typical.length}-й забег).` : ' (не победил).');
+      const typicalRows = [];
+      for (let i = 0; i < typical.length; i += 10) {
+        const chunk = typical.slice(i, i + 10).map((floor, j) =>
+          (won && i + j === typical.length - 1 ? { text: '🏆', className: '' } : floor));
+        typicalRows.push([`${i + 1}–${i + chunk.length}`, ...chunk]);
+      }
+      fillTable('typical', ['забеги', ...Array.from({ length: 10 }, (_, j) => `+${j}`)], typicalRows);
+
       const total = budgets.reduce((sum, b) => sum + b, 0);
+      const win = rows[FLOORS - 1];
+      const cell = (value) => (typeof value === 'object' ? value.text : value);
       document.getElementById('summary').textContent =
-        `Всего ошибок за игру: ${+total.toFixed(2)}. На старте: ${base.toFixed(2)} ❤️.`;
+        `Всего ошибок за игру: ${+total.toFixed(2)}. На старте: ${base.toFixed(2)} ❤️. `
+        + `Победа: медиана ${cell(win[5])}-й забег (10% — ${cell(win[4])}, 90% — ${cell(win[6])}), `
+        + `уровень ${cell(win[9])}, ${cell(win[8])} ❤️ на старте.`;
     }
 
     function fillTable(id, header, rows) {
