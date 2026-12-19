@@ -19,7 +19,7 @@ The first category is the topic (file name). Tags are English and taken from the
 | `node tools/check-draft.js draft.txt` | Checks the draft format: 8 fields, 3 options per level, 9 distinct wrong options, none equal to the answer, options ≤ 28 chars, English tags. Prints counts by knownBy and topic. |
 | `node tools/similar.js draft.txt \| grep -A1 -E '^(1.00\|0.[6-9])'` | Finds existing questions most similar to each draft line (reworded duplicates). |
 | `node tools/answers.js Краб Омар ...` | For each answer: existing questions with the same answer (`=`) or naming it (`~`). |
-| `node tools/add-questions.js <topic> draft.txt [fix.js]` | Merges draft lines into `data/questions/<topic>.js`, sorted by knownBy. An optional fix module edits the list first: `module.exports = (qs) => { ...; return qs; }` (pass an empty draft to only apply a fix). |
+| `node tools/add-questions.js <topic> draft.txt [fix.js]` | Merges draft lines into `data/questions/<topic>.js`, sorted by knownBy, keeping `typed` and `alt`. For history give the era file (`history-ancient` …): its draft lines start with `history` and include the era. An optional fix module edits the list first: `module.exports = (qs) => { ...; return qs; }` (pass an empty draft to only apply a fix). |
 
 ## Whole base
 

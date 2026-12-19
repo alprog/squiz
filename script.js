@@ -893,15 +893,57 @@ function formatYear(year) {
 // pictures in icons/, so they look the same on every device (emoji differ by system)
 const KIND_ICONS = { compare: 'icons/scales.svg', typed: 'icons/pencil.svg' };
 
-// Typed answer: exactly the answer or one of its alternatives (alt), in any letter case;
-// ё and э count as е, й as и.
+// Typed answer: the answer or one of its alternatives (alt), in any letter case; ё and э
+// count as е, й as и. A typo is forgiven: up to 4 letters none, 5–8 letters one edit,
+// 9 and more two (an edit replaces, inserts, deletes a letter or swaps two neighbours).
+// A typo is not forgiven when the typed word is any option in the base (a right or a wrong
+// option of any question): that is another word, not a typo.
 function normalizeTyped(text) {
   return text.trim().toLowerCase().replace(/[ёэ]/g, 'е').replaceAll('й', 'и');
 }
 
-function isTypedCorrect(text, question) {
+function rightAnswers(question) {
+  return [question.correct, ...(question.alt ?? [])];
+}
+
+// Every option in the base, right and wrong, normalized: words that must not count as typos.
+let allOptionWords = null;
+function optionWords() {
+  allOptionWords ??= new Set(allQuestions
+    .flatMap((q) => [...rightAnswers(q), ...Object.values(q.wrong ?? {}).flat()])
+    .map(normalizeTyped));
+  return allOptionWords;
+}
+
+// Edit distance: how many letters to replace, insert, delete or swap with a neighbour
+// to turn a into b.
+function editDistance(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j += 1) d[0][j] = j;
+  for (let i = 1; i <= a.length; i += 1) {
+    for (let j = 1; j <= b.length; j += 1) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+    }
+  }
+  return d[a.length][b.length];
+}
+
+function typoLimit(word) {
+  if (word.length <= 4) return 0;
+  return word.length <= 8 ? 1 : 2;
+}
+
+// 'exact', 'typo' or null (wrong).
+function checkTyped(text, question) {
   const answer = normalizeTyped(text);
-  return [question.correct, ...(question.alt ?? [])].some((right) => answer === normalizeTyped(right));
+  const rights = rightAnswers(question).map(normalizeTyped);
+  if (rights.includes(answer)) return 'exact';
+  if (optionWords().has(answer)) return null;
+  return rights.some((right) => editDistance(answer, right) <= typoLimit(right)) ? 'typo' : null;
 }
 
 // The main topic of a question: its first topic category.
@@ -1229,10 +1271,14 @@ function finishRound(button) {
 function finishTyped(text) {
   if (!current || current.answered) return;
   current.answered = true;
-  const isCorrect = isTypedCorrect(text, current.question);
+  const result = checkTyped(text, current.question);
+  const isCorrect = result !== null;
+  // A typo counts, and the field then shows the right spelling; a wrong answer stays as
+  // typed (the right answer is not shown).
+  if (result === 'typo') el.typedInput.value = current.question.correct;
   el.typedInput.disabled = true;
   el.typedSend.disabled = true;
-  el.typedInput.classList.add(isCorrect ? 'correct' : 'wrong'); // the right answer is not shown
+  el.typedInput.classList.add(isCorrect ? 'correct' : 'wrong');
   scoreRound(isCorrect, isCorrect ? 'correct' : 'wrong');
 }
 

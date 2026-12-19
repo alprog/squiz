@@ -285,6 +285,12 @@ The game will have several kinds of questions. (2026-12-16)
      `isTypedCorrect` accepts `correct` or any `alt`, in any letter case.
      ё, э and е count as one letter, and й as и: both sides are compared with ё and э
      turned into е and й into и (owner, 2026-12-19).
+     Typos are forgiven (owner, 2026-12-19, my plan): answers up to 4 letters none, 5–8
+     letters one edit, 9 and more two (Damerau–Levenshtein: replace, insert, delete a letter,
+     swap two neighbours; `checkTyped`, `editDistance`). Not when the typed word is any
+     option in the base, right or wrong, of any question: that is another word (Австрия is
+     not a typo of Австралия). An answer taken with a typo turns green and the field shows
+     the right spelling.
    - Built 2026-12-17 (first version): the system keyboard, a text field and a send button
      in the bottomPanel; the picture stays; no timer. The hints panel stays (owner, 2026-12-17):
      50/50 and +time are inactive there, the dice works. Only the exact answer counts,
@@ -549,9 +555,8 @@ Two bar modes (2026-12-17):
 - How other buffs/debuffs are shown on the bar. Proposed: a thin band under the covered
   segments with the effect icon at its start; not agreed. Its colours must not clash with
   the train frames (blue, brown, purple are taken).
-- Typed answer: how strictly to match (case, ё/е, typos, word forms); whether to accept
-  alternative spellings listed in the data. Should ambiguous answers (synonyms such as
-  медсестра / медбрат) lose the flag?
+- Typed answer: word forms are not handled on purpose; a form one letter off («Пушкина»)
+  often passes as a typo, a longer one («Пушкиным») does not. Is that fine?
 - Trains as frames or as strips under the segments (mockup of 2026-12-16 shows both)?
 - The bar mockups still felt overloaded (2026-12-16). Should the bar show less: only
   grey/green/red, special icons and the current marker, with trains and effects shown in
