@@ -10,40 +10,50 @@
 //   With powerUnit 'category' the power is a topic id (data/categories.js) instead of a number.
 // Balance comes from the pair (power, duration): a strong effect for a short time
 // versus a weak one for long.
+// priceShare: only on effects whose price is a fixed share of the question's price, the
+//   same on every floor (owner, 2026-12-19); used to build floors and equal choices of a
+//   debuff / a gift. { bias: n }: the answer mix column shifts by n (data/answer-mix.js);
+//   { options: n }: n options more per point of power; { fixed: x }: always x.
+//   effectPriceShare() in data/answer-mix.js turns it into a share (+0.15 = +15%).
+//   Effects without it are priced in other ways (gold, time, hearts) or not at all.
 const EFFECTS = [
   // Plausibility of the wrong answers (levels 1–3 in the question files); the exact mix
   // for every number of answers is in data/answer-mix.js.
   {
     id: 'dump',
     kind: 'buff',
-    name: 'Простодушие',
+    name: 'Без хитрых',
     description: 'Неверные варианты проще обычного.',
     icon: 'icons/dump.png',
     duration: [1, 5],
+    priceShare: { bias: -1 },
   },
   {
     id: 'veryDump',
     kind: 'buff',
-    name: 'Полное простодушие',
+    name: 'Нелепые',
     description: 'Неверные варианты часто нелепые.',
     icon: 'icons/very_dump.png',
     duration: [1, 5],
+    priceShare: { bias: -2 },
   },
   {
     id: 'smart',
     kind: 'debuff',
-    name: 'Коварство',
+    name: 'Без нелепых',
     description: 'Неверные варианты коварнее обычного.',
     icon: 'icons/smart.png',
     duration: [1, 5],
+    priceShare: { bias: 1 },
   },
   {
     id: 'verySmart',
     kind: 'debuff',
-    name: 'Полное коварство',
+    name: 'Хитрые',
     description: 'Неверные варианты максимально коварные.',
     icon: 'icons/very_smart.png',
     duration: [1, 5],
+    priceShare: { bias: 2 },
   },
 
   // Gold for a correct answer.
@@ -72,23 +82,24 @@ const EFFECTS = [
   {
     id: 'thimblerig',
     kind: 'debuff',
-    name: 'Напёрстки',
+    name: 'Варианты',
     description: 'Добавляются лишние неверные варианты.',
     icon: 'icons/thimblerig.png',
     duration: [1, 5],
-    power: [2, 4],
-    powerStep: 2, // +2 or +4: the answers grid stays even
+    power: [1, 4], // +1…+4 (owner, 2026-12-19; was +2 or +4); an odd last button spans the row
     powerUnit: 'options',
+    priceShare: { options: 1 },
   },
   {
     id: 'zoom',
     kind: 'buff',
-    name: 'Лупа',
+    name: 'Варианты',
     description: 'Часть неверных вариантов убирается.',
     icon: 'icons/zoom.png',
     duration: [1, 5],
     power: [1, 2],
     powerUnit: 'options',
+    priceShare: { options: -1 },
   },
 
   // An extra answer "no correct answer"; sometimes the correct one is really left out.
@@ -99,9 +110,12 @@ const EFFECTS = [
     description: 'Есть вариант «Нет правильного ответа», и иногда он верный.',
     icon: 'icons/joker.png',
     duration: [1, 5],
-    power: [25, 50],
-    powerStep: 25,
-    powerUnit: 'percent', // chance that the correct answer is left out
+    // No power: the extra option is the right one with a fixed chance, NO_CORRECT_CHANCE
+    // in script.js (25%, owner, 2026-12-19).
+    // +20% of the question's price (owner, 2026-12-19): the discard model gives +13% for
+    // those who do not know; doubt of those who know (1 in 10 misses when there is no right
+    // answer) adds about 7% at knownBy 65. Set by hand, not computed.
+    priceShare: { fixed: 0.2 },
   },
 
   // Answer timer.
@@ -112,7 +126,10 @@ const EFFECTS = [
     description: 'Больше времени на ответ.',
     icon: 'icons/buff.png',
     duration: [1, 5],
-    power: [1, 5],
+    // Always +5 s (owner, 2026-12-19; was 1–5). −3% of the question's price, set by hand: the
+    // model has no time, and with 20 s there is no time pressure.
+    power: [5, 5],
+    priceShare: { fixed: -0.03 },
     powerUnit: 'seconds',
   },
   {
@@ -122,21 +139,11 @@ const EFFECTS = [
     description: 'Меньше времени на ответ.',
     icon: 'icons/debuff.png',
     duration: [1, 5],
-    power: [1, 5],
+    // Always −5 s (owner, 2026-12-19; was 1–5). +10% of the question's price, set by hand: at
+    // 15 s only hard questions run short of time.
+    power: [5, 5],
+    priceShare: { fixed: 0.1 },
     powerUnit: 'seconds',
-  },
-
-  // A creature from a higher floor takes over: questions come from its level
-  // and it speaks its own phrases. The level is kept within 1–10.
-  {
-    id: 'visitor',
-    kind: 'debuff',
-    name: 'Гость сверху',
-    description: 'На несколько вопросов приходит существо с более высокого этажа.',
-    icon: 'icons/debuff.png',
-    duration: [1, 5],
-    power: [1, 9],
-    powerUnit: 'floors',
   },
 
   // Question categories.
@@ -148,6 +155,8 @@ const EFFECTS = [
     icon: 'icons/buff.png',
     duration: [1, 5],
     powerUnit: 'category',
+    // Worth 0: the two topics offered may both be good or both bad for the player.
+    priceShare: { fixed: 0 },
   },
 
   // Lives.

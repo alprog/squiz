@@ -19,10 +19,12 @@ const TIMER_COLOURS = [
   [255, 210, 122], // --gold #ffd27a, halfway between
   [255, 32, 32], // bright red, from TIMER_RED_SHARE on
 ];
-const EXTRA_TIME_MS = 10000;
+// The hourglass sets the time left to this, even if the floor's timer was shorter (owner,
+// 2026-12-19; before it added 10 s).
+const HOURGLASS_TIME_MS = 20000;
 const NEXT_DELAY_CORRECT_MS = 1200;
 const NEXT_DELAY_WRONG_MS = 2200;
-const START_ABILITIES = { half: 2, time: 1, swap: 1 };
+const START_ABILITIES = { half: 2, time: 1, swap: 1, shield: 1 };
 const RECORD_KEY = 'squiz.record';
 const STATS_KEY = 'squiz.stats';
 const SETTINGS_KEY = 'squiz.settings';
@@ -35,11 +37,16 @@ const MAX_ANSWERS = 8;
 const params = new URLSearchParams(location.search);
 // Number of answer options, 2–8. Can be overridden for testing: ?answers=8
 const ANSWER_COUNT = clamp(Number(params.get('answers')) || 4, MIN_ANSWERS, MAX_ANSWERS);
-// Effects granted at the start of a run, for testing: ?effects=rich:2:3,visitor:4,topic:history:5
+// Effects granted at the start of a run, for testing: ?effects=rich:2:3,thimblerig:2,topic:history:5
 // (id:power:duration; missing numbers are random within the ranges in data/effects.js).
 const START_EFFECTS = params.get('effects');
 // In-game speech bubble, name and title of the character; hidden by default: ?speech
 const SHOW_ENEMY_SPEECH = params.has('speech');
+// Version from this script's address (script.js?v=0.3.8), added to pictures set from code so
+// a cached old file is not shown.
+const ASSET_VERSION = new URL(document.currentScript.src).searchParams.get('v') ?? '';
+// Gold at the start of a run, for testing the shop: ?gold=5000
+const START_GOLD = Math.max(0, Number(params.get('gold')) || 0);
 // Debug panel in the menu to start a run from any floor: ?debug
 const DEBUG = params.has('debug');
 
@@ -49,6 +56,7 @@ const el = {
     talk: document.getElementById('talk-screen'),
     game: document.getElementById('game-screen'),
     event: document.getElementById('event-screen'),
+    shop: document.getElementById('shop-screen'),
     stats: document.getElementById('stats-screen'),
     settings: document.getElementById('settings-screen'),
   },
@@ -69,6 +77,10 @@ const el = {
   eventTitle: document.getElementById('event-title'),
   eventText: document.getElementById('event-text'),
   eventOptions: document.getElementById('event-options'),
+  shopGold: document.getElementById('shop-gold'),
+  shopGoods: document.getElementById('shop-goods'),
+  shopNext: document.getElementById('shop-next'),
+  shopAbilities: document.getElementById('shop-abilities'),
   record: document.getElementById('record'),
   play: document.getElementById('play'),
   debug: document.getElementById('debug'),
@@ -174,7 +186,7 @@ let lastPhrase = '';
 // { speaker: level of the asking character, category: locked category or undefined,
 //   question, photo: Promise of a loaded image URL or null }.
 let pending = null;
-// Level of the character on screen: the floor's own one, or a visitor from above.
+// Level of the character on screen: the floor's own one.
 let speaker = 1;
 // Portrait of the speaker after an answer ('win' / 'lose' image), or null for the default one.
 let moodImage = null;
@@ -287,9 +299,10 @@ function tickEffects() {
   state.effects = state.effects.filter((active) => active.left > 0);
 }
 
-// Level of the character asking: the floor, or higher while a visitor is here.
-function speakerLevel(ahead = 0) {
-  return clamp(state.floor + effectPower('visitor', ahead), 1, LEVELS.length);
+// Level of the character asking: the floor's own one. (The visitor from a higher floor
+// was removed, owner, 2026-12-19.)
+function speakerLevel() {
+  return state.floor;
 }
 
 // Difficulty of a question: usually the speaker's level, sometimes one above or below.
@@ -324,7 +337,6 @@ function describePower(effect, power) {
     case 'divisor': return `÷${power}`;
     case 'seconds': return `${effect.kind === 'buff' ? '+' : '−'}${power} с`;
     case 'options': return `${effect.kind === 'buff' ? '−' : '+'}${power} вар.`;
-    case 'floors': return `+${power} эт.`;
     case 'percent': return `${power}%`;
     case 'category': return CATEGORY_BY_ID[power]?.name ?? power;
     default: return '';
@@ -817,7 +829,7 @@ function prepareQuestion(ahead = 0) {
 // Picks a question (of the category, if given; none of the avoided ones, if possible)
 // and starts downloading its photo.
 function makePending(ahead, category, avoid) {
-  const speakerAt = speakerLevel(ahead);
+  const speakerAt = speakerLevel();
   const kind = questionKind(ahead);
   if (kind === 'compare') {
     const pair = pickEventPair();
@@ -848,38 +860,67 @@ function setQuestionKind(kind) {
 const ALL_EVENTS = window.EVENTS ?? [];
 const COMPARE_QUESTION = 'Что было раньше?';
 
-// How far apart in years the two events may be, by the era of the first one: close
+// Smallest gap in years between the two events, by the year of the first one (owner,
+// 2026-12-19): straight lines between these points; after the last year 1, before the
+// first one the last line goes on. The older the event, the rougher its date is known;
+// the 20th century is remembered best.
+const PAIR_MIN_GAP = [[2020, 1], [1980, 5], [1900, 10], [1800, 50], [1600, 100], [0, 400]];
+// The largest gap is this many times the smallest one (owner, 2026-12-19).
+const PAIR_MAX_GAP_TIMES = 3;
+
+function pairMinGap(year) {
+  const points = PAIR_MIN_GAP;
+  if (year >= points[0][0]) return points[0][1];
+  let i = points.findIndex(([pointYear]) => year >= pointYear) - 1;
+  if (i < 0) i = points.length - 2; // older than the last point: go on along the last line
+  const [[y1, g1], [y2, g2]] = [points[i], points[i + 1]];
+  return g1 + (g2 - g1) * (y1 - year) / (y1 - y2);
+}
+
+// How far apart in years the two events may be, by the year of the first one: close
 // enough to be a real question, never the same year.
 function pairGap(year) {
-  if (year >= 1900) return [1, 15];
-  if (year >= 1700) return [3, 40];
-  return [20, 300];
+  const min = Math.max(1, Math.round(pairMinGap(year)));
+  return [min, min * PAIR_MAX_GAP_TIMES];
 }
 
 function eventTopic(event) {
   return event.categories.find((id) => CATEGORY_BY_ID[id]?.type === 'topic');
 }
 
-// Two events of different years, in random order: within the era's gap window and from
-// different topics where possible; events not shown in this run first.
+// Smallest event knownBy for the mini-game by floor (owner, 2026-12-19: well-known events on
+// the first floors; the numbers are my choice): floor 1 → 40, 2 → 30, 3 → 25, 4 → 20, then any.
+// Events with knownBy 40 and more: 47 of 635; 30: 112; 20: 298.
+const PAIR_MIN_KNOWN_BY = [40, 30, 25, 20];
+
+// Two events of different years, in random order: within the gap window of the first one,
+// known enough for the floor and from different topics where possible; events not shown in
+// this run first. If no pair is found, the knownBy limit is lowered step by step.
 function pickEventPair() {
   const fresh = ALL_EVENTS.filter((event) => !state.usedEvents.has(event));
-  const pool = fresh.length >= 2 ? fresh : ALL_EVENTS;
+  const base = fresh.length >= 2 ? fresh : ALL_EVENTS;
+  const floorLimit = PAIR_MIN_KNOWN_BY[state.floor - 1] ?? 0;
+  const limits = [...PAIR_MIN_KNOWN_BY.filter((limit) => limit <= floorLimit), 0];
   let pair = null;
-  for (let tries = 0; tries < 50 && !pair; tries++) {
-    const first = randomItem(pool);
-    const [min, max] = pairGap(first.year);
-    const near = pool.filter((event) => {
-      const gap = Math.abs(event.year - first.year);
-      return gap >= min && gap <= max;
-    });
-    const otherTopic = near.filter((event) => eventTopic(event) !== eventTopic(first));
-    const choices = otherTopic.length ? otherTopic : near;
-    if (choices.length) pair = [first, randomItem(choices)];
+  for (const limit of limits) {
+    const pool = base.filter((event) => event.knownBy >= limit);
+    if (pool.length < 2) continue;
+    for (let tries = 0; tries < 50 && !pair; tries++) {
+      const first = randomItem(pool);
+      const [min, max] = pairGap(first.year);
+      const near = pool.filter((event) => {
+        const gap = Math.abs(event.year - first.year);
+        return gap >= min && gap <= max;
+      });
+      const otherTopic = near.filter((event) => eventTopic(event) !== eventTopic(first));
+      const choices = otherTopic.length ? otherTopic : near;
+      if (choices.length) pair = [first, randomItem(choices)];
+    }
+    if (pair) break;
   }
   if (!pair) {
-    const first = randomItem(pool);
-    pair = [first, randomItem(pool.filter((event) => event.year !== first.year))];
+    const first = randomItem(base);
+    pair = [first, randomItem(base.filter((event) => event.year !== first.year))];
   }
   pair.forEach((event) => state.usedEvents.add(event));
   return shuffle(pair);
@@ -966,7 +1007,8 @@ function releasePending(prepared) {
 // ---------- Rendering ----------
 
 function renderHud() {
-  const hearts = INFINITE_LIVES ? '❤️∞' : '❤️'.repeat(state.lives) + '🖤'.repeat(START_LIVES - state.lives);
+  const hearts = INFINITE_LIVES ? '❤️∞'
+    : '❤️'.repeat(state.lives) + '🖤'.repeat(Math.max(0, START_LIVES - state.lives));
   el.lives.forEach((node) => { node.textContent = hearts; });
   // Shields ("second chance") are not in the game yet; state.shields is set by hand to test
   el.shields.textContent = '🛡️'.repeat(state.shields ?? 0);
@@ -1015,6 +1057,7 @@ function renderFloorBar() {
   }
   el.enemyProgress.querySelectorAll('.segment').forEach((segment, i) => {
     segment.classList.toggle('right', state.results[i] === true);
+    segment.classList.toggle('saved', state.results[i] === 'saved');
     segment.classList.toggle('wrong', state.results[i] === false);
     const src = layout.icons[i];
     let icon = segment.querySelector('.segment-icon');
@@ -1050,10 +1093,13 @@ function renderAbilities() {
     // The number of charges is shown only when there are several.
     button.querySelector('.ability-count').textContent = count > 1 ? count : '';
     // A typed answer has no options to halve and no timer to extend; the mini-game's two
-    // options cannot be halved.
+    // options cannot be halved, and a shield there would make the second try a sure win.
     const useless = (current?.kind === 'typed' && (name === 'half' || name === 'time'))
-    || (current?.kind === 'compare' && name === 'half');
-    button.disabled = !current || current.answered || count === 0 || useless;
+    || (current?.kind === 'compare' && (name === 'half' || name === 'shield'));
+    // The shield is raised once per question and stays lit until it is used.
+    const shieldUp = name === 'shield' && (current?.shielded || current?.retried);
+    button.disabled = !current || current.answered || count === 0 || useless || shieldUp;
+    button.classList.toggle('active', name === 'shield' && Boolean(current?.shielded) && !current.answered);
   }
 }
 
@@ -1092,7 +1138,7 @@ function stopTimer() {
 function startRun(floor = 1) {
   state = {
     lives: START_LIVES,
-    gold: 0,
+    gold: START_GOLD,
     floor,
     startFloor: floor, // for «Заново»
     progress: 0,
@@ -1205,9 +1251,9 @@ function showQuestion(question, photo, kind, id) {
   const count = answerCount();
   let texts = pickAnswers(question, count, answerBias());
   // Подвох: an extra "no correct answer" option; sometimes the correct answer is swapped
-  // for one more wrong one, and then that option is the right choice.
+  // for one more wrong one, and then that option is the right choice (NO_CORRECT_CHANCE).
   const trick = activeEffect('noAnswer');
-  const noCorrect = Boolean(trick) && Math.random() * 100 < trick.power;
+  const noCorrect = Boolean(trick) && Math.random() < NO_CORRECT_CHANCE;
   if (noCorrect) {
     const spare = shuffle(Object.values(question.wrong).flat().filter((text) => !texts.includes(text)));
     texts = texts.map((text) => (text === question.correct ? spare[0] : text));
@@ -1232,6 +1278,7 @@ function showQuestion(question, photo, kind, id) {
 
 // button is null when time ran out.
 const NO_CORRECT_TEXT = 'Нет правильного ответа';
+const NO_CORRECT_CHANCE = 0.25; // Подвох: chance that «Нет правильного ответа» is right
 
 // right: whether choosing this button is the correct answer.
 function answerButton(text, right) {
@@ -1249,6 +1296,14 @@ function isRight(button) {
 
 function finishRound(button) {
   if (current.answered) return;
+  // A wrong choice under the shield: it turns yellow (a miss that cost nothing) and is
+  // dropped, the player tries again; the timer goes on. Time running out is not saved.
+  if (button && !isRight(button) && current.shielded) {
+    useShield();
+    button.classList.add('saved');
+    button.disabled = true;
+    return;
+  }
   current.answered = true;
   stopTimer();
 
@@ -1270,14 +1325,24 @@ function finishRound(button) {
 // A typed answer was sent.
 function finishTyped(text) {
   if (!current || current.answered) return;
-  current.answered = true;
   const result = checkTyped(text, current.question);
   const isCorrect = result !== null;
+  // A wrong answer under the shield: the field flashes yellow and is cleared for a second try.
+  if (!isCorrect && current.shielded) {
+    useShield();
+    el.typedInput.value = '';
+    el.typedInput.classList.add('saved');
+    current.flash = setTimeout(() => el.typedInput.classList.remove('saved'), 600);
+    return;
+  }
+  current.answered = true;
   // A typo counts, and the field then shows the right spelling; a wrong answer stays as
   // typed (the right answer is not shown).
   if (result === 'typo') el.typedInput.value = current.question.correct;
   el.typedInput.disabled = true;
   el.typedSend.disabled = true;
+  clearTimeout(current.flash);
+  el.typedInput.classList.remove('saved');
   el.typedInput.classList.add(isCorrect ? 'correct' : 'wrong');
   scoreRound(isCorrect, isCorrect ? 'correct' : 'wrong');
 }
@@ -1289,10 +1354,15 @@ function scoreRound(isCorrect, reaction) {
   say(reaction);
   moodImage = randomItem(moodPictures(LEVELS[speaker - 1], isCorrect ? 'win' : 'lose'));
 
+  // Right on the second try under the shield: yellow on the bar, no gold, and a miss in the
+  // question stats (the first answer was wrong).
+  const saved = isCorrect && current.retried;
   state.progress++;
-  state.results.push(isCorrect);
-  if (question) recordAnswer(question, isCorrect); // the mini-game is not in the question stats
-  if (isCorrect) {
+  state.results.push(saved ? 'saved' : isCorrect);
+  if (question) recordAnswer(question, isCorrect && !saved); // the mini-game is not in the question stats
+  if (saved) {
+    // no gold
+  } else if (isCorrect) {
     state.gold += goldReward();
   } else if (activeEffect('shield')) {
     // The shield takes the hit and breaks.
@@ -1326,7 +1396,7 @@ function afterRound() {
       state.progress = 0;
       state.results = [];
       state.layout = makeFloorLayout();
-      showTalk();
+      showShop(showTalk);
     });
     return;
   }
@@ -1336,6 +1406,90 @@ function afterRound() {
     return;
   }
   nextQuestion();
+}
+
+// ---------- Shop ----------
+
+// What the shop can give, by id in data/prices.js; goods not listed here are not sold yet.
+// icon: a picture path or a text symbol.
+const SHOP_GOODS = {
+  heart: { icon: '❤️', buy: () => { state.lives++; } },
+  half: { icon: 'icons/bomb.svg', buy: () => { state.abilities.half++; } },
+  swap: { icon: 'icons/dice.svg', buy: () => { state.abilities.swap++; } },
+  time: { icon: 'icons/hourglass.svg', buy: () => { state.abilities.time++; } },
+  shield: { icon: 'icons/shield.svg', buy: () => { state.abilities.shield++; } },
+};
+
+function shopPrice(good) {
+  return Math.round(good.hearts * COINS_PER_HEART);
+}
+
+// The shop between floors: lives and consumables for this run, then done().
+function showShop(done) {
+  leaveRound();
+  renderHud();
+  renderShop();
+  el.shopNext.onclick = done;
+  showScreen('shop');
+}
+
+// The hints the player holds, in the order of the game's hint panel, with their counts.
+function renderShopAbilities() {
+  el.shopAbilities.replaceChildren(...[...el.abilities].map((button) => {
+    const count = state.abilities[button.dataset.ability] ?? 0;
+    const item = document.createElement('span');
+    item.className = `ability${count ? '' : ' none'}`;
+    item.title = button.title;
+    const icon = button.querySelector('.ability-icon').cloneNode();
+    const number = document.createElement('span');
+    number.className = 'ability-count';
+    number.textContent = count;
+    item.append(icon, number);
+    return item;
+  }));
+}
+
+function renderShop() {
+  el.shopGold.textContent = state.gold;
+  renderShopAbilities();
+  // The heart first, then the cheapest first (owner, 2026-12-19).
+  const goods = APPROVED_PRICES.filter((good) => SHOP_GOODS[good.id])
+    .sort((a, b) => (b.id === 'heart') - (a.id === 'heart') || a.hearts - b.hearts);
+  el.shopGoods.replaceChildren(...goods.map((good) => {
+    const shop = SHOP_GOODS[good.id];
+    const price = shopPrice(good);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'shop-good';
+    button.disabled = state.gold < price;
+
+    const icon = document.createElement('span');
+    icon.className = 'shop-good-icon';
+    if (shop.icon.includes('/')) {
+      const img = document.createElement('img');
+      img.src = `${shop.icon}?v=${ASSET_VERSION}`;
+      img.alt = '';
+      icon.append(img);
+    } else {
+      icon.textContent = shop.icon;
+    }
+    const name = document.createElement('span');
+    name.className = 'shop-good-name';
+    name.textContent = good.name;
+    const cost = document.createElement('span');
+    cost.className = 'shop-good-price';
+    cost.textContent = `${price} 🪙`;
+    button.append(icon, name, cost);
+
+    button.addEventListener('click', () => {
+      if (state.gold < price) return;
+      state.gold -= price;
+      shop.buy();
+      renderHud();
+      renderShop();
+    });
+    return button;
+  }));
 }
 
 // An event in the middle of a floor. For now a placeholder that only lets the player go on;
@@ -1528,7 +1682,14 @@ function showGameOver(won, level) {
 // ---------- Abilities ----------
 
 function wrongButtons() {
-  return [...el.answers.children].filter((b) => !isRight(b) && !b.classList.contains('removed'));
+  return [...el.answers.children].filter((b) => !isRight(b) && !b.classList.contains('removed') && !b.disabled);
+}
+
+// The raised shield takes a wrong answer: once per question.
+function useShield() {
+  current.shielded = false;
+  current.retried = true;
+  renderAbilities();
 }
 
 const ABILITIES = {
@@ -1537,13 +1698,19 @@ const ABILITIES = {
     const wrong = shuffle(wrongButtons());
     wrong.slice(0, Math.ceil(wrong.length / 2)).forEach((b) => b.classList.add('removed'));
   },
+  // Sets the time left to 20 s; the bar starts full again.
   time() {
-    current.deadline += EXTRA_TIME_MS;
-    current.time += EXTRA_TIME_MS;
+    current.deadline = Date.now() + HOURGLASS_TIME_MS;
+    current.time = HOURGLASS_TIME_MS;
   },
   // Replaces the question with another one; the floor does not move on.
   swap() {
     nextQuestion({ focus: false });
+  },
+  // Raised for this question: a wrong answer gives a second try instead of costing a heart.
+  // A swapped question starts without it (the charge is spent).
+  shield() {
+    current.shielded = true;
   },
 };
 

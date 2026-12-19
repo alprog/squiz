@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Squiz — баланс</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 1.5rem;
+      background: #1e1220;
+      color: #f3e6d8;
+      font: 15px/1.4 system-ui, sans-serif;
+    }
+    h1 { font-size: 1.4rem; margin: 0 0 1rem; }
+    h2 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
+    section { margin: 0 0 2.5rem; padding: 1rem 1.25rem 1.5rem; border: 1px solid #5a3d4c; border-radius: 12px; }
+    section > h1 { font-size: 1.2rem; margin: 0 0 0.25rem; color: #ffd27a; }
+    section > p.lead { margin-bottom: 0; }
+    p { color: #b9a68f; margin: 0 0 0.75rem; max-width: 46rem; }
+    table { border-collapse: collapse; }
+    th, td { padding: 0.35rem 0.8rem; border: 1px solid #5a3d4c; text-align: center; }
+    th { background: #2c1b30; font-weight: 600; }
+    td { font-variant-numeric: tabular-nums; }
+    .gap { border: none; width: 1rem; }
+    .approved { display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; }
+    .approved h2 { margin-top: 1rem; }
+    .approved td:first-child { text-align: left; }
+    td input { width: 4rem; padding: 0.15rem 0.3rem; background: #2c1b30; color: #f3e6d8; border: 1px solid #5a3d4c; border-radius: 6px; font: inherit; text-align: center; }
+    .controls { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.75rem; color: #b9a68f; }
+    .controls button { min-width: 2.2rem; padding: 0.25rem 0.5rem; background: #2c1b30; color: #f3e6d8; border: 1px solid #5a3d4c; border-radius: 6px; font: inherit; cursor: pointer; }
+    .controls button.active { background: #ffd27a; color: #1e1220; border-color: #ffd27a; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>Баланс</h1>
+
+  <section>
+  <h1>Утверждено</h1>
+  <div class="approved">
+    <div><h2>Жизни</h2><table id="approved-lives"></table></div>
+    <div><h2>Расходники</h2><table id="approved-goods"></table></div>
+    <div><h2>Вопросы</h2><table id="approved-questions"></table></div>
+    <div><h2>Баффы</h2><table id="approved-buffs"></table></div>
+    <div><h2>Дебаффы</h2><table id="approved-debuffs"></table></div>
+  </div>
+  </section>
+
+  <section>
+  <h1>Задано</h1>
+  <p class="lead">Числа, которые мы выставляем руками в <code>data/answer-mix.js</code>.</p>
+
+  <h2>Шанс отбросить вариант</h2>
+  <p>Игрок, который не знает ответа, сначала отбрасывает каждый неверный вариант с этим
+    шансом, потом угадывает среди оставшихся. Числа берутся из <code>DISCARD_CHANCE</code>
+    в <code>data/answer-mix.js</code>; здесь их можно поменять, чтобы посмотреть, как
+    пересчитаются таблицы (в файл это не сохраняется).</p>
+  <table id="discard"></table>
+
+  <h2>Смесь неверных вариантов</h2>
+  <p>Уровни неверных вариантов по числу вариантов и эффекту (<code>ANSWER_MIX</code>).</p>
+  <table id="mix"></table>
+  </section>
+
+  <section>
+  <h1>Вычислено</h1>
+  <p class="lead">Считается из заданного при каждой загрузке страницы.</p>
+
+  <h2>Эффекты в процентах от цены вопроса</h2>
+  <p>Эффекты с <code>priceShare</code> в <code>data/effects.js</code>: их цена — постоянная доля
+    цены вопроса на 4 варианта, одинаковая на любом этаже (<code>effectPriceShare</code>).
+    По ним строятся этажи и равноценные выборы подлянки / подарка.</p>
+  <table id="effect-shares"></table>
+
+  <h2>Вероятность ошибиться наугад (с отбрасыванием)</h2>
+  <table id="error"></table>
+
+  <h2>Цена вопроса по knownBy</h2>
+  <p>Цена — сколько сердец вопрос съедает в среднем: (1 − knownBy) × вероятность ошибиться
+    наугад. Сдвиги — насколько эффект меняет цену относительно нормы, в сердцах или в
+    процентах от цены нормы; итоговая цена — цена вопроса с каждым эффектом.</p>
+  <div class="controls" id="price-count">вариантов:</div>
+  <div class="controls" id="price-mode">показать:</div>
+  <table id="price"></table>
+
+  <h2>Сдвиг от числа вариантов</h2>
+  <p>Насколько меняется цена вопроса, если вариантов не 4, а на столько-то меньше или больше
+    (смесь «норма»).</p>
+  <div class="controls" id="options-mode">показать:</div>
+  <table id="options"></table>
+
+  <h2>Подсказки: бомба и кубик</h2>
+  <p>Сколько сердец спасает одна подсказка, если её тратят на вопрос, ответ на который игрок
+    не знает (смесь «норма»). <b>Бомба</b> (50/50) убирает половину неверных вариантов (с округлением вверх) случайно,
+    дальше игрок отбрасывает и угадывает как обычно: спасает разницу ошибок до и после, от
+    knownBy не зависит. <b>Кубик</b> меняет вопрос на новый того же уровня; новый игрок знает
+    с шансом knownBy: спасает ошибку × knownBy.</p>
+  <div class="controls" id="hints-count">вариантов:</div>
+  <table id="hints"></table>
+
+  <h2>Щит</h2>
+  <p>При ошибке сердце не теряется: выбранный неверный вариант убирается, и игрок отвечает
+    на тот же вопрос ещё раз; сердце уходит, только если и вторая попытка неверна. Если после
+    отбрасывания у не знающего осталось R неверных, щит спасает 1 / (R + 1) (при R ≥ 1).
+    Знающие не ошибаются, таймер не учтён. Смесь «норма».</p>
+  <table id="shield"></table>
+
+  <h2>Щит на 1 вопрос</h2>
+  <p>Щит действует на один случайный вопрос: спасает (1 − knownBy) × «спасает не знающему».</p>
+  <table id="shield-one"></table>
+
+  <h2>Ввод ответа</h2>
+  <p>Простая модель: угадать слово нельзя, знающий отвечает верно, не знающий ошибается.
+    Цена = 1 − knownBy. Последний столбец — насколько это дороже обычного вопроса на 4
+    варианта (смесь «норма»).</p>
+  <table id="typed"></table>
+  </section>
+
+
+  <script src="data/effects.js?v=0.3.9"></script>
+  <script src="data/prices.js?v=0.3.9"></script>
+  <script src="data/answer-mix.js?v=0.3.9"></script>
+  <script>
+    'use strict';
+
+    const LEVEL_NAMES = { 1: 'нелепые', 2: 'обычные', 3: 'хитрые' };
+    const BIAS_NAMES = ['нелепые', 'без хитрых', 'норма', 'без нелепых', 'хитрые'];
+
+    function fillTable(id, header, rows) {
+      const table = document.getElementById(id);
+      table.replaceChildren();
+      const head = table.insertRow();
+      header.forEach((text) => {
+        const th = document.createElement('th');
+        th.textContent = text;
+        head.append(th);
+      });
+      rows.forEach((cells) => {
+        const tr = table.insertRow();
+        cells.forEach((cell) => {
+          const td = tr.insertCell();
+          if (typeof cell === 'object' && cell !== null) {
+            td.textContent = cell.text;
+            if (cell.className) td.className = cell.className;
+          } else {
+            td.textContent = cell;
+          }
+        });
+      });
+    }
+
+    fillTable('discard', ['', ...Object.values(LEVEL_NAMES)], [
+      ['обозначение', ...Object.keys(LEVEL_NAMES)],
+      ['шанс отбросить', ...Object.keys(LEVEL_NAMES).map(() => '')],
+    ]);
+    const discardCells = document.querySelectorAll('#discard tr:last-child td');
+    Object.keys(LEVEL_NAMES).forEach((level, i) => {
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.inputMode = 'decimal';
+      input.value = DISCARD_CHANCE[level];
+      input.addEventListener('input', () => {
+        const value = Number(input.value.replace(',', '.'));
+        if (input.value.trim() === '' || !(value >= 0 && value <= 1)) return;
+        DISCARD_CHANCE[level] = value;
+        recompute();
+      });
+      discardCells[i + 1].append(input);
+    });
+
+    // Rebuild the error table from the current discard chances (same as on load).
+    function recompute() {
+      Object.entries(ANSWER_MIX).forEach(([count, row]) => {
+        ANSWER_MIX_ERROR[count] = row.map(guessError);
+      });
+      renderError();
+      renderPrice();
+      renderOptions();
+      renderHints();
+      renderShield();
+      renderTyped();
+      renderEffectShares();
+      renderApproved();
+    }
+
+    fillTable('mix', ['вариантов', ...BIAS_NAMES],
+      Object.entries(ANSWER_MIX).map(([count, row]) => [count, ...row]));
+
+    function renderError() {
+      fillTable('error', ['вариантов', ...BIAS_NAMES, '', 'без отбрасывания'],
+        Object.entries(ANSWER_MIX_ERROR).map(([count, row]) => [
+          count,
+          ...row.map((value) => value.toFixed(2)),
+          { text: '', className: 'gap' },
+          ((count - 1) / count).toFixed(2),
+        ]));
+    }
+    renderError();
+
+    const KNOWN_BY = [99, 95, 90, 85, 80, 75, 70, 65, 60, 55, 50, 45, 40, 35, 30, 25, 20, 15, 10, 5, 1];
+    const NORM = 2; // column of ANSWER_MIX with no effect
+    let priceCount = '4';
+    const countButtons = Object.keys(ANSWER_MIX).map((count) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = count;
+      button.addEventListener('click', () => { priceCount = count; renderPrice(); });
+      document.getElementById('price-count').append(button);
+      return button;
+    });
+
+    const PRICE_MODES = [
+      ['abs', '± абсолютно'],
+      ['pct', '± в процентах'],
+      ['total', 'итоговая цена'],
+    ];
+    let priceMode = 'pct';
+    const modeButtons = PRICE_MODES.map(([mode, label]) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.dataset.mode = mode;
+      button.addEventListener('click', () => { priceMode = mode; renderPrice(); });
+      document.getElementById('price-mode').append(button);
+      return button;
+    });
+
+    // Signed number; a value that rounds to zero is shown without a sign.
+    function signed(x, digits, suffix = '') {
+      const text = Math.abs(x).toFixed(digits);
+      if (Number(text) === 0) return text + suffix;
+      return (x > 0 ? '+' : '-') + text + suffix;
+    }
+
+    function renderPrice() {
+      countButtons.forEach((b) => b.classList.toggle('active', b.textContent === priceCount));
+      modeButtons.forEach((b) => b.classList.toggle('active', b.dataset.mode === priceMode));
+      const errors = ANSWER_MIX_ERROR[priceCount];
+      if (priceMode === 'total') {
+        fillTable('price', ['knownBy', ...BIAS_NAMES],
+          KNOWN_BY.map((knownBy) => {
+            const unknown = 1 - knownBy / 100;
+            return [knownBy, ...errors.map((e) => (unknown * e).toFixed(3))];
+          }));
+        return;
+      }
+      const base = NORM;
+      const others = BIAS_NAMES.map((name, i) => i).filter((i) => i !== base);
+      fillTable('price', ['knownBy', 'цена: ' + BIAS_NAMES[base], ...others.map((i) => BIAS_NAMES[i])],
+        KNOWN_BY.map((knownBy) => {
+          const unknown = 1 - knownBy / 100;
+          const shift = (i) => (priceMode === 'pct'
+            ? signed((errors[i] - errors[base]) / errors[base] * 100, 1, '%')
+            : signed(unknown * (errors[i] - errors[base]), 3));
+          return [knownBy, (unknown * errors[base]).toFixed(3), ...others.map(shift)];
+        }));
+    }
+    renderPrice();
+
+    const OPTION_SHIFTS = [-2, -1, 0, 1, 2, 3, 4];
+    const BASE_OPTIONS = 4;
+    let optionsMode = 'pct';
+    const optionsModeButtons = PRICE_MODES.map(([mode, label]) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.dataset.mode = mode;
+      button.addEventListener('click', () => { optionsMode = mode; renderOptions(); });
+      document.getElementById('options-mode').append(button);
+      return button;
+    });
+
+    function renderOptions() {
+      optionsModeButtons.forEach((b) => b.classList.toggle('active', b.dataset.mode === optionsMode));
+      const errorOf = (count) => ANSWER_MIX_ERROR[count] && ANSWER_MIX_ERROR[count][NORM];
+      const baseError = errorOf(BASE_OPTIONS);
+      const shifts = optionsMode === 'total' ? OPTION_SHIFTS : OPTION_SHIFTS.filter((d) => d !== 0);
+      const header = optionsMode === 'total'
+        ? ['knownBy', ...shifts.map((d) => `${BASE_OPTIONS + d} (${signed(d, 0)})`)]
+        : ['knownBy', `цена: ${BASE_OPTIONS}`, ...shifts.map((d) => `${signed(d, 0)} (${BASE_OPTIONS + d})`)];
+      fillTable('options', header, KNOWN_BY.map((knownBy) => {
+        const unknown = 1 - knownBy / 100;
+        const cell = (d) => {
+          const error = errorOf(BASE_OPTIONS + d);
+          if (error === undefined) return '—';
+          if (optionsMode === 'total') return (unknown * error).toFixed(3);
+          if (optionsMode === 'pct') return signed((error - baseError) / baseError * 100, 1, '%');
+          return signed(unknown * (error - baseError), 3);
+        };
+        const row = [knownBy];
+        if (optionsMode !== 'total') row.push((unknown * baseError).toFixed(3));
+        return [...row, ...shifts.map(cell)];
+      }));
+    }
+    renderOptions();
+
+    // Guess error after the bomb removes half of the wrong options, rounded up, picked at
+    // random (as half() in script.js); every set of removed options is equally likely.
+    function errorAfterBomb(mix) {
+      const levels = [...mix];
+      const removeCount = Math.ceil(levels.length / 2);
+      let sum = 0;
+      let sets = 0;
+      const walk = (from, kept, removed) => {
+        if (removed === removeCount) {
+          sum += guessError(kept.concat(levels.slice(from)).join(''));
+          sets++;
+          return;
+        }
+        if (from === levels.length) return;
+        walk(from + 1, kept, removed + 1);            // remove levels[from]
+        walk(from + 1, kept.concat(levels[from]), removed); // keep it
+      };
+      walk(0, [], 0);
+      return sum / sets;
+    }
+
+    let hintsCount = '4';
+    const hintsCountButtons = Object.keys(ANSWER_MIX).map((count) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = count;
+      button.addEventListener('click', () => { hintsCount = count; renderHints(); });
+      document.getElementById('hints-count').append(button);
+      return button;
+    });
+
+    function renderHints() {
+      hintsCountButtons.forEach((b) => b.classList.toggle('active', b.textContent === hintsCount));
+      const mix = ANSWER_MIX[hintsCount][NORM];
+      const error = guessError(mix);
+      const after = errorAfterBomb(mix);
+      const bomb = (error - after).toFixed(3);
+      fillTable('hints', ['knownBy', 'ошибка наугад', 'бомба спасает', 'кубик спасает'],
+        KNOWN_BY.map((knownBy) => [
+          knownBy,
+          error.toFixed(3),
+          bomb,
+          (error * knownBy / 100).toFixed(3),
+        ]));
+    }
+    renderHints();
+
+    // Chance of each number of wrong options left after the discard: { left: chance }.
+    function leftDistribution(mix) {
+      const counts = [1, 2, 3].map((level) => [...mix].filter((l) => Number(l) === level).length);
+      const keepChances = (level) => {
+        const n = counts[level - 1];
+        const keep = 1 - DISCARD_CHANCE[level];
+        const choose = (k) => { let c = 1; for (let i = 1; i <= k; i++) c = c * (n - k + i) / i; return c; };
+        return Array.from({ length: n + 1 }, (_, k) => choose(k) * keep ** k * (1 - keep) ** (n - k));
+      };
+      const [p1, p2, p3] = [1, 2, 3].map(keepChances);
+      const result = {};
+      p1.forEach((pa, a) => p2.forEach((pb, b) => p3.forEach((pc, c) => {
+        result[a + b + c] = (result[a + b + c] ?? 0) + pa * pb * pc;
+      })));
+      return result;
+    }
+
+    // Shield on a question the player does not know: { error, errorWithShield, saves }.
+    function shieldStats(mix) {
+      let saves = 0;
+      for (const [left, chance] of Object.entries(leftDistribution(mix))) {
+        if (Number(left) >= 1) saves += chance / (1 + Number(left));
+      }
+      const error = guessError(mix);
+      return { error, errorWithShield: error - saves, saves };
+    }
+
+    function renderShield() {
+      const counts = Object.keys(ANSWER_MIX);
+      const stats = counts.map((count) => shieldStats(ANSWER_MIX[count][NORM]));
+      fillTable('shield', ['вариантов', ...counts], [
+        ['ошибка наугад', ...stats.map((s) => s.error.toFixed(3))],
+        ['ошибка со щитом', ...stats.map((s) => s.errorWithShield.toFixed(3))],
+        ['щит спасает не знающему', ...stats.map((s) => s.saves.toFixed(3))],
+        ['щит до первой ошибки, сердец', ...stats.map((s) => (s.saves / s.error).toFixed(3))],
+      ]);
+      fillTable('shield-one', ['knownBy', ...counts.map((c) => c + ' вар.')],
+        KNOWN_BY.map((knownBy) => [
+          knownBy,
+          ...stats.map((s) => ((1 - knownBy / 100) * s.saves).toFixed(3)),
+        ]));
+    }
+    renderShield();
+
+    function renderTyped() {
+      const regularError = ANSWER_MIX_ERROR[4][NORM];
+      fillTable('typed', ['knownBy', 'цена', 'дороже обычного (4 вар.)'],
+        KNOWN_BY.map((knownBy) => [
+          knownBy,
+          (1 - knownBy / 100).toFixed(3),
+          signed((1 / regularError - 1) * 100, 1, '%'),
+        ]));
+    }
+    renderTyped();
+
+    // [name, kind, share] for every effect with priceShare, at each of its powers.
+    function effectShareRows() {
+      const rows = [];
+      for (const effect of EFFECTS.filter((e) => e.priceShare)) {
+        const step = effect.powerStep ?? 1;
+        const powers = effect.power
+          ? Array.from({ length: (effect.power[1] - effect.power[0]) / step + 1 }, (_, i) => effect.power[0] + i * step)
+          : [undefined];
+        for (const power of powers) {
+          const sign = effect.powerUnit === 'seconds' ? (effect.kind === 'buff' ? '+' : '−')
+            : effect.priceShare.options > 0 ? '+' : '−';
+          const unit = power === undefined ? ''
+            : ` ${sign}${power}${effect.powerUnit === 'seconds' ? ' с' : ''}`;
+          rows.push([
+            effect.name + unit,
+            effect.kind === 'buff' ? 'бафф' : 'дебафф',
+            signed(effectPriceShare(effect, power ?? 1) * 100, 1, '%'),
+            effectPriceShare(effect, power ?? 1),
+          ]);
+        }
+      }
+      return rows;
+    }
+
+    function renderEffectShares() {
+      fillTable('effect-shares', ['эффект', 'вид', '% от цены вопроса'],
+        effectShareRows().map((row) => row.slice(0, 3)));
+    }
+    renderEffectShares();
+
+    const EFFECT_BY_NAME_TOPIC = EFFECTS.find((e) => e.powerUnit === 'category').name;
+
+    function renderApproved() {
+      const goods = (group) => APPROVED_PRICES.filter((price) => price.group === group)
+        .map((price) => [price.name, price.hearts + ' ❤️']);
+      fillTable('approved-lives', ['что', 'цена'], goods('lives'));
+      fillTable('approved-goods', ['что', 'цена'], goods('goods'));
+      // Typed answer: 1 − k against 4 options «норма», a share of the regular question's price.
+      fillTable('approved-questions', ['что', 'цена'], [...goods('questions'),
+        ['Ввод ответа', signed((1 / ANSWER_MIX_ERROR[4][NORM] - 1) * 100, 1, '%')]]);
+      // Своя тема is not a buff (a topic train); it stays only in the computed table.
+      const shares = effectShareRows().filter(([name]) => name !== EFFECT_BY_NAME_TOPIC)
+        .sort((a, b) => a[3] - b[3]);
+      fillTable('approved-buffs', ['что', 'цена'],
+        shares.filter(([, kind]) => kind === 'бафф').map(([name, , share]) => [name, share]));
+      fillTable('approved-debuffs', ['что', 'цена'],
+        shares.filter(([, kind]) => kind === 'дебафф').map(([name, , share]) => [name, share]));
+    }
+    renderApproved();
+  </script>
+</body>
+</html>

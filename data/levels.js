@@ -16,7 +16,7 @@ const LEVELS = [
     character: 'Дурковатый пёс',
     description: 'То, что знают все: хватит бытового опыта.',
     knownBy: 99,
-    questions: [4, 6],
+    questions: [10, 10],
     image: 'characters/01_default.png',
     icon: 'icons/characters/01.svg',
     phrases: {
@@ -32,7 +32,7 @@ const LEVELS = [
     character: 'Котёнок-мечтатель',
     description: 'Факты на слуху, знакомые по новостям, фильмам и разговорам.',
     knownBy: 90,
-    questions: [6, 8],
+    questions: [10, 10],
     image: 'characters/02_default.png',
     icon: 'icons/characters/02.svg',
     phrases: {
@@ -48,7 +48,7 @@ const LEVELS = [
     character: 'Свинка, ученица скаутов',
     description: 'Школьная база, которую помнят почти все.',
     knownBy: 80,
-    questions: [8, 12],
+    questions: [10, 10],
     image: 'characters/03_default.png',
     icon: 'icons/characters/03.svg',
     phrases: {
@@ -64,7 +64,7 @@ const LEVELS = [
     character: 'Барсук, ученик скаутов',
     description: 'Знания, которые есть у большинства, но не всегда лежат на поверхности.',
     knownBy: 65,
-    questions: [8, 12],
+    questions: [10, 10],
     image: 'characters/04_default.png',
     icon: 'icons/characters/04.svg',
     phrases: {
@@ -80,7 +80,7 @@ const LEVELS = [
     character: 'Лиса-скаут',
     description: 'Детали, которые многие успели забыть.',
     knownBy: 50,
-    questions: [8, 12],
+    questions: [10, 10],
     image: 'characters/05_default.png',
     icon: 'icons/characters/05.svg',
     phrases: {
@@ -96,7 +96,7 @@ const LEVELS = [
     character: 'Енот-скаут',
     description: 'Широкий кругозор: выручает привычка читать и замечать детали.',
     knownBy: 35,
-    questions: [8, 12],
+    questions: [10, 10],
     image: 'characters/06_default.png',
     icon: 'icons/characters/06.svg',
     phrases: {
@@ -112,7 +112,7 @@ const LEVELS = [
     character: 'Капитан Ворон',
     description: 'Для тех, кто интересуется темой больше обычного.',
     knownBy: 25,
-    questions: [8, 12],
+    questions: [10, 10],
     image: 'characters/07_default.png',
     icon: 'icons/characters/07.svg',
     phrases: {
@@ -128,7 +128,7 @@ const LEVELS = [
     character: 'Профессор Сова',
     description: 'Нужно по-настоящему увлекаться темой.',
     knownBy: 15,
-    questions: [7, 10],
+    questions: [10, 10],
     image: 'characters/08_default.png',
     icon: 'icons/characters/08.svg',
     phrases: {
@@ -144,7 +144,7 @@ const LEVELS = [
     character: 'Мудрый Осьминог',
     description: 'Для тех, кто глубоко в теме: второстепенные имена, точные даты, внутреннее устройство вещей.',
     knownBy: 5,
-    questions: [7, 10],
+    questions: [10, 10],
     image: 'characters/09_default.png',
     icon: 'icons/characters/09.svg',
     phrases: {
@@ -160,7 +160,7 @@ const LEVELS = [
     character: 'Злодей Слон',
     description: 'Редкие факты, известные очень немногим.',
     knownBy: 1,
-    questions: [7, 10],
+    questions: [10, 10],
     image: 'characters/10_default.png',
     icon: 'icons/characters/10.svg',
     moods: { win: ['characters/10_win.png', 'characters/10_win2.png'] },

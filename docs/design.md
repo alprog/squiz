@@ -70,6 +70,12 @@ Agreed one by one with the owner (2026-12-17).
    (1 − knownBy): it saves 0.75 − c, from 0.68 at knownBy 90 to 0.38 at 50, about 0.5 on
    the main floors.
 
+3. **A floor is built from a budget in hearts** (owner, 2026-12-19): the floor gets N
+   debuffs / buffs, and the rest of the budget goes to questions. An effect's price in
+   hearts = its share of the question's price (`effectPriceShare`) × the floor's question
+   price × the number of questions it covers, so effects priced as a share fit the budget
+   on any floor.
+
 ### How the prices are calculated (notes, 2026-12-17)
 
 - **Price of a question**: the chance to get it wrong, in hearts. k is `knownBy` as a share
@@ -77,6 +83,12 @@ Agreed one by one with the owner (2026-12-17).
   - Regular question, n options: (1 − k) · (1 − 1/n); with the default 4 options
     0.75 · (1 − k).
   - Typed answer: 1 − k (no guessing), always 4/3 of the 4-option price.
+    Simple model kept on purpose (owner, 2026-12-19): no guessing, those who know answer
+    right, those who do not are wrong; recall vs recognition and misspelt forms are not
+    counted. With thrown-out options the regular question is 0.651 · (1 − k), so typed is
+    ×1.54 of it. The dice saves k there; 50/50 and +time do not work; a shield saves
+    nothing (the second try is again without options). Shown on `balance.html`, also among
+    the approved prices as a share (owner, 2026-12-19).
   - Mini-game "which came first" (2 options, k of the event): (1 − k) / 2.
 - **Price of a floor or a round**: the sum of its questions' prices (expected errors add
   up). Bonuses and hints are subtracted from it.
@@ -135,6 +147,26 @@ Agreed one by one with the owner (2026-12-17).
   wrong answers per level). With 7–8 options the whole row spans 0.73–0.84, so the
   answer-level effects barely matter on top of extra options. The mix 211/332 in the
   table above is the old one (now 122/223).
+- The discard chances live in `data/answer-mix.js` as `DISCARD_CHANCE` (1: 0.75, 2: 0.25,
+  3: 0), and the error table above is recomputed from them on load as `ANSWER_MIX_ERROR`
+  (`guessError`), so the balance is changed in one place (owner, 2026-12-19). The game does
+  not use it yet.
+- Effect names follow the answer mix columns (owner, 2026-12-19): Простодушие → «Без
+  хитрых», Полное простодушие → «Нелепые», Коварство → «Без нелепых», Полное коварство →
+  «Хитрые»; Напёрстки (+N) and Лупа (−N) are both «Варианты».
+- **Effects priced as a share of the question's price** (owner, 2026-12-19): only effects
+  that hit those who do not know the answer, so the share is the same on every floor.
+  Marked with `priceShare` in `data/effects.js`; `effectPriceShare(effect, power, count)` in
+  `data/answer-mix.js` turns it into a share; to be used to build floors and equal choices
+  of a debuff / a gift. At 4 options: Без хитрых −8%, Нелепые −51%, Без нелепых +8%,
+  Хитрые +15%, Варианты +1 / +2 / +3 / +4: +11% / +18% / +22% / +26% (+1 and +3 approved by
+  the owner 2026-12-19; before only +2 or +4), Варианты −1 / −2: −17% / −42%,
+  Своя тема 0. Подвох +20%, set by hand (owner, 2026-12-19): +13% by the discard model for
+  those who do not know, plus about 7% for the doubt of those who know (1 in 10 misses when
+  there is no right answer) at knownBy 65; really more on easy floors and less on hard ones.
+  Не спеши +5 s −3% and Спешка −5 s +10%, set by hand (owner, 2026-12-19; the model has no
+  time; both now always 5 s, were 1–5). Not in this group: Право на ошибку (one shield, many
+  errors on hard floors), Богач / Дырявый мешок (gold). Shown on `balance.html`.
 
 ### Debuff "all tricky" by the number of options (DRAFT calculations, 2026-12-18)
 
@@ -206,6 +238,12 @@ Extra hearts per question:
   scarce; the upper value is for a player with many hints. Gold costs hearts only through
   the shop. The timer is not in the model: the numbers are guesses; time of answers and
   timeouts should be recorded to check them.
+- **Decided (owner, 2026-12-19):** the debuff «Подвох» adds the option «Нет правильного
+  ответа», and it is the right one with a fixed chance of 25% (`NO_CORRECT_CHANCE` in
+  `script.js`). Why: with 4 options and this one, a fair chance would be 1 / 5 = 20%; 25%
+  is a little more, so the option comes up right often enough to be interesting.
+  Before: 25 or 50% at random. 1 / (number of options) was considered and dropped the
+  same day.
 - If "no right answer" is sometimes the right answer, it costs more (it confuses players
   who know); not counted.
 
@@ -227,6 +265,18 @@ Draft conclusions (not agreed):
    on the hints the player holds.
 
 ## Run
+
+- **A run starts with 1 heart and no hints** (owner, 2026-12-19, for the new run generator).
+  The permanent upgrades up to 3 hearts and 1 of each hint are very cheap, so a player gets
+  them after the first runs (owner, 2026-12-19); upgrades past that cost more. In code it is
+  still 3 hearts and hints 2 / 1 / 1 (`START_LIVES`, `START_ABILITIES`).
+- **XP besides gold** (owner, 2026-12-19): a right answer gives XP by the same model as gold.
+  Gold is spent in the shop during the run; XP stays between runs (for the permanent
+  upgrades, my reading). The gold model itself is not decided yet.
+
+- **Every floor has 10 questions** (owner, 2026-12-19; before 4–6 on floor 1, 6–8 on
+  floor 2, 8–12 on floors 3–7, 7–10 on floors 8–10): `questions: [10, 10]` in
+  `data/levels.js`. The mini-game and the typed question count among the 10.
 
 - For now hearts are infinite (owner, 2026-12-18): a wrong answer costs no heart and the
   run does not end by errors; the top panel shows ❤️∞. Switch: `INFINITE_LIVES` in
@@ -454,6 +504,9 @@ Two bar modes (2026-12-17):
   there first for a moment and replaced (owner, 2026-12-18).
 - Built 2026-12-16 with my own choices, not discussed: title up to 20px, subtitles up to
   14px. The talk and event screens still show all effects as small badges.
+- The debuff «Гость сверху» (questions from a higher floor for a few questions) was removed
+  (owner, 2026-12-19): its price is not a fixed share of the question's price (+100% on
+  floor 2, +15% on floor 6).
 
 ## Choices and the timer
 
@@ -478,6 +531,27 @@ Two bar modes (2026-12-17):
 - There will be a shop card where the player buys consumables (abilities such as
   `half`, `time`, `swap`) for gold. (2026-12-16)
 - The shop mechanic must exist; where it sits is to be found by trying. (2026-12-16)
+- Two kinds of things are priced (owner, 2026-12-19): **shop goods** have a fixed price
+  that does not depend on the floor: a heart, a shield until the first error, a shield for
+  one question, the bomb (50/50), the dice, +time. **Buffs and debuffs** are measured as a
+  share of the question's price, so their price in hearts depends on the floor.
+- Lives (a heart, «Щит бесконечный») and consumables (the bomb, the dice, «Щит +1», +time)
+  are bought for the current run only (owner, 2026-12-19).
+- **Built 2026-12-19:** a shop screen («Лавка») between floors, after the floor is won and
+  before the next keeper's talk. It sells what the game can already give: a heart (1000),
+  the dice (420), the bomb (320); price = value in hearts (`data/prices.js`) × 1000. A good
+  the player cannot afford is greyed out. The hourglass costs 200: 0.2 heart set by hand
+  (owner, 2026-12-19; the model has no time, and if nobody buys it, that is fine). It sets
+  the time left to 20 s, even if the floor's timer was shorter (owner, 2026-12-19; before it
+  added 10 s). Not sold
+  yet: the two shields (not built). Gold income is left as it is (owner): to test, start a run with
+  `?gold=5000`. Infinite hearts stay a debug cheat (owner).
+- The shield («Щит», 350) is sold too since 2026-12-19.
+- **Exchange rate: 1 heart = 1000 coins** (owner, 2026-12-19); `COINS_PER_HEART` in
+  `data/prices.js`. Gold effects (Богач, Дырявый мешок) and shop prices are counted by it.
+  Gold income is not yet scaled to it (a correct answer gives as many coins as the floor
+  number, about 300 coins for a whole run); the owner will fix income at the end, after the
+  rest of the balance (2026-12-19).
 
 ## Consumables
 
@@ -500,6 +574,26 @@ Two bar modes (2026-12-17):
 - At most one shield per question: with two shields, a second wrong answer on the same
   question still costs a heart. (2026-12-16)
 - Hearts and shields have separate indicators. (2026-12-16)
+- Two kinds of shield only (owner, 2026-12-19): **«Щит +1»**, a consumable switched on by
+  the player for one question, and **«Щит бесконечный»**, a kind of life: on at once and
+  until the first error. A shield for 1–5 questions (the effect «Право на ошибку», duration [1, 5])
+  is not one of them. In the code now (2026-12-19) the shield is that effect, and on an
+  error it only takes the heart, with no second try.
+- **Built 2026-12-19: the consumable «Щит»** (named so by the owner; «Щит +1» before), the
+  4th hint button (`shield`, `icons/shield.svg`). The player raises it during a question
+  (the button stays lit); a wrong answer then turns yellow and is dropped, the heart is not
+  lost and the player answers again (a typed answer: the field flashes yellow and is
+  cleared). The second answer is green or red as usual (owner, 2026-12-19). Right on the
+  second try: no gold, the bar segment turns yellow (owner); in
+  the question stats it counts as a miss (my choice). My choices, not discussed: the timer
+  goes on (no restart); time running out is not saved, the shield is then lost; the dice
+  after raising it spends the shield. Not on the mini-game (owner, 2026-12-19): with two
+  options the second try is a sure win. Sold in the shop for 350; 1 at the start for testing.
+- On an error a shield gives a **second try** (owner, 2026-12-19): the heart is not lost,
+  the chosen wrong option is removed and the player answers the same question again; a
+  second error costs a heart. By the model (4 options, mix «норма»): the lasting shield is
+  worth 0.54 heart on any floor, the shield for one question 0.35 (used on a question the
+  player does not know); see the shield tables on `balance.html`.
 
 ## Topic trains
 
@@ -509,6 +603,8 @@ Two bar modes (2026-12-17):
   consumable that swaps a question (`swap` ability). (2026-12-16)
 - Rough target: about 20–25% of questions in topic trains, about one train per floor
   (my estimate, not yet agreed). (2026-12-16)
+- In the balance a topic train is worth 0 (owner, 2026-12-19): the player picks from 2
+  topics, and both may be good or both bad for them, so its value cannot be counted.
 
 ## Mini-game: which came first
 
@@ -525,9 +621,21 @@ Two bar modes (2026-12-17):
   options), +time and the dice (a new pair) work; after the answer each picture
   shows its event's year in a green or red pill at the bottom, over the picture (the
   year must not be added to the button: it made the layout jump; owner, 2026-12-17); right and wrong count like a question (gold, a heart), but the
-  mini-game is not in the question stats. Pairs: the gap window of the first event's era
-  (after 1900: 1–15 years, 1700–1900: 3–40, before: 20–300), from different topics where
-  possible, never the same year, no event twice in a run; `knownBy` is not used yet.
+  mini-game is not in the question stats. Pairs: within the gap window of the first
+  event's year, from different topics where possible, never the same year, no event twice
+  in a run.
+- **Gap window** (owner, 2026-12-19; replaced the era steps 1–15 / 3–40 / 20–300): the
+  smallest gap by the first event's year, straight lines between the points 2020 → 1 year,
+  1980 → 5, 1900 → 10, 1800 → 50, 1600 → 100, 0 → 400 (1 after 2020; before 0 the last line
+  goes on: −1000 → about 590); the largest gap is 3 times the smallest. `PAIR_MIN_GAP`,
+  `PAIR_MAX_GAP_TIMES` in `script.js`. Why: the older the event, the rougher its date is
+  known (the smallest gap is about 20% of its age), and the 20th century is remembered
+  best (8–11%); ×3 keeps both hard and easier pairs, and every event has at least 3
+  partners in the base (×5 gave many obvious pairs, ×2 only hard ones).
+- **Well-known events on the first floors** (owner, 2026-12-19): both events of a pair need
+  `knownBy` at least 40 on floor 1, 30 on floor 2, 25 on floor 3, 20 on floor 4, any after
+  (`PAIR_MIN_KNOWN_BY`; the numbers are my choice). If no pair is found, the limit is
+  lowered step by step. 47 of 635 events have 40 and more, 112 have 30.
   Its floor-bar icon is the scales (owner, 2026-12-17; ⏳ before), shown in the extended bar.
 - Interest comes from a non-obvious answer, not the topic: events close in time from
   different areas, or a counter-intuitive order (fax before the telephone). Comparing
@@ -540,8 +648,12 @@ Two bar modes (2026-12-17):
 ## Open questions
 
 - Which surprise pairs to keep (40 samples were shown on 2026-12-16, no verdict yet).
-- Auto-pair rules: gap windows and topic mixing need a test on real samples.
+- Auto-pair rules: topic mixing needs a test on real samples.
 - How the mini-game fits into a run.
+- Price of the mini-game: **0.4 heart on any floor** (owner, 2026-12-19), set by hand in
+  `data/prices.js`. The model «right if both events are known, else a coin», (1 − k₁k₂) / 2,
+  gave 0.48 over 3000 pairs: event `knownBy` («can name the decade») is low, median 15, so
+  even easy pairs (the atomic bomb before the Moon landing) came out near a coin.
 - Topic trains: always 3 questions or 2–5? Is a forced
   (unchosen) topic a debuff? Does a chosen topic raise difficulty?
 - Trains: how to tell era from place when both are brown?
