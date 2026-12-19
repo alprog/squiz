@@ -120,6 +120,8 @@ const el = {
   talkName: document.getElementById('talk-name'),
   talkSpeech: document.getElementById('talk-speech'),
   talkReplies: document.getElementById('talk-replies'),
+  cardTitle: document.getElementById('card-title'),
+  cardSubtitle: document.getElementById('card-subtitle'),
   lives: document.querySelectorAll('.lives'),
   gold: document.querySelectorAll('#gold'),
   hudFloor: document.querySelectorAll('.hud-floor'),
@@ -998,13 +1000,32 @@ function showTalk() {
   speaker = state.floor;
   renderHud();
   renderEffects();
-  playScene('floorStart', state.floor, startFloor);
-  // The rank grows when a floor is reached for the first time (after the scene is chosen,
-  // so the scene still sees the rank the player came with).
+  const level = LEVELS[state.floor - 1];
+  showFloorCard(`Этаж ${state.floor}`, level.character, 'Начать', startFloor);
+  // The rank grows when a floor is reached for the first time.
   if (state.floor > playerRank()) {
     stats.maxFloor = state.floor;
     saveStats();
   }
+}
+
+// A floor card on the talk screen (owner, 2026-12-19, in place of the keepers' scenes): a
+// big title, an optional subtitle, the floor's keeper, one button that calls done.
+function showFloorCard(title, subtitle, buttonText, done) {
+  const level = LEVELS[state.floor - 1];
+  el.screens.talk.classList.add('card');
+  el.cardTitle.textContent = title;
+  el.cardTitle.hidden = false;
+  el.cardSubtitle.textContent = subtitle ?? '';
+  el.cardSubtitle.hidden = !subtitle;
+  el.talkImage.src = level.image;
+  el.talkImage.alt = level.character;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = buttonText;
+  button.addEventListener('click', done);
+  el.talkReplies.replaceChildren(button);
+  showScreen('talk');
 }
 
 // ---------- Story scenes (see data/scenes.js) ----------
@@ -1049,6 +1070,9 @@ function showSceneLine(scene, index, done) {
   const level = LEVELS[line.who - 1];
   const mood = line.mood ?? 'default';
   const last = index === scene.lines.length - 1;
+  el.screens.talk.classList.remove('card');
+  el.cardTitle.hidden = true;
+  el.cardSubtitle.hidden = true;
   el.talkFloor.textContent = scene.title ?? LEVELS[state.floor - 1].name;
   el.talkImage.src = mood === 'default' ? level.image : randomItem(moodPictures(level, mood));
   el.talkImage.alt = level.character;
@@ -1489,11 +1513,7 @@ function startRun(floor = 1) {
     addEffect(id, value, duration ? Number(duration) : undefined);
   }
   el.gameOver.hidden = true;
-  if (floor === 1) {
-    playScene('runStart', 1, showTalk);
-  } else {
-    showTalk();
-  }
+  showTalk();
 }
 
 // Shows the prepared question at once; its photo appears whenever it arrives (the frame
@@ -1720,7 +1740,7 @@ function afterRound() {
       endRun(true);
       return;
     }
-    playScene('floorWin', state.floor, () => {
+    showFloorCard(`Этаж ${state.floor} завершён`, null, 'Дальше', () => {
       state.floor++;
       state.progress = 0;
       state.results = [];
@@ -1972,7 +1992,8 @@ function endRun(won) {
     saveStats();
   }
   el.newRecord.hidden = !saveRecord({ gold: state.gold, floor: state.floor, won });
-  playScene(won ? 'runWin' : 'runLose', state.floor, () => showGameOver(won, level));
+  showFloorCard(won ? 'Все этажи пройдены' : 'Забег окончен', null, 'Дальше',
+    () => showGameOver(won, level));
 }
 
 function showGameOver(won, level) {

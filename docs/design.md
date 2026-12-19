@@ -583,6 +583,18 @@ Two bar modes (2026-12-17):
   right of the profile's card (owner), after a confirmation (my choice); if the current profile goes, the first left becomes current; with none left the
   menu has only «Новая игра».
 
+## Floor cards
+
+- **No keepers' scenes at the start and end of a floor** (owner, 2026-12-19): the talk
+  screen shows a card instead: a big title over the keeper's picture and one button.
+  Floor start: «Этаж 1» and the keeper's name «Дурковатый пёс» under it, «Начать». Floor
+  won: «Этаж 1 завершён», «Дальше» (then the shop). Run lost: «Забег окончен», «Дальше»
+  (then the result box as before). My choices: the run won reads «Все этажи пройдены»; the
+  run-start scene is dropped too; the card hides the effect badges and the hud. The title and the
+  keeper are centred together in the free space above the button (owner, 2026-12-19).
+  `data/scenes.js` and `playScene` stay in the code, unused, kept for later (owner,
+  2026-12-19); the Owl's intro and run-lost scenes are gone with them.
+
 ## Question screen top row
 
 - One row, as tall as the keeper: hearts in the top left corner with the floor under
