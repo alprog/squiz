@@ -85,6 +85,13 @@ const el = {
   heroXpText: document.getElementById('hero-xp-text'),
   heroStart: document.getElementById('hero-start'),
   heroBack: document.getElementById('hero-back'),
+  heroStats: document.getElementById('hero-stats'),
+  heroCheat: document.getElementById('hero-cheat'),
+  heroTitle: document.getElementById('hero-title'),
+  heroLives: document.getElementById('hero-lives'),
+  heroHints: document.getElementById('hero-hints'),
+  heroRuns: document.getElementById('hero-runs'),
+  heroFloor: document.getElementById('hero-floor'),
   settingsBack: document.getElementById('settings-back'),
   settingBar: document.getElementById('setting-bar'),
   settingPanel: document.getElementById('setting-panel'),
@@ -442,6 +449,13 @@ const LATE_LEVEL_HINTS = ['swap', 'shield', 'half', 'time'];
 // level 10 and above share the last one (owner, 2026-12-19).
 const CHARACTERS = ['billy', 'johny', 'rita', 'sara'];
 const PORTRAIT_STAGES = 10;
+// The rank shown under the name on the hero screen, by level; the last one from there on
+// (my choice of words, 2026-12-19).
+const HERO_TITLES = ['Новичок', 'Ученик', 'Следопыт', 'Знаток', 'Эрудит', 'Мудрец', 'Магистр',
+  'Профессор', 'Академик', 'Легенда'];
+// The hints on the hero screen, in the game's order.
+const HERO_HINTS = [['half', 'icons/bomb.svg'], ['time', 'icons/hourglass.svg'],
+  ['swap', 'icons/dice.svg'], ['shield', 'icons/shield.svg']];
 
 function portraitSrc(profile) {
   const stage = String(Math.min(profile.level, PORTRAIT_STAGES)).padStart(2, '0');
@@ -784,6 +798,21 @@ function showHero() {
   el.heroLevel.textContent = `Уровень ${profile.level}`;
   el.heroXpFill.style.width = `${Math.min(100, (have / need) * 100)}%`;
   el.heroXpText.textContent = `${have} / ${need} XP`;
+  el.heroTitle.textContent = HERO_TITLES[Math.min(profile.level, HERO_TITLES.length) - 1];
+  el.heroLives.textContent = `❤️ ${profile.lives}`;
+  el.heroHints.replaceChildren(...HERO_HINTS.map(([name, icon]) => {
+    const hint = document.createElement('span');
+    hint.className = 'hero-hint';
+    const count = profile.abilities[name] ?? 0;
+    hint.classList.toggle('none', count === 0);
+    const img = document.createElement('img');
+    img.src = `${icon}?v=${ASSET_VERSION}`;
+    img.alt = '';
+    hint.append(img, String(count));
+    return hint;
+  }));
+  el.heroRuns.textContent = profile.stats.runs;
+  el.heroFloor.textContent = profile.stats.maxFloor || '—';
   showScreen('hero');
 }
 
@@ -2025,6 +2054,13 @@ el.profilesNew.addEventListener('click', showCreate);
 el.profilesBack.addEventListener('click', showHero);
 el.heroStart.addEventListener('click', () => startRun());
 el.heroBack.addEventListener('click', showMenu);
+el.heroStats.addEventListener('click', showStats);
+// Cheat: XP up to the next level, so its heart and hints come too.
+el.heroCheat.addEventListener('click', () => {
+  const profile = currentProfile();
+  gainXp(levelXp(profile.level + 1) - profile.xp);
+  showHero();
+});
 
 el.screens.game.classList.toggle('quiet', !SHOW_ENEMY_SPEECH);
 
@@ -2060,7 +2096,7 @@ document.addEventListener('keydown', (event) => {
   action();
 });
 applySettings();
-el.statsBack.addEventListener('click', showMenu);
+el.statsBack.addEventListener('click', showHero); // opened from the hero screen
 el.statsReset.addEventListener('click', () => {
   el.resetConfirm.hidden = false;
 });

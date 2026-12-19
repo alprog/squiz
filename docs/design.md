@@ -317,8 +317,23 @@ Draft conclusions (not agreed):
   `character` (billy, johny, rita, sara), chosen on the new-character screen; «Игрок» made
   from the old stats is billy (my choice). Layout from the owner's mockup (2026-12-19): the
   portrait on a cream card on the left, about 60% of the screen tall; the name, level and
-  XP on the right; the buttons at the bottom. The card is half the width, a little wider
-  for a wide sprite (level 10), so every stage is drawn at the same scale (my choice). «Заново» after a run and the debug start skip the screen.
+  XP on the right; the buttons at the bottom. The portrait takes only its sprite's width,
+  with no space added around it (owner, 2026-12-19; it was a card half the screen wide with
+  the sprite centred); every stage is drawn at the same height, so at the same scale. The portrait
+  and the info are centred in the free space between the top edge and the buttons (owner,
+  2026-12-19; at the top before). A cheat button «Чит +1» in the top-left corner gives the
+  XP up to the next level, with its heart and hints (owner, 2026-12-19); always shown (my
+  choice).
+  Also on the hero screen (owner, 2026-12-19): the rank by level under the name, the hearts
+  and the hints a run starts with (each hint's icon and count, dim at 0), the number of runs
+  and the best floor reached (`maxFloor`, «—» before the first). Ranks, my words: Новичок,
+  Ученик, Следопыт, Знаток, Эрудит, Мудрец, Магистр, Профессор, Академик, Легенда (level 10
+  and on; `HERO_TITLES`). Look (owner asked for a glow, 2026-12-19; the rest my
+  choice): a warm glow behind the character (inside the portrait's box, so it never
+  reaches the iOS panel); the hearts and hints on a tile «В забег»; runs and the best floor
+  as two tiles like the stats screen's. «Заново» after a run and the debug start skip the screen.
+  «Статистика» left of «В меню» opens the profile's stats (owner, 2026-12-19); the stats
+  screen's button is «Назад» and returns to the hero screen (my choice; «В меню» before).
 - **New character** (owner, 2026-12-19; `create-screen`): with no profile the menu has only
   «Новая игра» (no «Продолжить»). It opens the new-character screen: the four
   avatars in a row (their level 1 pictures), each tile as wide as its sprite, no cream
@@ -329,7 +344,9 @@ Draft conclusions (not agreed):
 - **Player sprites have a transparent background** (owner, 2026-12-19): the cream backdrop
   looked bad on the dark theme. All 40 pictures in `players/` were cut with rembg
   (`isnet-general-use`, alpha matting), no shadow (owner); leftover cream pockets between
-  arms and legs were cleaned by hand. The hero card and the avatar tiles have no cream
+  arms and legs were cleaned by hand. The drawing is moved to the centre of its picture, up and
+  down and left and right (owner, 2026-12-19): a small child was at the bottom with empty
+  space above, so the characters sat at different heights on the hero screen. The hero card and the avatar tiles have no cream
   backdrop any more.
 - **XP besides gold** (owner, 2026-12-19): a right answer gives exactly as much XP as gold
   (owner, 2026-12-19).

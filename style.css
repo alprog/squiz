@@ -282,18 +282,41 @@ button {
   background: var(--surface);
 }
 
-.hero-top {
-  display: flex;
-  gap: 1.5rem;
-  height: 62%;
+/* Cheat in the top-left corner: the next level */
+.hero-cheat {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.75rem;
+  cursor: pointer;
 }
 
-/* Half the width, wider for a wide sprite, so every stage is drawn at the same scale */
-.hero-card {
-  flex: 0 0 auto;
-  min-width: 50%;
+/* Centred in the free space between the top edge and the buttons, which sit at the bottom
+   (owner, 2026-12-19) */
+.hero-top {
   display: flex;
-  justify-content: center;
+  gap: 0.75rem;
+  height: 62%;
+  margin: auto 0;
+}
+
+/* As wide as the sprite, no space added around it (owner, 2026-12-19); every stage is
+   drawn at the same height, so at the same scale */
+.hero-card {
+  flex: none;
+  display: flex;
+  /* A warm glow behind the character, as on the talk screen; it lies inside the card, so it
+     never reaches the iOS panel */
+  background: radial-gradient(ellipse 50% 46% at 50% 52%, rgba(240, 169, 46, 0.26), transparent);
+}
+
+.hero-portrait {
+  filter: drop-shadow(0 0 18px rgba(240, 169, 46, 0.18));
 }
 
 .hero-portrait {
@@ -315,11 +338,94 @@ button {
   margin: 0;
   font-size: 2rem;
   color: var(--gold);
+  text-shadow: 0 2px 0 var(--gold-dark), 0 4px 12px rgba(0, 0, 0, 0.6);
   overflow-wrap: anywhere;
 }
 
+.hero-title {
+  margin-top: -0.5rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
 .hero-level {
-  margin-bottom: 1.5rem;
+  color: var(--muted);
+}
+
+/* What a run starts with, on a dark tile */
+.hero-kit {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.hero-kit-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero-lives {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+/* The hints a run starts with: icon and count, in a row */
+.hero-hints {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.625rem;
+}
+
+.hero-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  font-weight: 700;
+}
+
+.hero-hint img {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.hero-hint.none {
+  opacity: 0.35;
+}
+
+/* Runs and the best floor: two tiles like the stats screen's */
+.hero-facts {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.hero-fact {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.hero-fact b {
+  font-size: 1.25rem;
+  color: var(--gold);
+}
+
+.hero-fact span {
+  font-size: 0.6875rem;
   color: var(--muted);
 }
 
@@ -346,10 +452,6 @@ button {
   color: var(--muted);
 }
 
-/* The buttons sit at the bottom */
-.hero-screen > #hero-start {
-  margin-top: auto;
-}
 
 /* New character: the four avatars in a row, then the name field and «Создать» */
 .create-screen {
@@ -1542,6 +1644,13 @@ button {
 .stats-bar > div {
   height: 100%;
   background: var(--good);
+}
+
+/* «Статистика» left of «В меню» on the hero screen */
+.hero-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
 }
 
 .stats-buttons {
