@@ -69,7 +69,6 @@ const el = {
   profilesList: document.getElementById('profiles-list'),
   profilesNew: document.getElementById('profiles-new'),
   profilesBack: document.getElementById('profiles-back'),
-  createBack: document.getElementById('create-back'),
   newGame: document.getElementById('new-game'),
   createAvatars: document.getElementById('create-avatars'),
   createForm: document.getElementById('create-form'),
@@ -106,6 +105,7 @@ const el = {
   shopNext: document.getElementById('shop-next'),
   shopAbilities: document.getElementById('shop-abilities'),
   play: document.getElementById('play'),
+  menuPlayRow: document.getElementById('menu-play-row'),
   debug: document.getElementById('debug'),
   debugFloor: document.getElementById('debug-floor'),
   debugStart: document.getElementById('debug-start'),
@@ -661,7 +661,7 @@ function showMenu() {
     el.menuProfileName.textContent = profile.name;
     el.menuProfileLevel.textContent = `Уровень ${profile.level}`;
   }
-  el.play.hidden = !hasProfile;
+  el.menuPlayRow.hidden = !hasProfile;
   el.newGame.hidden = hasProfile;
   showScreen('menu');
   placeMenuProfile();
@@ -690,7 +690,7 @@ function placeMenuProfile() {
 let chosenCharacter = null;
 
 // One row per profile: portrait, name, level; a tap makes it current (framed in gold), and
-// «Выбрать» goes to the menu.
+// «Выбрать» opens the hero screen.
 function showProfiles() {
   const current = currentProfile();
   el.profilesList.replaceChildren(...profiles.list.map((profile) => {
@@ -739,8 +739,6 @@ function showProfiles() {
 
 function showCreate() {
   chosenCharacter = null;
-  // With profiles there is a way back; the very first character must be made.
-  el.createBack.hidden = profiles.list.length === 0;
   el.createAvatars.replaceChildren(...CHARACTERS.map((character) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -760,6 +758,7 @@ function showCreate() {
   el.createForm.hidden = true;
   el.createName.value = '';
   el.createDone.disabled = true;
+  el.createDone.hidden = true;
   showScreen('create');
 }
 
@@ -1389,9 +1388,10 @@ function renderAbilities() {
     // keeps its icon until it is used or the question ends.
     const raised = name === 'shield' && Boolean(current?.shielded) && !current.answered;
     button.querySelector('.ability-icon').hidden = count === 0 && !raised;
-    // A typed answer has no options to halve and no timer to extend; the mini-game's two
-    // options cannot be halved, and a shield there would make the second try a sure win.
-    const useless = (current?.kind === 'typed' && (name === 'half' || name === 'time'))
+    // A typed answer has no options to halve and no timer to extend, and the shield does not
+    // work there (owner, 2026-12-19); the mini-game's two options cannot be halved, and a
+    // shield there would make the second try a sure win.
+    const useless = (current?.kind === 'typed' && (name === 'half' || name === 'time' || name === 'shield'))
     || (current?.kind === 'compare' && (name === 'half' || name === 'shield'));
     // The shield is raised once per question and stays lit until it is used.
     const shieldUp = name === 'shield' && (current?.shielded || current?.retried);
@@ -2003,9 +2003,16 @@ el.newGame.addEventListener('click', showCreate);
 el.menuCover.addEventListener('load', placeMenuProfile);
 window.addEventListener('resize', placeMenuProfile);
 
-el.createName.addEventListener('input', () => {
-  el.createDone.disabled = !el.createName.value.trim();
-});
+// «Создать» shows only once a name is typed and the keyboard is closed (the field has lost
+// focus) (owner, 2026-12-19).
+function updateCreateDone() {
+  const ready = Boolean(el.createName.value.trim());
+  el.createDone.disabled = !ready;
+  el.createDone.hidden = !ready || document.activeElement === el.createName;
+}
+el.createName.addEventListener('input', updateCreateDone);
+el.createName.addEventListener('focus', updateCreateDone);
+el.createName.addEventListener('blur', updateCreateDone);
 el.createForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const name = el.createName.value.trim();
@@ -2015,8 +2022,7 @@ el.createForm.addEventListener('submit', (event) => {
 });
 el.menuProfiles.addEventListener('click', showProfiles);
 el.profilesNew.addEventListener('click', showCreate);
-el.profilesBack.addEventListener('click', showMenu);
-el.createBack.addEventListener('click', showProfiles);
+el.profilesBack.addEventListener('click', showHero);
 el.heroStart.addEventListener('click', () => startRun());
 el.heroBack.addEventListener('click', showMenu);
 

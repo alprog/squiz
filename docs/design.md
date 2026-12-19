@@ -323,7 +323,7 @@ Draft conclusions (not agreed):
   «Новая игра» (no «Продолжить»). It opens the new-character screen: the four
   avatars in a row (their level 1 pictures), each tile as wide as its sprite, no cream
   left and right (owner, 2026-12-19); choosing one shows the name field, which is not focused (only a tap focuses it) and reads «Введите имя» while empty (owner, 2026-12-19). «Создать»
-  (active once a name is typed; up to 20 letters, my choice) makes the profile and opens the
+  (shown only once a name is typed and the keyboard is closed, owner 2026-12-19; up to 20 letters, my choice) makes the profile and opens the
   hero screen (my choice). Without a saved profile the old stats and record still become
   «Игрок»; with none of them there is no profile.
 - **Player sprites have a transparent background** (owner, 2026-12-19): the cream backdrop
@@ -545,15 +545,16 @@ Two bar modes (2026-12-17):
 - With a profile, the character's name and level are written over «Продолжить» (owner,
   2026-12-19). The cover does not move for it (owner): the text takes no height and sits
   in the middle of the free space between the picture and the button (owner); with too
-  little space, right above the button, over the picture's bottom edge.
-- **Profiles screen** (owner, 2026-12-19; `profiles-screen`): a ⇄ button right of the name
-  and level in the menu opens it; the name and level stay centred as if it were not there
-  (owner). My choices, not discussed: a row per
+  little space, right above the button, over the picture's bottom edge. The name and level
+  on the button in place of «Продолжить» were tried the same day and taken back (owner).
+- **Profiles screen** (owner, 2026-12-19; `profiles-screen`): a square ⇄ button right of
+  «Продолжить» opens it (owner, 2026-12-19; first it hung right of the name and level). My choices, not discussed: a row per
   profile (portrait, name, level), the current one framed in gold; a tap makes it current;
-  «Новый персонаж» opens the new-character screen, which then has «Назад» (not for the
-  very first character). Owner, 2026-12-19: «Новый персонаж» is a plain (secondary) button
-  right under the last character; the main button at the bottom is «Выбрать» (back to the
-  menu with the chosen one; «В меню» before). No renaming yet.
+  «Новый персонаж» opens the new-character screen, which has no «Назад»
+  (owner, 2026-12-19). Owner, 2026-12-19: «Новый персонаж» is a plain (secondary) button
+  right under the last character; the main button at the bottom is «Выбрать»: it opens the
+  hero screen of the chosen one (owner, 2026-12-19; first it went back to the menu, «В меню»
+  before that). No renaming yet.
   Deleting (owner, 2026-12-19): a separate button with a trash icon (`icons/trash.svg`)
   right of the profile's card (owner), after a confirmation (my choice); if the current profile goes, the first left becomes current; with none left the
   menu has only «Новая игра».
@@ -720,7 +721,8 @@ Two bar modes (2026-12-17):
   the question stats it counts as a miss (my choice). My choices, not discussed: the timer
   goes on (no restart); time running out is not saved, the shield is then lost; the dice
   after raising it spends the shield. Not on the mini-game (owner, 2026-12-19): with two
-  options the second try is a sure win. Sold in the shop for 350 (1 at the start for testing until 2026-12-19).
+  options the second try is a sure win. Not on a typed answer either (owner, 2026-12-19): the button
+  is inactive there. Sold in the shop for 350 (1 at the start for testing until 2026-12-19).
 - On an error a shield gives a **second try** (owner, 2026-12-19): the heart is not lost,
   the chosen wrong option is removed and the player answers the same question again; a
   second error costs a heart. By the model (4 options, mix «норма»): the lasting shield is
