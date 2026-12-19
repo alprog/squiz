@@ -893,9 +893,15 @@ function formatYear(year) {
 // pictures in icons/, so they look the same on every device (emoji differ by system)
 const KIND_ICONS = { compare: 'icons/scales.svg', typed: 'icons/pencil.svg' };
 
-// Typed answer: exactly the answer, in any letter case.
+// Typed answer: exactly the answer or one of its alternatives (alt), in any letter case;
+// ё and э count as е, й as и.
+function normalizeTyped(text) {
+  return text.trim().toLowerCase().replace(/[ёэ]/g, 'е').replaceAll('й', 'и');
+}
+
 function isTypedCorrect(text, question) {
-  return text.trim().toLowerCase() === question.correct.toLowerCase();
+  const answer = normalizeTyped(text);
+  return [question.correct, ...(question.alt ?? [])].some((right) => answer === normalizeTyped(right));
 }
 
 // The main topic of a question: its first topic category.

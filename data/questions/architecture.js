@@ -900,6 +900,7 @@ QUESTIONS.architecture = [
     tags: ['soviet capital', 'high-rises'],
     correct: 'Семь',
     typed: true,
+    alt: ['7'],
     wrong: {
       1: ['Сто', 'Миллион', 'Ноль'],
       2: ['Пять', 'Восемь', 'Десять'],

@@ -255,6 +255,7 @@ QUESTIONS.holidays = [
     tags: ['chimes', 'midnight'],
     correct: 'Двенадцать',
     typed: true,
+    alt: ['12'],
     wrong: {
       1: ['Сто', 'Три', 'Тысяча'],
       2: ['Десять', 'Шесть', 'Восемь'],

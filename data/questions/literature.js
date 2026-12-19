@@ -388,6 +388,7 @@ QUESTIONS.literature = [
     tags: ['detective', 'london'],
     correct: 'Ватсон',
     typed: true,
+    alt: ['Уотсон'],
     wrong: {
       1: ['Чебурашка', 'Карлсон', 'Буратино'],
       2: ['Смит', 'Браун', 'Джонсон'],
@@ -1078,6 +1079,7 @@ QUESTIONS.literature = [
     tags: ['princess', 'apple'],
     correct: 'Семь',
     typed: true,
+    alt: ['7'],
     wrong: {
       1: ['Ноль', 'Сто', 'Миллион'],
       2: ['Пять', 'Девять', 'Двенадцать'],
@@ -1217,6 +1219,7 @@ QUESTIONS.literature = [
     tags: ['rose', 'planet'],
     correct: 'Экзюпери',
     typed: true,
+    alt: ['Сент-Экзюпери'],
     wrong: {
       1: ['Карлсон', 'Принцесса Несмеяна', 'Пушкин'],
       2: ['Андерсен', 'Киплинг', 'Льюис Кэрролл'],
@@ -1307,6 +1310,7 @@ QUESTIONS.literature = [
     tags: ['wonderland', 'rabbit'],
     correct: 'Кэрролл',
     typed: true,
+    alt: ['Кэролл'],
     wrong: {
       1: ['Чарли Чаплин', 'Наполеон', 'Эйнштейн'],
       2: ['Андерсен', 'Киплинг', 'Диккенс'],
@@ -1877,6 +1881,7 @@ QUESTIONS.literature = [
     tags: ['gold ring'],
     correct: 'Толкин',
     typed: true,
+    alt: ['Толкиен'],
     wrong: {
       1: ['Фродо', 'Голлум', 'Пушкин'],
       2: ['Свифт', 'Киплинг', 'Андерсен'],

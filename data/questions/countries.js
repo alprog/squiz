@@ -163,6 +163,7 @@ QUESTIONS.countries = [
     tags: ['statue of liberty'],
     correct: 'США',
     typed: true,
+    alt: ['Америка'],
     wrong: {
       1: ['Китай', 'Египет', 'Монголия'],
       2: ['Великобритания', 'Италия', 'Германия'],
@@ -318,6 +319,7 @@ QUESTIONS.countries = [
     tags: ['big ben'],
     correct: 'Великобритания',
     typed: true,
+    alt: ['Британия'],
     wrong: {
       1: ['Китай', 'Бразилия', 'Египет'],
       2: ['Франция', 'Германия', 'США'],
@@ -753,6 +755,7 @@ QUESTIONS.countries = [
     tags: ['european union'],
     correct: 'Великобритания',
     typed: true,
+    alt: ['Британия'],
     wrong: {
       1: ['Луна', 'Нарния', 'Атлантида'],
       2: ['Германия', 'Франция', 'Италия'],
@@ -779,6 +782,7 @@ QUESTIONS.countries = [
     tags: ['tulips', 'windmill'],
     correct: 'Нидерланды',
     typed: true,
+    alt: ['Голландия'],
     wrong: {
       1: ['Египет', 'Бразилия', 'Монголия'],
       2: ['Франция', 'Германия', 'Швеция'],
@@ -1048,6 +1052,7 @@ QUESTIONS.countries = [
     tags: ['skyscrapers', 'desert'],
     correct: 'ОАЭ',
     typed: true,
+    alt: ['Эмираты'],
     wrong: {
       1: ['Норвегия', 'Чили', 'Канада'],
       2: ['Египет', 'Турция', 'Индия'],
@@ -1342,6 +1347,7 @@ QUESTIONS.countries = [
     tags: ['bison', 'forest'],
     correct: 'Белоруссия',
     typed: true,
+    alt: ['Беларусь'],
     wrong: {
       1: ['Египет', 'Бразилия', 'Индия'],
       2: ['Германия', 'Финляндия', 'Чехия'],
@@ -1472,6 +1478,7 @@ QUESTIONS.countries = [
     tags: ['dams', 'sea level'],
     correct: 'Нидерланды',
     typed: true,
+    alt: ['Голландия'],
     wrong: {
       1: ['Монголия', 'Непал', 'Швейцария'],
       2: ['Германия', 'Франция', 'Польша'],
@@ -1550,6 +1557,7 @@ QUESTIONS.countries = [
     tags: ['city'],
     correct: 'Алматы',
     typed: true,
+    alt: ['Алма-Ата'],
     wrong: {
       1: ['Кумыс', 'Юрта', 'Домбра'],
       2: ['Ташкент', 'Бишкек', 'Москва'],
@@ -1978,6 +1986,7 @@ QUESTIONS.countries = [
     tags: ['stone circle', 'monument'],
     correct: 'Великобритания',
     typed: true,
+    alt: ['Британия'],
     wrong: {
       1: ['Египет', 'Бразилия', 'Монголия'],
       2: ['Франция', 'Германия', 'Италия'],
@@ -2250,6 +2259,7 @@ QUESTIONS.countries = [
     tags: ['lake', 'mountains'],
     correct: 'Киргизия',
     typed: true,
+    alt: ['Кыргызстан'],
     wrong: {
       1: ['Египет', 'Бразилия', 'Норвегия'],
       2: ['Монголия', 'Афганистан', 'Турция'],

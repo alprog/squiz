@@ -392,6 +392,7 @@ QUESTIONS.language = [
     tags: ['softness', 'letter'],
     correct: 'Ь',
     typed: true,
+    alt: ['Мягкий знак'],
     wrong: {
       1: ['Й', 'Ы', 'Щ'],
       2: ['Ъ', 'Я', 'Ю'],
@@ -466,6 +467,7 @@ QUESTIONS.language = [
     tags: ['cases', 'russian'],
     correct: 'Шесть',
     typed: true,
+    alt: ['6'],
     wrong: {
       1: ['Сто', 'Один', 'Двадцать'],
       2: ['Четыре', 'Пять', 'Восемь'],
@@ -1455,6 +1457,7 @@ QUESTIONS.language = [
     tags: ['at sign'],
     correct: 'Собака',
     typed: true,
+    alt: ['Собачка'],
     wrong: {
       1: ['Кошка', 'Корова', 'Ёжик'],
       2: ['Решётка', 'Звёздочка', 'Амперсанд'],
@@ -1644,6 +1647,7 @@ QUESTIONS.language = [
     tags: ['un', 'official languages'],
     correct: 'Шесть',
     typed: true,
+    alt: ['6'],
     wrong: {
       1: ['Один', 'Сто', 'Двадцать'],
       2: ['Пять', 'Четыре', 'Семь'],
@@ -1783,6 +1787,7 @@ QUESTIONS.language = [
     tags: ['belgium', 'official languages'],
     correct: 'Три',
     typed: true,
+    alt: ['3'],
     wrong: {
       1: ['Сто', 'Ноль', 'Двенадцать'],
       2: ['Два', 'Один', 'Четыре'],
@@ -2016,6 +2021,7 @@ QUESTIONS.language = [
     tags: ['tones', 'beijing'],
     correct: 'Четыре',
     typed: true,
+    alt: ['4'],
     wrong: {
       1: ['Сто', 'Ноль', 'Двадцать'],
       2: ['Два', 'Шесть', 'Девять'],

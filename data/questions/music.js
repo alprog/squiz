@@ -110,6 +110,7 @@ QUESTIONS.music = [
     tags: ['duet'],
     correct: 'Двое',
     typed: true,
+    alt: ['2'],
     wrong: {
       1: ['Сто', 'Ноль', 'Тысяча'],
       2: ['Четверо', 'Пятеро', 'Десятеро'],
@@ -224,6 +225,7 @@ QUESTIONS.music = [
     tags: ['trio'],
     correct: 'Трое',
     typed: true,
+    alt: ['3'],
     wrong: {
       1: ['Миллион', 'Пол-оркестра', 'Целый город'],
       2: ['Двое', 'Четверо', 'Пятеро'],
@@ -315,6 +317,7 @@ QUESTIONS.music = [
     tags: ['scale', 'notes'],
     correct: 'Семь',
     typed: true,
+    alt: ['7'],
     wrong: {
       1: ['Сто', 'Тысяча', 'Одна'],
       2: ['Пять', 'Десять', 'Три'],
@@ -695,6 +698,7 @@ QUESTIONS.music = [
     tags: ['guitar', 'strings'],
     correct: 'Шесть',
     typed: true,
+    alt: ['6'],
     wrong: {
       1: ['Сто', 'Ноль', 'Тысяча'],
       2: ['Четыре', 'Пять', 'Двенадцать'],
@@ -882,6 +886,7 @@ QUESTIONS.music = [
     tags: ['staff', 'lines'],
     correct: 'Пять',
     typed: true,
+    alt: ['5'],
     wrong: {
       1: ['Сто', 'Ноль', 'Тысяча'],
       2: ['Четыре', 'Шесть', 'Три'],
@@ -1501,6 +1506,7 @@ QUESTIONS.music = [
     tags: ['violin', 'strings'],
     correct: 'Четыре',
     typed: true,
+    alt: ['4'],
     wrong: {
       1: ['Сто', 'Миллион', 'Ноль'],
       2: ['Шесть', 'Три', 'Семь'],
@@ -1734,6 +1740,7 @@ QUESTIONS.music = [
     tags: ['bass', 'guitar'],
     correct: 'Четыре',
     typed: true,
+    alt: ['4'],
     wrong: {
       1: ['Сто', 'Ноль', 'Тысяча'],
       2: ['Шесть', 'Семь', 'Двенадцать'],
@@ -2358,6 +2365,7 @@ QUESTIONS.music = [
     tags: ['symphonies'],
     correct: 'Девять',
     typed: true,
+    alt: ['9'],
     wrong: {
       1: ['Тысячу', 'Ноль', 'Миллион'],
       2: ['Пять', 'Двенадцать', 'Три'],

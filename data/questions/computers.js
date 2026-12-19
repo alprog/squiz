@@ -82,6 +82,7 @@ QUESTIONS.computers = [
     tags: ['portable computer'],
     correct: 'Ноутбук',
     typed: true,
+    alt: ['Лэптоп'],
     wrong: {
       1: ['Чемодан', 'Вафельница', 'Книжка-раскраска'],
       2: ['Планшет', 'Моноблок', 'Смартфон'],
@@ -251,6 +252,7 @@ QUESTIONS.computers = [
     tags: ['screen', 'snapshot'],
     correct: 'Скриншот',
     typed: true,
+    alt: ['Скрин'],
     wrong: {
       1: ['Фоторобот', 'Рентген', 'Отпечаток'],
       2: ['Селфи', 'Фотошоп', 'Обои'],
@@ -327,6 +329,7 @@ QUESTIONS.computers = [
     tags: ['text', 'message', 'phone'],
     correct: 'СМС',
     typed: true,
+    alt: ['SMS'],
     wrong: {
       1: ['Телеграмма', 'Открытка', 'Голубиная почта'],
       2: ['Звонок', 'Голосовое', 'Факс'],
@@ -353,6 +356,7 @@ QUESTIONS.computers = [
     tags: ['at sign', 'symbol'],
     correct: 'Собака',
     typed: true,
+    alt: ['Собачка'],
     wrong: {
       1: ['Пингвин', 'Жираф', 'Бегемот'],
       2: ['Кошка', 'Ухо', 'Крючок'],
@@ -922,6 +926,7 @@ QUESTIONS.computers = [
     tags: ['portable', 'battery', 'phone'],
     correct: 'Пауэрбанк',
     typed: true,
+    alt: ['Повербанк'],
     wrong: {
       1: ['Термос', 'Фонарик', 'Батарейка «Крона»'],
       2: ['Зарядка', 'Адаптер', 'Удлинитель'],
@@ -949,6 +954,7 @@ QUESTIONS.computers = [
     tags: ['looped animation', 'messages'],
     correct: 'Гифка',
     typed: true,
+    alt: ['GIF', 'Гиф'],
     wrong: {
       1: ['Блин', 'Ватрушка', 'Пирожок'],
       2: ['Стикер', 'Эмодзи', 'Мем'],

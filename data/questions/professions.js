@@ -84,6 +84,7 @@ QUESTIONS.professions = [
     tags: ['teeth', 'treatment'],
     correct: 'Стоматолог',
     typed: true,
+    alt: ['Дантист'],
     wrong: {
       1: ['Зубная фея', 'Кузнец', 'Звонарь'],
       2: ['Терапевт', 'Хирург', 'Окулист'],
@@ -201,6 +202,7 @@ QUESTIONS.professions = [
     tags: ['passengers', 'flight'],
     correct: 'Стюардесса',
     typed: true,
+    alt: ['Бортпроводница', 'Стюард'],
     wrong: {
       1: ['Доярка', 'Балерина', 'Ткачиха'],
       2: ['Кассирша', 'Официантка', 'Медсестра'],
@@ -214,6 +216,7 @@ QUESTIONS.professions = [
     tags: ['injections', 'hospital'],
     correct: 'Медсестра',
     typed: true,
+    alt: ['Медбрат'],
     wrong: {
       1: ['Певица', 'Балерина', 'Швея'],
       2: ['Санитарка', 'Сиделка', 'Акушерка'],
@@ -488,6 +491,7 @@ QUESTIONS.professions = [
     tags: ['eyesight', 'glasses'],
     correct: 'Окулист',
     typed: true,
+    alt: ['Офтальмолог'],
     wrong: {
       1: ['Кукловод', 'Звонарь', 'Мельник'],
       2: ['Отоларинголог', 'Невролог', 'Терапевт'],
@@ -553,6 +557,7 @@ QUESTIONS.professions = [
     tags: ['music', 'parties', 'air'],
     correct: 'Диджей',
     typed: true,
+    alt: ['DJ', 'Ди-джей'],
     wrong: {
       1: ['Дворник', 'Конюх', 'Пастух'],
       2: ['Звукорежиссёр', 'Продюсер', 'Композитор'],
@@ -1034,6 +1039,7 @@ QUESTIONS.professions = [
     tags: ['buy', 'sell', 'apartment'],
     correct: 'Риелтор',
     typed: true,
+    alt: ['Риелтер'],
     wrong: {
       1: ['Лесоруб', 'Бондарь', 'Конюх'],
       2: ['Нотариус', 'Оценщик', 'Застройщик'],

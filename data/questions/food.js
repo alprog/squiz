@@ -466,6 +466,7 @@ QUESTIONS.food = [
     tags: ['bun', 'cutlet'],
     correct: 'Гамбургер',
     typed: true,
+    alt: ['Бургер'],
     wrong: {
       1: ['Борщ', 'Компот', 'Каша'],
       2: ['Пирожок', 'Блин', 'Шаурма'],
@@ -595,6 +596,7 @@ QUESTIONS.food = [
     tags: ['wrap', 'meat'],
     correct: 'Шаурма',
     typed: true,
+    alt: ['Шаверма'],
     wrong: {
       1: ['Каша', 'Суп', 'Компот'],
       2: ['Пирожок', 'Бутерброд', 'Пицца'],
@@ -854,6 +856,7 @@ QUESTIONS.food = [
     tags: ['harvest', 'field'],
     correct: 'Картофель',
     typed: true,
+    alt: ['Картошка'],
     wrong: {
       1: ['Мармелад', 'Шоколад', 'Мороженое'],
       2: ['Гречка', 'Макароны', 'Капуста'],
@@ -2409,6 +2412,7 @@ QUESTIONS.food = [
     tags: ['italy', 'vegetables'],
     correct: 'Помидор',
     typed: true,
+    alt: ['Томат'],
     wrong: {
       1: ['Хлеб', 'Сыр', 'Рыба'],
       2: ['Морковь', 'Огурец', 'Капуста'],

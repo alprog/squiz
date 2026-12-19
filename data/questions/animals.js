@@ -84,6 +84,7 @@ QUESTIONS.animals = [
     tags: ['cozy home'],
     correct: 'Кошка',
     typed: true,
+    alt: ['Кот'],
     wrong: {
       1: ['Рыбка', 'Змея', 'Курица'],
       2: ['Собака', 'Хомяк', 'Кролик'],
@@ -175,6 +176,7 @@ QUESTIONS.animals = [
     tags: ['backyard', 'fence'],
     correct: 'Собака',
     typed: true,
+    alt: ['Пёс'],
     wrong: {
       1: ['Улитка', 'Рыбка', 'Черепаха'],
       2: ['Кошка', 'Хомяк', 'Попугай'],
@@ -576,6 +578,7 @@ QUESTIONS.animals = [
     tags: ['backyard'],
     correct: 'Конура',
     typed: true,
+    alt: ['Будка'],
     wrong: {
       1: ['Сундук', 'Шкаф', 'Чемодан'],
       2: ['Нора', 'Берлога', 'Гнездо'],
@@ -679,6 +682,7 @@ QUESTIONS.animals = [
     tags: ['river', 'africa'],
     correct: 'Бегемот',
     typed: true,
+    alt: ['Гиппопотам'],
     wrong: {
       1: ['Пингвин', 'Белка', 'Кролик'],
       2: ['Слон', 'Носорог', 'Буйвол'],
@@ -886,6 +890,7 @@ QUESTIONS.animals = [
     tags: ['egypt', 'pyramids'],
     correct: 'Кошка',
     typed: true,
+    alt: ['Кот'],
     wrong: {
       1: ['Хомяк', 'Попугай', 'Морская свинка'],
       2: ['Собака', 'Лошадь', 'Свинья'],
@@ -976,6 +981,7 @@ QUESTIONS.animals = [
     tags: ['cobweb'],
     correct: 'Восемь',
     typed: true,
+    alt: ['8'],
     wrong: {
       1: ['Две', 'Сто', 'Ни одной'],
       2: ['Четыре', 'Десять', 'Двенадцать'],
@@ -1326,6 +1332,7 @@ QUESTIONS.animals = [
     tags: ['ancient', 'cave'],
     correct: 'Собака',
     typed: true,
+    alt: ['Пёс'],
     wrong: {
       1: ['Хомяк', 'Попугай', 'Рыбка'],
       2: ['Кошка', 'Корова', 'Лошадь'],
@@ -1352,6 +1359,7 @@ QUESTIONS.animals = [
     tags: ['insect', 'macro'],
     correct: 'Шесть',
     typed: true,
+    alt: ['6'],
     wrong: {
       1: ['Две', 'Сто', 'Ни одной'],
       2: ['Четыре', 'Десять', 'Двенадцать'],
@@ -1547,6 +1555,7 @@ QUESTIONS.animals = [
     tags: ['flightless', 'bird', 'mauritius'],
     correct: 'Дронт',
     typed: true,
+    alt: ['Додо'],
     wrong: {
       1: ['Страус', 'Пингвин', 'Курица'],
       2: ['Киви', 'Эму', 'Казуар'],
@@ -1833,6 +1842,7 @@ QUESTIONS.animals = [
     tags: ['butterfly'],
     correct: 'Четыре',
     typed: true,
+    alt: ['4'],
     wrong: {
       1: ['Одно', 'Ни одного', 'Двадцать'],
       2: ['Восемь', 'Шесть', 'Десять'],
@@ -1883,6 +1893,7 @@ QUESTIONS.animals = [
     tags: ['octopus'],
     correct: 'Три',
     typed: true,
+    alt: ['3'],
     wrong: {
       1: ['Ни одного', 'Двадцать', 'Сто'],
       2: ['Четыре', 'Пять', 'Шесть'],
@@ -2012,6 +2023,7 @@ QUESTIONS.animals = [
     tags: ['cow'],
     correct: 'Четыре',
     typed: true,
+    alt: ['4'],
     wrong: {
       1: ['Ни одного', 'Двадцать', 'Сто'],
       2: ['Один', 'Шесть', 'Восемь'],
@@ -2062,6 +2074,7 @@ QUESTIONS.animals = [
     tags: ['spider', 'macro'],
     correct: 'Восемь',
     typed: true,
+    alt: ['8'],
     wrong: {
       1: ['Ни одного', 'Сто', 'Тридцать'],
       2: ['Два', 'Три', 'Четыре'],
@@ -2348,6 +2361,7 @@ QUESTIONS.animals = [
     tags: ['crab', 'beach'],
     correct: 'Десять',
     typed: true,
+    alt: ['10'],
     wrong: {
       1: ['Две', 'Сто', 'Ни одной'],
       2: ['Четыре', 'Шесть', 'Двенадцать'],
@@ -2463,6 +2477,7 @@ QUESTIONS.animals = [
     tags: ['giraffe'],
     correct: 'Семь',
     typed: true,
+    alt: ['7'],
     wrong: {
       1: ['Один', 'Сто', 'Тысяча'],
       2: ['Двадцать', 'Тридцать', 'Пятнадцать'],
@@ -2604,6 +2619,7 @@ QUESTIONS.animals = [
     tags: ['river', 'africa'],
     correct: 'Бегемот',
     typed: true,
+    alt: ['Гиппопотам'],
     wrong: {
       1: ['Курица', 'Белка', 'Голубь'],
       2: ['Акула', 'Тюлень', 'Морж'],
@@ -2643,6 +2659,7 @@ QUESTIONS.animals = [
     tags: ['aquarium'],
     correct: 'Две',
     typed: true,
+    alt: ['2'],
     wrong: {
       1: ['Ни одной', 'Десять', 'Сто'],
       2: ['Четыре', 'Шесть', 'Восемь'],
@@ -2707,6 +2724,7 @@ QUESTIONS.animals = [
     tags: ['desert', 'camel'],
     correct: 'Три',
     typed: true,
+    alt: ['3'],
     wrong: {
       1: ['Ни одного', 'Сто', 'Двадцать'],
       2: ['Один', 'Шесть', 'Восемь'],
@@ -2746,6 +2764,7 @@ QUESTIONS.animals = [
     tags: ['bee'],
     correct: 'Пять',
     typed: true,
+    alt: ['5'],
     wrong: {
       1: ['Ни одного', 'Сто', 'Одиннадцать'],
       2: ['Два', 'Три', 'Четыре'],

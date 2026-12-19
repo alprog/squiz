@@ -1569,6 +1569,7 @@ QUESTIONS.chemistry = [
     tags: ['water', 'molecule'],
     correct: 'Три',
     typed: true,
+    alt: ['3'],
     wrong: {
       1: ['Сто', 'Ни одного', 'Миллион'],
       2: ['Два', 'Четыре', 'Один'],
@@ -3183,6 +3184,7 @@ QUESTIONS.chemistry = [
     tags: ['fertilizer', 'synthesis'],
     correct: 'Габера',
     typed: true,
+    alt: ['Хабера'],
     wrong: {
       1: ['Деда Мороза', 'Санта-Клауса', 'Карлсона'],
       2: ['Менделеева', 'Нобеля', 'Пастера'],

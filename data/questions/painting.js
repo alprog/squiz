@@ -134,6 +134,7 @@ QUESTIONS.painting = [
     tags: ['drawing on skin', 'needle', 'ink'],
     correct: 'Татуировка',
     typed: true,
+    alt: ['Тату'],
     wrong: {
       1: ['Веснушка', 'Родинка', 'Загар'],
       2: ['Пирсинг', 'Мехенди', 'Аквагрим'],

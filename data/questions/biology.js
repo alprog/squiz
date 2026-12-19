@@ -327,6 +327,7 @@ QUESTIONS.biology = [
     tags: ['double', 'helix'],
     correct: 'ДНК',
     typed: true,
+    alt: ['DNA'],
     wrong: {
       1: ['РЖД', 'МКАД', 'ГТО'],
       2: ['Белок', 'Жир', 'Крахмал'],
@@ -560,6 +561,7 @@ QUESTIONS.biology = [
     tags: ['aids', 'virus'],
     correct: 'ВИЧ',
     typed: true,
+    alt: ['HIV'],
     wrong: {
       1: ['ГИБДД', 'ЖКХ', 'ОГЭ'],
       2: ['Грипп', 'Корь', 'Герпес'],
@@ -769,6 +771,7 @@ QUESTIONS.biology = [
     tags: ['chest', 'motor'],
     correct: 'Четыре',
     typed: true,
+    alt: ['4'],
     wrong: {
       1: ['Сто', 'Ноль', 'Миллион'],
       2: ['Две', 'Три', 'Одна'],
@@ -2352,6 +2355,7 @@ QUESTIONS.biology = [
     tags: ['radiation', '1946'],
     correct: 'Мёллер',
     typed: true,
+    alt: ['Мюллер'],
     wrong: {
       1: ['Халк', 'Годзилла', 'Человек-паук'],
       2: ['Морган', 'Мендель', 'Дарвин'],
@@ -2553,6 +2557,7 @@ QUESTIONS.biology = [
     tags: ['fusion', 'chromosome'],
     correct: 'Вторая',
     typed: true,
+    alt: ['2'],
     wrong: {
       1: ['Сорок седьмая', 'Нулевая', 'Последняя'],
       2: ['Первая', 'X', 'Y'],

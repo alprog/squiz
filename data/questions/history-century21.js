@@ -85,6 +85,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     tags: ['work from home', '2020'],
     correct: 'Удалёнка',
     typed: true,
+    alt: ['Дистанционка'],
     wrong: {
       1: ['Отгул', 'Прогул', 'Субботник'],
       2: ['Командировка', 'Вахта', 'Подработка'],
@@ -815,7 +816,6 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как Турция попросила называть себя в ООН с 2022 года?',
     tags: ['turkey', 'un', '2022', 'name'],
     correct: 'Тюркие',
-    typed: true,
     wrong: {
       1: ['Индюшка', 'Нарния', 'Атлантида'],
       2: ['Османия', 'Анатолия', 'Византия'],

@@ -345,6 +345,7 @@ QUESTIONS.physics = [
     tags: ['rainbow', 'colors'],
     correct: 'Семь',
     typed: true,
+    alt: ['7'],
     wrong: {
       1: ['Сто', 'Тысяча', 'Миллион'],
       2: ['Пять', 'Шесть', 'Восемь'],
@@ -2158,6 +2159,7 @@ QUESTIONS.physics = [
     tags: ['tv screen', 'pixels', 'colors'],
     correct: 'Три',
     typed: true,
+    alt: ['3'],
     wrong: {
       1: ['Сто', 'Пятьдесят', 'Один'],
       2: ['Семь', 'Два', 'Шесть'],
@@ -2360,6 +2362,7 @@ QUESTIONS.physics = [
     tags: ['power', 'unit'],
     correct: 'Уатт',
     typed: true,
+    alt: ['Ватт'],
     wrong: {
       1: ['Колобок', 'Карлсон', 'Шерлок'],
       2: ['Джоуль', 'Вольта', 'Ампер'],
@@ -3114,6 +3117,7 @@ QUESTIONS.physics = [
     tags: ['quark', 'flavors'],
     correct: 'Шесть',
     typed: true,
+    alt: ['6'],
     wrong: {
       1: ['Сто', 'Миллион', 'Ноль'],
       2: ['Три', 'Два', 'Четыре'],

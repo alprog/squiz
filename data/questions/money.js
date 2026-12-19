@@ -594,6 +594,7 @@ QUESTIONS.money = [
     tags: ['adidas', 'stripes'],
     correct: 'Три',
     typed: true,
+    alt: ['3'],
     wrong: {
       1: ['Одна', 'Двадцать', 'Сто'],
       2: ['Две', 'Четыре', 'Пять'],

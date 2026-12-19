@@ -264,6 +264,7 @@ QUESTIONS.games = [
     tags: ['clone', '8-bit'],
     correct: 'Денди',
     typed: true,
+    alt: ['Dendy'],
     wrong: {
       1: ['Чебурашка', 'Электроника', 'Жигули'],
       2: ['Сега', 'Сюбор', 'Атари'],
@@ -416,6 +417,7 @@ QUESTIONS.games = [
     tags: ['reward', 'gamer'],
     correct: 'Ачивка',
     typed: true,
+    alt: ['Ачивмент'],
     wrong: {
       1: ['Пирожок', 'Медовик', 'Грамота'],
       2: ['Лутбокс', 'Скин', 'Бонус'],
@@ -704,6 +706,7 @@ QUESTIONS.games = [
     tags: ['grand theft auto', 'short name'],
     correct: 'ГТА',
     typed: true,
+    alt: ['GTA'],
     wrong: {
       1: ['ООО', 'ЖКХ', 'ГОСТ'],
       2: ['КС', 'Дота', 'Сталкер'],
@@ -817,6 +820,7 @@ QUESTIONS.games = [
     tags: ['character', 'rebirth'],
     correct: 'Респаун',
     typed: true,
+    alt: ['Респавн'],
     wrong: {
       1: ['Реанимация', 'Воскресник', 'Перекур'],
       2: ['Чекпоинт', 'Сейв', 'Рестарт'],
@@ -916,6 +920,7 @@ QUESTIONS.games = [
     tags: ['yellow', 'maze'],
     correct: 'Пакман',
     typed: true,
+    alt: ['Пэкмен', 'Pac-Man'],
     wrong: {
       1: ['Колобок', 'Смайлик', 'Солнышко'],
       2: ['Марио', 'Соник', 'Кирби'],
@@ -1004,6 +1009,7 @@ QUESTIONS.games = [
     tags: ['video', 'game', 'watching'],
     correct: 'Катсцена',
     typed: true,
+    alt: ['Кат-сцена'],
     wrong: {
       1: ['Котлета', 'Скакалка', 'Кастрюля'],
       2: ['Трейлер', 'Тизер', 'Летсплей'],
@@ -1101,6 +1107,7 @@ QUESTIONS.games = [
     tags: ['team member', 'gamers'],
     correct: 'Тиммейт',
     typed: true,
+    alt: ['Тимейт'],
     wrong: {
       1: ['Кум', 'Сват', 'Шурин'],
       2: ['Противник', 'Бот', 'Нуб'],

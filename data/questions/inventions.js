@@ -19,6 +19,7 @@ QUESTIONS.inventions = [
     tags: ['erasing', 'pencil'],
     correct: 'Ластик',
     typed: true,
+    alt: ['Резинка', 'Стёрка'],
     wrong: {
       1: ['Губная помада', 'Пряник', 'Мыло'],
       2: ['Корректор', 'Лезвие', 'Наждачка'],
@@ -382,6 +383,7 @@ QUESTIONS.inventions = [
     tags: ['kitchen', 'food', 'heating'],
     correct: 'Микроволновка',
     typed: true,
+    alt: ['СВЧ'],
     wrong: {
       1: ['Пылесос', 'Утюг', 'Фен'],
       2: ['Духовка', 'Мультиварка', 'Тостер'],

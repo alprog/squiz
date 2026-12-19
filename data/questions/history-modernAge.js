@@ -125,6 +125,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     tags: ['alaska'],
     correct: 'США',
     typed: true,
+    alt: ['Америка'],
     wrong: {
       1: ['Монако', 'Ватикан', 'Бразилия'],
       2: ['Япония', 'Китай', 'Франция'],
@@ -1265,6 +1266,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     tags: ['henry viii', 'wives', 'king'],
     correct: 'Шесть',
     typed: true,
+    alt: ['6'],
     wrong: {
       1: ['Сто', 'Тысяча', 'Миллион'],
       2: ['Две', 'Три', 'Одна'],
@@ -1290,6 +1292,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     tags: ['industrial revolution', 'country'],
     correct: 'Англия',
     typed: true,
+    alt: ['Великобритания'],
     wrong: {
       1: ['Атлантида', 'Лилипутия', 'Нарния'],
       2: ['Россия', 'Китай', 'Испания'],
@@ -1452,6 +1455,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     tags: ['steam engine', 'industrial revolution'],
     correct: 'Уатт',
     typed: true,
+    alt: ['Ватт'],
     wrong: {
       1: ['Карлсон', 'Винни-Пух', 'Буратино'],
       2: ['Эдисон', 'Тесла', 'Ньютон'],
@@ -1641,6 +1645,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     tags: ['sultan', 'wife'],
     correct: 'Хюррем',
     typed: true,
+    alt: ['Роксолана'],
     wrong: {
       1: ['Жасмин', 'Белоснежка', 'Фиона'],
       2: ['Нефертити', 'Клеопатра', 'Мумтаз-Махал'],

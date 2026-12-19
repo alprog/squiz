@@ -2185,6 +2185,7 @@ QUESTIONS.celebrities = [
     tags: ['iceland', 'swan'],
     correct: 'Бьорк',
     typed: true,
+    alt: ['Бьёрк'],
     wrong: {
       1: ['Царевна-Лебедь', 'Дюймовочка', 'Снегурочка'],
       2: ['Мадонна', 'Шер', 'Леди Гага'],

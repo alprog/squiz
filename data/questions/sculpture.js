@@ -637,6 +637,7 @@ QUESTIONS.sculpture = [
     tags: ['sculptures', 'horses', 'anichkov bridge'],
     correct: 'Четыре',
     typed: true,
+    alt: ['4'],
     wrong: {
       1: ['Сто', 'Тысяча', 'Миллион'],
       2: ['Две', 'Шесть', 'Восемь'],

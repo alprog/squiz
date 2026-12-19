@@ -832,6 +832,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     tags: ['samurai', 'ritual'],
     correct: 'Харакири',
     typed: true,
+    alt: ['Сэппуку'],
     wrong: {
       1: ['Суши', 'Караоке', 'Оригами'],
       2: ['Камикадзе', 'Ниндзюцу', 'Дзюдо'],
@@ -1739,7 +1740,6 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как назывался военный правитель Японии при императоре?',
     tags: ['japan', 'ruler'],
     correct: 'Сёгун',
-    typed: true,
     wrong: {
       1: ['Покемон', 'Тамагочи', 'Пикачу'],
       2: ['Самурай', 'Ниндзя', 'Ронин'],
@@ -1916,7 +1916,6 @@ window.QUESTIONS = window.QUESTIONS || {};
     question: 'Как звали Чингисхана до того, как он стал ханом?',
     tags: ['name', 'conqueror'],
     correct: 'Темучин',
-    typed: true,
     wrong: {
       1: ['Хоттабыч', 'Аладдин', 'Маугли'],
       2: ['Батый', 'Тамерлан', 'Мамай'],

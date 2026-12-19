@@ -1226,6 +1226,7 @@ QUESTIONS.sport = [
     tags: ['football', 'history'],
     correct: 'Англия',
     typed: true,
+    alt: ['Великобритания'],
     wrong: {
       1: ['Антарктида', 'Непал', 'Чад'],
       2: ['Бразилия', 'Италия', 'Испания'],
@@ -1758,6 +1759,7 @@ QUESTIONS.sport = [
     tags: ['basketball', 'history'],
     correct: 'США',
     typed: true,
+    alt: ['Америка'],
     wrong: {
       1: ['Монголия', 'Исландия', 'Непал'],
       2: ['Россия', 'Германия', 'Франция'],
@@ -2050,7 +2052,6 @@ QUESTIONS.sport = [
     question: 'Как называется высший титул в сумо?',
     tags: ['sumo', 'japan'],
     correct: 'Ёкодзуна',
-    typed: true,
     wrong: {
       1: ['Пончик', 'Чайник', 'Будильник'],
       2: ['Сёгун', 'Самурай', 'Сэнсэй'],

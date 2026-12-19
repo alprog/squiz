@@ -318,6 +318,7 @@ QUESTIONS.nature = [
     tags: ['map'],
     correct: 'Сверху',
     typed: true,
+    alt: ['Вверху', 'Наверху'],
     wrong: {
       1: ['На обороте', 'В углу', 'На полях'],
       2: ['Снизу', 'Слева', 'Справа'],
@@ -332,6 +333,7 @@ QUESTIONS.nature = [
     tags: ['mountain peak'],
     correct: 'Эверест',
     typed: true,
+    alt: ['Джомолунгма'],
     wrong: {
       1: ['Горка во дворе', 'Монмартр', 'Валдай'],
       2: ['Эльбрус', 'Монблан', 'Килиманджаро'],
@@ -719,6 +721,7 @@ QUESTIONS.nature = [
     tags: ['whirlwind', 'funnel'],
     correct: 'Смерч',
     typed: true,
+    alt: ['Торнадо'],
     wrong: {
       1: ['Сквозняк', 'Фен', 'Пылесос'],
       2: ['Ураган', 'Шторм', 'Буран'],
@@ -1052,6 +1055,7 @@ QUESTIONS.nature = [
     tags: ['poles', 'globe'],
     correct: 'Два',
     typed: true,
+    alt: ['2'],
     wrong: {
       1: ['Сто', 'Ни одного', 'Миллион'],
       2: ['Один', 'Три', 'Четыре'],
@@ -1196,6 +1200,7 @@ QUESTIONS.nature = [
     tags: ['sacred mountain', 'snowy peak'],
     correct: 'Фудзи',
     typed: true,
+    alt: ['Фудзияма'],
     wrong: {
       1: ['Кракатау', 'Везувий', 'Килиманджаро'],
       2: ['Этна', 'Эльбрус', 'Казбек'],
@@ -2379,6 +2384,7 @@ QUESTIONS.nature = [
     tags: ['alaska', 'mountain'],
     correct: 'Денали',
     typed: true,
+    alt: ['Мак-Кинли'],
     wrong: {
       1: ['Монмартр', 'Горка', 'Холм'],
       2: ['Эверест', 'Аконкагуа', 'Монблан'],

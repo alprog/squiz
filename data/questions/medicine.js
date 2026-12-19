@@ -798,6 +798,7 @@ QUESTIONS.medicine = [
     tags: ['acquired immunodeficiency'],
     correct: 'ВИЧ',
     typed: true,
+    alt: ['HIV'],
     wrong: {
       1: ['НЛО', 'ГТО', 'ДНК'],
       2: ['Герпес', 'Гепатит C', 'Грипп'],
@@ -2337,6 +2338,7 @@ QUESTIONS.medicine = [
     tags: ['humors', 'ancient medicine'],
     correct: 'Четыре',
     typed: true,
+    alt: ['4'],
     wrong: {
       1: ['Сто', 'Ноль', 'Тысяча'],
       2: ['Три', 'Пять', 'Семь'],

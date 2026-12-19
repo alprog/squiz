@@ -229,6 +229,7 @@ QUESTIONS.religion = [
     tags: ['commandments', 'tablets'],
     correct: 'Десять',
     typed: true,
+    alt: ['10'],
     wrong: {
       1: ['Сто', 'Миллион', 'Одна'],
       2: ['Семь', 'Двенадцать', 'Три'],
@@ -397,6 +398,7 @@ QUESTIONS.religion = [
     tags: ['deadly sins'],
     correct: 'Семь',
     typed: true,
+    alt: ['7'],
     wrong: {
       1: ['Сто', 'Один', 'Тридцать три'],
       2: ['Десять', 'Двенадцать', 'Три'],
@@ -450,6 +452,7 @@ QUESTIONS.religion = [
     tags: ['creation', 'world'],
     correct: 'Шесть',
     typed: true,
+    alt: ['6'],
     wrong: {
       1: ['Сто', 'Миллион', 'Одну минуту'],
       2: ['Три', 'Десять', 'Сорок'],
@@ -489,6 +492,7 @@ QUESTIONS.religion = [
     tags: ['prayer', 'day'],
     correct: 'Пять',
     typed: true,
+    alt: ['5'],
     wrong: {
       1: ['Сто', 'Ноль', 'Тысячу'],
       2: ['Три', 'Семь', 'Два'],
@@ -735,6 +739,7 @@ QUESTIONS.religion = [
     tags: ['desert', 'fasting'],
     correct: 'Сорок',
     typed: true,
+    alt: ['40'],
     wrong: {
       1: ['Миллион', 'Ноль', 'Тысячу'],
       2: ['Семь', 'Двенадцать', 'Тридцать'],
@@ -774,6 +779,7 @@ QUESTIONS.religion = [
     tags: ['buddha', 'name'],
     correct: 'Сиддхартха',
     typed: true,
+    alt: ['Гаутама'],
     wrong: {
       1: ['Чиполлино', 'Карлсон', 'Буратино'],
       2: ['Кришна', 'Рама', 'Ананда'],
@@ -918,6 +924,7 @@ QUESTIONS.religion = [
     tags: ['revelation', 'prophet'],
     correct: 'Джибриль',
     typed: true,
+    alt: ['Джабраил', 'Гавриил'],
     wrong: {
       1: ['Колобок', 'Чебурашка', 'Карлсон'],
       2: ['Микаил', 'Исрафил', 'Азраил'],

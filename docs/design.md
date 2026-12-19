@@ -51,8 +51,19 @@ Agreed one by one with the owner (2026-12-17).
    the hearts the player has. The starting number of hearts can be raised between runs:
    that is the auto-balance (a weaker player buys more hearts). Bonuses (hints, shields,
    buffs) are also counted in hearts: how many errors they save on average.
-2. **Hint values in hearts** (owner, 2026-12-17): the dice is worth 0.5 heart, 50/50 is
-   worth 0.25. Reasoning: a hint is used when the player does not know the answer. With 4
+2. **Hint values in hearts, for the shop** (owner, 2026-12-18): 50/50 is worth **0.32**
+   heart, the dice **0.42**. Why: a hint is spent on a question the player does not know,
+   so its value is how much it lowers the error there; the model with thrown-out options
+   (absurd 0.75, sensible 0.25, tricky never; usual mix 321, 4 options) gives an error of
+   0.651 on such a question. 50/50 removes 2 random wrong options; the one left is absurd,
+   sensible or tricky (1/3 each), the error drops to 0.333 (a left absurd one is almost
+   always thrown out), so it saves 0.651 − 0.333 = 0.318 on any floor. The dice swaps the
+   question for a new one of the same level, which costs 0.651 · (1 − k): it saves
+   0.651 · k, 0.42 at knownBy 65 (main play), from 0.59 at 90 to 0.26 at 40. Both are per
+   use on an unknown question; on a question taken at random 50/50 would save only
+   0.318 · (1 − k) and the dice nothing.
+   Earlier (2026-12-17, pure guessing, replaced): the dice 0.5, 50/50 0.25.
+   Old reasoning: a hint is used when the player does not know the answer. With 4
    options an unknown answer is an error 3 times in 4 (0.75); 50/50 leaves 2 options
    (0.5), so it saves 0.25 on any floor (less with more options: 6 → 0.17, 8 → 0.13). The
    dice swaps that 0.75 for the price of a new question of the same level, c = 0.75 ·
@@ -92,6 +103,110 @@ Agreed one by one with the owner (2026-12-17).
 - Limits of the model: these are upper estimates for the dice (a player may not swap a
   question they wrongly think they know) and lower ones for 50/50 (a player torn between
   two options gains more). `knownBy` is for adults in general; the family may know more.
+- **Wrong-answer levels** (owner, 2026-12-18): a player who does not know first throws out
+  an absurd option (level 1) with chance 0.75 and a sensible one (level 2) with 0.25; a
+  tricky one (level 3) is never thrown out; then guesses among the rest. (0.8 and 0.5 were
+  used first and replaced, owner, 2026-12-18.) Players who know
+  are not confused. Error of a player who does not know, and the price at knownBy 65, by
+  the 4-option mix (`data/answer-mix.js`):
+
+  | Mix | 111 | 211 | 321 (default) | 332 (no absurd) | 333 (all tricky) |
+  |---|---|---|---|---|---|
+  | Error of one who does not know | 0.32 | 0.49 | 0.65 | 0.73 | 0.75 |
+  | Price at knownBy 65 | 0.11 | 0.17 | 0.23 | 0.26 | 0.26 |
+
+  So the plain table above (pure guessing) is in fact the price of mix 333; with the
+  default 321 the real price is about 0.87 of it.
+
+### Debuff "all tricky" by the number of options (DRAFT calculations, 2026-12-18)
+
+Model as above (absurd thrown out 0.75, sensible 0.25, tricky never). Every price is a
+coefficient times (1 − k). Base: pure guessing, (n − 1)/n. "All tricky" takes as many tricky
+options as the question has (3), then sensible, then absurd. Debuff price = all tricky −
+the usual mix. Ratio = price of a usual question / price of the debuff: how many questions
+with the debuff cost as much as one extra usual question (the same on every floor).
+
+| Options | Usual mix | All tricky | Base | Usual | All tricky | Debuff | Ratio |
+|---|---|---|---|---|---|---|---|
+| 4 | `321` | `333` | 0.750 | 0.651 | 0.750 | 0.099 | 6.6 |
+| 6 | `12233` | `22333` | 0.833 | 0.784 | 0.816 | 0.032 | 24 |
+| 6 | `12223` | `22333` | 0.833 | 0.768 | 0.816 | 0.048 | 16 |
+| 8 | `1122233` | `1222333` | 0.875 | 0.821 | 0.843 | 0.023 | 36 |
+
+4 options, by knownBy:
+
+| knownBy | Base | Usual (`321`) | All tricky (`333`) | Debuff | Ratio |
+|---|---|---|---|---|---|
+| 99 | 0.008 | 0.007 | 0.008 | +0.001 | 6.6 |
+| 95 | 0.038 | 0.033 | 0.038 | +0.005 | 6.6 |
+| 90 | 0.075 | 0.065 | 0.075 | +0.010 | 6.6 |
+| 85 | 0.113 | 0.098 | 0.113 | +0.015 | 6.6 |
+| 80 | 0.150 | 0.130 | 0.150 | +0.020 | 6.6 |
+| 75 | 0.188 | 0.163 | 0.188 | +0.025 | 6.6 |
+| 70 | 0.225 | 0.195 | 0.225 | +0.030 | 6.6 |
+| 65 | 0.263 | 0.228 | 0.263 | +0.035 | 6.6 |
+| 60 | 0.300 | 0.260 | 0.300 | +0.040 | 6.6 |
+| 55 | 0.338 | 0.293 | 0.338 | +0.045 | 6.6 |
+| 50 | 0.375 | 0.326 | 0.375 | +0.049 | 6.6 |
+| 45 | 0.413 | 0.358 | 0.413 | +0.054 | 6.6 |
+| 40 | 0.450 | 0.391 | 0.450 | +0.059 | 6.6 |
+| 35 | 0.488 | 0.423 | 0.488 | +0.064 | 6.6 |
+| 30 | 0.525 | 0.456 | 0.525 | +0.069 | 6.6 |
+| 25 | 0.563 | 0.488 | 0.563 | +0.074 | 6.6 |
+| 20 | 0.600 | 0.521 | 0.600 | +0.079 | 6.6 |
+| 15 | 0.638 | 0.553 | 0.638 | +0.084 | 6.6 |
+| 10 | 0.675 | 0.586 | 0.675 | +0.089 | 6.6 |
+| 5 | 0.713 | 0.618 | 0.713 | +0.094 | 6.6 |
+| 1 | 0.743 | 0.644 | 0.743 | +0.098 | 6.6 |
+
+For 6 and 8 options each column is its coefficient from the first table times (1 − k).
+
+### Debuff prices (DRAFT calculations, 2026-12-18, not decisions)
+
+A rough first estimate, to be checked by playtesting. Model as above (absurd thrown out
+0.75, sensible 0.25, tricky never); a debuff on the options changes only the error of a
+player who does not know, so its price is that change times (1 − k). Base: a regular
+question with mix 321 costs 0.065 / 0.23 / 0.39 hearts at knownBy 90 / 65 / 40. Mixes from
+`data/answer-mix.js` (no bias).
+
+Extra hearts per question:
+
+| Debuff | 90 | 65 | 40 | Share of the price |
+|---|---|---|---|---|
+| +2 options (6: `33221`) | +0.013 | +0.046 | +0.08 | +20% |
+| +4 options (8: `3332211`) | +0.018 | +0.063 | +0.11 | +28% |
+| + option "no right answer" (always wrong; counted as sensible…tricky) | +0.007…0.009 | +0.024…0.032 | +0.04…0.056 | +11…14% |
+| All tricky (`333`) | +0.01 | +0.035 | +0.06 | +15% |
+| No absurd (`332`) | +0.008 | +0.027 | +0.047 | +12% |
+| No hints | 0…0.07 | 0…0.05 | 0…0.18 | — |
+| Less gold | 0 | 0 | 0 | — |
+| Faster timer (15 s), a guess | ≈+0.01 | ≈+0.02 | ≈+0.03 | — |
+| Half the time (10 s), a guess | ≈+0.02…0.04 | ≈+0.05…0.1 | ≈+0.08…0.15 | — |
+
+- A debuff on N questions costs N times as much (expected errors add up).
+- "No hints": a hint is not lost, only spent on another question, so ≈0 while hints are
+  scarce; the upper value is for a player with many hints. Gold costs hearts only through
+  the shop. The timer is not in the model: the numbers are guesses; time of answers and
+  timeouts should be recorded to check them.
+- If "no right answer" is sometimes the right answer, it costs more (it confuses players
+  who know); not counted.
+
+Time in the model (being built, 2026-12-18):
+- Reading takes about 4 s for the question plus 1 s per option (owner, 2026-12-18): 8 s
+  with 4 options, 12 s with 8. The rest of the timer is the time to think.
+- A fuller time model (recall time; time measured in "option readings" as a budget that
+  speed and upgrades change) was discussed and set aside: the owner does not want to
+  complicate the model (2026-12-18). Time debuffs stay rough guesses.
+
+Draft conclusions (not agreed):
+1. Option debuffs are worth almost nothing on easy floors (+4 options on 3 questions at
+   90: 0.05 hearts) and are felt on hard ones (at 40: 0.32).
+2. Their share of the question's price is the same on every floor, so a debuff could be
+   measured as a share of the floor's price.
+3. Easy floors need debuffs that hit players who know too: time, or a question one level
+   higher (90 → 80 doubles the price, about +0.06 per question).
+4. Less gold and no hints are not priced in hearts directly; they depend on the shop and
+   on the hints the player holds.
 
 ## Run
 
@@ -140,6 +255,36 @@ The game will have several kinds of questions. (2026-12-16)
      indeclinable names, adverbs). 3855 of 6787 questions. Found with a morphology
      analyser (pymorphy3); doubtful cases checked by hand against the question.
      `tools/add-questions.js` does not set the flag yet.
+   - Alternative right answers: `alt: ['3']` (after `typed`), owner 2026-12-19. Set for the
+     58 typed questions «Сколько …» whose answer is a number word («Три»): the digits count
+     too. Answers with another common spelling of a foreign word (Сёгун / Шогун, Рагнарёк /
+     Рагнарок, Мьёльнир, Ёрмунганд, Ёкодзуна, Темучин, Кетцалькоатль, Тюркие) lose `typed`
+     instead (owner, 2026-12-19).
+     Other names of a country or a city go to `alt` (Белоруссия → Беларусь, Алматы →
+     Алма-Ата, США → Америка, Великобритания → Британия, Нидерланды → Голландия, Англия →
+     Великобритания; СССР → Советский Союз, not Союз; ОАЭ → Эмираты, Эверест → Джомолунгма,
+     Фудзи → Фудзияма, Денали → Мак-Кинли; owner, 2026-12-19).
+     Abbreviations also in Latin letters: СМС → SMS, ГТА → GTA, ДНК → DNA, ВИЧ → HIV,
+     НЛО → UFO (owner, 2026-12-19).
+     Synonyms and other spellings: Татуировка → Тату, Пилот → Лётчик, Медсестра → Медбрат,
+     Ноутбук → Лэптоп, Вторая (chromosome) → 2, Стоматолог → Дантист, Окулист → Офтальмолог,
+     Стюардесса → Бортпроводница, Стюард, Ластик → Резинка, Стёрка, Картофель → Картошка,
+     Пауэрбанк → Повербанк, Скриншот → Скрин, Шаурма → Шаверма, Диджей → DJ, Ди-джей,
+     Риелтор → Риелтер, Мэйдэй → Mayday, Гамбургер → Бургер, Помидор → Томат, Гифка → GIF,
+     Гиф, Микроволновка → СВЧ, Кошка → Кот, Собака → Пёс, Конура → Будка, Бегемот →
+     Гиппопотам, Дронт → Додо, Ачивка → Ачивмент, Денди → Dendy, Пакман → Пэкмен, Pac-Man,
+     Респаун → Респавн, Тиммейт → Тимейт, Катсцена → Кат-сцена; not Геймпад → Джойстик
+     (owner, 2026-12-19).
+     Names: Мёллер → Мюллер, Бьорк → Бьёрк, Габера → Хабера, Уатт → Ватт, Экзюпери →
+     Сент-Экзюпери, Толкин → Толкиен, Кэрролл → Кэролл, Ватсон → Уотсон, Хюррем → Роксолана,
+     Сиддхартха → Гаутама, Джибриль → Джабраил, Гавриил; not Ленин → Ульянов (owner, 2026-12-19).
+     Other synonyms: Амур → Купидон, Эрот, Цербер → Кербер, Атлант → Атлас, Медуза → Горгона,
+     Харакири → Сэппуку, Удалёнка → Дистанционка, Смерч → Торнадо, Двое → 2, Трое → 3,
+     Сверху → Вверху, Наверху, Собака (@) → Собачка, Ь → Мягкий знак (owner, 2026-12-19). An `alt` that differs only by ё / э / е
+     or й / и is not needed and was removed (Тайланд too) (owner, 2026-12-19).
+     `isTypedCorrect` accepts `correct` or any `alt`, in any letter case.
+     ё, э and е count as one letter, and й as и: both sides are compared with ё and э
+     turned into е and й into и (owner, 2026-12-19).
    - Built 2026-12-17 (first version): the system keyboard, a text field and a send button
      in the bottomPanel; the picture stays; no timer. The hints panel stays (owner, 2026-12-17):
      50/50 and +time are inactive there, the dice works. Only the exact answer counts,

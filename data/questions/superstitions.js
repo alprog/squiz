@@ -185,6 +185,7 @@ QUESTIONS.superstitions = [
     tags: ['zodiac'],
     correct: 'Двенадцать',
     typed: true,
+    alt: ['12'],
     wrong: {
       1: ['Сто', 'Миллион', 'Два'],
       2: ['Семь', 'Десять', 'Девять'],
@@ -322,6 +323,7 @@ QUESTIONS.superstitions = [
     tags: ['clover', 'luck'],
     correct: 'Четыре',
     typed: true,
+    alt: ['4'],
     wrong: {
       1: ['Сто', 'Ноль', 'Миллион'],
       2: ['Три', 'Два', 'Пять'],

@@ -47,6 +47,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     tags: ['reichstag', 'berlin'],
     correct: 'СССР',
     typed: true,
+    alt: ['Советский Союз'],
     wrong: {
       1: ['Германия', 'Япония', 'Атлантида'],
       2: ['Польша', 'Китай', 'Канада'],
@@ -366,6 +367,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     tags: ['nuclear explosion'],
     correct: 'США',
     typed: true,
+    alt: ['Америка'],
     wrong: {
       1: ['Монако', 'Ватикан', 'Исландия'],
       2: ['СССР', 'Германия', 'Китай'],
@@ -379,6 +381,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     tags: ['moon', 'astronaut'],
     correct: 'США',
     typed: true,
+    alt: ['Америка'],
     wrong: {
       1: ['Монако', 'Ватикан', 'Ямайка'],
       2: ['Китай', 'Германия', 'Франция'],

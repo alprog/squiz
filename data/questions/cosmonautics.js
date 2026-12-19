@@ -347,6 +347,7 @@ QUESTIONS.cosmonautics = [
     tags: ['first spaceflight', 'crew'],
     correct: 'Один',
     typed: true,
+    alt: ['1'],
     wrong: {
       1: ['Сто', 'Пятьдесят', 'Двадцать'],
       2: ['Двое', 'Трое', 'Четверо'],

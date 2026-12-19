@@ -184,6 +184,7 @@ QUESTIONS.cinema = [
     tags: ['dwarfs'],
     correct: 'Семь',
     typed: true,
+    alt: ['7'],
     wrong: {
       1: ['Сто', 'Тысяча', 'Миллион'],
       2: ['Три', 'Пять', 'Двенадцать'],
@@ -722,6 +723,7 @@ QUESTIONS.cinema = [
     tags: ['birthday', 'crocodile'],
     correct: 'Один',
     typed: true,
+    alt: ['1'],
     wrong: {
       1: ['Сто', 'Тысяча', 'Пятьдесят'],
       2: ['Два', 'Три', 'Четыре'],
@@ -809,6 +811,7 @@ QUESTIONS.cinema = [
     tags: ['musicians'],
     correct: 'Четыре',
     typed: true,
+    alt: ['4'],
     wrong: {
       1: ['Сто', 'Пятьдесят', 'Тысяча'],
       2: ['Два', 'Семь', 'Десять'],
@@ -3344,6 +3347,7 @@ QUESTIONS.cinema = [
     tags: ['wizard', 'books'],
     correct: 'Восемь',
     typed: true,
+    alt: ['8'],
     wrong: {
       1: ['Сто', 'Один', 'Тысяча'],
       2: ['Семь', 'Шесть', 'Десять'],

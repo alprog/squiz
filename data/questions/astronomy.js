@@ -157,6 +157,7 @@ QUESTIONS.astronomy = [
     tags: ['natural', 'moons'],
     correct: 'Один',
     typed: true,
+    alt: ['1'],
     wrong: {
       1: ['Миллион', 'Сто', 'Тысяча'],
       2: ['Два', 'Три', 'Ноль'],
@@ -196,6 +197,7 @@ QUESTIONS.astronomy = [
     tags: ['flying', 'saucer'],
     correct: 'НЛО',
     typed: true,
+    alt: ['UFO'],
     wrong: {
       1: ['Сковорода', 'Кастрюля', 'Блюдце'],
       2: ['Вертолёт', 'Дирижабль', 'Дрон'],
@@ -1137,6 +1139,7 @@ QUESTIONS.astronomy = [
     tags: ['solar system', 'stars'],
     correct: 'Одна',
     typed: true,
+    alt: ['1'],
     wrong: {
       1: ['Миллион', 'Сто', 'Тысяча'],
       2: ['Восемь', 'Две', 'Ни одной'],
@@ -1175,6 +1178,7 @@ QUESTIONS.astronomy = [
     tags: ['solar', 'system'],
     correct: 'Восемь',
     typed: true,
+    alt: ['8'],
     wrong: {
       1: ['Сто', 'Миллион', 'Одна'],
       2: ['Пять', 'Семь', 'Двенадцать'],
@@ -1513,6 +1517,7 @@ QUESTIONS.astronomy = [
     tags: ['equinox', 'year'],
     correct: 'Два',
     typed: true,
+    alt: ['2'],
     wrong: {
       1: ['Сто', 'Ни разу', 'Каждый день'],
       2: ['Один', 'Четыре', 'Двенадцать'],
@@ -1716,6 +1721,7 @@ QUESTIONS.astronomy = [
     tags: ['giants', 'planets'],
     correct: 'Четыре',
     typed: true,
+    alt: ['4'],
     wrong: {
       1: ['Сто', 'Ноль', 'Миллион'],
       2: ['Две', 'Три', 'Шесть'],

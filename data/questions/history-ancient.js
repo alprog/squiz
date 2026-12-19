@@ -137,6 +137,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     tags: ['wonders of the world'],
     correct: 'Семь',
     typed: true,
+    alt: ['7'],
     wrong: {
       1: ['Сто', 'Миллион', 'Одно'],
       2: ['Три', 'Пять', 'Десять'],
@@ -1468,6 +1469,7 @@ window.QUESTIONS = window.QUESTIONS || {};
     tags: ['pyramids', 'giza'],
     correct: 'Три',
     typed: true,
+    alt: ['3'],
     wrong: {
       1: ['Сто', 'Тысяча', 'Миллион'],
       2: ['Две', 'Пять', 'Семь'],

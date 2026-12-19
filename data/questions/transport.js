@@ -19,6 +19,7 @@ QUESTIONS.transport = [
     tags: ['bicycle', 'wheels'],
     correct: 'Два',
     typed: true,
+    alt: ['2'],
     wrong: {
       1: ['Сто', 'Ноль', 'Двадцать'],
       2: ['Три', 'Четыре', 'Одно'],
@@ -173,6 +174,7 @@ QUESTIONS.transport = [
     tags: ['aircraft', 'driver'],
     correct: 'Пилот',
     typed: true,
+    alt: ['Лётчик'],
     wrong: {
       1: ['Космонавт', 'Водолаз', 'Машинист'],
       2: ['Штурман', 'Стюард', 'Диспетчер'],
@@ -186,6 +188,7 @@ QUESTIONS.transport = [
     tags: ['tricycle', 'wheels'],
     correct: 'Три',
     typed: true,
+    alt: ['3'],
     wrong: {
       1: ['Сто', 'Ноль', 'Тридцать'],
       2: ['Два', 'Четыре', 'Пять'],
@@ -1351,6 +1354,7 @@ QUESTIONS.transport = [
     tags: ['motorcycle', 'sidecar', 'wheels'],
     correct: 'Три',
     typed: true,
+    alt: ['3'],
     wrong: {
       1: ['Одно', 'Десять', 'Ни одного'],
       2: ['Два', 'Четыре', 'Пять'],
@@ -1778,6 +1782,7 @@ QUESTIONS.transport = [
     tags: ['distress', 'voice'],
     correct: 'Мэйдэй',
     typed: true,
+    alt: ['Mayday'],
     wrong: {
       1: ['Хэллоу', 'Хэппи бёздэй', 'Окей'],
       2: ['Пан-пан', 'Секьюрите', 'Роджер'],
