@@ -152,8 +152,8 @@ button {
 }
 
 /* Hero: the player's character before a run (owner's mockup, 2026-12-19): the portrait on
-   the left, the name, level and XP on the right, the buttons at the bottom. The card is
-   the sprites' own cream, so the sprite's backdrop blends into it */
+   the left, the name, level and XP on the right, the buttons at the bottom. The sprites
+   have a transparent background, so the card has none (owner, 2026-12-19) */
 .hero-screen {
   gap: 0.75rem;
   padding-top: 1.5rem;
@@ -173,7 +173,6 @@ button {
   min-width: 50%;
   display: flex;
   justify-content: center;
-  background: #fdf0e0;
 }
 
 .hero-portrait {
@@ -246,19 +245,22 @@ button {
   color: var(--gold);
 }
 
+/* The tiles share the row by their sprites' widths (flex-grow set from each picture), so
+   there is no cream left and right of a character */
 .create-avatars {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
   gap: 0.5rem;
   width: 100%;
 }
 
-/* The sprites' own cream behind them, as on the hero card */
+/* No backdrop: the sprites are transparent (owner, 2026-12-19) */
 .create-avatar {
+  flex: 1 1 0;
+  min-width: 0;
   padding: 0;
   border: 3px solid transparent;
   border-radius: 12px;
-  background: #fdf0e0;
+  background: none;
   overflow: hidden;
   cursor: pointer;
 }
@@ -266,8 +268,7 @@ button {
 .create-avatar img {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: contain;
+  height: auto;
 }
 
 .create-avatar.chosen {

@@ -321,10 +321,16 @@ Draft conclusions (not agreed):
   for a wide sprite (level 10), so every stage is drawn at the same scale (my choice). «Заново» after a run and the debug start skip the screen.
 - **New character** (owner, 2026-12-19; `create-screen`): with no profile the menu has only
   «Новая игра» (no record, no «Играть»). It opens the new-character screen: the four
-  avatars in a row (their level 1 pictures); choosing one shows the name field. «Создать»
+  avatars in a row (their level 1 pictures), each tile as wide as its sprite, no cream
+  left and right (owner, 2026-12-19); choosing one shows the name field. «Создать»
   (active once a name is typed; up to 20 letters, my choice) makes the profile and opens the
   hero screen (my choice). Without a saved profile the old stats and record still become
   «Игрок»; with none of them there is no profile.
+- **Player sprites have a transparent background** (owner, 2026-12-19): the cream backdrop
+  looked bad on the dark theme. All 40 pictures in `players/` were cut with rembg
+  (`isnet-general-use`, alpha matting), no shadow (owner); leftover cream pockets between
+  arms and legs were cleaned by hand. The hero card and the avatar tiles have no cream
+  backdrop any more.
 - **XP besides gold** (owner, 2026-12-19): a right answer gives exactly as much XP as gold
   (owner, 2026-12-19).
   Gold is spent in the shop during the run; XP stays between runs (for the permanent

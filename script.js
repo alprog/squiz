@@ -643,7 +643,8 @@ function showMenu() {
 }
 
 // ---------- New character ----------
-// The four avatars in a row (their level 1 pictures); choosing one shows the name field.
+// The four avatars in a row (their level 1 pictures), each as wide as its sprite; choosing
+// one shows the name field.
 
 let chosenCharacter = null;
 
@@ -655,6 +656,10 @@ function showCreate() {
     button.className = 'create-avatar';
     button.dataset.character = character;
     const img = document.createElement('img');
+    // Each tile is as wide as its sprite: the row's width is shared by the sprites' widths
+    img.addEventListener('load', () => {
+      button.style.flexGrow = img.naturalWidth / img.naturalHeight;
+    });
     img.src = portraitSrc({ character, level: 1 });
     img.alt = '';
     button.append(img);
