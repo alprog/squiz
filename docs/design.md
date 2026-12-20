@@ -662,7 +662,7 @@ Two bar modes (2026-12-17):
   Хитрая лиса, Проницательный енот, Искусный ворон, Учёная сова, Мудрый осьминог,
   Всезнающий слон.
 - Layout 1, right of the keeper (owner, 2026-12-20): «Этаж N» and the keeper's name in two
-  lines at the top; under them, in the middle of the free height, the hearts flush with the
+  lines; under them the hearts flush with the
   left edge of those lines and the gold a little right of the hearts (owner; 1.25rem, my
   number; 0.75rem first, a little more asked). Tried the same day and taken back: the free space split in two halves, the
   hearts in the middle of the left one and the gold of the right one (one heart looked lost
@@ -673,6 +673,9 @@ Two bar modes (2026-12-17):
   The hearts and the gold are larger (owner, 2026-12-20, variant A of two; B put them on
   dark tiles): hearts 1.25rem with a small shadow, the gold 1.375rem bold, the coin 1.2em
   with a warm glow (sizes my choice). Both fit at 375 px with 8 hearts in two rows.
+  The two lines (with the exit button centred on them) and the hearts with the gold sit with
+  equal gaps above, between and below (owner, 2026-12-20: the lines were too close to the
+  top and the hearts too far from the bottom; 0.5rem of room at the top was tried first).
 - Topic lines are coloured by category type (topic blue, era/place brown, layer/world
   purple), in every layout. (2026-12-17)
 - iPhone Home Screen app: no blur under the iOS panel. A translucent bar blurred the top

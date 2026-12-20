@@ -901,18 +901,21 @@ button {
   column-gap: 0.375rem;
   font-size: 1rem;
   grid-template-columns: auto auto minmax(0, 1fr);
-  /* the floor and the keeper's name at the top with the exit button in the same row; under
-     them, in the middle of the free height, the hearts flush with the left edge of the text
-     and the gold a little right of the hearts (owner, 2026-12-20) */
-  grid-template-rows: auto 1fr auto;
+  /* the floor and the keeper's name with the exit button in one row, then the hearts flush
+     with the left edge of the text and the gold a little right of them; equal gaps above,
+     between and below (owner, 2026-12-20): the 1fr rows are the gaps */
+  grid-template-rows: 1fr auto 1fr auto 1fr auto;
   grid-template-areas:
+    "keeper .      ."
     "keeper name   name"
+    "keeper .      ."
     "keeper vitals gold"
+    "keeper .      ."
     "bar    bar    bar";
 }
 .top-panel-1 .top-panel-exit {
   grid-area: name;
-  align-self: start;
+  align-self: center;
   /* shares its cell with the floor and the name, which come later and would cover it */
   position: relative;
   z-index: 1;
