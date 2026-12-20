@@ -22,8 +22,8 @@ const EFFECTS = [
   {
     id: 'dump',
     kind: 'buff',
-    name: 'Без хитрых',
-    description: 'Среди неверных вариантов нет хитрых.',
+    name: 'Простодушие',
+    description: 'Среди неверных вариантов нет особенно хитрых.',
     icon: 'images/buffs/dump.png',
     duration: [1, 5],
     priceShare: { bias: -1 },
@@ -31,8 +31,8 @@ const EFFECTS = [
   {
     id: 'veryDump',
     kind: 'buff',
-    name: 'Нелепые',
-    description: 'Все неверные варианты нелепые.',
+    name: 'Святая наивность',
+    description: 'Неправильные варианты максимально простые (часто нелепые).',
     icon: 'images/buffs/very_dump.png',
     duration: [1, 5],
     priceShare: { bias: -2 },
@@ -40,8 +40,8 @@ const EFFECTS = [
   {
     id: 'smart',
     kind: 'debuff',
-    name: 'Без нелепых',
-    description: 'Среди неверных вариантов нет нелепых.',
+    name: 'Хитрость',
+    description: 'Среди неверных вариантов нет очевидно нелепых.',
     icon: 'images/buffs/smart.png',
     duration: [1, 5],
     priceShare: { bias: 1 },
@@ -49,8 +49,8 @@ const EFFECTS = [
   {
     id: 'verySmart',
     kind: 'debuff',
-    name: 'Хитрые',
-    description: 'Все неверные варианты хитрые.',
+    name: 'Высшее коварство',
+    description: 'Неправильные варианты максимально хитрые.',
     icon: 'images/buffs/very_smart.png',
     duration: [1, 5],
     priceShare: { bias: 2 },
@@ -61,7 +61,7 @@ const EFFECTS = [
     id: 'rich',
     kind: 'buff',
     name: 'Богач',
-    description: 'Золото и опыт за верный ответ умножаются.',
+    description: 'Вы получаете больше золота за правильные ответы.',
     icon: 'images/buffs/rich.png',
     duration: [1, 5],
     power: [2, 3],
@@ -71,7 +71,7 @@ const EFFECTS = [
     id: 'poor',
     kind: 'debuff',
     name: 'Дырявый мешок',
-    description: 'Золото и опыт за верный ответ делятся.',
+    description: 'Вы получаете меньше золота за правильные ответы.',
     icon: 'images/buffs/poor.png',
     duration: [1, 5],
     power: [2, 3],
@@ -83,7 +83,7 @@ const EFFECTS = [
     id: 'thimblerig',
     kind: 'debuff',
     name: 'Варианты',
-    description: 'К ответам добавляются неверные варианты.',
+    description: 'Количество вариантов ответа увеличивается.',
     icon: 'images/buffs/thimblerig.png',
     duration: [1, 5],
     power: [1, 4], // +1…+4 (owner, 2026-12-19; was +2 or +4); an odd last button spans the row
@@ -94,7 +94,7 @@ const EFFECTS = [
     id: 'zoom',
     kind: 'buff',
     name: 'Варианты',
-    description: 'Из ответов убираются неверные варианты.',
+    description: 'Количество вариантов ответа уменьшается.',
     icon: 'images/buffs/zoom.png',
     duration: [1, 5],
     power: [1, 2],
@@ -136,7 +136,7 @@ const EFFECTS = [
     id: 'lessTime',
     kind: 'debuff',
     name: 'Спешка',
-    description: 'Таймер на ответ короче.',
+    description: 'На ответ даётся меньше времени.',
     icon: 'images/buffs/remove_time.png',
     duration: [1, 5],
     // Always −5 s (owner, 2026-12-19; was 1–5). +10% of the question's price, set by hand: at
@@ -160,12 +160,4 @@ const EFFECTS = [
   },
 
   // Lives.
-  {
-    id: 'shield',
-    kind: 'buff',
-    name: 'Право на ошибку',
-    description: 'Первая ошибка не отнимает сердце, но ломает щит.',
-    icon: 'images/icons/shield.svg',
-    duration: [1, 5],
-  },
 ];

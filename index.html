@@ -7,14 +7,14 @@
        with it iOS 26 blurs the top of the page (see .fixed-frame in style.css) -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>Squiz — викторина</title>
-  <link rel="stylesheet" href="style.css?v=0.6.5">
+  <link rel="stylesheet" href="style.css?v=0.7.0">
 </head>
 <body>
   <!-- One page, several screens: only one .screen is visible at a time. -->
   <main class="fixed-frame">
     <section id="menu-screen" class="screen menu-screen">
       <h1 class="logo">Squiz</h1>
-      <img id="menu-cover" class="menu-cover" src="images/cover.jpg?v=0.6.5" alt="Десять хранителей этажей">
+      <img id="menu-cover" class="menu-cover" src="images/cover.jpg?v=0.7.0" alt="Десять хранителей этажей">
       <!-- The profile's name and level over «Продолжить»; takes no height, so the cover keeps
            its size -->
       <div id="menu-profile" class="menu-profile" hidden>
@@ -36,7 +36,7 @@
         <button id="debug-start" type="button" class="secondary">Старт с этажа</button>
       </div>
       <!-- Game version: raise it by hand with each release -->
-      <div class="version">v0.6.5</div>
+      <div class="version">v0.7.0</div>
     </section>
 
     <!-- A new character: choose one of the avatars, then type a name -->
@@ -88,6 +88,10 @@
       <button id="hero-start" type="button" class="primary big">Начать забег</button>
       <div class="hero-buttons">
         <button id="hero-stats" type="button" class="secondary">Статистика</button>
+        <button id="sound-toggle" type="button" class="secondary sound-toggle" aria-label="Выключить звук" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 9l12-2M6 18a3 2 0 1 1-3 2 3 2 0 0 1 3-2Zm12-2a3 2 0 1 1-3 2 3 2 0 0 1 3-2Z"/></svg>
+          <span class="sound-off-mark" aria-hidden="true"></span>
+        </button>
         <button id="hero-back" type="button" class="secondary">В меню</button>
       </div>
     </section>
@@ -173,7 +177,7 @@
       </header>
       <div class="shop-body">
         <h2 class="event-title">Лавка</h2>
-        <p class="event-text">У вас <span id="shop-gold"></span> <img class="inline-icon" src="images/icons/coin.svg?v=0.6.5" alt=""></p>
+        <p class="event-text">У вас <span id="shop-gold"></span> <img class="inline-icon" src="images/icons/coin.svg?v=0.7.0" alt=""></p>
       </div>
       <div id="shop-goods" class="shop-goods"></div>
       <button id="shop-next" type="button" class="primary big">Дальше</button>
@@ -190,7 +194,7 @@
           <div id="lives" class="lives" aria-label="Жизни"></div>
           <div id="shields" class="shields" aria-label="Щиты"></div>
         </div>
-        <div class="top-panel-gold gold" aria-label="Золото"><img class="inline-icon" src="images/icons/coin.svg?v=0.6.5" alt=""> <span id="gold">0</span></div>
+        <div class="top-panel-gold gold" aria-label="Золото"><img class="inline-icon" src="images/icons/coin.svg?v=0.7.0" alt=""> <span id="gold">0</span></div>
         <div class="top-panel-floor hud-floor"></div>
         <!-- Layout 1 (owner, 2026-12-20): under the hearts and gold, the floor and the keeper's
              name in two lines -->
@@ -245,10 +249,10 @@
 
         <!-- Hints, at the very bottom of the screen -->
         <nav class="abilities" data-kind="regular typed compare" aria-label="Способности">
-          <button type="button" class="ability" data-ability="half" aria-label="50/50" title="50/50"><img class="ability-icon" src="images/icons/bomb.svg?v=0.6.5" alt=""><span class="ability-count">2</span></button>
-          <button type="button" class="ability" data-ability="swap" aria-label="Сменить вопрос" title="Сменить вопрос"><img class="ability-icon" src="images/icons/dice.svg?v=0.6.5" alt=""><span class="ability-count">1</span></button>
-          <button type="button" class="ability" data-ability="time" aria-label="20 секунд" title="Снова 20 секунд"><img class="ability-icon" src="images/icons/hourglass.svg?v=0.6.5" alt=""><span class="ability-count">1</span></button>
-          <button type="button" class="ability" data-ability="shield" aria-label="Щит" title="Щит: вторая попытка"><img class="ability-icon" src="images/icons/shield.svg?v=0.6.5" alt=""><span class="ability-count">1</span></button>
+          <button type="button" class="ability" data-ability="half" aria-label="50/50" title="50/50"><img class="ability-icon" src="images/icons/bomb.svg?v=0.7.0" alt=""><span class="ability-count">2</span></button>
+          <button type="button" class="ability" data-ability="swap" aria-label="Сменить вопрос" title="Сменить вопрос"><img class="ability-icon" src="images/icons/dice.svg?v=0.7.0" alt=""><span class="ability-count">1</span></button>
+          <button type="button" class="ability" data-ability="time" aria-label="20 секунд" title="Снова 20 секунд"><img class="ability-icon" src="images/icons/hourglass.svg?v=0.7.0" alt=""><span class="ability-count">1</span></button>
+          <button type="button" class="ability" data-ability="shield" aria-label="Щит" title="Щит: вторая попытка"><img class="ability-icon" src="images/icons/shield.svg?v=0.7.0" alt=""><span class="ability-count">1</span></button>
         </nav>
       </div>
 
@@ -266,48 +270,48 @@
     </section>
   </main>
 
-  <script src="data/levels.js?v=0.6.5"></script>
-  <script src="data/scenes.js?v=0.6.5"></script>
-  <script src="data/categories.js?v=0.6.5"></script>
-  <script src="data/effects.js?v=0.6.5"></script>
-  <script src="data/prices.js?v=0.6.5"></script>
-  <script src="data/answer-mix.js?v=0.6.5"></script>
-  <script src="data/events/events.js?v=0.6.5"></script>
-  <script src="data/questions/physics.js?v=0.6.5"></script>
-  <script src="data/questions/chemistry.js?v=0.6.5"></script>
-  <script src="data/questions/biology.js?v=0.6.5"></script>
-  <script src="data/questions/astronomy.js?v=0.6.5"></script>
-  <script src="data/questions/medicine.js?v=0.6.5"></script>
-  <script src="data/questions/animals.js?v=0.6.5"></script>
-  <script src="data/questions/countries.js?v=0.6.5"></script>
-  <script src="data/questions/nature.js?v=0.6.5"></script>
-  <script src="data/questions/history-ancient.js?v=0.6.5"></script>
-  <script src="data/questions/history-medieval.js?v=0.6.5"></script>
-  <script src="data/questions/history-modernAge.js?v=0.6.5"></script>
-  <script src="data/questions/history-century20.js?v=0.6.5"></script>
-  <script src="data/questions/history-century21.js?v=0.6.5"></script>
-  <script src="data/questions/literature.js?v=0.6.5"></script>
-  <script src="data/questions/cinema.js?v=0.6.5"></script>
-  <script src="data/questions/music.js?v=0.6.5"></script>
-  <script src="data/questions/games.js?v=0.6.5"></script>
-  <script src="data/questions/painting.js?v=0.6.5"></script>
-  <script src="data/questions/sculpture.js?v=0.6.5"></script>
-  <script src="data/questions/architecture.js?v=0.6.5"></script>
-  <script src="data/questions/food.js?v=0.6.5"></script>
-  <script src="data/questions/holidays.js?v=0.6.5"></script>
-  <script src="data/questions/language.js?v=0.6.5"></script>
-  <script src="data/questions/religion.js?v=0.6.5"></script>
-  <script src="data/questions/myths.js?v=0.6.5"></script>
-  <script src="data/questions/superstitions.js?v=0.6.5"></script>
-  <script src="data/questions/celebrities.js?v=0.6.5"></script>
-  <script src="data/questions/professions.js?v=0.6.5"></script>
-  <script src="data/questions/money.js?v=0.6.5"></script>
-  <script src="data/questions/sport.js?v=0.6.5"></script>
-  <script src="data/questions/transport.js?v=0.6.5"></script>
-  <script src="data/questions/computers.js?v=0.6.5"></script>
-  <script src="data/questions/cosmonautics.js?v=0.6.5"></script>
-  <script src="data/questions/inventions.js?v=0.6.5"></script>
-  <script src="floor-layout.js?v=0.6.5"></script>
-  <script src="script.js?v=0.6.5"></script>
+  <script src="data/levels.js?v=0.7.0"></script>
+  <script src="data/scenes.js?v=0.7.0"></script>
+  <script src="data/categories.js?v=0.7.0"></script>
+  <script src="data/effects.js?v=0.7.0"></script>
+  <script src="data/prices.js?v=0.7.0"></script>
+  <script src="data/answer-mix.js?v=0.7.0"></script>
+  <script src="data/events/events.js?v=0.7.0"></script>
+  <script src="data/questions/physics.js?v=0.7.0"></script>
+  <script src="data/questions/chemistry.js?v=0.7.0"></script>
+  <script src="data/questions/biology.js?v=0.7.0"></script>
+  <script src="data/questions/astronomy.js?v=0.7.0"></script>
+  <script src="data/questions/medicine.js?v=0.7.0"></script>
+  <script src="data/questions/animals.js?v=0.7.0"></script>
+  <script src="data/questions/countries.js?v=0.7.0"></script>
+  <script src="data/questions/nature.js?v=0.7.0"></script>
+  <script src="data/questions/history-ancient.js?v=0.7.0"></script>
+  <script src="data/questions/history-medieval.js?v=0.7.0"></script>
+  <script src="data/questions/history-modernAge.js?v=0.7.0"></script>
+  <script src="data/questions/history-century20.js?v=0.7.0"></script>
+  <script src="data/questions/history-century21.js?v=0.7.0"></script>
+  <script src="data/questions/literature.js?v=0.7.0"></script>
+  <script src="data/questions/cinema.js?v=0.7.0"></script>
+  <script src="data/questions/music.js?v=0.7.0"></script>
+  <script src="data/questions/games.js?v=0.7.0"></script>
+  <script src="data/questions/painting.js?v=0.7.0"></script>
+  <script src="data/questions/sculpture.js?v=0.7.0"></script>
+  <script src="data/questions/architecture.js?v=0.7.0"></script>
+  <script src="data/questions/food.js?v=0.7.0"></script>
+  <script src="data/questions/holidays.js?v=0.7.0"></script>
+  <script src="data/questions/language.js?v=0.7.0"></script>
+  <script src="data/questions/religion.js?v=0.7.0"></script>
+  <script src="data/questions/myths.js?v=0.7.0"></script>
+  <script src="data/questions/superstitions.js?v=0.7.0"></script>
+  <script src="data/questions/celebrities.js?v=0.7.0"></script>
+  <script src="data/questions/professions.js?v=0.7.0"></script>
+  <script src="data/questions/money.js?v=0.7.0"></script>
+  <script src="data/questions/sport.js?v=0.7.0"></script>
+  <script src="data/questions/transport.js?v=0.7.0"></script>
+  <script src="data/questions/computers.js?v=0.7.0"></script>
+  <script src="data/questions/cosmonautics.js?v=0.7.0"></script>
+  <script src="data/questions/inventions.js?v=0.7.0"></script>
+  <script src="floor-layout.js?v=0.7.0"></script>
+  <script src="script.js?v=0.7.0"></script>
 </body>
 </html>

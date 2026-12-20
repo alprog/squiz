@@ -329,8 +329,8 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 0.75rem;
-  padding-top: 2rem;
   text-align: center;
 }
 
@@ -366,6 +366,10 @@ button {
 }
 
 .hero-lives {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  justify-content: center;
+  gap: 0.125rem 0.25rem;
   font-size: 1.125rem;
   font-weight: 700;
 }
@@ -1782,8 +1786,51 @@ button {
 /* «Статистика» left of «В меню» on the hero screen */
 .hero-buttons {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr auto 1fr;
   gap: var(--gap);
+}
+
+.sound-toggle {
+  position: relative;
+  width: 6rem;
+  min-width: 6rem;
+  min-height: 3rem;
+  display: grid;
+  place-items: center;
+  padding: 0.6rem;
+}
+
+.sound-toggle svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sound-off-mark {
+  display: none;
+  position: absolute;
+  inset: 0.55rem;
+  border: 2px solid var(--bad);
+  border-radius: 50%;
+}
+
+.sound-off-mark::after {
+  content: '';
+  position: absolute;
+  width: 125%;
+  height: 2px;
+  left: -12%;
+  top: calc(50% - 1px);
+  background: var(--bad);
+  transform: rotate(-45deg);
+}
+
+.sound-toggle.muted .sound-off-mark {
+  display: block;
 }
 
 .stats-buttons {
@@ -1893,8 +1940,21 @@ button {
 }
 
 .shop-good-name {
-  flex: 1;
   font-weight: 700;
+}
+
+.shop-good-details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.shop-good-description {
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.25;
 }
 
 .shop-good-price {

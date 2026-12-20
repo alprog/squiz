@@ -100,6 +100,7 @@ function playSound(name, loop = false) {
   if (audio.state !== 'running') audio.resume().catch(() => {});
   const source = audio.createBufferSource();
   source.buffer = buffer;
+  if (settings && settings.sound === false) return null;
   source.loop = loop;
   source.connect(audio.destination);
   source.start();
@@ -155,6 +156,7 @@ const el = {
   heroStart: document.getElementById('hero-start'),
   heroBack: document.getElementById('hero-back'),
   heroStats: document.getElementById('hero-stats'),
+  soundToggle: document.getElementById('sound-toggle'),
   heroCheat: document.getElementById('hero-cheat'),
   heroLives: document.getElementById('hero-lives'),
   heroHints: document.getElementById('hero-hints'),
@@ -897,9 +899,6 @@ function showHero() {
   heroAnimation = setTimeout(() => { heroAnimation = requestAnimationFrame(frame); }, HERO_ANIMATION_DELAY_MS);
 }
 
-// The hero screen draws the hearts a run starts with up to this many, then a number.
-const HERO_DRAWN_HEARTS = 5;
-
 // Fills the hero screen from `profile` (the profile, or the view of an animation, which
 // moves the bar itself, so `smooth` is off).
 function renderHero(profile, smooth = true) {
@@ -918,10 +917,8 @@ function renderHero(profile, smooth = true) {
   el.heroLevel.replaceChildren(`Уровень ${profile.level} · `, rank);
   el.heroXpFill.style.width = `${Math.min(100, (have / need) * 100)}%`;
   el.heroXpText.textContent = `${have} / ${need} XP`;
-  // Up to HERO_DRAWN_HEARTS hearts in a row; more: one heart and the number (owner, 2026-12-20)
-  el.heroLives.replaceChildren(...(profile.lives <= HERO_DRAWN_HEARTS
-    ? Array.from({ length: profile.lives }, () => iconImage('heart'))
-    : [iconImage('heart'), String(profile.lives)]));
+  // Always show individual hearts, with at most five in each row.
+  el.heroLives.replaceChildren(...Array.from({ length: profile.lives }, () => iconImage('heart')));
   el.heroHints.replaceChildren(...HERO_HINTS.map(([name, icon]) => {
     const hint = document.createElement('span');
     hint.className = 'hero-hint';
@@ -943,7 +940,7 @@ function renderHero(profile, smooth = true) {
 // panel: the layout of the game's top panel, 1 to PANEL_LAYOUTS (see .top-panel-N in style.css).
 
 const PANEL_LAYOUTS = 3;
-const DEFAULT_SETTINGS = { bar: 'normal', panel: 1 };
+const DEFAULT_SETTINGS = { bar: 'normal', panel: 1, sound: true };
 
 function loadSettings() {
   let saved;
@@ -978,6 +975,9 @@ function applySettings() {
   for (const button of el.settingPanel.querySelectorAll('button')) {
     button.classList.toggle('chosen', Number(button.dataset.value) === settings.panel);
   }
+  el.soundToggle.classList.toggle('muted', !settings.sound);
+  el.soundToggle.setAttribute('aria-pressed', String(!settings.sound));
+  el.soundToggle.setAttribute('aria-label', settings.sound ? 'Выключить звук' : 'Включить звук');
 }
 
 function showSettings() {
@@ -992,6 +992,8 @@ function toggleBarMode() {
 function nextPanelLayout() {
   changeSetting('panel', (settings.panel % PANEL_LAYOUTS) + 1);
 }
+
+el.soundToggle.addEventListener('click', () => changeSetting('sound', !settings.sound));
 
 // ---------- Stats screen ----------
 
@@ -1957,11 +1959,23 @@ function afterRound() {
 // What the shop can give, by id in data/prices.js; goods not listed here are not sold yet.
 // icon: a picture path or a text symbol.
 const SHOP_GOODS = {
-  heart: { icon: 'images/icons/heart.svg', buy: () => { state.lives++; } },
-  half: { icon: 'images/icons/bomb.svg', buy: () => { state.abilities.half++; } },
-  swap: { icon: 'images/icons/dice.svg', buy: () => { state.abilities.swap++; } },
-  time: { icon: 'images/icons/hourglass.svg', buy: () => { state.abilities.time++; } },
-  shield: { icon: 'images/icons/shield.svg', buy: () => { state.abilities.shield++; } },
+  heart: { icon: 'images/icons/heart.svg', name: 'Сердце', buy: () => { state.lives++; } },
+  half: {
+    icon: 'images/icons/bomb.svg', name: 'Бомба', description: 'Убирает половину неверных вариантов',
+    buy: () => { state.abilities.half++; },
+  },
+  swap: {
+    icon: 'images/icons/dice.svg', name: 'Кубик', description: 'Заменяет вопрос на новый',
+    buy: () => { state.abilities.swap++; },
+  },
+  time: {
+    icon: 'images/icons/hourglass.svg', name: 'Часы', description: 'Перезапускает таймер с начала',
+    buy: () => { state.abilities.time++; },
+  },
+  shield: {
+    icon: 'images/icons/shield.svg', name: 'Щит', description: 'Даёт право на ошибку (вторая попытка)',
+    buy: () => { state.abilities.shield++; },
+  },
 };
 
 function shopPrice(good) {
@@ -2000,9 +2014,9 @@ function renderShopAbilities() {
 function renderShop() {
   el.shopGold.textContent = state.gold;
   renderShopAbilities();
-  // The heart first, then the cheapest first (owner, 2026-12-19).
+  // Keep the requested item order in the shop.
   const goods = APPROVED_PRICES.filter((good) => SHOP_GOODS[good.id])
-    .sort((a, b) => (b.id === 'heart') - (a.id === 'heart') || a.hearts - b.hearts);
+    .sort((a, b) => Object.keys(SHOP_GOODS).indexOf(a.id) - Object.keys(SHOP_GOODS).indexOf(b.id));
   el.shopGoods.replaceChildren(...goods.map((good) => {
     const shop = SHOP_GOODS[good.id];
     const price = shopPrice(good);
@@ -2023,11 +2037,20 @@ function renderShop() {
     }
     const name = document.createElement('span');
     name.className = 'shop-good-name';
-    name.textContent = good.name;
+    name.textContent = shop.name;
+    const details = document.createElement('span');
+    details.className = 'shop-good-details';
+    details.append(name);
+    if (shop.description) {
+      const description = document.createElement('span');
+      description.className = 'shop-good-description';
+      description.textContent = shop.description;
+      details.append(description);
+    }
     const cost = document.createElement('span');
     cost.className = 'shop-good-price';
     cost.replaceChildren(`${price} `, iconImage('coin'));
-    button.append(icon, name, cost);
+    button.append(icon, details, cost);
 
     button.addEventListener('click', () => {
       if (state.gold < price) return;
@@ -2048,7 +2071,10 @@ function showEvent(event) {
   state.eventCount++;
   event.done = true;
   const offers = eventOffers(event); // may change event.type (see categoryOffers)
-  const { title, text } = event.kind === 'topic' ? CHOICE_TEXTS[event.type] : EVENT_KINDS[event.kind];
+  const { title } = event.kind === 'topic' ? CHOICE_TEXTS[event.type] : EVENT_KINDS[event.kind];
+  const text = event.kind === 'gift'
+    ? `${LEVELS[state.floor - 1].character} готовит тебе подарок. Выбери, как упростить игру.`
+    : event.kind === 'topic' ? CHOICE_TEXTS[event.type].text : EVENT_KINDS[event.kind].text;
   el.eventTitle.textContent = title;
   el.eventText.textContent = text;
   el.eventOptions.replaceChildren(...offers.map((offer) => renderOffer(offer, offers)));
@@ -2061,8 +2087,8 @@ function showEvent(event) {
 // Each floor is laid out when it starts from its budget in hearts (see makeFloorLayout).
 
 const EVENT_KINDS = {
-  curse: { title: 'Подлянка', text: 'Хранитель готовит гадость. Выбери меньшее из зол.' },
-  gift: { title: 'Подарок', text: 'Выбери, что взять с собой.' },
+  curse: { title: 'Подлянка', text: 'Злой Слон усложняет игру. Выбери меньшее из зол.' },
+  gift: { title: 'Подарок' },
 };
 // The choice of a category, by the category type the floor layout drew (CHOICE_TYPES in
 // floor-layout.js); the event kind is 'topic' for all of them.
