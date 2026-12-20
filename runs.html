@@ -119,7 +119,7 @@
       icon.alt = '';
       const title = element('div', '', `${floor}. ${level.name}`);
       const spent = layout.prices.reduce((sum, p) => sum + p, 0);
-      title.append(element('small', '', `бюджет ${level.budget}, потрачено ${spent.toFixed(2)}`));
+      title.append(element('small', '', `бюджет ${+layout.budget.toFixed(2)}, потрачено ${spent.toFixed(2)}`));
       name.append(icon, title);
       box.append(name);
 

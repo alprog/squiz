@@ -338,6 +338,10 @@ Draft conclusions (not agreed):
   as two tiles like the stats screen's. «Заново» after a run and the debug start skip the screen.
   «Статистика» left of «В меню» opens the profile's stats (owner, 2026-12-19); the stats
   screen's button is «Назад» and returns to the hero screen (my choice; «В меню» before).
+  **After a run** (owner, 2026-12-20) the hero screen opens with the XP and level from before
+  the run; the XP bar and the XP number then run to the new values; at every level reached
+  the level, the rank, the portrait, the hearts and the hints change. My choices: a 0.4 s
+  pause first, 1.2 s per level of progress, ease in and out, the new portrait pops.
 - **New character** (owner, 2026-12-19; `create-screen`): with no profile the menu has only
   «Новая игра» (no «Продолжить»). It opens the new-character screen: the four
   avatars in a row (their level 1 pictures), each tile as wide as its sprite, no cream
@@ -386,7 +390,10 @@ Draft conclusions (not agreed):
   topic 6, the others 1 each (my choice: a topic on ~60% of floors). Titles «Своя тема»,
   «Своё время», «Своё место», «Свой пласт», «Свой мир» (my choice). The two offers are the
   categories of that type of two questions near the wanted knownBy; if two different ones
-  are not found, another type is tried, a topic last. A choice lasts at least 3 questions
+  are not found, another type is tried, a topic last. An offer may be a group (Естественные
+  науки, Искусство…) in place of the question's own category (owner, 2026-12-20): with a
+  chance of 0.3 one of the groups the category is in (`GROUP_OFFER_CHANCE`, my number); the
+  two offers never overlap (not a group and its member). A choice lasts at least 3 questions
   (owner, 2026-12-19): 3–5, set by the layout, and no other event is placed in its first 3
   questions.
   Sometimes two choices on a floor (owner, 2026-12-19): on about 3 floors of 10
@@ -397,6 +404,14 @@ Draft conclusions (not agreed):
   (±1 at random) and the event bag. On floors 6–10 a peak often reaches knownBy 1.
   The generator lives in `floor-layout.js` (shared by the game and `runs.html`, a page that
   lays out a whole run of 10 floors on a button press; owner, 2026-12-19).
+- **The generator raises every floor's budget by 25%** (owner, 2026-12-20: floor 10 felt
+  easy; nothing else in the balance changed): `BUDGET_TIMES` 1.25 in `floor-layout.js`, so
+  1.5, 1.88, 2.25, 2.63, 3, 3.5, 4, 4.5, 5, 5.5. `data/levels.js` and `floors.html` keep the
+  run model's budgets. Gold follows the question prices, so it grows by about 25% too.
+- **The first 3 questions of floor 1 are plain** (owner, 2026-12-20): no special question,
+  no curse, gift or category choice before or over them (`CALM_START` in
+  `floor-layout.js`); my choice: no difficulty peak there either. The curse on floor 1 is
+  then at most 7 questions long.
 - **Every floor has 10 questions** (owner, 2026-12-19; before 4–6 on floor 1, 6–8 on
   floor 2, 8–12 on floors 3–7, 7–10 on floors 8–10): `questions: [10, 10]` in
   `data/levels.js`. The mini-game and the typed question count among the 10.
@@ -555,7 +570,10 @@ Two bar modes (2026-12-17):
   with the owner (2026-12-17); alternatives stay in the folder with a suffix
   (`ancient-colosseum.svg` …). In `data/categories.js` `icon` is the SVG (shown in the
   stats) and `logo` the old large painted PNG, still shown on the choice screen and on
-  badges (owner, 2026-12-17).
+  badges (owner, 2026-12-17). 11 categories have no painted picture (architecture, celebrities,
+  cultures, inventions, medicine, painting, professions, sculpture, society, tech, transport):
+  their `logo` was a missing file, so the choice cards and badges showed a broken image; now
+  their `logo` is the SVG icon (2026-12-20).
 - The 10 floor characters have flat SVG icons in `icons/characters/NN.svg`, field `icon`
   in `data/levels.js` (owner, 2026-12-17): whole animals, mostly in side view, like classic
   animal icons (heads only were tried first and kept as `NN-face.svg`); no scarves; the
@@ -590,7 +608,8 @@ Two bar modes (2026-12-17):
   screen shows a card instead: a big title over the keeper's picture and one button.
   Floor start: «Этаж 1» and the keeper's name «Дурковатый пёс» under it, «Начать». Floor
   won: «Этаж 1 завершён», «Дальше» (then the shop). Run lost: «Забег окончен», «Дальше»
-  (then the result box as before). My choices: the run won reads «Все этажи пройдены»; the
+  (then the hero screen: the result box with «В меню» / «Заново» is not shown since
+  owner, 2026-12-20). My choices: the run won reads «Все этажи пройдены»; the
   run-start scene is dropped too; the card hides the effect badges and the hud. The title and the
   keeper are centred together in the free space above the button (owner, 2026-12-19).
   `data/scenes.js` and `playScene` stay in the code, unused, kept for later (owner,
@@ -600,6 +619,15 @@ Two bar modes (2026-12-17):
   nine royal sages work to lift the spell and need the player's help (text by the owner). My choices: the same card as the floor cards, the
   title «Башня Слона», the Elephant's picture, the text under it, the button «В путь», then
   the «Этаж 1» card; shown when the profile has no runs yet (not on a debug start higher up).
+
+- **The Elephant on a right answer** (owner, 2026-12-20): always `characters/10_win.png`,
+  the picture where he takes damage; `10_win2.png` (slumped) was picked at random with it
+  before.
+- **Victory cards** (owner, 2026-12-20): after every won run, in place of «Все этажи
+  пройдены», two cards, then the hero screen: «Слон повержен» with the beaten Elephant
+  (`10_win2.png`) and «Вы прошли игру» with the Owl (`08_win.png`) (`VICTORY_CARDS`). My
+  choices: the texts under the pictures (the Elephant is beaten and has lost his power, the kingdom is calm (owner's wording); the Owl
+  and the sages thank the player, the game is fully passed (owner's wording)) and «Дальше» on both.
 
 ## Question screen top row
 
@@ -669,6 +697,8 @@ Two bar modes (2026-12-17):
   layer/world purple) on the dark surface; shown for regular and typed questions, not on
   the mini-game's two pictures (my choice). The question's own categories were shown
   there first for a moment and replaced (owner, 2026-12-18).
+- The pills are about 1.5 times larger since 2026-12-20 (owner): font 13 → 20px, the padding
+  and the gap between them too.
 - **Since 2026-12-19 (owner):** a topic is blue, every other category type (era, place,
   culture layer, world) brown, layer and world included (they were purple): on the pills,
   the effect badges, the choice cards and on `runs.html`.
@@ -734,6 +764,8 @@ Two bar modes (2026-12-17):
   it shows from the first hint bought and stays when they run out; a hint with 0 charges
   is an empty slot without its icon (a raised shield keeps it until used) (owner,
   2026-12-19).
+- Hint order everywhere (the game, the shop's hint panel, the hero screen): the bomb, the
+  dice, the hourglass, the shield (owner, 2026-12-20; the dice and the hourglass swapped).
 - Hint buttons have flat colour icons, in the style of the bar's scales and pencil
   (owner, 2026-12-17): the dice for `swap`, a bomb for `half` (50/50), an hourglass for
   `time`. Files in `icons/` (`dice.svg`, `bomb.svg`, `hourglass.svg`), loaded as images

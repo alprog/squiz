@@ -56,7 +56,7 @@ const CATEGORY_TYPES = [
         name: 'Медицина',
         description: 'Болезни, лекарства, обследования, знаменитые медики и история медицины.',
         icon: 'icons/categories/medicine.svg',
-        logo: 'categories/medicine.png',
+        logo: 'icons/categories/medicine.svg', // no painted picture yet
       },
       {
         id: 'animals',
@@ -143,28 +143,28 @@ const CATEGORY_TYPES = [
         name: 'Живопись',
         description: 'Художники, картины, жанры, техники и краски.',
         icon: 'icons/categories/painting.svg',
-        logo: 'categories/painting.png',
+        logo: 'icons/categories/painting.svg', // no painted picture yet
       },
       {
         id: 'sculpture',
         name: 'Скульптура',
         description: 'Скульпторы, статуи, памятники и материалы.',
         icon: 'icons/categories/sculpture.svg',
-        logo: 'categories/sculpture.png',
+        logo: 'icons/categories/sculpture.svg', // no painted picture yet
       },
       {
         id: 'architecture',
         name: 'Архитектура',
         description: 'Зодчие, здания, стили и архитектурные термины.',
         icon: 'icons/categories/architecture.svg',
-        logo: 'categories/architecture.png',
+        logo: 'icons/categories/architecture.svg', // no painted picture yet
       },
       {
         id: 'cultures',
         name: 'Культуры мира',
         description: 'Кухня, праздники, языки, религии, мифы и поверья разных народов.',
         icon: 'icons/categories/cultures.svg',
-        logo: 'categories/cultures.png',
+        logo: 'icons/categories/cultures.svg', // no painted picture yet
         members: ['food', 'holidays', 'language', 'beliefs'],
       },
       {
@@ -222,7 +222,7 @@ const CATEGORY_TYPES = [
         name: 'Общество и люди',
         description: 'Знаменитости, профессии, деньги и спорт.',
         icon: 'icons/categories/society.svg',
-        logo: 'categories/society.png',
+        logo: 'icons/categories/society.svg', // no painted picture yet
         members: ['celebrities', 'professions', 'money', 'sport'],
       },
       {
@@ -230,14 +230,14 @@ const CATEGORY_TYPES = [
         name: 'Знаменитости',
         description: 'Звёзды, их настоящие имена, семьи, прозвища и истории.',
         icon: 'icons/categories/celebrities.svg',
-        logo: 'categories/celebrities.png',
+        logo: 'icons/categories/celebrities.svg', // no painted picture yet
       },
       {
         id: 'professions',
         name: 'Профессии',
         description: 'Ремёсла, специальности, старинные занятия и профессии науки.',
         icon: 'icons/categories/professions.svg',
-        logo: 'categories/professions.png',
+        logo: 'icons/categories/professions.svg', // no painted picture yet
       },
       {
         id: 'money',
@@ -258,7 +258,7 @@ const CATEGORY_TYPES = [
         name: 'Техника',
         description: 'Транспорт, компьютеры, космонавтика и изобретения.',
         icon: 'icons/categories/tech.svg',
-        logo: 'categories/tech.png',
+        logo: 'icons/categories/tech.svg', // no painted picture yet
         members: ['transport', 'computers', 'cosmonautics', 'inventions'],
       },
       {
@@ -266,7 +266,7 @@ const CATEGORY_TYPES = [
         name: 'Транспорт',
         description: 'Машины, поезда, корабли и самолёты.',
         icon: 'icons/categories/transport.svg',
-        logo: 'categories/transport.png',
+        logo: 'icons/categories/transport.svg', // no painted picture yet
       },
       {
         id: 'computers',
@@ -287,7 +287,7 @@ const CATEGORY_TYPES = [
         name: 'Изобретения',
         description: 'Бытовые приборы, машины, оружие, изобретатели и история техники.',
         icon: 'icons/categories/inventions.svg',
-        logo: 'categories/inventions.png',
+        logo: 'icons/categories/inventions.svg', // no painted picture yet
       },
     ],
   },

@@ -175,7 +175,8 @@ const LEVELS = [
     budget: 4.4,
     image: 'characters/10_default.png',
     icon: 'icons/characters/10.svg',
-    moods: { win: ['characters/10_win.png', 'characters/10_win2.png'] },
+    // A right answer always shows the Elephant taking damage (owner, 2026-12-20); 10_win2.png
+    // (slumped) is not used.
     phrases: {
       ask: ['Ответь, если посмеешь.', 'Этого не знает никто, кроме меня.', 'Узри своё бессилие.', 'Шар шепчет мне: ты ошибёшься.'],
       correct: ['Невозможно!', 'Ты… ещё пожалеешь!', 'Случайность, смертный!', 'Мой шар… тускнеет?!'],

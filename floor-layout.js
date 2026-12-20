@@ -41,14 +41,14 @@ function weightedItem(weights) {
 // No other event comes in the first CHOICE_LENGTH[0] questions of a choice (indexes added to
 // `taken`), and a choice is never right before the mini-game (`compareAt`): its categories are
 // offered from the next question.
-function placeChoices(questions, compareAt, taken) {
+function placeChoices(questions, compareAt, taken, start = 1) {
   const min = CHOICE_LENGTH[0];
-  const fits = (after, duration, others) => after >= 1 && after + duration <= questions && after !== compareAt
+  const fits = (after, duration, others) => after >= start && after + duration <= questions && after !== compareAt
     && !Array.from({ length: min }, (_, k) => after + k).some((i) => taken.includes(i) || others.includes(i));
   const two = Math.random() < TWO_CHOICES_CHANCE;
   for (let tries = 0; two && tries < PLACE_TRIES; tries++) {
     const [first, second] = [randomInt(CHOICE_LENGTH), randomInt(CHOICE_LENGTH)];
-    const a = randomInt([1, questions - min]);
+    const a = randomInt([start, questions - min]);
     // The second starts inside the first and shares at least TWO_CHOICES_OVERLAP questions.
     const b = randomInt([a + 1, a + first - TWO_CHOICES_OVERLAP]);
     if (!fits(a, first, []) || b + second > questions || b === compareAt
@@ -63,7 +63,7 @@ function placeChoices(questions, compareAt, taken) {
     ];
   }
   const free = [];
-  for (let after = 1; after <= questions - min; after++) if (fits(after, min, [])) free.push(after);
+  for (let after = start; after <= questions - min; after++) if (fits(after, min, [])) free.push(after);
   if (!free.length) return [];
   const after = randomItem(free);
   for (let k = 0; k < min; k++) taken.push(after + k);
@@ -72,6 +72,14 @@ function placeChoices(questions, compareAt, taken) {
 }
 
 // ---------- Floor layout ----------
+// Every floor's budget is raised by this much when it is laid out (owner, 2026-12-20: the
+// floors felt too easy); the budgets in data/levels.js stay the run model's.
+const BUDGET_TIMES = 1.25;
+
+// The first questions of floor 1 are plain (owner, 2026-12-20): no special question, no
+// curse, gift or choice before or over them, no peak.
+const CALM_START = { 1: 3 };
+
 // The floor's budget (data/levels.js) is the errors expected on it. It is spent on
 // (owner, 2026-12-19):
 // - one special question, the mini-game (a fixed price) or a typed answer;
@@ -192,24 +200,26 @@ function spreadPrices(weights, factors, money, low, high) {
 function makeFloorLayout(floor, answers = 4) {
   const level = LEVELS[floor - 1];
   const questions = randomInt(level.questions);
+  const calm = CALM_START[floor] ?? 0; // the first questions with nothing special
 
   // The special question: one per floor, never the first.
   const kinds = Array(questions).fill('regular');
-  const special = randomInt([1, questions - 1]);
+  const special = randomInt([Math.max(1, calm), questions - 1]);
   kinds[special] = randomItem(SPECIAL_KINDS);
 
   // Events: `after` questions; at most one event at a place.
   const events = [];
   const taken = [];
   // The curse may come before the first question; it never runs past the floor's end.
-  const offers = rollChoice(CURSE, questions, answers);
-  const curseAt = freeIndex(0, questions - Math.max(...offers.map((o) => o.duration)), taken);
+  const offers = rollChoice(CURSE, questions - calm, answers);
+  const curseAt = freeIndex(calm, questions - Math.max(...offers.map((o) => o.duration)), taken);
   taken.push(curseAt);
   events.push({ after: curseAt, kind: 'curse', offers });
-  events.push(...placeChoices(questions, kinds[special] === 'compare' ? special : undefined, taken));
+  events.push(...placeChoices(questions, kinds[special] === 'compare' ? special : undefined, taken,
+    Math.max(1, calm)));
   if (Math.random() < GIFT_CHANCE) {
-    const gift = rollChoice(GIFT, questions - 1, answers);
-    const after = gift && freeIndex(1, questions - Math.max(...gift.map((o) => o.duration)), taken);
+    const gift = rollChoice(GIFT, questions - Math.max(1, calm), answers);
+    const after = gift && freeIndex(Math.max(1, calm), questions - Math.max(...gift.map((o) => o.duration)), taken);
     if (after !== undefined) {
       taken.push(after);
       events.push({ after, kind: 'gift', offers: gift });
@@ -233,7 +243,7 @@ function makeFloorLayout(floor, answers = 4) {
 
   // The shape: a small rise to the end, peaks (one in each half), a rest after a peak.
   const weights = kinds.map((_, i) => 1 + RISE * (2 * i / Math.max(1, questions - 1) - 1));
-  const regular = (i) => kinds[i] === 'regular' && i > 0;
+  const regular = (i) => kinds[i] === 'regular' && i > 0 && i >= calm;
   const half = Math.ceil(questions / 2);
   const peaks = [];
   for (let p = 0; p < PEAKS; p++) {
@@ -255,7 +265,8 @@ function makeFloorLayout(floor, answers = 4) {
   const comparePrice = APPROVED_PRICES.find((p) => p.id === 'compare').hearts;
   const factors = kinds.map((kind, i) => (kind === 'typed' ? 1 / NORM_ERROR : 1 + shares[i]));
   const priced = kinds.map((kind, i) => i).filter((i) => kinds[i] !== 'compare');
-  const money = level.budget - kinds.filter((k) => k === 'compare').length * comparePrice;
+  const budget = level.budget * BUDGET_TIMES;
+  const money = budget - kinds.filter((k) => k === 'compare').length * comparePrice;
   const [lowKnown, highKnown] = KNOWN_BY_RANGE;
   const spread = spreadPrices(priced.map((i) => weights[i]), priced.map((i) => factors[i]),
     Math.max(0, money), NORM_ERROR * (1 - highKnown / 100), NORM_ERROR * (1 - lowKnown / 100));
@@ -264,5 +275,5 @@ function makeFloorLayout(floor, answers = 4) {
   const knownBy = kinds.map((kind, i) => (kind === 'compare' ? undefined
     : Math.round(100 * (1 - spread[priced.indexOf(i)] / NORM_ERROR))));
 
-  return { questions, events, kinds, knownBy, budget: level.budget, prices, peaks };
+  return { questions, events, kinds, knownBy, budget, prices, peaks };
 }

@@ -456,8 +456,8 @@ const PORTRAIT_STAGES = 10;
 const HERO_TITLES = ['Новичок', 'Ученик', 'Любитель', 'Бывалый', 'Знаток', 'Эрудит', 'Эксперт',
   'Ветеран', 'Мастер', 'Магистр'];
 // The hints on the hero screen, in the game's order.
-const HERO_HINTS = [['half', 'icons/bomb.svg'], ['time', 'icons/hourglass.svg'],
-  ['swap', 'icons/dice.svg'], ['shield', 'icons/shield.svg']];
+const HERO_HINTS = [['half', 'icons/bomb.svg'], ['swap', 'icons/dice.svg'],
+  ['time', 'icons/hourglass.svg'], ['shield', 'icons/shield.svg']];
 
 function portraitSrc(profile) {
   const stage = String(Math.min(profile.level, PORTRAIT_STAGES)).padStart(2, '0');
@@ -572,12 +572,16 @@ function gainXp(amount) {
   profile.xp += amount;
   while (profile.xp >= levelXp(profile.level + 1)) {
     profile.level++;
-    profile.lives++;
-    const hints = LEVEL_HINTS[profile.level]
-      ?? [LATE_LEVEL_HINTS[(profile.level - 4) % LATE_LEVEL_HINTS.length]];
-    for (const hint of hints) profile.abilities[hint]++;
+    levelUp(profile);
   }
   saveProfiles();
+}
+
+// A level's reward: a heart and its hints, added to `kit` ({ lives, abilities }).
+function levelUp(kit) {
+  kit.lives++;
+  const hints = LEVEL_HINTS[kit.level] ?? [LATE_LEVEL_HINTS[(kit.level - 4) % LATE_LEVEL_HINTS.length]];
+  for (const hint of hints) kit.abilities[hint] = (kit.abilities[hint] ?? 0) + 1;
 }
 
 // ---------- Record ----------
@@ -790,11 +794,69 @@ function chooseCharacter(character) {
 // The player's character before a run: portrait, name, level and XP towards the next level.
 
 function showHero() {
+  stopHeroAnimation();
+  el.heroPortrait.classList.remove('level-up');
+  renderHero(currentProfile());
+  showScreen('hero');
+}
+
+// After a run (owner, 2026-12-20): the screen opens with the XP, level and kit from before the
+// run; the bar and the XP number then run to the new values, and on every level reached
+// the level, rank, portrait, hearts and hints change. before: { xp, level, lives, abilities }.
+let heroAnimation = 0; // a timeout, then an animation frame
+function stopHeroAnimation() {
+  clearTimeout(heroAnimation);
+  cancelAnimationFrame(heroAnimation);
+}
+const HERO_ANIMATION_DELAY_MS = 400; // my numbers
+const HERO_ANIMATION_MS = 1200; // per level of progress, at least one
+function showHeroAfterRun(before) {
   const profile = currentProfile();
+  if (!before || before.xp >= profile.xp) {
+    showHero();
+    return;
+  }
+  stopHeroAnimation();
+  // Progress as a number: the level plus the share of the way to the next one.
+  const progress = (xp, level) => level + (xp - levelXp(level)) / levelCost(level + 1);
+  const start = progress(before.xp, before.level);
+  const end = progress(profile.xp, profile.level);
+  const view = { ...profile, ...before, abilities: { ...before.abilities } };
+  renderHero(view, false);
+  showScreen('hero');
+  const duration = HERO_ANIMATION_MS * Math.max(1, end - start);
+  let began;
+  const frame = (now) => {
+    began ??= now;
+    const t = Math.min(1, (now - began) / duration);
+    const eased = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2; // ease in and out
+    const at = start + (end - start) * eased;
+    const level = Math.min(profile.level, Math.floor(at));
+    if (level > view.level) {
+      while (view.level < level) {
+        view.level++;
+        levelUp(view);
+      }
+      el.heroPortrait.classList.remove('level-up');
+      void el.heroPortrait.offsetWidth; // restart the animation
+      el.heroPortrait.classList.add('level-up');
+    }
+    view.xp = t === 1 ? profile.xp : Math.round(levelXp(level) + (at - level) * levelCost(level + 1));
+    renderHero(view, false);
+    if (t < 1) heroAnimation = requestAnimationFrame(frame);
+  };
+  heroAnimation = setTimeout(() => { heroAnimation = requestAnimationFrame(frame); }, HERO_ANIMATION_DELAY_MS);
+}
+
+// Fills the hero screen from `profile` (the profile, or the view of an animation, which
+// moves the bar itself, so `smooth` is off).
+function renderHero(profile, smooth = true) {
   const from = levelXp(profile.level);
   const need = levelCost(profile.level + 1);
   const have = profile.xp - from;
-  el.heroPortrait.src = portraitSrc(profile);
+  el.heroXpFill.classList.toggle('instant', !smooth);
+  const src = portraitSrc(profile);
+  if (!el.heroPortrait.src.endsWith(src)) el.heroPortrait.src = src;
   el.heroPortrait.alt = profile.name;
   el.heroName.textContent = profile.name;
   const title = HERO_TITLES[Math.min(profile.level, HERO_TITLES.length) - 1];
@@ -818,7 +880,6 @@ function showHero() {
   }));
   el.heroRuns.textContent = profile.stats.runs;
   el.heroFloor.textContent = profile.stats.maxFloor || '—';
-  showScreen('hero');
 }
 
 // ---------- Settings ----------
@@ -1013,13 +1074,13 @@ function showTalk() {
 // A floor card on the talk screen (owner, 2026-12-19, in place of the keepers' scenes): a
 // big title, an optional subtitle, the floor's keeper, one button that calls done.
 // `text` and `level` are for the lore card: a paragraph under the picture, another keeper.
-function showFloorCard(title, subtitle, buttonText, done, { text, level = LEVELS[state.floor - 1] } = {}) {
+function showFloorCard(title, subtitle, buttonText, done, { text, level = LEVELS[state.floor - 1], image = level.image } = {}) {
   el.screens.talk.classList.add('card');
   el.cardTitle.textContent = title;
   el.cardTitle.hidden = false;
   el.cardSubtitle.textContent = subtitle ?? '';
   el.cardSubtitle.hidden = !subtitle;
-  el.talkImage.src = level.image;
+  el.talkImage.src = image;
   el.talkImage.alt = level.character;
   el.cardText.textContent = text ?? '';
   el.cardText.hidden = !text;
@@ -1507,6 +1568,9 @@ function startRun(floor = 1) {
     used: new Set(),
     usedEvents: new Set(), // events shown in the mini-game in this run
   };
+  const profile = currentProfile();
+  // For the hero screen after the run: it runs from these to the new values.
+  state.heroBefore = { xp: profile.xp, level: profile.level, lives: profile.lives, abilities: { ...profile.abilities } };
   state.layout = floorLayout();
   pending = null;
   const firstRun = !stats.runs && floor === 1;
@@ -1528,6 +1592,31 @@ const LORE = 'Злой Слон кошмарит всё королевство: 
   'своей башни. Он сидит на десятом этаже, а путь наверх преграждают девять заколдованных дверей. ' +
   'Над снятием чар трудятся девять королевских мудрецов, но им нужна твоя помощь. ' +
   'Отвечай на вопросы, чтобы проходить этажи и победить злого Слона.';
+
+// Two final cards after every won run: the beaten Elephant, then the Owl (owner, 2026-12-20).
+const VICTORY_CARDS = [
+  {
+    title: 'Слон повержен',
+    floor: 10,
+    image: 'characters/10_win2.png',
+    text: 'Злой Слон побеждён и лишился своей силы. ' +
+      'Бури утихли, а жители королевства снова выходят на улицы.',
+  },
+  {
+    title: 'Вы прошли игру',
+    floor: 8,
+    image: 'characters/08_win.png',
+    text: 'Профессор Сова и девять королевских мудрецов благодарят тебя. ' +
+      'Вы полностью прошли игру.',
+  },
+];
+
+function showVictory(done, index = 0) {
+  const card = VICTORY_CARDS[index];
+  const next = index + 1 < VICTORY_CARDS.length ? () => showVictory(done, index + 1) : done;
+  showFloorCard(card.title, null, 'Дальше', next,
+    { text: card.text, image: card.image, level: LEVELS[card.floor - 1] });
+}
 
 function showLore() {
   showFloorCard('Башня Слона', null, 'В путь', showTalk, { text: LORE, level: LEVELS[LEVELS.length - 1] });
@@ -1891,6 +1980,20 @@ const CHOICE_TEXTS = {
 };
 const CATEGORY_TRIES = 8; // questions rolled per offer to find a category not offered yet
 const OFFERS_PER_EVENT = 2; // a left and a right card
+// A choice may offer a group (Естественные науки, Искусство…) in place of the question's own
+// category (owner, 2026-12-20): with this chance one of the groups it is in (my number).
+const GROUP_OFFER_CHANCE = 0.3;
+
+// The groups a category is in, at any depth.
+function groupsOf(id) {
+  return CATEGORIES.filter((group) => group.members && group.id !== id && CATEGORY_MEMBERS[group.id].has(id))
+    .map((group) => group.id);
+}
+
+// True if one category stands for the other (the same, or a group and its member).
+function overlaps(a, b) {
+  return CATEGORY_MEMBERS[a].has(b) || CATEGORY_MEMBERS[b].has(a);
+}
 
 // ---------- Floor layout ----------
 // makeFloorLayout (floor-layout.js) builds the floor from its budget; the game adds an id and
@@ -1940,9 +2043,12 @@ function categoryOffers(type, duration) {
   const taken = [];
   for (let tries = 0; offers.length < OFFERS_PER_EVENT && tries < CATEGORY_TRIES * OFFERS_PER_EVENT; tries++) {
     const prepared = makePending(0, running, taken);
-    const category = prepared.question?.categories.find((id) => CATEGORY_BY_ID[id].type === type);
-    if (!category || taken.includes(category) || running.includes(category)) {
-      releasePending(prepared); // no category of that type, or one offered already
+    let category = prepared.question?.categories.find((id) => CATEGORY_BY_ID[id].type === type);
+    const groups = category ? groupsOf(category) : [];
+    if (groups.length && Math.random() < GROUP_OFFER_CHANCE) category = randomItem(groups);
+    if (!category || [...taken, ...running].some((id) => overlaps(id, category))) {
+      // no category of that type, or one offered already (or its group, or a member of it)
+      releasePending(prepared);
       continue;
     }
     taken.push(category);
@@ -1998,14 +2104,16 @@ function plural(n, one, few, many) {
 
 function endRun(won) {
   leaveRound();
-  const level = LEVELS[state.floor - 1];
   if (won) {
     stats.wins++;
     saveStats();
   }
   el.newRecord.hidden = !saveRecord({ gold: state.gold, floor: state.floor, won });
-  showFloorCard(won ? 'Все этажи пройдены' : 'Забег окончен', null, 'Дальше',
-    () => showGameOver(won, level));
+  // After the last card the hero screen, with no result box (owner, 2026-12-20).
+  const before = state.heroBefore;
+  const done = () => showHeroAfterRun(before);
+  if (won) showVictory(done);
+  else showFloorCard('Забег окончен', null, 'Дальше', done);
 }
 
 function showGameOver(won, level) {

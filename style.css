@@ -438,6 +438,21 @@ button {
   transition: width 0.4s ease-out;
 }
 
+.hero-xp-fill.instant {
+  transition: none; /* the after-run animation moves it frame by frame */
+}
+
+/* A level reached in the after-run animation: the new portrait pops (my choice) */
+.hero-portrait.level-up {
+  animation: level-up 0.6s ease-out;
+}
+
+@keyframes level-up {
+  0% { transform: scale(0.85); filter: brightness(1.8) drop-shadow(0 0 18px rgba(240, 169, 46, 0.6)); }
+  60% { transform: scale(1.06); }
+  100% { transform: scale(1); filter: drop-shadow(0 0 18px rgba(240, 169, 46, 0.18)); }
+}
+
 .hero-xp-text {
   margin-top: 0.25rem;
   font-size: 0.875rem;
@@ -1275,17 +1290,17 @@ button {
   display: flex;
   flex-direction: column; /* one under another */
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.375rem;
   pointer-events: none;
   color: var(--topic); /* topic pills; .fx-era and the like set their own colour */
 }
 
 .train-badge {
-  padding: 0.1875rem 0.5rem;
+  padding: 0.25rem 0.75rem; /* ×1.5 with the font (owner, 2026-12-20) */
   border: 2px solid currentColor;
   border-radius: 999px;
   background: var(--surface);
-  font-size: 0.8125rem;
+  font-size: 1.25rem;
   font-weight: 700;
   white-space: nowrap;
 }
