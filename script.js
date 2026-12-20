@@ -793,16 +793,10 @@ function chooseCharacter(character) {
 // ---------- Hero screen ----------
 // The player's character before a run: portrait, name, level and XP towards the next level.
 
-function showHero() {
-  stopHeroAnimation();
-  el.heroPortrait.classList.remove('level-up');
-  renderHero(currentProfile());
-  showScreen('hero');
-}
-
-// After a run (owner, 2026-12-20): the screen opens with the XP, level and kit from before the
-// run; the bar and the XP number then run to the new values, and on every level reached
-// the level, rank, portrait, hearts and hints change. before: { xp, level, lives, abilities }.
+// The hero screen. The profile keeps what the screen showed last (`heroShown`); if the XP
+// has grown since (answers count at once, even in a run left early or after a reload), the
+// screen opens with the old values and the bar and the XP number run to the new ones, and on
+// every level reached the level, rank, portrait, hearts and hints change (owner, 2026-12-20).
 let heroAnimation = 0; // a timeout, then an animation frame
 function stopHeroAnimation() {
   clearTimeout(heroAnimation);
@@ -810,13 +804,19 @@ function stopHeroAnimation() {
 }
 const HERO_ANIMATION_DELAY_MS = 400; // my numbers
 const HERO_ANIMATION_MS = 1200; // per level of progress, at least one
-function showHeroAfterRun(before) {
+
+function showHero() {
+  stopHeroAnimation();
+  el.heroPortrait.classList.remove('level-up');
   const profile = currentProfile();
-  if (!before || before.xp >= profile.xp) {
-    showHero();
+  const before = profile.heroShown;
+  profile.heroShown = { xp: profile.xp, level: profile.level, lives: profile.lives, abilities: { ...profile.abilities } };
+  saveProfiles();
+  if (!before || before.xp >= profile.xp || before.level > profile.level) {
+    renderHero(profile);
+    showScreen('hero');
     return;
   }
-  stopHeroAnimation();
   // Progress as a number: the level plus the share of the way to the next one.
   const progress = (xp, level) => level + (xp - levelXp(level)) / levelCost(level + 1);
   const start = progress(before.xp, before.level);
@@ -842,6 +842,7 @@ function showHeroAfterRun(before) {
       el.heroPortrait.classList.add('level-up');
     }
     view.xp = t === 1 ? profile.xp : Math.round(levelXp(level) + (at - level) * levelCost(level + 1));
+    if (t === 1) Object.assign(view, profile.heroShown, { abilities: { ...profile.abilities } });
     renderHero(view, false);
     if (t < 1) heroAnimation = requestAnimationFrame(frame);
   };
@@ -1568,9 +1569,6 @@ function startRun(floor = 1) {
     used: new Set(),
     usedEvents: new Set(), // events shown in the mini-game in this run
   };
-  const profile = currentProfile();
-  // For the hero screen after the run: it runs from these to the new values.
-  state.heroBefore = { xp: profile.xp, level: profile.level, lives: profile.lives, abilities: { ...profile.abilities } };
   state.layout = floorLayout();
   pending = null;
   const firstRun = !stats.runs && floor === 1;
@@ -1847,7 +1845,7 @@ function afterRound() {
       state.results = [];
       state.layout = floorLayout();
       showShop(showTalk);
-    });
+    }, { image: randomItem(moodPictures(LEVELS[state.floor - 1], 'win')) }); // the keeper glad
     return;
   }
   const event = layout.events.find((e) => e.after === state.progress && !e.done);
@@ -2110,10 +2108,10 @@ function endRun(won) {
   }
   el.newRecord.hidden = !saveRecord({ gold: state.gold, floor: state.floor, won });
   // After the last card the hero screen, with no result box (owner, 2026-12-20).
-  const before = state.heroBefore;
-  const done = () => showHeroAfterRun(before);
+  const done = showHero;
   if (won) showVictory(done);
-  else showFloorCard('Забег окончен', null, 'Дальше', done);
+  // The keeper of the floor where the run ended, in its 'lose' mood (owner, 2026-12-20)
+  else showFloorCard('Забег окончен', null, 'Дальше', done, { image: randomItem(moodPictures(LEVELS[state.floor - 1], 'lose')) });
 }
 
 function showGameOver(won, level) {

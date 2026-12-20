@@ -338,8 +338,10 @@ Draft conclusions (not agreed):
   as two tiles like the stats screen's. «Заново» after a run and the debug start skip the screen.
   «Статистика» left of «В меню» opens the profile's stats (owner, 2026-12-19); the stats
   screen's button is «Назад» and returns to the hero screen (my choice; «В меню» before).
-  **After a run** (owner, 2026-12-20) the hero screen opens with the XP and level from before
-  the run; the XP bar and the XP number then run to the new values; at every level reached
+  The runs count grows when a run starts, the stats and XP at every answer, so a run left
+  early still counts (owner, 2026-12-20; it was so already). The profile keeps what the hero
+  screen showed last (`heroShown`); when the XP has grown since, even after a reload or a
+  run left early (owner, 2026-12-20), the hero screen opens with those old values; the XP bar and the XP number then run to the new values; at every level reached
   the level, the rank, the portrait, the hearts and the hints change. My choices: a 0.4 s
   pause first, 1.2 s per level of progress, ease in and out, the new portrait pops.
 - **New character** (owner, 2026-12-19; `create-screen`): with no profile the menu has only
@@ -612,6 +614,8 @@ Two bar modes (2026-12-17):
   owner, 2026-12-20). My choices: the run won reads «Все этажи пройдены»; the
   run-start scene is dropped too; the card hides the effect badges and the hud. The title and the
   keeper are centred together in the free space above the button (owner, 2026-12-19).
+  The keeper shows the mood of the card (owner, 2026-12-20): «Этаж N завершён» its `win`
+  picture (as after a right answer), «Забег окончен» its `lose` picture.
   `data/scenes.js` and `playScene` stay in the code, unused, kept for later (owner,
   2026-12-19); the Owl's intro and run-lost scenes are gone with them.
 - **Lore card before a character's very first run** (owner, 2026-12-19): in small print,
