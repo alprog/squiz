@@ -920,6 +920,8 @@ Two bar modes (2026-12-17):
   card «Этаж N завершён» and a won run, `defeat` «Забег окончен», `level_up` every level
   reached on the hero screen, `click` every button but the answers (owner). A won run has
   the same sound as a won floor (owner). No sound setting (owner).
+  `level_up` is an MP3 (owner, 2026-12-20); a sound in another format than WAV is listed in
+  `SOUND_FORMATS` in `script.js`.
 
 ## Open questions
 

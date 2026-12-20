@@ -55,13 +55,15 @@ const DEBUG = params.has('debug');
 const CHEAT = params.has('cheat');
 
 // ---------- Sounds ----------
-// Short WAV files in sound/ (owner, 2026-12-20), played with Web Audio: an <audio> element
+// Short WAV (and MP3) files in sound/ (owner, 2026-12-20), played with Web Audio: an <audio> element
 // lags on the iPhone and plays one sound at a time. iOS starts the sound only after the
 // first touch, so the context is resumed on the first press. No sound setting (owner).
 // A right answer plays one of answer_correct1…4 at random (owner, 2026-12-20).
 const CORRECT_SOUNDS = ['answer_correct1', 'answer_correct2', 'answer_correct3', 'answer_correct4'];
 const SOUND_NAMES = [...CORRECT_SOUNDS, 'answer_wrong', 'answer_wrong_second_chance', 'click',
   'defeat', 'hurry_up', 'level_up', 'time_up', 'victory'];
+// Sounds that are not WAV files, by name: the file's extension.
+const SOUND_FORMATS = { level_up: 'mp3' };
 // hurry_up (1 s) loops while this much time is left; an answer or the end of the time
 // stops it (owner, 2026-12-20).
 const HURRY_UP_MS = 3000;
@@ -70,7 +72,7 @@ const audio = AudioContextClass ? new AudioContextClass() : null;
 const soundBuffers = {};
 if (audio) {
   for (const name of SOUND_NAMES) {
-    fetch(`sound/${name}.wav?v=${ASSET_VERSION}`)
+    fetch(`sound/${name}.${SOUND_FORMATS[name] ?? 'wav'}?v=${ASSET_VERSION}`)
       .then((response) => response.arrayBuffer())
       .then((data) => new Promise((resolve, reject) => audio.decodeAudioData(data, resolve, reject)))
       .then((buffer) => { soundBuffers[name] = buffer; })
