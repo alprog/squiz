@@ -51,6 +51,67 @@ const ASSET_VERSION = new URL(document.currentScript.src).searchParams.get('v') 
 const START_GOLD = Math.max(0, Number(params.get('gold')) || 0);
 // Debug panel in the menu to start a run from any floor: ?debug
 const DEBUG = params.has('debug');
+// The hero screen's «Чит +1» button, only with ?cheat in the address (owner, 2026-12-20)
+const CHEAT = params.has('cheat');
+
+// ---------- Sounds ----------
+// Short WAV files in sound/ (owner, 2026-12-20), played with Web Audio: an <audio> element
+// lags on the iPhone and plays one sound at a time. iOS starts the sound only after the
+// first touch, so the context is resumed on the first press. No sound setting (owner).
+// A right answer plays one of answer_correct1…4 at random (owner, 2026-12-20).
+const CORRECT_SOUNDS = ['answer_correct1', 'answer_correct2', 'answer_correct3', 'answer_correct4'];
+const SOUND_NAMES = [...CORRECT_SOUNDS, 'answer_wrong', 'answer_wrong_second_chance', 'click',
+  'defeat', 'hurry_up', 'level_up', 'time_up', 'victory'];
+// hurry_up starts when this much time is left (its length) and stops on an answer.
+const HURRY_UP_MS = 3000;
+const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+const audio = AudioContextClass ? new AudioContextClass() : null;
+const soundBuffers = {};
+if (audio) {
+  for (const name of SOUND_NAMES) {
+    fetch(`sound/${name}.wav?v=${ASSET_VERSION}`)
+      .then((response) => response.arrayBuffer())
+      .then((data) => new Promise((resolve, reject) => audio.decodeAudioData(data, resolve, reject)))
+      .then((buffer) => { soundBuffers[name] = buffer; })
+      .catch((error) => console.warn(`Sound ${name} not loaded:`, error));
+  }
+  // Browsers let the sound start only inside a user gesture; which events count differs
+  // (a touch counts on pointerup / touchend, a mouse on pointerdown / mousedown), so all.
+  const unlock = () => {
+    if (audio.state !== 'running') audio.resume().catch(() => {});
+  };
+  for (const type of ['pointerdown', 'pointerup', 'mousedown', 'touchend', 'keydown', 'click']) {
+    document.addEventListener(type, unlock, true);
+  }
+}
+
+// Plays a sound; returns its source node (to stop it early) or null.
+function playSound(name) {
+  const buffer = soundBuffers[name];
+  if (!audio || !buffer) return null;
+  // Not running yet (resume() is still on its way): the sound starts when it is.
+  if (audio.state !== 'running') audio.resume().catch(() => {});
+  const source = audio.createBufferSource();
+  source.buffer = buffer;
+  source.connect(audio.destination);
+  source.start();
+  return source;
+}
+
+let hurrySound = null;
+function stopHurry() {
+  if (hurrySound) {
+    try { hurrySound.stop(); } catch { /* already ended */ }
+  }
+  hurrySound = null;
+}
+
+// A click on any button but an answer (answers sound right or wrong).
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (!button || button.disabled || button.closest('#answers') || button.id === 'typed-send') return;
+  playSound('click');
+}, true);
 
 const el = {
   screens: {
@@ -837,6 +898,7 @@ function showHero() {
         view.level++;
         levelUp(view);
       }
+      playSound('level_up');
       el.heroPortrait.classList.remove('level-up');
       void el.heroPortrait.offsetWidth; // restart the animation
       el.heroPortrait.classList.add('level-up');
@@ -1559,6 +1621,9 @@ function renderAbilities() {
 function tick() {
   const left = current.deadline - Date.now();
   renderTimer(clamp(left / current.time, 0, 1));
+  // The last seconds tick; the hourglass gives the time back and stops them.
+  if (left > 0 && left <= HURRY_UP_MS && !hurrySound) hurrySound = playSound('hurry_up');
+  else if (left > HURRY_UP_MS && hurrySound) stopHurry();
   if (left <= 0) {
     finishRound(null);
     return;
@@ -1581,6 +1646,7 @@ function renderTimer(share) {
 
 function stopTimer() {
   cancelAnimationFrame(timerFrame);
+  stopHurry();
 }
 
 // ---------- Game flow ----------
@@ -1780,6 +1846,7 @@ function finishRound(button) {
   // dropped, the player tries again; the timer goes on. Time running out is not saved.
   if (button && !isRight(button) && current.shielded) {
     useShield();
+    playSound('answer_wrong_second_chance');
     button.classList.add('saved');
     button.disabled = true;
     return;
@@ -1810,6 +1877,7 @@ function finishTyped(text) {
   // A wrong answer under the shield: the field flashes yellow and is cleared for a second try.
   if (!isCorrect && current.shielded) {
     useShield();
+    playSound('answer_wrong_second_chance');
     el.typedInput.value = '';
     el.typedInput.classList.add('saved');
     current.flash = setTimeout(() => el.typedInput.classList.remove('saved'), 600);
@@ -1831,6 +1899,7 @@ function finishTyped(text) {
 // reaction: 'correct', 'wrong' or 'timeout'.
 function scoreRound(isCorrect, reaction) {
   const { question } = current;
+  playSound({ correct: randomItem(CORRECT_SOUNDS), wrong: 'answer_wrong', timeout: 'time_up' }[reaction]);
   say(reaction);
   moodImage = randomItem(moodPictures(LEVELS[speaker - 1], isCorrect ? 'win' : 'lose'));
 
@@ -1873,6 +1942,7 @@ function afterRound() {
       endRun(true);
       return;
     }
+    playSound('victory');
     showFloorCard(`Этаж ${state.floor} завершён`, null, 'Дальше', () => {
       state.floor++;
       state.progress = 0;
@@ -2143,6 +2213,7 @@ function endRun(won) {
   el.newRecord.hidden = !saveRecord({ gold: state.gold, floor: state.floor, won });
   // After the last card the hero screen, with no result box (owner, 2026-12-20).
   const done = showHero;
+  playSound(won ? 'victory' : 'defeat');
   if (won) showVictory(done);
   // The keeper of the floor where the run ended, in its 'lose' mood (owner, 2026-12-20)
   else showFloorCard('Забег окончен', null, 'Дальше', done, { image: randomItem(moodPictures(LEVELS[state.floor - 1], 'lose')) });
@@ -2231,6 +2302,7 @@ el.heroStart.addEventListener('click', () => startRun());
 el.heroBack.addEventListener('click', showMenu);
 el.heroStats.addEventListener('click', showStats);
 // Cheat: XP up to the next level, so its heart and hints come too.
+el.heroCheat.hidden = !CHEAT;
 el.heroCheat.addEventListener('click', () => {
   const profile = currentProfile();
   gainXp(levelXp(profile.level + 1) - profile.xp);

@@ -322,8 +322,8 @@ Draft conclusions (not agreed):
   the sprite centred); every stage is drawn at the same height, so at the same scale. The portrait
   and the info are centred in the free space between the top edge and the buttons (owner,
   2026-12-19; at the top before). A cheat button «Чит +1» in the top-left corner gives the
-  XP up to the next level, with its heart and hints (owner, 2026-12-19); always shown (my
-  choice).
+  XP up to the next level, with its heart and hints (owner, 2026-12-19); shown only with
+  `?cheat` in the address (owner, 2026-12-20; always shown before, my choice).
   Also on the hero screen (owner, 2026-12-19): the rank by level, in one line with the level
   («Уровень 1 · Новичок», owner, 2026-12-19; the rank in orange), the hearts
   and the hints a run starts with (each hint's icon and count, dim at 0), the number of runs
@@ -902,6 +902,19 @@ Two bar modes (2026-12-17):
   after the answer, and auto pairs with an era-dependent gap window
   (after 1900: 1–15 years; 1700–1900: 3–40; before 1700: 20–300) from different areas.
   (2026-12-16)
+
+## Sounds
+
+- **Sounds from `sound/`** (owner, 2026-12-20): short WAV files, played with Web Audio (my
+  choice: `<audio>` lags on the iPhone and plays one sound at a time; iOS starts the sound
+  only after the first touch). Where each plays (my plan, approved by the owner):
+  `answer_correct1`…`4` a right answer, one of the four at random (owner, 2026-12-20;
+  one `answer_correct` before), `answer_wrong` a wrong one, `time_up` time ran out,
+  `answer_wrong_second_chance` a wrong answer taken by the shield, `hurry_up` the last 3 s of
+  the timer (stops on an answer, and when the hourglass gives the time back), `victory` the
+  card «Этаж N завершён» and a won run, `defeat` «Забег окончен», `level_up` every level
+  reached on the hero screen, `click` every button but the answers (owner). A won run has
+  the same sound as a won floor (owner). No sound setting (owner).
 
 ## Open questions
 
