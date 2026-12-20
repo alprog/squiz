@@ -1982,6 +1982,10 @@ button {
   background: var(--glow-event), var(--surface);
 }
 
+.event-screen .hud-floor {
+  display: none;
+}
+
 /* Title, text and cards stay together in the middle of the screen */
 .event-body {
   flex: none;
