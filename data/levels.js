@@ -32,7 +32,7 @@ const LEVELS = [
   {
     level: 2,
     name: 'Новичок',
-    character: 'Котёнок-мечтатель',
+    character: 'Любознательный котёнок',
     description: 'Факты на слуху, знакомые по новостям, фильмам и разговорам.',
     knownBy: 90,
     questions: [10, 10],
@@ -49,7 +49,7 @@ const LEVELS = [
   {
     level: 3,
     name: 'Любитель',
-    character: 'Свинка, ученица скаутов',
+    character: 'Смышлёная свинка',
     description: 'Школьная база, которую помнят почти все.',
     knownBy: 80,
     questions: [10, 10],
@@ -66,7 +66,7 @@ const LEVELS = [
   {
     level: 4,
     name: 'Бывалый',
-    character: 'Барсук, ученик скаутов',
+    character: 'Находчивый барсук',
     description: 'Знания, которые есть у большинства, но не всегда лежат на поверхности.',
     knownBy: 65,
     questions: [10, 10],
@@ -83,7 +83,7 @@ const LEVELS = [
   {
     level: 5,
     name: 'Знаток',
-    character: 'Лиса-скаут',
+    character: 'Хитрая лиса',
     description: 'Детали, которые многие успели забыть.',
     knownBy: 50,
     questions: [10, 10],
@@ -100,7 +100,7 @@ const LEVELS = [
   {
     level: 6,
     name: 'Эксперт',
-    character: 'Енот-скаут',
+    character: 'Проницательный енот',
     description: 'Широкий кругозор: выручает привычка читать и замечать детали.',
     knownBy: 35,
     questions: [10, 10],
@@ -117,7 +117,7 @@ const LEVELS = [
   {
     level: 7,
     name: 'Мастер',
-    character: 'Капитан Ворон',
+    character: 'Искусный ворон',
     description: 'Для тех, кто интересуется темой больше обычного.',
     knownBy: 25,
     questions: [10, 10],
@@ -134,7 +134,7 @@ const LEVELS = [
   {
     level: 8,
     name: 'Академик',
-    character: 'Профессор Сова',
+    character: 'Учёная сова',
     description: 'Нужно по-настоящему увлекаться темой.',
     knownBy: 15,
     questions: [10, 10],
@@ -151,7 +151,7 @@ const LEVELS = [
   {
     level: 9,
     name: 'Профессор',
-    character: 'Мудрый Осьминог',
+    character: 'Мудрый осьминог',
     description: 'Для тех, кто глубоко в теме: второстепенные имена, точные даты, внутреннее устройство вещей.',
     knownBy: 5,
     questions: [10, 10],
@@ -168,7 +168,7 @@ const LEVELS = [
   {
     level: 10,
     name: 'Гений',
-    character: 'Злодей Слон',
+    character: 'Всезнающий слон',
     description: 'Редкие факты, известные очень немногим.',
     knownBy: 1,
     questions: [10, 10],

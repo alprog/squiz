@@ -126,6 +126,7 @@ const el = {
   lives: document.querySelectorAll('.lives'),
   gold: document.querySelectorAll('#gold'),
   hudFloor: document.querySelectorAll('.hud-floor'),
+  hudKeeper: document.querySelectorAll('.hud-keeper'),
   enemyImage: document.getElementById('enemy-image'),
   enemyName: document.getElementById('enemy-name'),
   enemyTitle: document.getElementById('enemy-title'),
@@ -414,14 +415,13 @@ function effectBadge(active) {
   return item;
 }
 
+// Running buffs and debuffs other than categories are not shown anywhere (owner, 2026-12-20):
+// the top panel's badges stay empty, the talk and event screens show only the trains.
 function renderEffects() {
-  renderTrainBadges(state.effects.filter(isTopicEffect));
+  const trains = state.effects.filter(isTopicEffect);
+  renderTrainBadges(trains);
   el.effects.forEach((node) => {
-    if (node.classList.contains('top-panel-badges')) {
-      node.replaceChildren(...state.effects.filter((active) => !isTopicEffect(active)).map(effectBadge));
-    } else {
-      node.replaceChildren(...state.effects.map(effectBadge));
-    }
+    node.replaceChildren(...(node.classList.contains('top-panel-badges') ? [] : trains.map(effectBadge)));
   });
 }
 
@@ -867,7 +867,7 @@ function renderHero(profile, smooth = true) {
   el.heroLevel.replaceChildren(`Уровень ${profile.level} · `, rank);
   el.heroXpFill.style.width = `${Math.min(100, (have / need) * 100)}%`;
   el.heroXpText.textContent = `${have} / ${need} XP`;
-  el.heroLives.textContent = `❤️ ${profile.lives}`;
+  el.heroLives.replaceChildren(iconImage('heart'), String(profile.lives));
   el.heroHints.replaceChildren(...HERO_HINTS.map(([name, icon]) => {
     const hint = document.createElement('span');
     hint.className = 'hero-hint';
@@ -1065,6 +1065,8 @@ function showTalk() {
   renderEffects();
   const level = LEVELS[state.floor - 1];
   showFloorCard(`Этаж ${state.floor}`, level.character, 'Начать', startFloor);
+  // The pictures of the cards after this floor: the next keeper, or the victory cards.
+  preloadImages(state.floor < LEVELS.length ? [LEVELS[state.floor].image] : VICTORY_CARDS.map((card) => card.image));
   // The rank grows when a floor is reached for the first time.
   if (state.floor > playerRank()) {
     stats.maxFloor = state.floor;
@@ -1081,7 +1083,15 @@ function showFloorCard(title, subtitle, buttonText, done, { text, level = LEVELS
   el.cardTitle.hidden = false;
   el.cardSubtitle.textContent = subtitle ?? '';
   el.cardSubtitle.hidden = !subtitle;
-  el.talkImage.src = image;
+  // A new picture stays hidden until it is loaded: otherwise the old one shows for a moment
+  // (owner, 2026-12-20).
+  if (el.talkImage.getAttribute('src') !== image) {
+    el.talkImage.style.visibility = 'hidden';
+    el.talkImage.src = image;
+    el.talkImage.decode().catch(() => {}).finally(() => {
+      if (el.talkImage.getAttribute('src') === image) el.talkImage.style.visibility = '';
+    });
+  }
   el.talkImage.alt = level.character;
   el.cardText.textContent = text ?? '';
   el.cardText.hidden = !text;
@@ -1410,14 +1420,33 @@ function releasePending(prepared) {
 
 // ---------- Rendering ----------
 
+// A small SVG icon in a line of text: heart, heart-lost, coin (icons/<name>.svg; our own
+// pictures, not emoji, owner, 2026-12-20).
+function iconImage(name) {
+  const img = document.createElement('img');
+  img.className = 'inline-icon';
+  img.src = `icons/${name}.svg?v=${ASSET_VERSION}`;
+  img.alt = '';
+  return img;
+}
+
+const MAX_DRAWN_HEARTS = 10;
+
 function renderHud() {
-  const hearts = INFINITE_LIVES ? '❤️∞'
-    : '❤️'.repeat(state.lives) + '🖤'.repeat(Math.max(0, state.maxLives - state.lives));
-  el.lives.forEach((node) => { node.textContent = hearts; });
+  // Up to 10 hearts are drawn, in rows of 5; with more, one heart and the number (owner,
+  // 2026-12-20).
+  const total = Math.max(state.lives, state.maxLives);
+  const hearts = () => (INFINITE_LIVES ? [iconImage('heart'), '∞']
+    : total > MAX_DRAWN_HEARTS ? [iconImage('heart'), ` ${state.lives}`]
+      : [...Array(state.lives).fill('heart'), ...Array(Math.max(0, state.maxLives - state.lives)).fill('heart-lost')]
+        .map(iconImage));
+  el.lives.forEach((node) => node.classList.toggle('lives-number', INFINITE_LIVES || total > MAX_DRAWN_HEARTS));
+  el.lives.forEach((node) => { node.replaceChildren(...hearts()); });
   // Shields ("second chance") are not in the game yet; state.shields is set by hand to test
   el.shields.textContent = '🛡️'.repeat(state.shields ?? 0);
   el.gold.forEach((node) => { node.textContent = state.gold; });
   el.hudFloor.forEach((node) => { node.textContent = `Этаж ${state.floor}`; });
+  el.hudKeeper.forEach((node) => { node.textContent = LEVELS[state.floor - 1].character; });
 }
 
 // Picture for a mood: level.moods lists variants ('win' can have several), otherwise
@@ -1426,11 +1455,15 @@ function moodPictures(level, mood) {
   return level.moods?.[mood] ?? [level.image.replace('_default', `_${mood}`)];
 }
 
-// Loads the speaker's mood pictures ahead, so the swap after an answer does not flicker.
+// Loads pictures ahead, so they show at once when needed (owner, 2026-12-20).
+function preloadImages(sources) {
+  for (const src of sources) new Image().src = src;
+}
+
+// Loads the speaker's mood pictures ahead, so the swap after an answer does not flicker
+// (and the floor's end card has its picture ready).
 function preloadMoods(level) {
-  for (const src of [...moodPictures(level, 'win'), ...moodPictures(level, 'lose')]) {
-    new Image().src = src;
-  }
+  preloadImages([...moodPictures(level, 'win'), ...moodPictures(level, 'lose')]);
 }
 
 function renderEnemy() {
@@ -1617,6 +1650,7 @@ function showVictory(done, index = 0) {
 }
 
 function showLore() {
+  preloadImages([LEVELS[0].image]); // the next card's keeper
   showFloorCard('Башня Слона', null, 'В путь', showTalk, { text: LORE, level: LEVELS[LEVELS.length - 1] });
 }
 
@@ -1861,7 +1895,7 @@ function afterRound() {
 // What the shop can give, by id in data/prices.js; goods not listed here are not sold yet.
 // icon: a picture path or a text symbol.
 const SHOP_GOODS = {
-  heart: { icon: '❤️', buy: () => { state.lives++; } },
+  heart: { icon: 'icons/heart.svg', buy: () => { state.lives++; } },
   half: { icon: 'icons/bomb.svg', buy: () => { state.abilities.half++; } },
   swap: { icon: 'icons/dice.svg', buy: () => { state.abilities.swap++; } },
   time: { icon: 'icons/hourglass.svg', buy: () => { state.abilities.time++; } },
@@ -1930,7 +1964,7 @@ function renderShop() {
     name.textContent = good.name;
     const cost = document.createElement('span');
     cost.className = 'shop-good-price';
-    cost.textContent = `${price} 🪙`;
+    cost.replaceChildren(`${price} `, iconImage('coin'));
     button.append(icon, name, cost);
 
     button.addEventListener('click', () => {

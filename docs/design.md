@@ -616,6 +616,11 @@ Two bar modes (2026-12-17):
   keeper are centred together in the free space above the button (owner, 2026-12-19).
   The keeper shows the mood of the card (owner, 2026-12-20): «Этаж N завершён» its `win`
   picture (as after a right answer), «Забег окончен» its `lose` picture.
+  A card's new picture stays hidden until it is loaded (owner, 2026-12-20): the old one
+  flashed for a moment (the Elephant of the lore card before the dog). The next card's picture is
+  loaded ahead (owner, 2026-12-20): the first keeper on the lore card, the next keeper (or
+  the victory pictures on floor 10) on a floor's start card; the keeper's moods during the
+  floor.
   `data/scenes.js` and `playScene` stay in the code, unused, kept for later (owner,
   2026-12-19); the Owl's intro and run-lost scenes are gone with them.
 - **Lore card before a character's very first run** (owner, 2026-12-19): in small print,
@@ -652,6 +657,18 @@ Two bar modes (2026-12-17):
   capitals in the middle, all lines the same size; a square exit button top right with
   badges on dark tiles under it; no floor label. Shields show as 🛡️ but do not exist in
   the game yet. Exit asks for confirmation, then ends the run.
+- The keepers' names are the first ones again (owner, 2026-12-20; from 2026-12-14, renamed
+  2026-12-15): Дурковатый пёс, Любознательный котёнок, Смышлёная свинка, Находчивый барсук,
+  Хитрая лиса, Проницательный енот, Искусный ворон, Учёная сова, Мудрый осьминог,
+  Всезнающий слон.
+- Layout 1, right of the keeper (owner, 2026-12-20): «Этаж N» and the keeper's name in two
+  lines at the top; the free space under them (and right of the keeper) is split in two
+  halves, the hearts in the middle of the left one and the gold in the middle of the right
+  one (owner). Tried the same day and taken back: the hearts and the gold pressed to the
+  bottom corners; «Этаж N» left of the exit button or in the free middle; the hearts, the gold
+  and the name (with or without «Этаж N» above it) in one column, with equal gaps or pressed
+  to the top and the bottom. My choices: «Этаж N» gold and bold, the name muted, both the
+  same size.
 - Topic lines are coloured by category type (topic blue, era/place brown, layer/world
   purple), in every layout. (2026-12-17)
 - iPhone Home Screen app: no blur under the iOS panel. A translucent bar blurred the top
@@ -694,6 +711,9 @@ Two bar modes (2026-12-17):
   text (rejected). (2026-12-16)
 - Buffs and debuffs stay badges (not text). (2026-12-16) First on the picture; since
   2026-12-17 in the top panel.
+- **Running buffs and debuffs other than categories are not shown at all** (owner,
+  2026-12-20): no badges in the top panel, only the trains on the talk and event screens;
+  they are still chosen on the curse and gift cards.
 - **Since 2026-12-18 (owner):** the running trains are shown as pills at the top centre
   of the picture, one under another, like the mini-game's years, in place of the topic
   titles in the topPanel (removed). No count of questions left on the pill (owner); it is
@@ -768,6 +788,11 @@ Two bar modes (2026-12-17):
   it shows from the first hint bought and stays when they run out; a hint with 0 charges
   is an empty slot without its icon (a raised shield keeps it until used) (owner,
   2026-12-19).
+- Hearts go in rows of at most 5, up to 2 rows (owner, 2026-12-20: with 10 in one row they
+  did not fit the top panel); with more than 10 one heart and the number of hearts left
+  (owner; 3 rows up to 15 were tried the same day).
+- Hearts and coins are our own SVG icons (`icons/heart.svg`, `heart-lost.svg`, `coin.svg`),
+  not emoji (owner, 2026-12-20): in the top panel, the shop and on the hero screen.
 - Hint order everywhere (the game, the shop's hint panel, the hero screen): the bomb, the
   dice, the hourglass, the shield (owner, 2026-12-20; the dice and the hourglass swapped).
 - Hint buttons have flat colour icons, in the style of the bar's scales and pencil

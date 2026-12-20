@@ -665,7 +665,24 @@ button {
 
 .lives {
   justify-self: start;
-  letter-spacing: 0.1em;
+  display: grid;
+  grid-template-columns: repeat(5, auto); /* at most 5 hearts a row, then a second row
+                                             (owner, 2026-12-20) */
+  justify-content: start;
+  align-items: center;
+  gap: 0.15em;
+}
+
+/* More than 10 hearts: one heart and the number, in one line */
+.lives.lives-number {
+  display: flex;
+}
+
+/* Our SVG icons in a line of text (hearts, coins), about the size of the letters */
+.inline-icon {
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.2em;
 }
 
 .gold {
@@ -802,6 +819,28 @@ button {
   font-size: 0.8125rem;
 }
 
+.top-panel-keeper {
+  display: none; /* only in layout 1 */
+}
+
+.top-panel-1 .top-panel-keeper {
+  grid-area: name;
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  text-align: left;
+  align-self: start;
+}
+
+/* the floor on its own line above the keeper's name (owner, 2026-12-20) */
+.top-panel-keeper-floor {
+  justify-self: start;
+  color: var(--gold);
+  font-weight: 800;
+}
+
 .top-panel .enemy {
   grid-area: keeper;
   justify-self: center;
@@ -853,17 +892,24 @@ button {
   line-height: 1rem;
 }
 
-/* 1. Keeper on the left; beside it hearts, shields and gold in three lines; the topics
-   in capitals in the middle, every line the same size; exit and badges on tiles on the
-   right; no floor label */
+/* 1. Keeper on the left; beside it the floor and the keeper's name at the top, the hearts
+   and the gold at the bottom; the exit button top right */
 .top-panel-1 {
   column-gap: 0.375rem;
   font-size: 1rem;
-  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  /* the floor and the keeper's name at the top with the exit button in the same row; the
+     free space under them split in two halves, the hearts in the middle of the left one
+     and the gold in the middle of the right one (owner, 2026-12-20) */
+  grid-template-rows: auto 1fr auto;
   grid-template-areas:
-    "keeper vitals topics exit"
-    "keeper gold   topics badges"
-    "bar    bar    bar    bar";
+    "keeper name   name"
+    "keeper vitals gold"
+    "bar    bar    bar";
+}
+.top-panel-1 .top-panel-exit {
+  grid-area: name;
+  align-self: start;
 }
 
 .top-panel-1 .top-panel-floor {
@@ -874,13 +920,17 @@ button {
   flex-direction: column;
   align-items: flex-start;
   gap: 0.125rem;
+  justify-self: center;
+  align-self: center;
 }
 
 .top-panel-1 .top-panel-gold {
-  justify-self: start;
+  justify-self: center;
+  align-self: center;
 }
 
 .top-panel-1 .top-panel-badges {
+  grid-area: gold; /* empty: running effects are not shown */
   justify-content: flex-end;
   gap: 0.25rem;
 }
