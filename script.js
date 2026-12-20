@@ -65,7 +65,7 @@ const SOUND_NAMES = [...CORRECT_SOUNDS, ...WRONG_SOUNDS, 'answer_wrong_second_ch
   'bomb', 'defeat', 'dice', 'hurry_up', 'level_up', 'purchase', 'shield', 'time', 'time_up', 'victory'];
 // Sounds that are not WAV files, by name: the file's extension.
 const SOUND_FORMATS = {
-  level_up: 'mp3', answer_wrong_second_chance: 'mp3', bomb: 'mp3', dice: 'mp3', purchase: 'mp3',
+  level_up: 'mp3', answer_wrong_second_chance: 'mp3', bomb: 'mp3', defeat: 'mp3', dice: 'mp3', purchase: 'mp3',
   shield: 'mp3', time: 'mp3',
 };
 // hurry_up (1 s) loops while this much time is left; an answer or the end of the time
