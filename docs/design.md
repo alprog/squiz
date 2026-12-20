@@ -662,10 +662,11 @@ Two bar modes (2026-12-17):
   Хитрая лиса, Проницательный енот, Искусный ворон, Учёная сова, Мудрый осьминог,
   Всезнающий слон.
 - Layout 1, right of the keeper (owner, 2026-12-20): «Этаж N» and the keeper's name in two
-  lines at the top; the free space under them (and right of the keeper) is split in two
-  halves, the hearts in the middle of the left one and the gold in the middle of the right
-  one (owner). Tried the same day and taken back: the hearts and the gold pressed to the
-  bottom corners; «Этаж N» left of the exit button or in the free middle; the hearts, the gold
+  lines at the top; under them, in the middle of the free height, the hearts flush with the
+  left edge of those lines and the gold a little right of the hearts (owner; 1.25rem, my
+  number; 0.75rem first, a little more asked). Tried the same day and taken back: the free space split in two halves, the
+  hearts in the middle of the left one and the gold of the right one (one heart looked lost
+  there); the hearts and the gold pressed to the bottom corners; «Этаж N» left of the exit button or in the free middle; the hearts, the gold
   and the name (with or without «Этаж N» above it) in one column, with equal gaps or pressed
   to the top and the bottom. My choices: «Этаж N» gold and bold, the name muted, both the
   same size.
