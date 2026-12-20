@@ -331,7 +331,9 @@ Draft conclusions (not agreed):
   first list, Новичок … Легенда, replaced): Новичок, Ученик, Любитель, Бывалый, Знаток,
   Эрудит, Эксперт, Ветеран, Мастер, Магистр (level 10 and on; `HERO_TITLES`). Ветеран was
   my pick for the tenth (owner agreed): levels come from runs, and it is about long play,
-  next to Эксперт and Мастер, which are about skill. Look (owner asked for a glow, 2026-12-19; the rest my
+  next to Эксперт and Мастер, which are about skill. The hearts a run starts with: up to 5
+  drawn in a row, from 6 one heart and the number (owner, 2026-12-20; always a heart and the
+  number before). Look (owner asked for a glow, 2026-12-19; the rest my
   choice): a warm glow behind the character (inside the portrait's box, so it never
   reaches the iOS panel); the hearts and hints on a tile (its label «В забег» removed,
   owner, 2026-12-19); runs and the best floor
@@ -735,6 +737,8 @@ Two bar modes (2026-12-17):
 - **Running buffs and debuffs other than categories are not shown at all** (owner,
   2026-12-20): no badges in the top panel, only the trains on the talk and event screens;
   they are still chosen on the curse and gift cards.
+- **No effect badges on the talk and choice screens either** (owner, 2026-12-20): the
+  running trains are shown only as the pills on the question's picture.
 - **Since 2026-12-18 (owner):** the running trains are shown as pills at the top centre
   of the picture, one under another, like the mini-game's years, in place of the topic
   titles in the topPanel (removed). No count of questions left on the pill (owner); it is
@@ -910,8 +914,9 @@ Two bar modes (2026-12-17):
   only after the first touch). Where each plays (my plan, approved by the owner):
   `answer_correct1`…`4` a right answer, one of the four at random (owner, 2026-12-20;
   one `answer_correct` before), `answer_wrong` a wrong one, `time_up` time ran out,
-  `answer_wrong_second_chance` a wrong answer taken by the shield, `hurry_up` the last 3 s of
-  the timer (stops on an answer, and when the hourglass gives the time back), `victory` the
+  `answer_wrong_second_chance` a wrong answer taken by the shield, `hurry_up` (1 s long) in a loop in the last 3 s of
+  the timer; an answer or the end of the time stops it (owner, 2026-12-20), and so does the
+  hourglass giving the time back, `victory` the
   card «Этаж N завершён» and a won run, `defeat` «Забег окончен», `level_up` every level
   reached on the hero screen, `click` every button but the answers (owner). A won run has
   the same sound as a won floor (owner). No sound setting (owner).

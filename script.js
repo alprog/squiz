@@ -62,7 +62,8 @@ const CHEAT = params.has('cheat');
 const CORRECT_SOUNDS = ['answer_correct1', 'answer_correct2', 'answer_correct3', 'answer_correct4'];
 const SOUND_NAMES = [...CORRECT_SOUNDS, 'answer_wrong', 'answer_wrong_second_chance', 'click',
   'defeat', 'hurry_up', 'level_up', 'time_up', 'victory'];
-// hurry_up starts when this much time is left (its length) and stops on an answer.
+// hurry_up (1 s) loops while this much time is left; an answer or the end of the time
+// stops it (owner, 2026-12-20).
 const HURRY_UP_MS = 3000;
 const AudioContextClass = window.AudioContext || window.webkitAudioContext;
 const audio = AudioContextClass ? new AudioContextClass() : null;
@@ -85,14 +86,15 @@ if (audio) {
   }
 }
 
-// Plays a sound; returns its source node (to stop it early) or null.
-function playSound(name) {
+// Plays a sound, once or in a loop; returns its source node (to stop it) or null.
+function playSound(name, loop = false) {
   const buffer = soundBuffers[name];
   if (!audio || !buffer) return null;
   // Not running yet (resume() is still on its way): the sound starts when it is.
   if (audio.state !== 'running') audio.resume().catch(() => {});
   const source = audio.createBufferSource();
   source.buffer = buffer;
+  source.loop = loop;
   source.connect(audio.destination);
   source.start();
   return source;
@@ -438,9 +440,7 @@ function effectStyle(effect, power) {
   return CATEGORY_BY_ID[power]?.type === 'topic' ? 'topic' : 'other';
 }
 
-// Topics (category effects, the trains) are shown as pills on the question's picture; the
-// other effects are badges in the game's top row. The talk and event screens show every
-// effect as a badge.
+// Topics (category effects, the trains) are shown as pills on the question's picture.
 function isTopicEffect(active) {
   return EFFECT_BY_ID[active.id].powerUnit === 'category';
 }
@@ -459,31 +459,11 @@ function renderTrainBadges(topics) {
   }));
 }
 
-function effectBadge(active) {
-  const effect = EFFECT_BY_ID[active.id];
-  const power = active.power ? describePower(effect, active.power) : '';
-  const item = document.createElement('div');
-  item.className = `effect ${effectStyle(effect, active.power)}`;
-  item.title = `${effect.name}${power ? ` (${power})` : ''}: ${effect.description} Осталось вопросов: ${active.left}`;
-  const icon = document.createElement('img');
-  // A category effect shows the large painted logo of its category.
-  icon.src = effect.powerUnit === 'category' ? CATEGORY_BY_ID[active.power]?.logo ?? effect.icon : effect.icon;
-  icon.alt = effect.name;
-  const left = document.createElement('span');
-  left.className = 'effect-left';
-  left.textContent = active.left;
-  item.append(icon, left);
-  return item;
-}
-
-// Running buffs and debuffs other than categories are not shown anywhere (owner, 2026-12-20):
-// the top panel's badges stay empty, the talk and event screens show only the trains.
+// Running effects are shown only as the train pills on the picture (owner, 2026-12-20): no
+// badges in the top panel, nor on the talk and choice screens.
 function renderEffects() {
-  const trains = state.effects.filter(isTopicEffect);
-  renderTrainBadges(trains);
-  el.effects.forEach((node) => {
-    node.replaceChildren(...(node.classList.contains('top-panel-badges') ? [] : trains.map(effectBadge)));
-  });
+  renderTrainBadges(state.effects.filter(isTopicEffect));
+  el.effects.forEach((node) => node.replaceChildren());
 }
 
 // ---------- Profiles ----------
@@ -911,6 +891,9 @@ function showHero() {
   heroAnimation = setTimeout(() => { heroAnimation = requestAnimationFrame(frame); }, HERO_ANIMATION_DELAY_MS);
 }
 
+// The hero screen draws the hearts a run starts with up to this many, then a number.
+const HERO_DRAWN_HEARTS = 5;
+
 // Fills the hero screen from `profile` (the profile, or the view of an animation, which
 // moves the bar itself, so `smooth` is off).
 function renderHero(profile, smooth = true) {
@@ -929,7 +912,10 @@ function renderHero(profile, smooth = true) {
   el.heroLevel.replaceChildren(`Уровень ${profile.level} · `, rank);
   el.heroXpFill.style.width = `${Math.min(100, (have / need) * 100)}%`;
   el.heroXpText.textContent = `${have} / ${need} XP`;
-  el.heroLives.replaceChildren(iconImage('heart'), String(profile.lives));
+  // Up to HERO_DRAWN_HEARTS hearts in a row; more: one heart and the number (owner, 2026-12-20)
+  el.heroLives.replaceChildren(...(profile.lives <= HERO_DRAWN_HEARTS
+    ? Array.from({ length: profile.lives }, () => iconImage('heart'))
+    : [iconImage('heart'), String(profile.lives)]));
   el.heroHints.replaceChildren(...HERO_HINTS.map(([name, icon]) => {
     const hint = document.createElement('span');
     hint.className = 'hero-hint';
@@ -1622,7 +1608,7 @@ function tick() {
   const left = current.deadline - Date.now();
   renderTimer(clamp(left / current.time, 0, 1));
   // The last seconds tick; the hourglass gives the time back and stops them.
-  if (left > 0 && left <= HURRY_UP_MS && !hurrySound) hurrySound = playSound('hurry_up');
+  if (left > 0 && left <= HURRY_UP_MS && !hurrySound) hurrySound = playSound('hurry_up', true);
   else if (left > HURRY_UP_MS && hurrySound) stopHurry();
   if (left <= 0) {
     finishRound(null);
