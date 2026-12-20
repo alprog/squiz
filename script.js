@@ -62,10 +62,10 @@ const CHEAT = params.has('cheat');
 const CORRECT_SOUNDS = ['answer_correct1', 'answer_correct2', 'answer_correct3', 'answer_correct4'];
 const WRONG_SOUNDS = ['answer_wrong1', 'answer_wrong2', 'answer_wrong3'];
 const SOUND_NAMES = [...CORRECT_SOUNDS, ...WRONG_SOUNDS, 'answer_wrong_second_chance', 'click',
-  'defeat', 'dice', 'hurry_up', 'level_up', 'purchase', 'shield', 'time', 'time_up', 'victory'];
+  'bomb', 'defeat', 'dice', 'hurry_up', 'level_up', 'purchase', 'shield', 'time', 'time_up', 'victory'];
 // Sounds that are not WAV files, by name: the file's extension.
 const SOUND_FORMATS = {
-  level_up: 'mp3', answer_wrong_second_chance: 'mp3', dice: 'mp3', purchase: 'mp3',
+  level_up: 'mp3', answer_wrong_second_chance: 'mp3', bomb: 'mp3', dice: 'mp3', purchase: 'mp3',
   shield: 'mp3', time: 'mp3',
 };
 // hurry_up (1 s) loops while this much time is left; an answer or the end of the time
@@ -2261,7 +2261,7 @@ for (const button of el.abilities) {
     const name = button.dataset.ability;
     if (!current || current.answered || state.abilities[name] === 0) return;
     state.abilities[name]--;
-    playSound(name === 'time' ? 'time' : name === 'shield' ? 'shield' : 'dice');
+    playSound({ time: 'time', shield: 'shield', half: 'bomb', swap: 'dice' }[name]);
     ABILITIES[name]();
     renderAbilities();
   });
