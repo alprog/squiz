@@ -669,6 +669,9 @@ Two bar modes (2026-12-17):
   and the name (with or without «Этаж N» above it) in one column, with equal gaps or pressed
   to the top and the bottom. My choices: «Этаж N» gold and bold, the name muted, both the
   same size.
+  The hearts and the gold are larger (owner, 2026-12-20, variant A of two; B put them on
+  dark tiles): hearts 1.25rem with a small shadow, the gold 1.375rem bold, the coin 1.2em
+  with a warm glow (sizes my choice). Both fit at 375 px with 8 hearts in two rows.
 - Topic lines are coloured by category type (topic blue, era/place brown, layer/world
   purple), in every layout. (2026-12-17)
 - iPhone Home Screen app: no blur under the iOS panel. A translucent bar blurred the top
