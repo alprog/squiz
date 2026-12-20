@@ -197,7 +197,7 @@ function spreadPrices(weights, factors, money, low, high) {
 
 // { questions, events: [{ after, kind, hidden, offers? }], kinds, knownBy, budget, prices,
 //   peaks } for a floor (1–10); answers: the usual number of answer options.
-function makeFloorLayout(floor, answers = 4) {
+function makeFloorLayout(floor, answers = 4, giftAllowed = true) {
   const level = LEVELS[floor - 1];
   const questions = randomInt(level.questions);
   const calm = CALM_START[floor] ?? 0; // the first questions with nothing special
@@ -217,7 +217,7 @@ function makeFloorLayout(floor, answers = 4) {
   events.push({ after: curseAt, kind: 'curse', offers });
   events.push(...placeChoices(questions, kinds[special] === 'compare' ? special : undefined, taken,
     Math.max(1, calm)));
-  if (floor < LEVELS.length && Math.random() < GIFT_CHANCE) {
+  if (floor < LEVELS.length && giftAllowed && Math.random() < GIFT_CHANCE) {
     const gift = rollChoice(GIFT, questions - Math.max(1, calm), answers);
     const after = gift && freeIndex(Math.max(1, calm), questions - Math.max(...gift.map((o) => o.duration)), taken);
     if (after !== undefined) {

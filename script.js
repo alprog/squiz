@@ -1664,6 +1664,7 @@ function startRun(floor = 1) {
     used: new Set(),
     usedEvents: new Set(), // events shown in the mini-game in this run
   };
+  state.giftFloors = new Set(shuffle(Array.from({ length: LEVELS.length - 1 }, (_, i) => i + 1)).slice(0, 6));
   state.layout = floorLayout();
   pending = null;
   const firstRun = !stats.runs && floor === 1;
@@ -2126,7 +2127,7 @@ function overlaps(a, b) {
 let layoutId = 0;
 
 function floorLayout() {
-  const layout = makeFloorLayout(state.floor, ANSWER_COUNT);
+  const layout = makeFloorLayout(state.floor, ANSWER_COUNT, state.giftFloors.has(state.floor));
   layout.id = ++layoutId;
   // icons: special icons (image paths) by question index, for special question kinds
   layout.icons = layout.kinds.map((kind) => KIND_ICONS[kind]);

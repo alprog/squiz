@@ -1813,20 +1813,24 @@ button {
 .sound-off-mark {
   display: none;
   position: absolute;
-  inset: 0.55rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  left: 50%;
+  top: 50%;
   border: 2px solid var(--bad);
   border-radius: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .sound-off-mark::after {
   content: '';
   position: absolute;
-  width: 125%;
+  width: 135%;
   height: 2px;
-  left: -12%;
-  top: calc(50% - 1px);
+  left: -17.5%;
+  top: 50%;
   background: var(--bad);
-  transform: rotate(-45deg);
+  transform: translateY(-50%) rotate(-45deg);
 }
 
 .sound-toggle.muted .sound-off-mark {
