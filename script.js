@@ -62,11 +62,13 @@ const CHEAT = params.has('cheat');
 const CORRECT_SOUNDS = ['answer_correct1', 'answer_correct2', 'answer_correct3', 'answer_correct4'];
 const WRONG_SOUNDS = ['answer_wrong1', 'answer_wrong2', 'answer_wrong3'];
 const SOUND_NAMES = [...CORRECT_SOUNDS, ...WRONG_SOUNDS, 'answer_wrong_second_chance', 'click',
-  'bomb', 'defeat', 'dice', 'hurry_up', 'level_up', 'purchase', 'shield', 'time', 'time_up', 'victory'];
+  'bonus', 'bonus-select', 'bomb', 'curse', 'defeat', 'dice', 'equip', 'hurry_up', 'level_up',
+  'purchase', 'select', 'shield', 'time', 'time_up', 'victory'];
 // Sounds that are not WAV files, by name: the file's extension.
 const SOUND_FORMATS = {
-  level_up: 'mp3', answer_wrong_second_chance: 'mp3', bomb: 'mp3', defeat: 'mp3', dice: 'mp3', purchase: 'mp3',
-  shield: 'mp3', time: 'mp3',
+  level_up: 'mp3', answer_wrong_second_chance: 'mp3', bonus: 'mp3', 'bonus-select': 'mp3',
+  bomb: 'mp3', curse: 'mp3', defeat: 'mp3', dice: 'mp3', equip: 'mp3', purchase: 'mp3',
+  select: 'mp3', shield: 'mp3', time: 'mp3',
 };
 // hurry_up (1 s) loops while this much time is left; an answer or the end of the time
 // stops it (owner, 2026-12-20).
@@ -2077,7 +2079,8 @@ function showEvent(event) {
     : event.kind === 'topic' ? CHOICE_TEXTS[event.type].text : EVENT_KINDS[event.kind].text;
   el.eventTitle.textContent = title;
   el.eventText.textContent = text;
-  el.eventOptions.replaceChildren(...offers.map((offer) => renderOffer(offer, offers)));
+  el.eventOptions.replaceChildren(...offers.map((offer) => renderOffer(offer, offers, event.kind)));
+  playSound(event.kind === 'gift' ? 'bonus' : event.kind === 'curse' ? 'curse' : 'select');
   renderHud();
   renderEffects();
   showScreen('event');
@@ -2179,7 +2182,7 @@ function categoryOffers(type, duration) {
   return offers;
 }
 
-function renderOffer(offer, offers) {
+function renderOffer(offer, offers, kind) {
   const effect = EFFECT_BY_ID[offer.id];
   const category = effect.powerUnit === 'category' ? CATEGORY_BY_ID[offer.power] : null;
   const button = document.createElement('button');
@@ -2202,6 +2205,7 @@ function renderOffer(offer, offers) {
   button.append(icon, name, details, duration);
 
   button.addEventListener('click', () => {
+    playSound(kind === 'gift' ? 'bonus-select' : 'equip');
     addEffect(offer.id, offer.power, offer.duration);
     if (offer.prepared) {
       dropPending();
