@@ -122,6 +122,7 @@ const el = {
   talkReplies: document.getElementById('talk-replies'),
   cardTitle: document.getElementById('card-title'),
   cardSubtitle: document.getElementById('card-subtitle'),
+  cardText: document.getElementById('card-text'),
   lives: document.querySelectorAll('.lives'),
   gold: document.querySelectorAll('#gold'),
   hudFloor: document.querySelectorAll('.hud-floor'),
@@ -1011,8 +1012,8 @@ function showTalk() {
 
 // A floor card on the talk screen (owner, 2026-12-19, in place of the keepers' scenes): a
 // big title, an optional subtitle, the floor's keeper, one button that calls done.
-function showFloorCard(title, subtitle, buttonText, done) {
-  const level = LEVELS[state.floor - 1];
+// `text` and `level` are for the lore card: a paragraph under the picture, another keeper.
+function showFloorCard(title, subtitle, buttonText, done, { text, level = LEVELS[state.floor - 1] } = {}) {
   el.screens.talk.classList.add('card');
   el.cardTitle.textContent = title;
   el.cardTitle.hidden = false;
@@ -1020,6 +1021,8 @@ function showFloorCard(title, subtitle, buttonText, done) {
   el.cardSubtitle.hidden = !subtitle;
   el.talkImage.src = level.image;
   el.talkImage.alt = level.character;
+  el.cardText.textContent = text ?? '';
+  el.cardText.hidden = !text;
   const button = document.createElement('button');
   button.type = 'button';
   button.textContent = buttonText;
@@ -1073,6 +1076,7 @@ function showSceneLine(scene, index, done) {
   el.screens.talk.classList.remove('card');
   el.cardTitle.hidden = true;
   el.cardSubtitle.hidden = true;
+  el.cardText.hidden = true;
   el.talkFloor.textContent = scene.title ?? LEVELS[state.floor - 1].name;
   el.talkImage.src = mood === 'default' ? level.image : randomItem(moodPictures(level, mood));
   el.talkImage.alt = level.character;
@@ -1505,6 +1509,7 @@ function startRun(floor = 1) {
   };
   state.layout = floorLayout();
   pending = null;
+  const firstRun = !stats.runs && floor === 1;
   stats.runs++;
   saveStats();
   for (const entry of START_EFFECTS ? START_EFFECTS.split(',') : []) {
@@ -1513,14 +1518,25 @@ function startRun(floor = 1) {
     addEffect(id, value, duration ? Number(duration) : undefined);
   }
   el.gameOver.hidden = true;
-  showTalk();
+  if (firstRun) showLore();
+  else showTalk();
+}
+
+// Before a character's very first run: who waits at the top and how to get there
+// (owner, 2026-12-19).
+const LORE = 'Злой Слон кошмарит всё королевство: насылает бури, пугает жителей и смеётся с вершины ' +
+  'своей башни. Он сидит на десятом этаже, а путь наверх преграждают девять заколдованных дверей. ' +
+  'Над снятием чар трудятся девять королевских мудрецов, но им нужна твоя помощь. ' +
+  'Отвечай на вопросы, чтобы проходить этажи и победить злого Слона.';
+
+function showLore() {
+  showFloorCard('Башня Слона', null, 'В путь', showTalk, { text: LORE, level: LEVELS[LEVELS.length - 1] });
 }
 
 // Shows the prepared question at once; its photo appears whenever it arrives (the frame
 // shimmers until then). Then prepares the next question in the background.
-// `focus: false` keeps the typed field unfocused (the dice is a tap, and a focus during a
-// tap opens the keyboard on the phone).
-function nextQuestion({ focus = true } = {}) {
+// The typed field is never focused by the game, only by a tap on it (owner, 2026-12-19).
+function nextQuestion() {
   clearTimeout(nextTimeout);
   stopTimer();
   const id = ++roundId;
@@ -1553,11 +1569,7 @@ function nextQuestion({ focus = true } = {}) {
   prepareQuestion(1);
   renderAbilities();
   say('ask');
-  if (kind === 'typed') {
-    if (focus) el.typedInput.focus(); // opens the keyboard where the browser allows it
-  } else {
-    tick();
-  }
+  if (kind !== 'typed') tick();
 }
 
 // The mini-game: the question, a wide button and a picture per event (the left picture
@@ -2031,7 +2043,7 @@ const ABILITIES = {
   },
   // Replaces the question with another one; the floor does not move on.
   swap() {
-    nextQuestion({ focus: false });
+    nextQuestion();
   },
   // Raised for this question: a wrong answer gives a second try instead of costing a heart.
   // A swapped question starts without it (the charge is spent).

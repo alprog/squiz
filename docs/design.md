@@ -494,7 +494,8 @@ The game will have several kinds of questions. (2026-12-16)
      the current kind's blocks.
    - The iOS keyboard shifts the screen up (the field is at the bottom). Shrinking the
      fixedFrame to the visual viewport (v0.2.5) worked poorly on the iPhone and was
-     rolled back (owner, 2026-12-17). The dice does not focus the field.
+     rolled back (owner, 2026-12-17). The game never focuses a text field: only a tap on
+     it does (owner, 2026-12-19; before, a typed question focused its field on arrival).
      The bottomPanel above the picture (v0.2.7) still jumped up a little and was rolled
      back too (owner, 2026-12-17). Decided: leave the shift as it is (owner, 2026-12-17);
      forum tricks (an input made transparent or moved off-screen for the moment of focus)
@@ -594,6 +595,11 @@ Two bar modes (2026-12-17):
   keeper are centred together in the free space above the button (owner, 2026-12-19).
   `data/scenes.js` and `playScene` stay in the code, unused, kept for later (owner,
   2026-12-19); the Owl's intro and run-lost scenes are gone with them.
+- **Lore card before a character's very first run** (owner, 2026-12-19): in small print,
+  the evil Elephant sits on the 10th floor of a tower; nine enchanted doors bar the way;
+  nine royal sages work to lift the spell and need the player's help (text by the owner). My choices: the same card as the floor cards, the
+  title «Башня Слона», the Elephant's picture, the text under it, the button «В путь», then
+  the «Этаж 1» card; shown when the profile has no runs yet (not on a debug start higher up).
 
 ## Question screen top row
 
