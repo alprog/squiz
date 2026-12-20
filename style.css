@@ -1593,7 +1593,7 @@ button {
   box-shadow: 0 0 10px rgba(255, 210, 122, 0.45);
 }
 
-/* A flat colour icon, an image file (icons/dice.svg, bomb.svg, hourglass.svg) */
+/* A flat colour icon, an image file (images/icons/dice.svg, bomb.svg, hourglass.svg) */
 .ability-icon {
   width: 1.75rem;
   height: 1.75rem;

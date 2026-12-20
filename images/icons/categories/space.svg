@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <!-- Space: a crescent moon, a small planet and stars -->
+  <path d="M17 4a14 14 0 1 0 15 17A11 11 0 0 1 17 4z" fill="#F4B42F"/>
+  <circle cx="11" cy="15" r="1.6" fill="#E0951A"/>
+  <circle cx="14" cy="24" r="2.2" fill="#E0951A"/>
+  <circle cx="20.5" cy="28" r="1.2" fill="#E0951A"/>
+  <circle cx="27" cy="9" r="3.6" fill="#5DADEC"/>
+  <path d="M23.4 8.2c2 .4 5 .4 7.2 0" stroke="#3B7FC4" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+  <path d="M30 17.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#FFE07A"/>
+  <path d="M21 3l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="#FFE07A"/>
+</svg>

@@ -395,7 +395,12 @@ Draft conclusions (not agreed):
   are not found, another type is tried, a topic last. An offer may be a group (Естественные
   науки, Искусство…) in place of the question's own category (owner, 2026-12-20): with a
   chance of 0.3 one of the groups the category is in (`GROUP_OFFER_CHANCE`, my number); the
-  two offers never overlap (not a group and its member). A choice lasts at least 3 questions
+  two offers never overlap (not a group and its member).
+  The group «Космос» (`space`: astronomy and cosmonautics) is back (owner, 2026-12-20; it
+  was removed on 2026-12-15). Its members stay in their groups too (astronomy in
+  Естественные науки, cosmonautics in Техника), so they are in two groups each, and the
+  stats list them under both. «Космос» and Естественные науки (or Техника) may be offered
+  together: they share a member but neither holds the other. A choice lasts at least 3 questions
   (owner, 2026-12-19): 3–5, set by the layout, and no other event is placed in its first 3
   questions.
   Sometimes two choices on a floor (owner, 2026-12-19): on about 3 floors of 10
@@ -433,6 +438,12 @@ Draft conclusions (not agreed):
   70 → 0.22, 50 → 0.375. (2026-12-16)
 
 ## Data
+
+- **All pictures live in `images/`** (owner, 2026-12-20): `images/categories/`,
+  `images/characters/`, `images/icons/` (with `icons/categories/` and `icons/characters/`),
+  `images/players/` and `images/cover.jpg`. The painted buff and debuff pictures are in
+  `images/buffs/` (owner, 2026-12-20; in `icons/` before). Paths in these notes written before that day
+  (`icons/…`, `players/…`) mean the same files under `images/`.
 
 ### Questions — `data/questions/<topic>.js`
 
@@ -575,7 +586,10 @@ Two bar modes (2026-12-17):
   badges (owner, 2026-12-17). 11 categories have no painted picture (architecture, celebrities,
   cultures, inventions, medicine, painting, professions, sculpture, society, tech, transport):
   their `logo` was a missing file, so the choice cards and badges showed a broken image; now
-  their `logo` is the SVG icon (2026-12-20).
+  their `logo` is the SVG icon (2026-12-20). The owner made painted pictures for all 11 the
+  same day (2026-12-20). The old `technology.png` was renamed to `tech.png` (the Техника
+  group) by the owner, and Компьютеры got a new `computer.png`. The new pictures were
+  scaled to 512 px like the others.
 - The 10 floor characters have flat SVG icons in `icons/characters/NN.svg`, field `icon`
   in `data/levels.js` (owner, 2026-12-17): whole animals, mostly in side view, like classic
   animal icons (heads only were tried first and kept as `NN-face.svg`); no scarves; the

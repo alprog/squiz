@@ -427,7 +427,7 @@ function renderEffects() {
 
 // ---------- Profiles ----------
 // Kept in the browser under PROFILES_KEY: { current: id, list: [profile] }. A profile:
-// { id, name, character: one of CHARACTERS (its pictures are players/<character>_NN.png),
+// { id, name, character: one of CHARACTERS (its pictures are images/players/<character>_NN.png),
 //   level, xp: the player level and all XP earned (a right answer gives as much XP as gold),
 //   lives, abilities: the hearts and hints a run starts with (they grow with the level),
 //   stats: see Stats below,
@@ -447,7 +447,7 @@ const LATE_LEVEL_XP = 12000;
 const LEVEL_HINTS = { 2: ['swap', 'half'], 3: ['shield', 'time'] };
 const LATE_LEVEL_HINTS = ['swap', 'shield', 'half', 'time'];
 
-// The player's characters; each has a picture for levels 1–10 (players/billy_01.png …),
+// The player's characters; each has a picture for levels 1–10 (images/players/billy_01.png …),
 // level 10 and above share the last one (owner, 2026-12-19).
 const CHARACTERS = ['billy', 'johny', 'rita', 'sara'];
 const PORTRAIT_STAGES = 10;
@@ -456,12 +456,12 @@ const PORTRAIT_STAGES = 10;
 const HERO_TITLES = ['Новичок', 'Ученик', 'Любитель', 'Бывалый', 'Знаток', 'Эрудит', 'Эксперт',
   'Ветеран', 'Мастер', 'Магистр'];
 // The hints on the hero screen, in the game's order.
-const HERO_HINTS = [['half', 'icons/bomb.svg'], ['swap', 'icons/dice.svg'],
-  ['time', 'icons/hourglass.svg'], ['shield', 'icons/shield.svg']];
+const HERO_HINTS = [['half', 'images/icons/bomb.svg'], ['swap', 'images/icons/dice.svg'],
+  ['time', 'images/icons/hourglass.svg'], ['shield', 'images/icons/shield.svg']];
 
 function portraitSrc(profile) {
   const stage = String(Math.min(profile.level, PORTRAIT_STAGES)).padStart(2, '0');
-  return `players/${profile.character}_${stage}.png?v=${ASSET_VERSION}`;
+  return `images/players/${profile.character}_${stage}.png?v=${ASSET_VERSION}`;
 }
 
 function newStats() {
@@ -740,7 +740,7 @@ function showProfiles() {
     remove.type = 'button';
     remove.className = 'profiles-delete';
     const trash = document.createElement('img');
-    trash.src = `icons/trash.svg?v=${ASSET_VERSION}`;
+    trash.src = `images/icons/trash.svg?v=${ASSET_VERSION}`;
     trash.alt = '';
     remove.append(trash);
     remove.setAttribute('aria-label', `Удалить ${profile.name}`);
@@ -1350,8 +1350,8 @@ function formatYear(year) {
 }
 
 // The floor bar's icon for a question kind (shown in the extended bar): our own SVG
-// pictures in icons/, so they look the same on every device (emoji differ by system)
-const KIND_ICONS = { compare: 'icons/scales.svg', typed: 'icons/pencil.svg' };
+// pictures in images/icons/, so they look the same on every device (emoji differ by system)
+const KIND_ICONS = { compare: 'images/icons/scales.svg', typed: 'images/icons/pencil.svg' };
 
 // Typed answer: the answer or one of its alternatives (alt), in any letter case; ё and э
 // count as е, й as и. A typo is forgiven: up to 4 letters none, 5–8 letters one edit,
@@ -1420,12 +1420,12 @@ function releasePending(prepared) {
 
 // ---------- Rendering ----------
 
-// A small SVG icon in a line of text: heart, heart-lost, coin (icons/<name>.svg; our own
+// A small SVG icon in a line of text: heart, heart-lost, coin (images/icons/<name>.svg; our own
 // pictures, not emoji, owner, 2026-12-20).
 function iconImage(name) {
   const img = document.createElement('img');
   img.className = 'inline-icon';
-  img.src = `icons/${name}.svg?v=${ASSET_VERSION}`;
+  img.src = `images/icons/${name}.svg?v=${ASSET_VERSION}`;
   img.alt = '';
   return img;
 }
@@ -1629,14 +1629,14 @@ const VICTORY_CARDS = [
   {
     title: 'Слон повержен',
     floor: 10,
-    image: 'characters/10_win2.png',
+    image: 'images/characters/10_win2.png',
     text: 'Злой Слон побеждён и лишился своей силы. ' +
       'Бури утихли, а жители королевства снова выходят на улицы.',
   },
   {
     title: 'Вы прошли игру',
     floor: 8,
-    image: 'characters/08_win.png',
+    image: 'images/characters/08_win.png',
     text: 'Профессор Сова и девять королевских мудрецов благодарят тебя. ' +
       'Вы полностью прошли игру.',
   },
@@ -1895,11 +1895,11 @@ function afterRound() {
 // What the shop can give, by id in data/prices.js; goods not listed here are not sold yet.
 // icon: a picture path or a text symbol.
 const SHOP_GOODS = {
-  heart: { icon: 'icons/heart.svg', buy: () => { state.lives++; } },
-  half: { icon: 'icons/bomb.svg', buy: () => { state.abilities.half++; } },
-  swap: { icon: 'icons/dice.svg', buy: () => { state.abilities.swap++; } },
-  time: { icon: 'icons/hourglass.svg', buy: () => { state.abilities.time++; } },
-  shield: { icon: 'icons/shield.svg', buy: () => { state.abilities.shield++; } },
+  heart: { icon: 'images/icons/heart.svg', buy: () => { state.lives++; } },
+  half: { icon: 'images/icons/bomb.svg', buy: () => { state.abilities.half++; } },
+  swap: { icon: 'images/icons/dice.svg', buy: () => { state.abilities.swap++; } },
+  time: { icon: 'images/icons/hourglass.svg', buy: () => { state.abilities.time++; } },
+  shield: { icon: 'images/icons/shield.svg', buy: () => { state.abilities.shield++; } },
 };
 
 function shopPrice(good) {
