@@ -60,10 +60,11 @@ const CHEAT = params.has('cheat');
 // first touch, so the context is resumed on the first press. No sound setting (owner).
 // A right answer plays one of answer_correct1…4 at random (owner, 2026-12-20).
 const CORRECT_SOUNDS = ['answer_correct1', 'answer_correct2', 'answer_correct3', 'answer_correct4'];
-const SOUND_NAMES = [...CORRECT_SOUNDS, 'answer_wrong', 'answer_wrong_second_chance', 'click',
+const WRONG_SOUNDS = ['answer_wrong1', 'answer_wrong2', 'answer_wrong3'];
+const SOUND_NAMES = [...CORRECT_SOUNDS, ...WRONG_SOUNDS, 'answer_wrong_second_chance', 'click',
   'defeat', 'hurry_up', 'level_up', 'time_up', 'victory'];
 // Sounds that are not WAV files, by name: the file's extension.
-const SOUND_FORMATS = { level_up: 'mp3' };
+const SOUND_FORMATS = { level_up: 'mp3', answer_wrong_second_chance: 'mp3' };
 // hurry_up (1 s) loops while this much time is left; an answer or the end of the time
 // stops it (owner, 2026-12-20).
 const HURRY_UP_MS = 3000;
@@ -1887,7 +1888,7 @@ function finishTyped(text) {
 // reaction: 'correct', 'wrong' or 'timeout'.
 function scoreRound(isCorrect, reaction) {
   const { question } = current;
-  playSound({ correct: randomItem(CORRECT_SOUNDS), wrong: 'answer_wrong', timeout: 'time_up' }[reaction]);
+  playSound({ correct: randomItem(CORRECT_SOUNDS), wrong: randomItem(WRONG_SOUNDS), timeout: 'time_up' }[reaction]);
   say(reaction);
   moodImage = randomItem(moodPictures(LEVELS[speaker - 1], isCorrect ? 'win' : 'lose'));
 
